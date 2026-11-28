@@ -1,9 +1,12 @@
-/* Family compound (Nov 28 2026, v6): 16 cottages around one continuous green
+/* Family compound (Nov 28 2026, v7): 16 cottages around one continuous green
    on a graded flat terrace inland of the family-home lot (behind the house, away
    from the pond). Eight Earth women and eight Mars women, one cottage each.
-   Earth kids (except Astrid's, who stay in the main house via C's companion)
-   and the Mars kids stand at the door as generic unnamed figures. No name
-   or address labels. FP_COMPOUND.setKids can still replace a cottage's kids.
+   Framed as 2037: a date plaque "Fowling Pond · 2037" stands at the path
+   entrance from the house. Cottage kid heights stay at or under 8 (eldest
+   daughter) and 6 (eldest son). Earth kids (except Astrid's, who stay in the
+   main house via C's companion) and the Mars kids stand at the door as generic
+   unnamed figures. No name or address labels. FP_COMPOUND.setKids can still
+   replace a cottage's kids.
    Avatars load from the companion folder or, for the Mars women, from the
    public Red Planet Lounge assets; this file does not edit companion code.
    Host: window.FP_HOME from fx/fphome.js.
@@ -16,7 +19,7 @@
    josh@joshfreeman.org, or the explicit flag window.FP_OWNER === true. */
 (function () {
   'use strict';
-  if (window.FP_COMPOUND && FP_COMPOUND.version >= 6) return;
+  if (window.FP_COMPOUND && FP_COMPOUND.version >= 7) return;
   const SITE = {x: -705, z: 680}, SHOW_D = 800, PAD = 5;
   const C = {siding: '#f3ead6', trim: '#fbfaf5', roof: '#5e5048', stone: '#a49a8c', deck: '#b08a62',
     door: '#9c2f25', shutter: '#5f7d68', glass: '#8aa0a8', grass: '#5a7a42', grass2: '#4e6e38',
@@ -54,7 +57,7 @@
     lila:      [{file: 'cf01.glb', age: 5}, {file: 'cm01.glb', age: 3}],
     freya:     [{file: 'cf02.glb', age: 4}, {file: 'cm02.glb', age: 2}],
     maya:      [{file: 'cf01.glb', age: 7}, {file: 'cm01.glb', age: 5}],
-    nina:      [{file: 'cf02.glb', age: 9}, {file: 'cm02.glb', age: 6}],
+    nina:      [{file: 'cf02.glb', age: 8}, {file: 'cm02.glb', age: 6}],  // eldest daughter is 8 in the 2037 framing
     giulia:    [{file: 'cf01.glb', age: 6}, {file: 'cm01.glb', age: 4}],
     siobhan:   [{file: 'cf02.glb', age: 5}, {file: 'cm02.glb', age: 3}],
     valentina: [{file: 'cf01.glb', age: 7}, {file: 'cm01.glb', age: 4}]
@@ -99,7 +102,7 @@
     c.kids = (EARTH_KIDS[c.id] || MARS_KIDS[c.id] || []).slice();
   });
 
-  const H = window.FP_COMPOUND = {version: 6, ready: false};
+  const H = window.FP_COMPOUND = {version: 7, year: 2037, ready: false};
   let group = null, origin = null, keepOut = null, maskHook = null, gHook = null, hiddenTrees = [], added = {floors: [], walls: []};
 
   /* ---------- no-entry: house + every cottage. C can read these too. ---------- */
@@ -238,6 +241,29 @@
     if (rotX) m.rotation.x = rotX; if (rotY) m.rotation.y = rotY;
     m.receiveShadow = true; parent.add(m); return m;
   }
+  function yearPlaqueTex() {
+    if (TEX.yearPlaque) return TEX.yearPlaque;
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 384; const g = c.getContext('2d');
+    g.fillStyle = '#3d5244'; g.beginPath(); g.roundRect ? g.roundRect(18, 18, 988, 348, 28) : g.rect(18, 18, 988, 348); g.fill();
+    g.strokeStyle = '#d9c48a'; g.lineWidth = 12; g.beginPath(); g.roundRect ? g.roundRect(18, 18, 988, 348, 28) : g.rect(18, 18, 988, 348); g.stroke();
+    g.fillStyle = '#f7efd4'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'italic 96px Georgia, "Times New Roman", serif'; g.fillText('Fowling Pond', 512, 148);
+    g.font = 'italic 78px Georgia, "Times New Roman", serif'; g.fillText('·   2037   ·', 512, 262);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    TEX.yearPlaque = t; return t;
+  }
+  function addDatePlaque(parent, mats, x, yGround, z) {
+    const postH = 1.48, py = yGround + 1.28;
+    box(parent, mats.stone, x, yGround + postH / 2, z, 0.22, postH, 0.18);
+    box(parent, mats.trim, x, yGround + postH + 0.03, z, 0.26, 0.06, 0.22);
+    box(parent, mats.trim, x, py, z - 0.12, 0.90, 0.38, 0.04);
+    box(parent, mats.trim, x, py, z + 0.12, 0.90, 0.38, 0.04);
+    const map = yearPlaqueTex(), mat = new THREE.MeshBasicMaterial({map: map, toneMapped: false});
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.32), mat);
+    face.position.set(x, py, z - 0.145); face.rotation.y = Math.PI; face.name = 'fp-year-plaque'; parent.add(face);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.32), mat);
+    back.position.set(x, py, z + 0.145); back.name = 'fp-year-plaque-back'; parent.add(back);
+  }
 
   function cottageAt(parent, mats) {
     const g = new THREE.Group(), foot = 0.5;
@@ -307,6 +333,8 @@
     }
     const stemZ0 = TERR.z0, stemZ1 = GREEN.z - RING_R + 0.4;
     path(0, (stemZ0 + stemZ1) / 2, 2.3, Math.abs(stemZ1 - stemZ0), 0);
+    addDatePlaque(g, mats, 1.15, yLocal, stemZ0 + 0.7);
+    H.gate = {x: 1.15, z: stemZ0 + 0.7};
     const segs = 28, a0 = GAP0 * Math.PI / 180, a1 = GAP1 * Math.PI / 180;
     for (let i = 0; i < segs; i++) {
       const t0 = i / segs, t1 = (i + 1) / segs, aA = a0 + (a1 - a0) * t0, aB = a0 + (a1 - a0) * t1;
@@ -756,10 +784,20 @@
     W3D.gHooks = W3D.gHooks || []; W3D.gHooks.push(gHook);
     houseZone(); groundsZone(); wireMovement();
 
-    H.ready = true; H.origin = origin; H.yTop = yTop;
+    H.ready = true; H.origin = origin; H.yTop = yTop; H.year = 2037;
+    if (H.gate) H.gate = {x: +(origin.x + H.gate.x).toFixed(2), y: +yTop.toFixed(2), z: +(origin.z + H.gate.z).toFixed(2)};
     H.cottages = COT.map(c => ({id: c.id, x: origin.x + c.lx, z: origin.z + c.lz, kids: (c.kids || []).length}));
     console.log('fp-compound: terrace at', yTop.toFixed(2), COT.length + ' cottages');
     const sc = document.querySelector('a-scene'); if (sc) sc.emit('fp-compound-ready', H, false);
+    if (W3D.spots) { W3D.spots.compound = goGate; W3D.spots['compound-gate'] = goGate; }
+  }
+  function goGate() {
+    if (!H.ready || !origin) return;
+    const g = H.gate, x = g ? g.x : origin.x, z = g ? g.z - 3.4 : origin.z + TERR.z0 - 3.2;
+    const y = (W3D.terrainH && W3D.terrainH(x, z)) || (g && g.y) || origin.y;
+    if (window.JFVR && JFVR.fly) { JFVR.fly = false; const l = document.querySelector('#flylabel'); if (l) l.setAttribute('value', 'Fly: OFF'); }
+    W3D.teleportTo(x, y + 0.15, z, 180);
+    if (window.JFVR && JFVR.hud) JFVR.hud('Fowling Pond · 2037');
   }
 
   setInterval(() => {
@@ -769,12 +807,19 @@
     group.visible = Math.hypot(e[12] - origin.x, e[14] - origin.z) < SHOW_D;
   }, 1000);
 
+  const QS = new URLSearchParams(location.search);
+  const WANT = /^(compound|compound-gate)$/.test((QS.get('spot') || QS.get('room') || '').toLowerCase());
   function boot(n) {
     if (!(window.W3D_READY && window.W3D && W3D.root && W3D.terrainH && window.FP_HOME && FP_HOME.ready && FP_HOME.site)) {
       if (n < 2000) setTimeout(() => boot(n + 1), 200);
       return;
     }
     mount();
+    if (WANT) (function arrive(k) {
+      if (k > 300) return;
+      if (!H.ready || (W3D.arrival && W3D.arrival.active)) return setTimeout(() => arrive(k + 1), 300);
+      setTimeout(goGate, 400);
+    })(0);
   }
   window.addEventListener('fp-home-ready', () => boot(0));
   boot(0);

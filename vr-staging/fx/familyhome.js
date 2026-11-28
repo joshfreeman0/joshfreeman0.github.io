@@ -1,14 +1,16 @@
-/* Family home (staging, Nov 28 2026; v4): a fictional lakeside cottage with a yard, a play area, and a second
+/* Family home (staging, Nov 28 2026; v5): a fictional lakeside cottage with a yard, a play area, and a second
    floor of empty bedrooms under the existing gable (C furnishes them via window.FP_HOUSE). Shared exhibit module
    like w3d/exhibits/*: needs only global THREE. FPX.familyhome.build(opts) -> {group, spawns, floors, walls, rooms, update(t), dispose()};
    opts.ground(xLocal, zLocal) -> yLocal (default flat). See fx/fphome.js for the Fowling Pond host.
    Look: tiny shared procedural canvas textures (clapboard, shingles, brick, planks, stone, grass) tinted by vertex colours with baked
    ambient occlusion; one draw call per material (~14). No real-time lights, only the house shell casts a shadow.
-   Local frame: house centred on the origin, front door facing -z, floor at y = FY. The only label is "Home" (fictional house). */
+   Local frame: house centred on the origin, front door facing -z, floor at y = FY. Labels: the porch sign "Home"
+   (fictional house), a date plaque "Fowling Pond · 2037" by the front gate, and a small hall card with the same year.
+   The family scenes are framed as 2037, not as the present. */
 (function () {
   'use strict';
   const FPX = window.FPX = window.FPX || {};
-  if (FPX.familyhome && FPX.familyhome.version >= 4) return;
+  if (FPX.familyhome && FPX.familyhome.version >= 5) return;
   const FY = 0.6, WH = 2.9, T = 0.2, HW = 6, HD = 4.5;
   const LOT = {x0: -22, x1: 22, z0: -18, z1: 20};
   const PLAY = {x: 14, z: -6.5};
@@ -71,6 +73,25 @@
   function label(text) { const c = document.createElement('canvas'); c.width = 512; c.height = 176; const g = c.getContext('2d');
     g.fillStyle = '#4f6b58'; g.beginPath(); g.roundRect ? g.roundRect(4, 4, 504, 168, 40) : g.rect(4, 4, 504, 168); g.fill(); g.strokeStyle = '#e9d9a8'; g.lineWidth = 8; g.stroke();
     g.fillStyle = '#fbf3d9'; g.font = 'italic bold 100px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 92);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function yearPlaqueTex() {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 384; const g = c.getContext('2d');
+    g.fillStyle = '#3d5244'; g.beginPath(); g.roundRect ? g.roundRect(18, 18, 988, 348, 28) : g.rect(18, 18, 988, 348); g.fill();
+    g.strokeStyle = '#d9c48a'; g.lineWidth = 12; g.beginPath(); g.roundRect ? g.roundRect(18, 18, 988, 348, 28) : g.rect(18, 18, 988, 348); g.stroke();
+    g.fillStyle = '#f7efd4'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'italic 96px Georgia, "Times New Roman", serif'; g.fillText('Fowling Pond', 512, 148);
+    g.font = 'italic 78px Georgia, "Times New Roman", serif'; g.fillText('·   2037   ·', 512, 262);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function infoCardTex() {
+    const c = document.createElement('canvas'); c.width = 768; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#f4ead2'; g.fillRect(0, 0, 768, 512);
+    g.strokeStyle = '#c4a56a'; g.lineWidth = 18; g.strokeRect(16, 16, 736, 480);
+    g.strokeStyle = '#7a6240'; g.lineWidth = 3; g.strokeRect(32, 32, 704, 448);
+    g.fillStyle = '#3d5244'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'italic 64px Georgia, "Times New Roman", serif'; g.fillText('Fowling Pond', 384, 150);
+    g.font = 'italic 72px Georgia, "Times New Roman", serif'; g.fillText('2037', 384, 250);
+    g.fillStyle = '#5a4a38'; g.font = '28px Georgia, "Times New Roman", serif';
+    g.fillText('A look ahead at the house and family.', 384, 360);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
   function picketTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
     for (let i = 0; i < 4; i++) { const x = i * 64 + 16; const gr = g.createLinearGradient(x, 0, x + 32, 0); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#dcdcd4'); g.fillStyle = gr;
@@ -178,9 +199,25 @@
       for (const s of [-1, 1]) { P.shingle.box(gl2, 0.12, z1 - z0 + 0.25, s * gw / 2, gb + gh / 2 + 0.07, (z0 + z1) / 2 - 0.1, C.roof, 0, 0, -s * gs); P.plain.box(gl2, 0.16, 0.06, s * gw / 2, gb + gh / 2 - 0.02, z0 - 0.04, C.trim, 0, 0, -s * gs); } }
     const sign = keep(new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.34), new THREE.MeshBasicMaterial({map: label('Home'), toneMapped: false})));
     texs.push(sign.material.map); sign.position.set(0, prY + 0.48, PZ0 - 0.22); sign.rotation.y = Math.PI; sign.name = 'home-sign'; group.add(sign);
+    /* Date plaque just outside the front gate, right of the walk (the house entrance). */
+    { const px = 1.9, pz = LOT.z0 - 0.6, g0 = gl(px, pz), postH = 1.16, py = g0 + 1.0;
+      P.stone.box(0.22, postH, 0.18, px, g0 + postH / 2, pz, C.stone, 0, 0, 0, aoLow);
+      P.plain.box(0.26, 0.06, 0.22, px, g0 + postH + 0.03, pz, C.trim);
+      P.plain.box(0.90, 0.38, 0.04, px, py, pz - 0.12, '#3d5244');
+      P.plain.box(0.90, 0.38, 0.04, px, py, pz + 0.12, '#3d5244');
+      const map = yearPlaqueTex(); texs.push(map);
+      const mk = (z, ry, name) => { const m = keep(new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.32), new THREE.MeshBasicMaterial({map, toneMapped: false})));
+        m.position.set(px, py, z); m.rotation.y = ry; m.name = name; group.add(m); return m; };
+      mk(pz - 0.145, Math.PI, 'home-year-plaque'); mk(pz + 0.145, 0, 'home-year-plaque-back'); }
     P.glow.ball(0.12, 1, 1.0, FY + 1.85, -HD - 0.2, '#ffe2a0'); P.plain.cyl(0.13, 0.08, 0.06, 8, 1.0, FY + 2.0, -HD - 0.2, C.dark); P.plain.box(0.04, 0.2, 0.18, 1.0, FY + 1.9, -HD - 0.12, C.dark);
     P.plank.box(1.3, 0.06, 0.45, -3.0, FY + 0.45, -HD - 0.45, C.wood); P.plank.box(1.3, 0.45, 0.06, -3.0, FY + 0.7, -HD - 0.24, C.wood); for (const s of [-1, 1]) P.plain.box(0.06, 0.45, 0.45, -3.0 + s * 0.62, FY + 0.22, -HD - 0.45, C.dark);   // porch bench
     for (const [x, c] of [[-1.7, '#e05a6a'], [1.7, '#f6d34a']]) { P.plain.cyl(0.2, 0.15, 0.38, 10, x, FY + 0.19, PZ0 + 0.55, '#b0583a'); P.nature.ball(0.3, 1, x, FY + 0.55, PZ0 + 0.55, C.leaf[1]); for (let k = 0; k < 5; k++) P.nature.ball(0.06, 0, x + Math.cos(k * 1.3) * 0.2, FY + 0.7, PZ0 + 0.55 + Math.sin(k * 1.3) * 0.2, c); }   // porch planters
+    /* Hall date card, inside the front wall west of the door (east side already has a landscape). */
+    { const hx = -1.45, hz = -HD + 0.13, hy = FY + 1.55;
+      P.inPlank.box(0.72, 0.52, 0.03, hx, hy, hz, C.wood);
+      const map = infoCardTex(); texs.push(map);
+      const card = keep(new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.42), new THREE.MeshBasicMaterial({map, toneMapped: false})));
+      card.position.set(hx, hy, hz + 0.025); card.name = 'home-year-card'; group.add(card); }
 
     /* ---------- interior: warm living room (west), kitchen + dining (east) ---------- */
     const I = P.inPlain, IW = P.inPlank;
@@ -504,5 +541,5 @@
       update(t) { swings.forEach((m, i) => { m.rotation.x = Math.sin(t * (1.1 + i * 0.13) + i * 1.7) * (0.18 + 0.05 * i); }); },
       dispose() { if (group.parent) group.parent.remove(group); geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); texs.forEach(t => t.dispose()); } };
   }
-  FPX.familyhome = {build, version: 4};
+  FPX.familyhome = {build, version: 5, year: 2037};
 })();
