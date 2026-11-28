@@ -328,9 +328,11 @@ setTimeout(() => { if (!window.W3D_READY) window.JFVR_fail('The 3D world is taki
 const QS = new URLSearchParams(location.search), FROM_MARS = /^redplanet/i.test(QS.get('from') || '');
 const SPOT_ALIAS = {'market-basket': 'market-basket', marketbasket: 'market-basket', 'market-basket-in': 'market-basket-in', 'market-basket-guide': 'market-basket-guide', aldi: 'aldi', 'aldi-guide': 'aldi-guide', 'aldi-raynham': 'aldi', 'aldi-in': 'aldi-in', 'lake-extent': 'lake-extent', 'historic-lake': 'lake-extent', 'restored-lake': 'lake-extent', lakeextent: 'lake-extent', 'post-405': 'post-405', post405: 'post-405', legion: 'post-405', 'american-legion': 'post-405', legion405: 'legion405', 'legion-405': 'legion405', debutante: 'debutante-hotel', 'debutante-hotel': 'debutante-hotel', debhotel: 'debutante-hotel', pond: 'marker', temple: 'temple', bank: 'hall', vesta: 'vesta', saucer: 'saucer', launchpad: 'launchpad', starfleet: 'starfleet', 'star-fleet': 'starfleet', founders: 'founders', 'founders-hall': 'founders', hangar: 'hangar', drone: 'hangar', 'drone-hangar': 'hangar', h18: 'hangar', phreaklab: 'phreaklab', lab: 'phreaklab', phreak: 'phreaklab', crunch: 'phreaklab', foresight: 'foresight', planet: 'planet', starmind: 'starmind', terafab: 'terafab', tesla: 'tesla', boring: 'boring', loop: 'boring', solarcity: 'solarcity', 'solar-city': 'solarcity', campus: 'campus', 'launch-pad': 'launchpad', pad: 'launchpad',
   terrace: 'terrace', hall: 'hall', vault: 'vault', office: 'office', conservatory: 'conservatory', propulsion: 'propulsion', ufo: 'ufo', showcase: 'showcase', pyramid: 'pyramid', marker: 'marker', home: 'home', walker: 'walker', 'walker-memorial': 'walker', pharos: 'pharos', lighthouse: 'pharos', houseboat: 'houseboat', 'house-boat': 'houseboat', residence: 'residence', guest: 'guest', tower: 'tower', bridgewater: 'bridgewater', base: 'bridgewater', aldensquare: 'aldensquare', alden: 'aldensquare', 'alden-square': 'aldensquare', rockets: 'rockets', versailles: 'versailles', chateau: 'versailles', 'versailles-court': 'versailles-court', 'versailles-canal': 'versailles-canal', 'versailles-gardens': 'versailles-gardens', 'versailles-trianon': 'versailles-trianon', 'versailles-town': 'versailles-town', 'versailles-mirrors': 'versailles-mirrors', 'hall-of-mirrors': 'versailles-mirrors', 'versailles-bedroom': 'versailles-bedroom', 'versailles-apartments': 'versailles-apartments', 'versailles-queen': 'versailles-queen', 'versailles-chapel': 'versailles-chapel', 'versailles-opera': 'versailles-opera', 'versailles-jeudepaume': 'versailles-jeudepaume', 'jeu-de-paume': 'versailles-jeudepaume'};
-function arrivalSpot(){ const sp = (QS.get('spot') || '').toLowerCase(), k = SPOT_ALIAS[sp];
+function arrivalSpot(){ const sp = (QS.get('spot') || '').toLowerCase(); let k = SPOT_ALIAS[sp];
   if (!W3D.spots.temple) W3D.spots.temple = () => W3D.teleportTo(866, undefined, -380, -90);   // between the sphinxes, facing the gate
+  if (FROM_MARS && (!k || k === 'launchpad') && window.FP_PALAIS && FP_PALAIS.spotDefs && FP_PALAIS.spotDefs['palais-lancement-pad']) return 'palais-lancement-pad';   // back from Mars: on the palace launch deck
   if (FROM_MARS && (!k || k === 'launchpad') && W3D.spots.padland) return 'padland';   // back from Mars: on the pad deck beside the rocket
+  if (!k && window.FP_PALAIS && FP_PALAIS.spotDefs) { for (const d of Object.values(FP_PALAIS.spotDefs)) if (d.key === sp || (d.aliases || []).indexOf(sp) >= 0) { k = d.key; break; } }
   if (k && W3D.spots[k]) return k; return FROM_MARS ? 'launchpad' : 'terrace'; }
 function arrivalToast(){ if (FROM_MARS && !(W3D.arrival && W3D.arrival.active)) setTimeout(() => { if (W3D.toast) W3D.toast('Welcome back from Mars', 4000); else if (JFVR.hud) JFVR.hud('Welcome back from Mars'); }, 600); }
 /* XR before the world is ready (sessiongranted auto-enter starts the session while assets still load): a black cover around the head
@@ -383,5 +385,13 @@ document.getElementById('helpbtn').onclick=()=>ui.classList.toggle('help');})();
 <script src="/vr-staging/fx/fpfurnish.js?v=2"></script>
 <script src="/vr-staging/fx/fpcompound.js?v=10"></script>
 <script src="/vr-staging/fx/fpgrocery.js?v=3"></script>
+<script src="/vr-staging/fx/palais.js?v=2"></script>
+<script src="/vr-staging/fx/palais-site.js?v=2"></script>
+<script src="/vr-staging/fx/palais-gardens.js?v=2"></script>
+<script src="/vr-staging/fx/palais-int.js?v=2"></script>
+<script src="/vr-staging/fx/palais-estate.js?v=2"></script>
+<script src="/vr-staging/fx/palais-zoo.js?v=2"></script>
+<script src="/vr-staging/fx/palais-fam.js?v=2"></script>
+<script src="/vr-staging/fx/palais-boot.js?v=2"></script>
 <script type="module" src="/vr-staging/fx/fphost.js?v=10"></script>
 </body></html>
