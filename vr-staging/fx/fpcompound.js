@@ -1,4 +1,4 @@
-/* Family compound (Nov 28 2026, v5): 16 cottages around one continuous green
+/* Family compound (Nov 28 2026, v6): 16 cottages around one continuous green
    on a graded flat terrace inland of the family-home lot (behind the house, away
    from the pond). Eight Earth women and eight Mars women, one cottage each.
    Earth kids (except Astrid's, who stay in the main house via C's companion)
@@ -13,11 +13,10 @@
    Privacy: window.FP_PRIVATE_ZONES, window.FP_PRIVATE.isPrivate(x,z) and
    window.FP_PRIVATE.isOwner(). Non-owners cannot enter the main house, its
    porch, any cottage, or the wooded compound grounds. Owner: FPA.me admin /
-   josh@joshfreeman.org, or the explicit flag window.FP_OWNER === true, or
-   ?fpowner=1. */
+   josh@joshfreeman.org, or the explicit flag window.FP_OWNER === true. */
 (function () {
   'use strict';
-  if (window.FP_COMPOUND && FP_COMPOUND.version >= 5) return;
+  if (window.FP_COMPOUND && FP_COMPOUND.version >= 6) return;
   const SITE = {x: -705, z: 680}, SHOW_D = 800, PAD = 5;
   const C = {siding: '#f3ead6', trim: '#fbfaf5', roof: '#5e5048', stone: '#a49a8c', deck: '#b08a62',
     door: '#9c2f25', shutter: '#5f7d68', glass: '#8aa0a8', grass: '#5a7a42', grass2: '#4e6e38',
@@ -100,7 +99,7 @@
     c.kids = (EARTH_KIDS[c.id] || MARS_KIDS[c.id] || []).slice();
   });
 
-  const H = window.FP_COMPOUND = {version: 5, ready: false};
+  const H = window.FP_COMPOUND = {version: 6, ready: false};
   let group = null, origin = null, keepOut = null, maskHook = null, gHook = null, hiddenTrees = [], added = {floors: [], walls: []};
 
   /* ---------- no-entry: house + every cottage. C can read these too. ---------- */
@@ -108,9 +107,7 @@
   const ZONES = PRIV.zones = window.FP_PRIVATE_ZONES = window.FP_PRIVATE_ZONES || [];
   const OWNER_EMAILS = ['josh@joshfreeman.org'];
   function flagOwner() {
-    if (window.FP_OWNER === true) return true;
-    try { if (/[?&]fpowner=1(?:&|$)/.test(location.search)) return true; } catch (e) {}
-    return false;
+    return window.FP_OWNER === true;
   }
   function accountOwner() {
     const me = window.FPA && FPA.me; if (!me) return false;
