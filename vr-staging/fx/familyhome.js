@@ -1,6 +1,6 @@
-/* Family home (staging, Nov 27 2026; v3 storybook pass): a fictional lakeside cottage with a yard and a play area, for the companion
-   family (C's companion module places the wife and kids from window.FP_HOME). Shared exhibit module like w3d/exhibits/*: needs only
-   global THREE, no scene / renderer / XR of its own. FPX.familyhome.build(opts) -> {group, spawns, floors, walls, update(t), dispose()};
+/* Family home (staging, Nov 28 2026; v4): a fictional lakeside cottage with a yard, a play area, and a second
+   floor of empty bedrooms under the existing gable (C furnishes them via window.FP_HOUSE). Shared exhibit module
+   like w3d/exhibits/*: needs only global THREE. FPX.familyhome.build(opts) -> {group, spawns, floors, walls, rooms, update(t), dispose()};
    opts.ground(xLocal, zLocal) -> yLocal (default flat). See fx/fphome.js for the Fowling Pond host.
    Look: tiny shared procedural canvas textures (clapboard, shingles, brick, planks, stone, grass) tinted by vertex colours with baked
    ambient occlusion; one draw call per material (~14). No real-time lights, only the house shell casts a shadow.
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const FPX = window.FPX = window.FPX || {};
-  if (FPX.familyhome && FPX.familyhome.version >= 3) return;
+  if (FPX.familyhome && FPX.familyhome.version >= 4) return;
   const FY = 0.6, WH = 2.9, T = 0.2, HW = 6, HD = 4.5;
   const LOT = {x0: -22, x1: 22, z0: -18, z1: 20};
   const PLAY = {x: 14, z: -6.5};
@@ -185,7 +185,11 @@
     /* ---------- interior: warm living room (west), kitchen + dining (east) ---------- */
     const I = P.inPlain, IW = P.inPlank;
     IW.box(HW * 2 - T, 0.04, HD * 2 - T, 0, FY + 0.02, 0, C.floor, 0, 0, 0, () => 1);
-    P.glow.box(HW * 2 - T, 0.05, HD * 2 - T, 0, FY + WH - 0.03, 0, '#d9cbb0');                                                // ceiling (unlit soft cream)
+    /* first-floor ceiling, with a stair opening on the front-east side of the hall */
+    const SW = {x0: 0.15, x1: 1.2, z0: -HD + 0.15, z1: -0.45}, Y2 = FY + WH;
+    P.glow.box(SW.x0 - (-HW + T / 2), 0.05, HD * 2 - T, (-HW + T / 2 + SW.x0) / 2, Y2 - 0.03, 0, '#d9cbb0');
+    P.glow.box((HW - T / 2) - SW.x1, 0.05, HD * 2 - T, (SW.x1 + HW - T / 2) / 2, Y2 - 0.03, 0, '#d9cbb0');
+    P.glow.box(SW.x1 - SW.x0, 0.05, (HD - T / 2) - SW.z1, (SW.x0 + SW.x1) / 2, Y2 - 0.03, (SW.z1 + HD - T / 2) / 2, '#d9cbb0');
     for (const [x, z, w, d] of [[0, -HD + 0.16, HW * 2 - 0.3, 0.06], [0, HD - 0.16, HW * 2 - 0.3, 0.06], [-HW + 0.16, 0, 0.06, HD * 2 - 0.3], [HW - 0.16, 0, 0.06, HD * 2 - 0.3]]) { I.box(w, 0.12, d, x, FY + 0.06, z, C.trim); I.box(w, 0.1, d, x, FY + WH - 0.1, z, C.trim); }   // baseboards + crown
     I.box(3.6, 0.02, 2.6, -3.0, FY + 0.05, 0.6, C.rug2); I.box(3.2, 0.025, 2.2, -3.0, FY + 0.055, 0.6, C.rug);
     I.box(2.5, 0.42, 0.95, -3.0, FY + 0.26, 2.85, C.sofa, 0, 0, 0, aoIn); I.box(2.5, 0.6, 0.24, -3.0, FY + 0.72, 3.25, C.sofa, 0, 0, 0, aoIn);
@@ -326,12 +330,153 @@
       sw.box(0.5, 0.025, 0.18, 0, -1.88, 0, c);
       const m = keep(new THREE.Mesh(sw.geometry(), lam(X.plain, {side: THREE.DoubleSide}))); m.position.set(x, bar, sz); group.add(m); swings.push(m); }
 
+    /* ---------- second floor (empty rooms under the existing gable; C furnishes them) ---------- */
+    const rooms = [], roomGroups = {}, upFloors = [], upWalls = [];
+    const TW = 0.1, hallX0 = -2.25, hallX1 = 2.25, hallZ0 = SW.z1 + 0.05, hallZ1 = 0.95;
+    const knee = 2.05, inX0 = -HW + T / 2 + 0.02, inX1 = HW - T / 2 - 0.02, inZ0 = -knee, inZ1 = knee;
+    const roofY = z => top + rise * (1 - Math.abs(z) / run) - 0.16;
+    const hAt = z => Math.max(0.95, roofY(z) - Y2 - 0.08);
+    const H2 = Math.min(2.2, hAt(0));
+    const doorW = 0.86, doorH = Math.min(1.92, hAt(0.3) - 0.1);
+    /* sloped ceiling: explicit quads just under the existing gable, both windings */
+    {
+      const x0 = inX0, x1 = inX1, yR = roofY(0), col = '#e8dcc4';
+      const quad = (z0, y0, z1, y1) => P.plain.raw([
+        x0, y0, z0, x1, y0, z0, x1, y1, z1,
+        x0, y0, z0, x1, y1, z1, x0, y1, z1,
+        x1, y0, z0, x0, y0, z0, x0, y1, z1,
+        x1, y0, z0, x0, y1, z1, x1, y1, z1
+      ], col);
+      quad(0, yR, knee, roofY(knee));
+      quad(0, yR, -knee, roofY(-knee));
+    }
+    /* floor boards around the stair well */
+    const floorRect = (x0, x1, z0, z1) => {
+      if (x1 - x0 < 0.05 || z1 - z0 < 0.05) return;
+      IW.box(x1 - x0, 0.06, z1 - z0, (x0 + x1) / 2, Y2 + 0.03, (z0 + z1) / 2, C.floor, 0, 0, 0, () => 1);
+      upFloors.push({x0: x0, x1: x1, z0: z0, z1: z1, y: Y2 + 0.06});
+    };
+    floorRect(inX0, SW.x0, inZ0, inZ1);
+    floorRect(SW.x1, inX1, inZ0, inZ1);
+    floorRect(SW.x0, SW.x1, SW.z1, inZ1);
+    /* stair: 16 treads up from the front hall toward the landing */
+    const nSt2 = 16, rise2 = (Y2 + 0.06 - FY) / nSt2, run2 = (SW.z1 - 0.15 - SW.z0) / nSt2, stW = SW.x1 - SW.x0 - 0.08;
+    const stX = (SW.x0 + SW.x1) / 2;
+    for (let i = 0; i < nSt2; i++) {
+      const z = SW.z0 + run2 * (i + 0.5), y = FY + rise2 * (i + 1);
+      IW.box(stW, 0.04, run2 - 0.01, stX, y - 0.02, z, C.wood);
+      upFloors.push({x0: SW.x0 + 0.04, x1: SW.x1 - 0.04, z0: z - run2 / 2, z1: z + run2 / 2, y: y});
+    }
+    for (const s of [-1, 1]) {
+      const x = stX + s * (stW / 2 + 0.04);
+      I.box(0.06, Y2 - FY + 0.15, SW.z1 - SW.z0 + 0.1, x, (FY + Y2) / 2, (SW.z0 + SW.z1) / 2, C.trim);
+      upWalls.push({x0: x - 0.05, x1: x + 0.05, z0: SW.z0, z1: SW.z1, y0: FY, y1: Y2 + 0.2});
+    }
+    I.box(stW + 0.16, 0.06, 0.06, stX, Y2 + 0.85, SW.z0 + 0.04, C.trim);
+    for (const s of [-1, 1]) I.box(0.04, 0.85, 0.04, stX + s * (stW / 2), Y2 + 0.45, SW.z1 - 0.02, C.trim);
+    /* knee walls under the eaves (short, so they stay under the roof) + gable-end walls stepped to the ridge */
+    for (const z of [-knee, knee]) {
+      const h = hAt(z);
+      I.box(inX1 - inX0, h, TW, 0, Y2 + h / 2, z, C.cream, 0, 0, 0, aoIn);
+      upWalls.push({x0: inX0, x1: inX1, z0: z - TW / 2, z1: z + TW / 2, y0: Y2, y1: Y2 + h});
+    }
+    /* gable-end walls: a triangle to the ridge, no stepped boxes */
+    for (const x of [inX0, inX1]) {
+      const yR = roofY(0);
+      P.inPlain.raw([
+        x, Y2, inZ0, x, yR, 0, x, Y2, inZ1,
+        x, Y2, inZ1, x, yR, 0, x, Y2, inZ0
+      ], C.cream, aoIn);
+      I.box(TW, hAt(0) * 0.5, inZ1 - inZ0, x, Y2 + hAt(0) * 0.25, 0, C.cream, 0, 0, 0, aoIn);
+      upWalls.push({x0: x - TW / 2, x1: x + TW / 2, z0: inZ0, z1: inZ1, y0: Y2, y1: Y2 + H2});
+    }
+    /* hallway walls with door openings into each bedroom; height follows the roof */
+    const stripX = (x, z0, z1, y0, y1) => {
+      const h = y1 - y0; if (h < 0.04 || z1 - z0 < 0.04) return;
+      I.box(TW, h, z1 - z0, x, (y0 + y1) / 2, (z0 + z1) / 2, C.cream, 0, 0, 0, aoIn);
+      if (y0 <= Y2 + 0.05) upWalls.push({x0: x - TW / 2, x1: x + TW / 2, z0: z0, z1: z1, y0: Y2, y1: y1});
+    };
+    const stripZ = (z, x0, x1, y0, y1) => {
+      const h = y1 - y0; if (h < 0.04 || x1 - x0 < 0.04) return;
+      I.box(x1 - x0, h, TW, (x0 + x1) / 2, (y0 + y1) / 2, z, C.cream, 0, 0, 0, aoIn);
+      if (y0 <= Y2 + 0.05) upWalls.push({x0: x0, x1: x1, z0: z - TW / 2, z1: z + TW / 2, y0: Y2, y1: y1});
+    };
+    const wallX = (x, z0, z1, gaps) => {
+      let s = z0;
+      const segs = (gaps || []).slice().sort((a, b) => a[0] - b[0]).concat([[z1, z1]]);
+      const slices = (a, b, yBottom) => {
+        const n = Math.max(1, Math.ceil((b - a) / 0.45));
+        for (let i = 0; i < n; i++) {
+          const u0 = a + (b - a) * i / n, u1 = a + (b - a) * (i + 1) / n;
+          stripX(x, u0, u1, yBottom, Y2 + hAt((u0 + u1) / 2));
+        }
+      };
+      for (const [a, b] of segs) {
+        if (a - s > 0.05) slices(s, a, Y2);
+        if (b > a) slices(a, b, Y2 + doorH);
+        s = b;
+      }
+    };
+    const wallZ = (z, x0, x1, gaps) => {
+      let s = x0;
+      const segs = (gaps || []).slice().sort((a, b) => a[0] - b[0]).concat([[x1, x1]]);
+      const h = hAt(z);
+      for (const [a, b] of segs) {
+        if (a - s > 0.05) stripZ(z, s, a, Y2, Y2 + h);
+        if (b > a) stripZ(z, a, b, Y2 + doorH, Y2 + h);
+        s = b;
+      }
+    };
+    const midW = (hallZ0 + hallZ1) / 2;
+    wallX(hallX0, inZ0, inZ1, [[midW - doorW / 2 - 0.55, midW - doorW / 2 - 0.55 + doorW], [midW + doorW / 2 + 0.15, midW + doorW / 2 + 0.15 + doorW]]);
+    wallX(hallX1, inZ0, inZ1, [[midW - doorW / 2 - 0.55, midW - doorW / 2 - 0.55 + doorW], [midW + doorW / 2 + 0.15, midW + doorW / 2 + 0.15 + doorW]]);
+    wallZ(hallZ0, hallX0, hallX1, []); /* hall front — stair arrives here; leave the well open, no extra door */
+    wallZ(hallZ1, hallX0, hallX1, []);
+    /* trim around each bedroom door */
+    const doorTrim = (x, z) => {
+      const ym = Y2 + doorH / 2;
+      I.box(0.05, doorH + 0.1, 0.08, x, ym, z - doorW / 2, C.trim);
+      I.box(0.05, doorH + 0.1, 0.08, x, ym, z + doorW / 2, C.trim);
+      I.box(0.05, 0.08, doorW + 0.16, x, Y2 + doorH + 0.04, z, C.trim);
+    };
+    doorTrim(hallX0, midW - doorW / 2 - 0.55 + doorW / 2);
+    doorTrim(hallX0, midW + doorW / 2 + 0.15 + doorW / 2);
+    doorTrim(hallX1, midW - doorW / 2 - 0.55 + doorW / 2);
+    doorTrim(hallX1, midW + doorW / 2 + 0.15 + doorW / 2);
+    /* a simple rail at the stair well on the hall side */
+    I.box(SW.x1 - SW.x0 + 0.1, 0.05, 0.05, (SW.x0 + SW.x1) / 2, Y2 + 0.95, SW.z1 + 0.04, C.trim);
+    I.box(0.05, 0.9, 0.05, SW.x0, Y2 + 0.5, SW.z1 + 0.04, C.trim);
+    I.box(0.05, 0.9, 0.05, SW.x1, Y2 + 0.5, SW.z1 + 0.04, C.trim);
+
+    const addRoom = (id, name, x0, x1, z0, z1) => {
+      const g = new THREE.Group(); g.name = 'fp-room-' + id;
+      g.position.set((x0 + x1) / 2, Y2 + 0.06, (z0 + z1) / 2);
+      group.add(g); roomGroups[id] = g;
+      rooms.push({id: id, name: name, box: {x0: x0, x1: x1, y0: Y2, y1: Y2 + hAt((z0 + z1) / 2), z0: z0, z1: z1}, local: true});
+    };
+    addRoom('hall', 'Hall', hallX0, hallX1, hallZ0, hallZ1);
+    addRoom('sw', 'Southwest bedroom', inX0, hallX0, inZ0, hallZ0 + TW);
+    addRoom('nw', 'Northwest bedroom', inX0, hallX0, hallZ1 - TW, inZ1);
+    addRoom('se', 'Southeast bedroom', hallX1, inX1, inZ0, hallZ0 + TW);
+    addRoom('ne', 'Northeast bedroom', hallX1, inX1, hallZ1 - TW, inZ1);
+    /* a couple of upstairs lights, kept under the roof plane */
+    P.glow.cyl(0.22, 0.22, 0.03, 12, 0, roofY(0) - 0.22, 0, '#fff0c8');
+    for (const [x, z] of [[-3.7, -1.4], [-3.7, 1.4], [3.7, -1.4], [3.7, 1.4]]) P.glow.cyl(0.16, 0.16, 0.03, 10, x, roofY(z) - 0.2, z, '#ffe8b8');
+
     /* ---------- meshes (one per material) ---------- */
     const mk = (set, map, name, o, cast, ao) => { if (!set.count()) return null; const m = keep(new THREE.Mesh(set.geometry(ao), lam(map, o))); m.name = name; m.castShadow = !!cast; m.receiveShadow = false; group.add(m); return m; };
     mk(P.clap, X.clap, 'home-siding', {}, true, aoExt); mk(P.shingle, X.shingle, 'home-roof', {}, true); mk(P.brick, X.brick, 'home-brick', {}, false, aoExt); mk(P.stone, X.stone, 'home-stone', {}, false);
     mk(P.plank, X.plank, 'home-wood', {}, false); mk(P.plain, X.plain, 'home-paint', {side: THREE.DoubleSide}, false); mk(P.nature, X.plain, 'home-plants', {}, false, aoNat);   // paint is double-sided: the slide's half-pipe is seen from inside
     mk(P.inPlain, X.plain, 'home-interior', {emissive: 0x2a1d12}, false); mk(P.inPlank, X.plank, 'home-interior-wood', {emissive: 0x2a1d12}, false);
     if (P.glow.count()) { const m = keep(new THREE.Mesh(P.glow.geometry(), new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false}))); m.name = 'home-glow'; group.add(m); }
+    { const yR = top + rise - 0.5, yK = top + rise * (1 - knee / run) - 0.5, x0 = -HW + T, x1 = HW - T;
+      const pos = [];
+      const quad = (z0, y0, z1, y1) => { pos.push(x0,y0,z0, x1,y0,z0, x1,y1,z1, x0,y0,z0, x1,y1,z1, x0,y1,z1, x1,y0,z0, x0,y0,z0, x0,y1,z1, x1,y0,z0, x0,y1,z1, x1,y1,z1); };
+      quad(0, yR, knee, yK); quad(0, yR, -knee, yK);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+      const m = keep(new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: 0xe8dcc4, side: THREE.DoubleSide, toneMapped: false})));
+      m.name = 'home-upstairs-ceiling'; group.add(m); }
+
 
     let tris = 0; group.traverse(o => { if (o.isMesh) { const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
     let calls = 0; group.traverse(o => { if (o.isMesh) calls++; });
@@ -344,6 +489,8 @@
     Wl('x', -HD, -HW, HW, front); Wl('x', HD, -HW, HW, back); Wl('z', -HW, -HD, HD, side); Wl('z', HW, -HD, HD, side);
     for (const [a, b] of [[-4.25, -1.35], [1.35, 4.25]]) walls.push({x0: a, x1: b, z0: PZ0 + 0.05, z1: PZ0 + 0.25, y0: FY, y1: FY + 1.0});
     walls.push({x0: -4.25, x1: -4.05, z0: PZ0, z1: -HD, y0: FY, y1: FY + 1.0}, {x0: 4.05, x1: 4.25, z0: PZ0, z1: -HD, y0: FY, y1: FY + 1.0});
+    upFloors.forEach(f => floors.push(f));
+    upWalls.forEach(w => walls.push(w));
 
     const face = (x, z, tx, tz) => Math.round(Math.atan2(-(tx - x), -(tz - z)) * 180 / Math.PI);
     const at = (x, z, y, r) => ({x, y: y != null ? y : gl(x, z), z, rotationY: r});
@@ -353,9 +500,9 @@
       yard: at(-9.5, -10, null, face(-9.5, -10, 0, -5)), play: at(PLAY.x, PLAY.z, null, face(PLAY.x, PLAY.z, 0, -6.4)),
       kitchen: at(2.0, 0.2, FY, 180), living: at(-3.0, -1.2, FY, 180)
     };
-    return {group, spawns, floors, walls, tris: Math.round(tris), calls, lot: LOT, FY, bounds: {x0: -HW - 0.15, x1: HW + 0.15, z0: -HD - 0.15, z1: HD + 0.15}, porchBounds: {x0: -4.3, x1: 4.3, z0: PZ0 - 0.32 * nSt, z1: -HD - 0.15},
+    return {group, spawns, floors, walls, rooms: rooms, roomGroups: roomGroups, Y2: Y2, tris: Math.round(tris), calls, lot: LOT, FY, bounds: {x0: -HW - 0.15, x1: HW + 0.15, z0: -HD - 0.15, z1: HD + 0.15}, porchBounds: {x0: -4.3, x1: 4.3, z0: PZ0 - 0.32 * nSt, z1: -HD - 0.15},
       update(t) { swings.forEach((m, i) => { m.rotation.x = Math.sin(t * (1.1 + i * 0.13) + i * 1.7) * (0.18 + 0.05 * i); }); },
       dispose() { if (group.parent) group.parent.remove(group); geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); texs.forEach(t => t.dispose()); } };
   }
-  FPX.familyhome = {build, version: 3};
+  FPX.familyhome = {build, version: 4};
 })();

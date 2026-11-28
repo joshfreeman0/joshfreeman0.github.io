@@ -1,9 +1,9 @@
-/* Family compound (Nov 28 2026, v4): 16 cottages around one continuous green
+/* Family compound (Nov 28 2026, v5): 16 cottages around one continuous green
    on a graded flat terrace inland of the family-home lot (behind the house, away
    from the pond). Eight Earth women and eight Mars women, one cottage each.
    Earth kids (except Astrid's, who stay in the main house via C's companion)
-   stand at the door as generic unnamed figures. Mars kids are an empty slot
-   (FP_COMPOUND.setKids) until C sends names. No name or address labels.
+   and the Mars kids stand at the door as generic unnamed figures. No name
+   or address labels. FP_COMPOUND.setKids can still replace a cottage's kids.
    Avatars load from the companion folder or, for the Mars women, from the
    public Red Planet Lounge assets; this file does not edit companion code.
    Host: window.FP_HOME from fx/fphome.js.
@@ -17,7 +17,7 @@
    ?fpowner=1. */
 (function () {
   'use strict';
-  if (window.FP_COMPOUND && FP_COMPOUND.version >= 4) return;
+  if (window.FP_COMPOUND && FP_COMPOUND.version >= 5) return;
   const SITE = {x: -705, z: 680}, SHOW_D = 800, PAD = 5;
   const C = {siding: '#f3ead6', trim: '#fbfaf5', roof: '#5e5048', stone: '#a49a8c', deck: '#b08a62',
     door: '#9c2f25', shutter: '#5f7d68', glass: '#8aa0a8', grass: '#5a7a42', grass2: '#4e6e38',
@@ -60,6 +60,17 @@
     siobhan:   [{file: 'cf02.glb', age: 5}, {file: 'cm02.glb', age: 3}],
     valentina: [{file: 'cf01.glb', age: 7}, {file: 'cm01.glb', age: 4}]
   };
+  /* Generic figures only; names are not shown. */
+  const MARS_KIDS = {
+    tess:     [{file: 'cf01.glb', age: 6}, {file: 'cm01.glb', age: 4}],
+    iris:     [{file: 'cf02.glb', age: 7}, {file: 'cm02.glb', age: 5}],
+    sofia:    [{file: 'cf01.glb', age: 6}, {file: 'cm01.glb', age: 4}],
+    camila:   [{file: 'cf02.glb', age: 5}, {file: 'cm02.glb', age: 3}],
+    lucia:    [{file: 'cf01.glb', age: 6}, {file: 'cm01.glb', age: 4}],
+    chiara:   [{file: 'cf02.glb', age: 5}, {file: 'cm02.glb', age: 3}],
+    hana:     [{file: 'cf01.glb', age: 6}, {file: 'cm01.glb', age: 4}],
+    scarlett: [{file: 'cf02.glb', age: 5}, {file: 'cm02.glb', age: 3}]
+  };
   /* 16 cottages, even steps around the horseshoe (40° .. 320°). */
   const COT = [
     {id: 'astrid',    avatar: 'f04.glb',   th: 1.80},
@@ -86,10 +97,10 @@
     c.lx = +(RSET * Math.sin(a)).toFixed(2);
     c.lz = +(GREEN.z - RSET * Math.cos(a)).toFixed(2);
     c.yaw = Math.atan2(GREEN.x - c.lx, -(GREEN.z - c.lz));
-    c.kids = EARTH_KIDS[c.id] ? EARTH_KIDS[c.id].slice() : [];
+    c.kids = (EARTH_KIDS[c.id] || MARS_KIDS[c.id] || []).slice();
   });
 
-  const H = window.FP_COMPOUND = {version: 4, ready: false};
+  const H = window.FP_COMPOUND = {version: 5, ready: false};
   let group = null, origin = null, keepOut = null, maskHook = null, gHook = null, hiddenTrees = [], added = {floors: [], walls: []};
 
   /* ---------- no-entry: house + every cottage. C can read these too. ---------- */
@@ -525,7 +536,8 @@
     const pts = BROOK, hw = BROOK_HW, lev = [];
     for (let i = 0; i < pts.length; i++) {
       const g = tH(pts[i][0], pts[i][1]);
-      const y = Math.min(g - 0.16, WATER - 0.08);
+      /* sit just above the ground so the ribbon is visible up close; meet the pond at the mouth */
+      const y = i === 0 ? Math.min(g, WATER) - 0.02 : Math.max(g + 0.05, WATER - 0.04);
       lev.push(y);
     }
     const pos = [], idx = []; let k = 0;
@@ -544,7 +556,10 @@
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
     geo.computeVertexNormals();
     const nr = geo.attributes.normal; for (let i = 0; i < nr.count; i++) if (nr.getY(i) < 0) nr.setXYZ(i, -nr.getX(i), -nr.getY(i), -nr.getZ(i));
-    const water = new THREE.MeshLambertMaterial({color: 0x3e8aa0, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false});
+    const water = new THREE.MeshStandardMaterial({
+      color: 0x1b5874, roughness: 0.16, metalness: 0.1, transparent: true, opacity: 0.94,
+      side: THREE.DoubleSide, depthWrite: true, envMap: W3D.env || null, envMapIntensity: 0.85
+    });
     const mesh = new THREE.Mesh(geo, water); mesh.name = 'fp-brook'; mesh.receiveShadow = true; root.add(mesh);
     /* low grassy lips along the banks */
     const bankPos = [], bankIdx = []; let bk = 0;
@@ -556,13 +571,16 @@
         const p0 = pts[Math.max(0, i - (t === 0 ? 1 : 0))], p1 = pts[Math.min(pts.length - 1, i + 1 + (t === 1 ? 1 : 0))];
         let tx = p1[0] - p0[0], tz = p1[1] - p0[1], tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
         for (const sd of [-1, 1]) {
-          const ix = x + (-tz) * sd * (hw - 0.1), iz = z + tx * sd * (hw - 0.1);
-          const ox = x + (-tz) * sd * (hw + 1.6), oz = z + tx * sd * (hw + 1.6);
-          bankPos.push(ix, y + 0.04, iz, ox, tH(ox, oz) + 0.06, oz);
+          const ix = x + (-tz) * sd * (hw - 0.05), iz = z + tx * sd * (hw - 0.05);
+          const mx = x + (-tz) * sd * (hw + 0.45), mz = z + tx * sd * (hw + 0.45);
+          const ox = x + (-tz) * sd * (hw + 1.8), oz = z + tx * sd * (hw + 1.8);
+          bankPos.push(ix, y + 0.02, iz, mx, tH(mx, mz) + 0.05, mz, ox, tH(ox, oz) + 0.06, oz);
         }
         if (bk) {
-          const a = (bk - 1) * 4, b = bk * 4;
-          bankIdx.push(a, a + 1, b, a + 1, b + 1, b, a + 2, b + 2, a + 3, a + 3, b + 2, b + 3);
+          const a = (bk - 1) * 6, b = bk * 6;
+          /* two strips per side: wet sand, then grass */
+          bankIdx.push(a, a + 1, b, a + 1, b + 1, b, a + 3, a + 4, b + 3, a + 4, b + 4, b + 3);
+          bankIdx.push(a + 1, a + 2, b + 1, a + 2, b + 2, b + 1, a + 4, a + 5, b + 4, a + 5, b + 5, b + 4);
         }
         bk++;
       }
@@ -570,7 +588,25 @@
     const bg = new THREE.BufferGeometry();
     bg.setAttribute('position', new THREE.Float32BufferAttribute(bankPos, 3)); bg.setIndex(bankIdx);
     bg.computeVertexNormals();
-    const banks = new THREE.Mesh(bg, mats.grass.clone()); banks.name = 'fp-brook-bank'; banks.receiveShadow = true; root.add(banks);
+    const sandM = mats.earth.clone(); sandM.color.set('#8a7a5c');
+    const banks = new THREE.Mesh(bg, sandM); banks.name = 'fp-brook-bank'; banks.receiveShadow = true; root.add(banks);
+    /* a few stones along the banks */
+    const rockM = mats.stone; let rs = 17;
+    const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const ax = pts[i][0], az = pts[i][1], bx = pts[i + 1][0], bz = pts[i + 1][1];
+      const L = Math.hypot(bx - ax, bz - az) || 1, tx = (bx - ax) / L, tz = (bz - az) / L;
+      for (const sd of [-1, 1]) {
+        if (rnd() < 0.35) continue;
+        const t = 0.25 + rnd() * 0.5, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
+        const px = x - tz * sd * (hw + 0.35 + rnd() * 0.5), pz = z + tx * sd * (hw + 0.35 + rnd() * 0.5);
+        const sc = 0.16 + rnd() * 0.22, y = tH(px, pz) + sc * 0.35;
+        const rk = new THREE.Mesh(new THREE.IcosahedronGeometry(sc, 0), rockM);
+        rk.position.set(px, y, pz); rk.rotation.set(rnd() * 2, rnd() * 6, rnd() * 2);
+        rk.scale.set(1, 0.7 + rnd() * 0.4, 0.85 + rnd() * 0.3);
+        rk.castShadow = false; rk.name = 'fp-brook-rock'; root.add(rk);
+      }
+    }
     H.brook = {pts: pts, lev: lev, hw: hw, mouth: {x: pts[0][0], z: pts[0][1]}, drainsTo: 'east cove of the pond'};
     return {pts, lev, hw};
   }
@@ -592,7 +628,7 @@
     const span = BROOK_HW * 2 + 3.2, w = 2.2, rise = 0.7;
     const y0 = tH(hit.x, hit.z) + 0.08;
     const g = new THREE.Group(); g.name = 'fp-brook-bridge'; g.position.set(hit.x, y0, hit.z);
-    g.rotation.y = Math.atan2(hit.tx, hit.tz);
+    g.rotation.y = Math.atan2(-hit.tz, hit.tx); /* span across the brook, toward the west path */
     const plank = new THREE.MeshLambertMaterial({color: 0x9a7a52});
     const railM = new THREE.MeshLambertMaterial({color: 0x6e5538});
     box(g, plank, 0, 0.12, 0, w, 0.16, span);
@@ -626,7 +662,7 @@
     return hit;
   }
   function addRailCover(root, mats) {
-    const pts = RAIL_COVER, half = 12, pos = [], idx = []; let k = 0;
+    const pts = RAIL_COVER, half = 11, pos = [], uv = [], idx = []; let k = 0;
     for (let i = 0; i < pts.length - 1; i++) {
       const ax = pts[i][0], az = pts[i][1], bx = pts[i + 1][0], bz = pts[i + 1][1], L = Math.hypot(bx - ax, bz - az);
       const n = Math.max(2, Math.ceil(L / 3)); if (L < 1e-6) continue;
@@ -634,16 +670,27 @@
         const t = j / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
         const p0 = pts[Math.max(0, i - (t === 0 ? 1 : 0))], p1 = pts[Math.min(pts.length - 1, i + 1 + (t === 1 ? 1 : 0))];
         let tx = p1[0] - p0[0], tz = p1[1] - p0[1], tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
-        const y = railFillH(x, z) + 0.06;
-        pos.push(x - tz * half, y, z + tx * half, x + tz * half, y, z - tx * half);
+        const y = railFillH(x, z) + 0.04;
+        const xL = x - tz * half, zL = z + tx * half, xR = x + tz * half, zR = z - tx * half;
+        pos.push(xL, y, zL, xR, y, zR);
+        uv.push((xL + 2048) / 4096, 1 - (zL + 2048) / 4096, (xR + 2048) / 4096, 1 - (zR + 2048) / 4096);
         if (k) idx.push(2 * k - 2, 2 * k, 2 * k - 1, 2 * k - 1, 2 * k, 2 * k + 1); k++;
       }
     }
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx);
     geo.computeVertexNormals();
     const nr = geo.attributes.normal; for (let i = 0; i < nr.count; i++) if (nr.getY(i) < 0) nr.setXYZ(i, -nr.getX(i), -nr.getY(i), -nr.getZ(i));
-    const coverM = mats.earth.clone(); coverM.color.set('#6a6848');
+    let coverM;
+    if (W3D._terrainMat) {
+      const tm = W3D._terrainMat;
+      coverM = tm.clone();
+      if (tm.onBeforeCompile) coverM.onBeforeCompile = tm.onBeforeCompile.bind(tm);
+    } else {
+      coverM = mats.earth.clone(); coverM.color.set('#7a7058');
+    }
     const mesh = new THREE.Mesh(geo, coverM); mesh.name = 'fp-rail-cover'; mesh.receiveShadow = true; root.add(mesh);
     const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]);
     clearTrees({x0: Math.min.apply(null, xs) - half, x1: Math.max.apply(null, xs) + half,
