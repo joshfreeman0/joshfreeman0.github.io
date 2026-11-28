@@ -35,9 +35,12 @@
     const pos = [], col = [], idx = [], map = new Int32Array(nx * nz).fill(-1);
     function vert(i, j) { const k = j * nx + i; if (map[k] >= 0) return map[k]; const x = x0 + i * step, z = z0 + j * step, y = hh[k], l = lf[k]; map[k] = pos.length / 3; pos.push(x, y, z);
       const o = colAt(x, z), a = XB - x, b = z - ZC, n = (Math.sin(x * 0.21) * Math.cos(z * 0.17) + Math.sin(x * 0.07 + z * 0.11)) * 0.035;
-      let g = [0.36 + n, 0.46 + n, 0.26 + n];
-      const sl = Math.abs(hh[Math.min(nz - 1, j + 1) * nx + i] - y) / step + Math.abs(hh[j * nx + Math.min(nx - 1, i + 1)] - y) / step; if (sl > 0.5) g = [0.38 + n, 0.42 + n, 0.28 + n];
+      const sl = Math.abs(hh[Math.min(nz - 1, j + 1) * nx + i] - y) / step + Math.abs(hh[j * nx + Math.min(nx - 1, i + 1)] - y) / step;
+      const formal = a > -30 && a < 380 && Math.abs(b) < 185 && y > 38;
+      let g;
       if (a < 130 && a > -30 && Math.abs(b) < 150) g = [0.74, 0.69, 0.58];
+      else if (formal && sl < 0.55) g = [0.34 + n, 0.42 + n, 0.24 + n];
+      else { g = [0.50 + n * 1.4, 0.46 + n, 0.34 + n]; if (sl > 0.45) g = [0.47 + n, 0.43 + n, 0.33 + n]; if (y < 28) g = [0.48 + n, 0.42 + n, 0.30 + n]; }
       const w = sm(l / 6); const L2 = v => Math.pow(Math.max(0, v), 1.9); col.push(L2(o[0] * (1 - w) + g[0] * w), L2(o[1] * (1 - w) + g[1] * w), L2(o[2] * (1 - w) + g[2] * w)); return map[k]; }
     for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const cx = x0 + (i + 0.5) * step, cz = z0 + (j + 0.5) * step; if (!P.inPoly(cx, cz)) continue;
       if (Math.max(lf[j * nx + i], lf[j * nx + i + 1], lf[(j + 1) * nx + i], lf[(j + 1) * nx + i + 1]) < 0.1) continue;

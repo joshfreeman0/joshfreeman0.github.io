@@ -12,7 +12,7 @@
     P.lods.forEach(l => { const d = Math.hypot(x - l.cx, z - l.cz); const vis = d < l.far; if (l.obj.visible !== vis) l.obj.visible = vis; });
     const inb = x > P.X(135) && x < P.X(-30) && z > P.Z(-145) && z < P.Z(145); P.camInside = inb;
     (P.interiors || []).forEach(g => { const want = inb || (g.userData.near && Math.hypot(x - g.userData.near.x, z - g.userData.near.z) < g.userData.near.r); if (g.visible !== !!want) g.visible = !!want; });
-    const inEstate = P.inPoly(x, z); if (inEstate !== !!P._grassOff) { P._grassOff = inEstate; W3D.grassOff = inEstate; }
+    const inEstate = P.inPoly(x, z) || (P.inYard && P.inYard(x, z)); if (inEstate !== !!P._grassOff) { P._grassOff = inEstate; W3D.grassOff = inEstate; }
     if (P.onCull) P.onCull(x, y, z);
   };
   setInterval(() => { try { P.cullTick(); } catch (e) {} }, 400);
