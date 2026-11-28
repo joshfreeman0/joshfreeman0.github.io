@@ -1,9 +1,9 @@
-/* Fowling Pond host for the shared companion module (staging, v1.2.11). Mounts the companion under its own entity on the scene (not W3D.root),
+/* Fowling Pond host for the shared companion module (staging, v1.2.12). The family is framed as 2037 (Josh about 62); leave privacy as it is. Mounts the companion under its own entity on the scene (not W3D.root),
    so she stays with you in guest rooms (FP_ROOMS) and after teleports. ?companion=0 turns it off; ?pick=<id> chooses a character.
    Privacy: only the owner (B's FP_PRIVATE.isOwner(), window.FP_OWNER, or a companion passphrase the Worker accepts) gets Josh's women
    and kids. Everyone else, family included, gets the guys only, and B's compound figures are hidden for them. */
 const QS = new URLSearchParams(location.search);
-const MOD = new URL('../companion/companion.js?v=1.2.11', import.meta.url).href;
+const MOD = new URL('../companion/companion.js?v=1.2.12', import.meta.url).href;
 const PROXY = 'https://fp-companion.tesseractprogram.workers.dev/chat';
 function playerId() { try { let id = localStorage.getItem('fpc.player'); if (!id) { id = 'p-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('fpc.player', id); } return id; } catch (e) { return 'guest'; } }
 let passOk = false, passTried = '', setOwnerFlag = false;

@@ -1,10 +1,11 @@
-/* Family-home upstairs furnishings (staging only). Waits for window.FP_HOUSE
+/* Family-home upstairs furnishings (staging only, 2037 house). Waits for window.FP_HOUSE
    and parents low-poly furniture into each room via addFurniture. Does not
-   edit B's house files. Local frame: y=0 is the room floor, -z is the pond. */
+   edit B's house files. Local frame: y=0 is the room floor, -z is the pond.
+   This is the 2037 family home, not Josh's life today. */
 (function () {
   'use strict';
-  if (window.FP_FURNISH && FP_FURNISH.version >= 1) return;
-  const F = window.FP_FURNISH = {ready: false, version: 1, rooms: {}};
+  if (window.FP_FURNISH && FP_FURNISH.version >= 2) return;
+  const F = window.FP_FURNISH = {ready: false, version: 2, year: 2037, rooms: {}};
   const C = {
     wood: '#c08a55', dark: '#3b2f28', cream: '#efe4cc', linen: '#f4eee4',
     trim: '#fbfaf5', floor: '#b4865a', rug: '#9a4a36', rug2: '#e6cf9f',
@@ -214,7 +215,7 @@
   }
 
   function master(S, G, tex, group) {
-    /* Pond-side room 3.63 x 1.75. King along x, head at west wall; seat at the foot, pond wall. */
+    /* 2037 master. Pond-side room 3.63 x 1.75. King along x, head at west wall; seat at the foot, pond wall. */
     rug(S, 2.30, 1.28, -0.35, 0.08, C.rug, C.rug2);
     bed(S, -0.48, 0.10, 2.00, 1.16, -1, C.linen, C.blanket, 0.82);
     nightstand(S, -1.58, -0.62);
@@ -228,7 +229,7 @@
     picture(group, -0.20, 1.15, 0.78, 0.62, 0.40, 0, -1, 0, tex);
   }
   function kidsBunk(S, G, tex, group) {
-    /* Pond-side east room. Bunk along the hall wall, clear of the west door. */
+    /* 2037 kids' room (Linnea and Oskar). Pond-side east room. Bunk along the hall wall, clear of the west door. */
     rug(S, 2.20, 1.10, 0.15, -0.05, C.blue, C.yellow);
     bunk(S, 0.25, 0.36, 1.95, 0.76, C.sky);
     toys(S, -1.20, -0.45);
@@ -283,11 +284,11 @@
 
   const BUILD = {sw: master, se: kidsBunk, nw: kidsTwins, ne: nursery, hall: hall};
   const LABELS = {
-    sw: "Josh's master (king bed, nightstands, lamps, rug, dresser, pond window seat)",
-    se: "Kids' room (bunk bed, toys, bookcase, bright colors)",
-    nw: "Kids' room (twin beds, toys, bright colors)",
-    ne: 'Guest / nursery (daybed, crib, changing table, mobile)',
-    hall: 'Hall (runner, landscape art, plant)'
+    sw: "Josh's master, 2037 (king bed, nightstands, lamps, rug, dresser, pond window seat)",
+    se: "Kids' room, 2037 (bunk bed, toys, bookcase, bright colors; Linnea 8 and Oskar 6)",
+    nw: "Kids' room, 2037 (twin beds, toys, bright colors)",
+    ne: 'Guest / nursery, 2037 (daybed, crib, changing table, mobile)',
+    hall: 'Hall, 2037 (runner, landscape art, plant)'
   };
 
   let hooked = null, tex = null;
@@ -317,7 +318,7 @@
     }
     F.ready = report.length > 0;
     F.list = report;
-    if (F.ready) console.log('fp-furnish: furnished', report.join(', '));
+    if (F.ready) console.log('fp-furnish: 2037 house furnished', report.join(', '));
     return F.ready;
   }
   function wait() {

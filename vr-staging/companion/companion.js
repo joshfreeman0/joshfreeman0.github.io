@@ -3,10 +3,10 @@
    Replies come from an LLM through a server-side proxy (Cloudflare Worker; the OpenRouter key never reaches the browser).
    See README.md next to this file. */
 const HERE = new URL('./', import.meta.url).href;
-export const VERSION = '1.2.11';
+export const VERSION = '1.2.12';
 export const DEFAULT_PROXY = 'https://fp-companion.tesseractprogram.workers.dev/chat';
 export const WORLDS = {
-  earth: 'Earth, Fowling Pond: a restored pond in Raynham, Massachusetts, on real terrain. Above it stands an Egyptian-style concept bank compound (terrace pavilion, banking hall, vault, Josh\'s office, conservatory, sphinxes and temple gate). Around it: a pyramid park at Route 24 and I-495, a houseboat, the Pharos lighthouse, King\'s Pond and the Forge River, Vesta\'s house, a zoo, and a launch pad in Bridgewater with a rocket to Mars. Flying saucers visit other cities.',
+  earth: 'The year here is 2037. Earth, Fowling Pond: a restored pond in Raynham, Massachusetts, on real terrain. Above it stands an Egyptian-style concept bank compound (terrace pavilion, banking hall, vault, Josh\'s office, conservatory, sphinxes and temple gate). Around it: a pyramid park at Route 24 and I-495, a houseboat, the Pharos lighthouse, King\'s Pond and the Forge River, Vesta\'s house, a zoo, and a launch pad in Bridgewater with a rocket to Mars. Flying saucers visit other cities.',
   mars: 'Mars, Red Planet Lounge: a colony on the red planet with a domed club and lounge, music and dancing, an orbital station with a cantina and a glass floor, and an ice mine. The rocket and shuttle link it to Fowling Pond on Earth.'
 };
 const MAX_KEEP = 40, SEND = 16;
@@ -193,15 +193,17 @@ class Companion {
     const panel = document.createElement('a-entity'); panel.id = 'fpc-wrist-pick'; panel.setAttribute('position', '0.27 0 0.004'); panel.setAttribute('visible', false); wr.appendChild(panel);
     const bg = document.createElement('a-plane'); bg.setAttribute('width', 0.33); bg.setAttribute('height', 0.39); bg.setAttribute('position', '0 -0.01 0');
     bg.setAttribute('material', 'shader:flat;color:#1a2230;opacity:0.92;transparent:true;depthTest:false;depthWrite:false'); panel.appendChild(bg);
+    const yearLbl = btn(panel, 'fpc-pick-year', 0.16, 0.022, 0, 0.186, () => {}); yearLbl.className = '';
     const tabs = ['Women', 'Kids', 'Guys'].map((t, i) => btn(panel, 'fpc-pick-tab-' + t.toLowerCase(), 0.1, 0.032, -0.108 + i * 0.108, 0.16, () => { st.tab = t; st.page = 0; draw(); }));
     const slots = []; for (let i = 0; i < 16; i++) slots.push(btn(panel, 'fpc-pick-' + i, W, H, i % 2 ? 0.08 : -0.08, 0.12 - Math.floor(i / 2) * 0.038, () => { const c = slots[i]._c; if (!c) return; host().choose(c.id); st.open = false; draw(); }));
     const more = btn(panel, 'fpc-pick-more', 0.15, 0.03, 0, -0.19, () => { st.page++; draw(); });
     const draw = () => { const L = lists(), names = Object.keys(L).filter(k => L[k].length); if (!names.includes(st.tab)) st.tab = names[0];
       panel.setAttribute('visible', st.open); const on = (el, y) => { el.className = y ? 'btn' : ''; el.setAttribute('visible', !!y); };
+      on(yearLbl, st.open); if (st.open) yearLbl._paint('2037 family', '', '#1a2230', '#ffd9a0');
       ['Women', 'Kids', 'Guys'].forEach((t, i) => { const has = names.includes(t); on(tabs[i], st.open && has); if (has) tabs[i]._paint(t + ' (' + L[t].length + ')', '', t === st.tab ? '#ffd9a0' : '#56657d', t === st.tab ? '#111' : '#fff'); });
       const list = L[st.tab] || [], pages = Math.max(1, Math.ceil(list.length / 16)); if (st.page >= pages) st.page = 0; const cur = host()._talkId || (host().ch && host().ch.id);
       slots.forEach((b, i) => { const c = list[st.page * 16 + i]; b._c = c || null; on(b, st.open && c); if (c) { const age = +((c.ageNote || '').match(/\d+/) || [0])[0], mom = typeof c.mother === 'string' ? (host().roster.find(m => m.id === c.mother) || {}).name : '';
-        b._paint(c.name, c.role === 'child' ? (mom ? mom + "'s, " : '') + age : c.role === 'wife' ? 'wife' : '', c.id === cur ? '#9fe0a8' : '#f4efe6', '#111'); } });
+        b._paint(c.name, c.role === 'child' ? (mom ? mom + "'s, " : '') + age + " in '37" : c.role === 'wife' ? 'wife' : '', c.id === cur ? '#9fe0a8' : '#f4efe6', '#111'); } });
       on(more, st.open && pages > 1); if (pages > 1) more._paint('Page ' + (st.page + 1) + ' of ' + pages + '  \u25B8', '', '#56657d', '#fff');
       refresh(); };
     const pb = btn(wr, 'fpc-wrist-people', 0.2, 0.042, 0, -Hh / 2 - 0.224, () => { st.open = !st.open; draw(); });
