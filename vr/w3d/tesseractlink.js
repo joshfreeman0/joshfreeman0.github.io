@@ -3,26 +3,34 @@
    it opens the site in this tab (the Quest browser leaves VR and loads it); on desktop/phone it opens a new tab, falling back to
    this tab if pop-ups are blocked. Text-only label, no Tesseract artwork.
    Nov 26: also a "Bank Ledger" button/link (Bank of the United States, Third Edition play-money ledger at vr/bank/) beside it.
+   Nov 28 (never leave VR): in a headset neither link loads a page any more (that dropped Quest out of VR); the link is saved and
+   offered as a 2D link the moment you take the headset off. Desktop/phone behaviour is unchanged.
    Nov 26 (menu clean-up): portal plaza - Red Planet Lounge and Bank Ledger doorways beside the unchanged Tesseract sign; 2D links go in the tabs. */
 (function () {
   const URL_T = 'https://tesseractprogram.pages.dev/';
+  let pending = null, bar = null;
+  const inXR = () => { const sc = document.querySelector('a-scene'); return !!(sc && sc.renderer && sc.renderer.xr && sc.renderer.xr.isPresenting); };
+  function later(url, label) { pending = [url, label]; if (window.JFVR && JFVR.hud) JFVR.hud(label + ' saved - it opens when you leave VR'); }
+  function banner(url, label) { if (!bar) { bar = document.createElement('div'); bar.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#0b1d26;color:#f2ead8;border:2px solid #d4af37;border-radius:10px;padding:10px 14px;font:15px Arial,sans-serif;max-width:92vw'; document.body.appendChild(bar); }
+    bar.innerHTML = ''; const t = document.createElement('span'); t.textContent = 'From VR: '; const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; a.style.color = '#FFD700';
+    const x = document.createElement('button'); x.textContent = 'x'; x.style.cssText = 'margin-left:12px;background:#333;color:#fff;border:0;border-radius:6px;padding:2px 8px'; x.onclick = () => { bar.style.display = 'none'; };
+    bar.append(t, a, x); bar.style.display = 'block'; }
+  (function hook() { const sc = document.querySelector('a-scene'); if (!sc) return setTimeout(hook, 500); sc.addEventListener('exit-vr', () => { if (pending) { banner(pending[0], pending[1]); pending = null; } }); })();
   function openT(ev) {
     /* Nov 26 (Josh): don't leave Fowling Pond - open the in-world Tesseract reader (tesseractreader.js); the full site is one click
        away inside the 2D reader. Only if the reader is missing do we fall back to opening the site. */
     if (ev && ev.preventDefault && ev.currentTarget && ev.currentTarget.tagName === 'A') ev.preventDefault();
     if (window.JFVR_tessReader) { window.JFVR_tessReader.open('home'); return; }
-    const sc = document.querySelector('a-scene'), xr = sc && sc.renderer && sc.renderer.xr && sc.renderer.xr.isPresenting;
+    if (inXR()) { later(URL_T, 'Tesseract Program website'); return; }
     if (window.JFVR && JFVR.hud) JFVR.hud('Opening the Tesseract Program website...');
-    if (xr) { window.location.assign(URL_T); return; }
-    const w = window.open(URL_T, '_blank', 'noopener'); if (!w) window.location.assign(URL_T);
+    const w = window.open(URL_T, '_blank', 'noopener'); if (!w) banner(URL_T, 'Tesseract Program website');
   }
   window.JFVR_openTesseract = openT;
   const URL_B = new URL('/vr/bank/', location.href).href;
   function openB() {
-    const sc = document.querySelector('a-scene'), xr = sc && sc.renderer && sc.renderer.xr && sc.renderer.xr.isPresenting;
+    if (inXR()) { later(URL_B, 'Bank Ledger (play money)'); return; }
     if (window.JFVR && JFVR.hud) JFVR.hud('Opening the Bank Ledger (play money)...');
-    if (xr) { window.location.assign(URL_B); return; }
-    const w = window.open(URL_B, '_blank', 'noopener'); if (!w) window.location.assign(URL_B);
+    const w = window.open(URL_B, '_blank', 'noopener'); if (!w) banner(URL_B, 'Bank Ledger (play money)');
   }
   window.JFVR_openBankLedger = openB;
   function txt(parent, value, y, width, color) { const t = document.createElement('a-text'); t.setAttribute('value', value); t.setAttribute('align', 'center');

@@ -6,7 +6,7 @@
      circle / chevrons / name, flame trench + deflector, edge lights, service tower + umbilical arm and a full-size copy of the
      nuclear thermal rocket from the Propulsion hall.
    - Pulling the right trigger (or click / tap) on that rocket boards it and flies a ~15 s scripted Earth half of the trip (lift-off, climb, Earth shrinking, Moon flyby, stars), built on demand and
-     disposed afterwards; once only stars are left it opens Red Planet Lounge (which plays the Mars half) with the WebXR session live.
+     disposed afterwards; once only stars are left Red Planet Lounge is mounted in this same page (FP_ROOMS 'mars'): no page change, same WebXR session.
    - Multi-rider (Josh): several people board (trigger/click on the rocket), anyone aboard presses Launch, and every rider gets the
      same 3 s countdown and flight from one shared start (p2p room action 'rkt': launch phase + rider list; riders stand side by
      side on one gallery). Boarding closes once the countdown starts. In deep space everyone opens Red Planet Lounge together.
@@ -17,7 +17,6 @@
 const W3D = window.W3D = window.W3D || {};
 const LITE = !!window.JFVR_LITE;
 const BASE = '/vr/w3d/bw/';
-const MARS_URL = '/vr/mars/?spot=pad&from=joshfreeman-vr';   // same-origin arrival page (Quest keeps VR only on same-origin navigation); it runs RPL's live code
 const PATCH = {cx: 9400, cz: -2350, S: 2400, n: 241};
 const PAD = {x: 9617.0, z: -2976.9, g: 11.4, R: 18, top: 12.2};
 PATCH.x0 = PATCH.cx - PATCH.S / 2; PATCH.z0 = PATCH.cz - PATCH.S / 2; PATCH.x1 = PATCH.x0 + PATCH.S; PATCH.z1 = PATCH.z0 + PATCH.S;
@@ -155,19 +154,35 @@ function rocketProxy(rocket, pad) {
   return e;
 }
 
-/* ---------- navigation: with the immersive session still LIVE (Quest cross-site hand-off; the Red Planet Lounge page receives
-   navigator.xr 'sessiongranted' and enters VR itself). Never session.end() / exitVR() first - that drops the headset to 2D. ---------- */
+/* ---------- navigation: NEVER leaves the page (Nov 28, Josh: "i don't like being thrown out of vr when flying to or from mars").
+   Mars is the FP_ROOMS 'mars' room (rooms/mars.js wraps Me's mountRPL) built inside this same A-Frame scene, so the WebXR session,
+   the rig and the page all stay. The old window.location hand-off to /vr/mars/ (and from there to redplanetlounge.pages.dev, a
+   different origin that drops Quest to 2D) is gone: if Red Planet Lounge can't load, we retry once in place, then put you back on
+   the launch pad with a message - still in VR. /vr/mars/ itself stays for direct links only. ---------- */
 let going = false;
-function goMars() { if (going) return; going = true; window.location.assign(MARS_URL); }
-// Same-page Mars (FP_ROOMS, vr/ROOMS.md): when a Mars room module exists, the rocket lands you in it with no page change at all.
+const MARS_PAGE = '/vr/mars/?spot=pad&from=joshfreeman-vr';   // direct-link page only; never navigated to from inside the world
 const marsRoom = () => !!(window.FP_ROOMS && FP_ROOMS.has('mars'));
+const marsMsg = m => { if (W3D.toast) W3D.toast(m, 5000); else hud(m); };
+function goMars() { if (marsRoom()) return goMarsRoom('menu'); marsMsg('Red Planet Lounge is not available right now - you are still in Fowling Pond'); }
+// warm Red Planet Lounge while the rocket climbs: the adapter module registers, and <link rel=modulepreload> fetches + parses RPL's
+// module graph WITHOUT running it (the per-mount main.js?mount=N then reuses the parsed helper modules). Lean for Quest: no assets yet.
+let warmed = false;
+function warmMars() { if (warmed || !marsRoom()) return; warmed = true;
+  try { if (FP_ROOMS.load) FP_ROOMS.load('mars').catch(() => {}); } catch (e) {}
+  const R = 'https://redplanetlounge.pages.dev/';
+  for (const f of ['rpl-module.js', 'js-m/main.js']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = R + f; l.crossOrigin = 'anonymous'; document.head.appendChild(l); } }
+W3D.warmMars = warmMars;
 async function goMarsRoom(via, spot) { if (going) return; const R = window.FP_ROOMS;
   if (R.current === 'mars' || R.busy) return; going = true;
-  if (R.current) await R.leave({});                                                     // from another room (Tesseract, ballroom ...): step out first
-  const ok = await R.enter('mars', {via: via || 'rocket', spot: spot || 'pad'});
-  if (ok) going = false; else window.location.assign(MARS_URL); }                       // fallback: /vr/mars/ hand-off (same-origin, keeps VR)
-// menus, saucer, Tesseract link: straight into the in-page Mars room when it exists, else the old page hand-off
-W3D.goMars = () => marsRoom() ? goMarsRoom('menu') : goMars();
+  try {
+    if (R.current) await R.leave({});                                                   // from another room (Tesseract, ballroom ...): step out first
+    let ok = await R.enter('mars', {via: via || 'rocket', spot: spot || 'pad'});
+    if (!ok) { marsMsg('Still reaching Mars - one more try...'); await new Promise(r => setTimeout(r, 1500)); ok = await R.enter('mars', {via: via || 'rocket', spot: spot || 'pad', retry: 1}); }
+    if (!ok) { if (W3D.spots && W3D.spots.padland) W3D.spots.padland(); marsMsg('Could not reach Red Planet Lounge - you are back on the launch pad. Try the rocket again.'); }
+  } finally { going = false; } }
+// menus, saucer, Tesseract link, palace rocket: straight into the in-page Mars room
+W3D.goMars = () => goMars();
+W3D.marsPage = MARS_PAGE;
 // ?room=mars / ?spot=mars (also mars-<RPL spot>, e.g. ?room=mars-bar): land at the launch pad as usual, then go to Mars once the world is ready
 (function () { const QS = new URLSearchParams(location.search), q = (QS.get('room') || QS.get('spot') || '').toLowerCase(), m = /^(mars|rpl|red-planet)(?:-([a-z]+))?$/.exec(q);
   if (!m) return; (function wait(n) { if (n > 360) return;
@@ -185,6 +200,7 @@ function label(text) { const t = canvasTex(1024, 192, (c, w, h) => { c.fillStyle
   return new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.45), new THREE.MeshBasicMaterial({map: t, transparent: true, depthTest: false, toneMapped: false})); }
 function startFlight(o) {
   if (flight || going) return; o = o || {}; hideBoard();
+  warmMars();
   const sc = document.querySelector('a-scene'), rig = document.querySelector('#rig'), cam = sc.camera; if (!rig || !cam) return;
   const s3 = sc.object3D, F = new THREE.Group(); F.name = 'flight'; s3.add(F);
   const saved = {pos: rig.object3D.position.clone(), fly: JFVR.fly, maxY: JFVR.flyMaxY, rad: JFVR.flyRadius, fog: s3.fog, bg: s3.background, rootVis: W3D.root ? W3D.root.visible : true, fogCol: W3D.fog ? W3D.fog.color.getHex() : 0, fogNear: W3D.fog && W3D.fog.near, fogFar: W3D.fog && W3D.fog.far};
@@ -244,7 +260,7 @@ function startFlight(o) {
   }
   let ending = null;
   function stepEnd() { if (!ending || ending.fin) return; const k = Math.min(1, (performance.now() - ending.t) / 700); fade.material.opacity = Math.max(fade.material.opacity, k); if (k >= 1) endNow(); }
-  function endNow() { if (!ending || ending.fin) return; ending.fin = true; fade.material.opacity = 1; if (!ending.toMars) restore(); else if (marsRoom()) { restore(); goMarsRoom('rocket'); } else goMars(); }
+  function endNow() { if (!ending || ending.fin) return; ending.fin = true; fade.material.opacity = 1; if (!ending.toMars) restore(); else { restore(); goMarsRoom('rocket'); } }
   function restore() {
     rig.removeAttribute('w3d-ride'); sc.removeEventListener('bbuttondown', onB); window.removeEventListener('keydown', onKey);
     [bSkip, bCancel].forEach(b => b.parentNode && b.parentNode.removeChild(b)); ov.remove();
