@@ -1,4 +1,4 @@
-/* Palais de l'Étang du Roi - temple terrace (Vestal temple + house cloned, new Egyptian pylon temple), Ménagerie du Palais (SE terrace),
+/* Palais de l'Étang du Roi - temple terrace (Egyptian pylon temple; the Vestal clone was removed), Ménagerie du Palais (SE terrace),
    Mars launch complex (SW, King Philip St side). Staging only; procedural; merged; far-culled. */
 (function () {
   'use strict';
@@ -32,16 +32,10 @@
   /* ======================= temple terrace ======================= */
   P.register('temples', 55, async function () {
     const g = new THREE.Group(); g.name = 'palais-temples'; g.userData.palais = 1; const K = P.Kit();
-    // --- Vestal temple + house of the Vestals: clone of the live W3D.vesta group (temple, garden, house), moved onto the hill
-    let tries = 0; while (!(W3D.vesta && W3D.vestaHouse) && tries++ < 40) await new Promise(r => setTimeout(r, 500));
-    const tA = 355, tB = -246;
-    if (W3D.vesta) { const src = W3D.vesta, box = new THREE.Box3(new THREE.Vector3(868, -1e3, -338), new THREE.Vector3(1012, 1e3, -262)), cen = new THREE.Vector3(940, 0, -300), sz = box.getSize(new THREE.Vector3());
-      const gx = X(tA), gz = Z(tB), y0 = P.groundBase(985, -318), yT = th(tA, tB), dy = yT - y0; const cl = src.clone(true); cl.name = 'palais-vesta-clone'; cl.visible = true; cl.position.set(gx - cen.x, dy, gz - cen.z); g.add(cl); P.vestaClone = cl;
-      const L = (W3D.lib && W3D.lib.walls) ? W3D.lib : W3D; let nw = 0, nf = 0; const dx = gx - cen.x, dz = gz - cen.z; const inb = r => r.x1 > box.min.x - 2 && r.x0 < box.max.x + 2 && r.z1 > box.min.z - 2 && r.z0 < box.max.z + 2;
-      (L.walls || []).forEach(w => { if (inb(w)) { P.wall(w.x0 + dx, w.x1 + dx, w.z0 + dz, w.z1 + dz, w.y0 + dy, w.y1 + dy); nw++; } }); (L.floors || []).forEach(f => { if (inb(f)) { P.floor(f.x0 + dx, f.x1 + dx, f.z0 + dz, f.z1 + dz, f.y + dy); nf++; } });
-      P.stats.vestaClone = {size: [+sz.x.toFixed(0), +sz.z.toFixed(0)], walls: nw, floors: nf, dy: +dy.toFixed(1)}; P.vestaSpot = {x: gx + (985 + 24 - cen.x - 0), z: gz + (-318 - cen.z), y: yT}; const tx = 985 - cen.x + gx, tz = -318 - cen.z + gz;
-      P.addSpot('palais-vesta', ['vestal-temple', 'palais-temple-de-vesta', 'temple-vesta', 'palais-vestale'], tx + 24, 'ground', tz, 90, 'Temple de Vesta (Vestal Temple)', {menu: 'Vestal Temple'});
-      const hx = 926 - cen.x + gx, hz = -297 - cen.z + gz; P.addSpot('palais-maison-des-vestales', ['vestal-house', 'palais-maison-vestales'], hx, 'ground', hz + 22, 180, 'Maison des Vestales (Vestal house)', {menu: 'Vestal house'}); }
+    // --- Vestal temple + house of the Vestals: the palace copy that stood beside the Egyptian temple was removed (Josh, 2026-11-28: keep only
+    //     the original in the woods, W3D.vesta / vestahouse.js at x 853..1012, z -338..-262). The old palace spot names now go to that one.
+    P.addSpot('palais-vesta', ['vestal-temple', 'palais-temple-de-vesta', 'temple-vesta', 'palais-vestale'], 985 + 24, 'ground', -318, 90, 'Temple of Vesta (Vestal Temple)');
+    P.addSpot('palais-maison-des-vestales', ['vestal-house', 'palais-maison-vestales'], 926, 'ground', -297 + 22, 180, 'House of the Vestals');
     // --- Egyptian pylon temple (new; the live "Egyptian" gold bank/sphinx complex cannot be duplicated): axis along a, entrance facing the pond
     { const ba = 196 * 0 - 194 + 0, c = -194, y = th(392, c) + 0.1, SD = 0xd8bf8a, RED = 0xb4442c;
       AB(K, 'stone', 0xe8d8b0, 360, 430, c - 15, c + 15, y - 0.4, y); P.floor(X(430), X(360), Z(c - 15), Z(c + 15), y);
@@ -65,7 +59,7 @@
       { const sg = P.label(["TEMPLE D'AMON", "Egyptian pylon temple (palace copy)"], 7, 1.2, {bg: 'rgba(60,40,20,0.9)', color: '#f0d890'}); sg.rotation.y = Math.PI / 2; sg.position.set(X(419.4), y + 6.0, Z(c + 0)); sg.rotation.y = Math.PI / 2; g.add(sg); }
       P.addSpot('palais-temple-egyptien', ['egyptian-temple', 'palais-egypte', 'palais-temple-egypte'], X(442), 'ground', Z(c), -90, 'Temple égyptien', {menu: 'Egyptian temple'}); }
     g.add(K.build('temples-mass')); W3D.root.add(g); P.templesGroup = g; P.addLOD(g, 1500, X(360), Z(-240)); P.zones.push({x0: X(436), x1: X(292), z0: Z(-296), z1: Z(-170), note: 'temples'}); P.clear(292, 436, -296, -170, 0);
-    P.addSpot('palais-temples', ['temples'], X(445), 'ground', Z(-230), -90, 'Terrasse des temples (Egyptian, Vestal, Vesta)', {menu: 'Temple terrace'});
+    P.addSpot('palais-temples', ['temples'], X(445), 'ground', Z(-230), -90, 'Terrasse du temple égyptien', {menu: 'Temple terrace'});
   });
 
   /* ======================= Ménagerie du Palais (SE terrace) ======================= */
