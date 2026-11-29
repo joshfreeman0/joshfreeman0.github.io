@@ -16,7 +16,8 @@
    Privacy: window.FP_PRIVATE_ZONES, window.FP_PRIVATE.isPrivate(x,z) and
    window.FP_PRIVATE.isOwner(). Non-owners cannot enter the main house, its
    porch, any cottage, or the wooded compound grounds. Owner: FPA.me admin /
-   josh@joshfreeman.org, or the explicit flag window.FP_OWNER === true. */
+   josh@joshfreeman.org, window.FP_OWNER === true, or a passphrase unlock
+   (FP_OWNER_PASS / Settings > Unlock as owner) persisted in localStorage. */
 (function () {
   'use strict';
   if (window.FP_COMPOUND && FP_COMPOUND.version >= 7) return;
@@ -120,7 +121,10 @@
     const email = String(me.email || me.verified_email || me.mail || '').trim().toLowerCase();
     return OWNER_EMAILS.indexOf(email) >= 0;
   }
-  function isOwner() { return flagOwner() || accountOwner(); }
+  function passOwner() {
+    try { return !!(window.FP_OWNER_PASS && typeof FP_OWNER_PASS.unlocked === 'function' && FP_OWNER_PASS.unlocked()); } catch (e) { return false; }
+  }
+  function isOwner() { return flagOwner() || accountOwner() || passOwner(); }
   function inBox(z, x, zz) { return x >= z.x0 && x <= z.x1 && zz >= z.z0 && zz <= z.z1; }
   function inPoly(pts, x, z) {
     let n = false;
