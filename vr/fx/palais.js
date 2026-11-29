@@ -45,7 +45,10 @@
     const a = XB - x, b = z - ZC; let S = base;
     const wb = sm((170 + 46 - Math.abs(b)) / 46);
     // summit plateau (palace, Windsor ward north, church south); falls away west of the cour except on the axial band
-    const pa = a <= 132 ? sm((a + 28) / 70) : sm((187 - a) / 55) * (1 - wb);
+    // east side (Gardiner St runs along the foot): the summit holds full height to 8 m behind the back wall, then a short bank
+    // down to the road (toe 48 m behind), so the palace stands up on its hill instead of overhanging a slope
+    const eh = sm((a + 48) / 40) * sm((185 - Math.abs(b)) / 35);
+    const pa = a <= 132 ? Math.max(sm((a + 28) / 70), eh) : sm((187 - a) / 55) * (1 - wb);
     S = Math.max(S, base + (Y0 - base) * pa * sm((b + 246) / 36) * sm((262 - b) / 58));
     // axial terraces
     if (a > 132 && a <= 372) S = Math.max(S, base + (axialLevel(a) - base) * wb);
