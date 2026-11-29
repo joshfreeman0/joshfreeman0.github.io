@@ -1,4 +1,4 @@
-/* Restored Fowling Pond extent + ring road (live, Nov 28 2026).
+/* Restored Fowling Pond extent + ring road (staging, Nov 28 2026).
    Water follows the pre-drainage outline (USGS 3DEP ≤58 ft ∪ NRCS muck/peat soils,
    ~660 acres / 1.9 mi, moderate confidence; Fobes 1793 “2 miles”) with MassDEP
    solid-waste landfills removed so the waterline is the restored shore, not later fill.
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   const W3D = window.W3D = window.W3D || {};
-  const SRC = '/vr/fx/lakeextent.json?v=8';
+  const SRC = '/vr/fx/lakeextent.json?v=10';
   const WATER = 16.5, ROAD_W = 16, BUFFER = 45;
   let J = null, mask = null, lakeTex = null, mw = 0, mh = 0, inLake = () => false;
 

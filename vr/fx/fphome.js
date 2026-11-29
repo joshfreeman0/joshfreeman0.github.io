@@ -1,7 +1,8 @@
-/* Fowling Pond host for the family home (staging only, Nov 27 2026). Mounts FPX.familyhome (fx/familyhome.js) on the open south
+/* Fowling Pond host for the family home (staging only, Nov 28 2026). Mounts FPX.familyhome (fx/familyhome.js) on the open south
    shore of the pond's west arm at world (-705, ~20.2, 680), front porch facing the pond (north, -z). Fictional house: no address,
-   no street name; the only label is "Home".
-   - window.FP_HOME = {ready, site, spawns: {porch, wife, kids: [3], yard, play, kitchen, living}, go(), mount(), unmount()}
+   no street name. Family scenes are framed as 2037 (date plaque by the front gate, hall card, HUD "Home · 2037").
+   - window.FP_HOME = {ready, year: 2037, site, spawns: {porch, wife, kids: [3], yard, play, kitchen, living}, go(), mount(), unmount()}
+   - window.FP_HOUSE = {floors, rooms:[{id,name,box}], addFurniture(roomId, el), origin, Y2} (staging; empty upstairs, box in world metres)
      each spawn = {position: [x, y, z], rotationY} in world metres, rotationY in DEGREES (0 = facing -z / north, toward the pond;
      the same convention as W3D.teleportTo yaw). 'fp-home-ready' fires on the a-scene (detail = FP_HOME) when it is set.
    - FP_HOME.bounds = house shell footprint {x0, x1, z0, z1}, FP_HOME.porchBounds = porch + steps (world metres). If C's companion module is up with api.setHome, only the
@@ -45,10 +46,31 @@
     // world spawns
     const S = inst.spawns, w = s => ({position: [+(s.x + origin.x).toFixed(2), +(s.y + origin.y).toFixed(2), +(s.z + origin.z).toFixed(2)], rotationY: s.rotationY});
     H.spawns = {porch: w(S.porch), wife: w(S.wife), kids: S.kids.map(w), yard: w(S.yard), play: w(S.play), kitchen: w(S.kitchen), living: w(S.living)};
-    H.site = {x: origin.x, y: +origin.y.toFixed(2), z: origin.z, floorY: +(origin.y + inst.FY).toFixed(2), side: 'south shore of the pond (west arm), porch facing north over the water', tris: inst.tris, meshes: inst.calls};
+    H.site = {x: origin.x, y: +origin.y.toFixed(2), z: origin.z, floorY: +(origin.y + inst.FY).toFixed(2), side: 'south shore of the pond (west arm), porch facing north over the water', year: 2037, tris: inst.tris, meshes: inst.calls};
     const wb = B => ({x0: +(origin.x + B.x0).toFixed(2), x1: +(origin.x + B.x1).toFixed(2), z0: +(origin.z + B.z0).toFixed(2), z1: +(origin.z + B.z1).toFixed(2)});
     H.bounds = wb(inst.bounds); H.porchBounds = wb(inst.porchBounds);   // house shell footprint (walls) and the porch + steps, world metres
-    H.ready = true; H.version = 2; H.mount = mount; H.unmount = unmount; H.go = go;
+    H.ready = true; H.version = 4; H.year = 2037; H.mount = mount; H.unmount = unmount; H.go = go;
+    if (inst.rooms && inst.roomGroups) {
+      const groups = inst.roomGroups;
+      const rooms = inst.rooms.map(r => {
+        const b = r.box;
+        return {id: r.id, name: r.name, box: {
+          x0: +(origin.x + b.x0).toFixed(3), x1: +(origin.x + b.x1).toFixed(3),
+          y0: +(origin.y + b.y0).toFixed(3), y1: +(origin.y + b.y1).toFixed(3),
+          z0: +(origin.z + b.z0).toFixed(3), z1: +(origin.z + b.z1).toFixed(3)
+        }};
+      });
+      const HS = window.FP_HOUSE = {
+        floors: 2, rooms: rooms, origin: {x: origin.x, y: origin.y, z: origin.z},
+        Y2: +(origin.y + inst.Y2).toFixed(3), version: 1, year: 2037,
+        addFurniture: function (roomId, el) {
+          const g = groups[roomId]; if (!g || !el) return false;
+          if (el.parent) el.parent.remove(el);
+          g.add(el); return true;
+        }
+      };
+      H.house = HS;
+    }
     console.log('fp-home: built at', origin.x, origin.y.toFixed(2), origin.z, inst.tris + ' tris', inst.calls + ' meshes');
     sc.emit('fp-home-ready', H, false); try { window.dispatchEvent(new CustomEvent('fp-home-ready', {detail: H})); } catch (e) {}
     placeFamily();
@@ -63,7 +85,7 @@
   function go() {
     if (!handle) mount(); if (!H.spawns) return;
     if (window.JFVR && JFVR.fly) { JFVR.fly = false; const l = document.querySelector('#flylabel'); if (l) l.setAttribute('value', 'Fly: OFF'); }
-    const p = H.spawns.porch; W3D.teleportTo(p.position[0], p.position[1], p.position[2], p.rotationY); hud('Home');
+    const p = H.spawns.porch; W3D.teleportTo(p.position[0], p.position[1], p.position[2], p.rotationY); hud('Home · 2037');
   }
 
   /* companions (C's module): wife on the porch, kids at the play area. Only api.list() and api.setHome() are used, if present. */
