@@ -1,4 +1,4 @@
-/* Palais de l'Étang du Roi - interior: rooms, partitions, floors, ceilings, windows, stairs, ballroom, bank, family wing rooms. Staging only.
+/* Palais de l'Étang du Roi - interior: rooms, partitions, floors, ceilings, windows, stairs, ballroom, bank, private wing (sealed here; owner bundle fills it). Staging only.
    Rooms are declared as rectangles in plan coordinates (a = forward from the back wall, b = across); partitions are derived from shared
    edges, doors are declared as room pairs. Interiors are one merged group per palace, hidden unless you are at the palace. */
 (function () {
@@ -31,13 +31,7 @@
   room('bkoff', "Bank - Directeur's Office", 0, 1.4, WN, -126.6, -112, 'study', {wall: 'green'});
   room('dine', "Salle à manger", 0, WN, 72, -118.6, -97.4, 'dining', {wall: 'rose'});
   room('games', "Salon de jeux", 0, 72, FWE, -118.6, -97.4, 'salon', {wall: 'green'});
-  // ---- level 0, south wing: PRIVATE family wing
-  room('famH', "Vestibule de la famille", 0, 1.4, WN, 58.6, 82, 'vest', {floor: 'marble', priv: true, wall: 'cream'});
-  room('famS', "Salon de famille", 0, 1.4, WN, 82, 97.4, 'salon', {priv: true, wall: 'sage'});
-  room('kit', "Cuisine de la famille", 0, 1.4, WN, 97.4, 112, 'kitchen', {floor: 'brick', priv: true, wall: 'cream', ceil: 'plain'});
-  room('nurs', "Crèche & salle d'étude des enfants", 0, 1.4, WN, 112, 126.6, 'kids', {priv: true, wall: 'ochre'});
-  room('cS0', "Corridor des appartements (rez-de-chaussée)", 0, WN, FWE, 97.4, 102, 'corr', {priv: true, floor: 'marble'});
-  for (let k = 0; k < 8; k++) room('apt' + (k + 1), "Appartement de l'Épouse " + roman(k + 1), 0, WN + 11.5 * k, WN + 11.5 * (k + 1), 102, 118.6, 'apt', {priv: true, wall: ['rose', 'sage', 'blue', 'cream'][k % 4]});
+  // ---- level 0, south wing: PRIVATE wing, declared after the doors (owner bundle via P.privWing, else sealed blocks)
   // ---- level 1
   room('gal1', "Galerie des Glaces", 1, 1.4, 7.25, -58.6, 58.6, 'gal', {floor: 'parquet', wall: 'cream', mirrors: true});
   room('hrc', "Salon d'Hercule", 1, 36.75, 46.6, -30, 30, 'salon', {wall: 'rose', tall: true});
@@ -51,11 +45,6 @@
   for (let lv = 1; lv <= 2; lv++) gs.forEach(([id, a0, a1, b0, b1, rail]) => room(id + lv, "Galerie de la Rotonde", lv, a0, a1, b0, b1, 'strip', {floor: 'marble', rail: [rail], wall: 'cream'}));
   room('lib', "Bibliothèque du Roi", 1, 1.4, WN, -126.6, -97.4, 'lib', {wall: 'wood'});
   room('batl', "Galerie des Batailles", 1, WN, FWE, -118.6, -97.4, 'gal', {wall: 'cream', paint: true});
-  room('josh', "Suite de Josh - salon", 1, 1.4, WN, 58.6, 78, 'suite', {priv: true, wall: 'blue', big: true});
-  room('joshB', "Suite de Josh - chambre", 1, 1.4, WN, 78, 97.4, 'bed', {priv: true, wall: 'rose', big: true});
-  for (let k = 0; k < 4; k++) room('kid' + (k + 1), "Chambre d'enfants " + (k + 1), 1, 1.4, WN, 97.4 + 7.3 * k, 97.4 + 7.3 * (k + 1), 'kids', {priv: true, wall: ['ochre', 'sage', 'rose', 'blue'][k]});
-  room('cS1', "Corridor des appartements (étage)", 1, WN, FWE, 97.4, 102, 'corr', {priv: true, floor: 'marble'});
-  for (let k = 0; k < 8; k++) room('apt' + (k + 9), "Appartement de l'Épouse " + roman(k + 9), 1, WN + 11.5 * k, WN + 11.5 * (k + 1), 102, 118.6, 'apt', {priv: true, wall: ['blue', 'cream', 'rose', 'sage'][k % 4]});
   // ---- level 2 (attic bedrooms)
   room('stN2', "Escalier d'honneur - galerie nord", 2, 7.25, 36.75, -44, -14.75, 'hall', {floor: 'marble', stair: 'N', holes: [[10.25, 34.75, -33, -26]]});
   room('stS2', "Escalier d'honneur - galerie sud", 2, 7.25, 36.75, 14.75, 44, 'hall', {floor: 'marble', stair: 'S', holes: [[10.25, 34.75, 26, 33]]});
@@ -63,7 +52,6 @@
   [-58.6, -30, 0, 30].forEach((b, k) => room('gb' + k, "Chambre d'hôte " + (k + 1), 2, 36.75, 46.6, b, b + (k === 1 || k === 2 ? 30 : 28.6), 'bed', {wall: ['blue', 'sage', 'rose', 'cream'][k]}));
   [-126.6, -112, -97.4].forEach((b, k) => room('gw' + k, "Chambre d'hôte (aile nord) " + (k + 1), 2, 1.4, WN, b, b + (k === 0 ? 14.6 : (k === 1 ? 14.6 : 38.8)), 'bed', {wall: ['rose', 'blue', 'sage'][k]}));
   for (let k = 0; k < 6; k++) room('gf' + k, "Chambre d'hôte (aile des gardes) " + (k + 1), 2, WN + k * 15.33, WN + (k + 1) * 15.33, -118.6, -97.4, 'bed', {wall: ['cream', 'blue', 'rose', 'sage', 'blue', 'rose'][k]});
-  for (let k = 0; k < 4; k++) room('kk' + k, "Chambre d'enfants (mansarde) " + (k + 5), 2, 1.4, WN, 58.6 + 17 * k, k === 3 ? 126.6 : 58.6 + 17 * (k + 1), 'kids', {priv: true, wall: ['ochre', 'sage', 'rose', 'blue'][k]});
   function roman(n) { const m = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; for (const [v, r] of m) while (n >= v) { s += r; n -= v; } return s; }
   // ---- doors (by room pair; the opening is centred on the shared wall unless 'at' (b or a) is given)
   const D = (A, B, w, h, at) => door(A, B, w, h, at);
@@ -74,17 +62,19 @@
   D('bank', 'vault', 4.4, 4.4, null); D('vault', 'bkoff', 3, 4.2, 14); D('bank', 'dine', 3.2, 4.4, -102); D('bkoff', 'dine', 3.2, 4.4, -118);
   D('vault', 'dine', 3.2, 4.2, -104); D('dine', 'games', 4, 4.8, -108);
   D('gal0', 'bank', 3.6, 4.6, -58.6);   // placeholder, pair has no shared wall; ignored
-  D('famH', 'famS', 4, 4.8); D('famS', 'kit', 3.4, 4.6, 12); D('kit', 'nurs', 3, 4.4, 12); D('kit', 'cS0', 3, 4.4, 100); D('famS', 'nurs', 3, 4.4, 4);
-  for (let k = 0; k < 8; k++) D('cS0', 'apt' + (k + 1), 2.6, 4.2);
   D('gal1', 'hrc', 3.6, 5, 0); D('gal1', 'king', 3.4, 4.8); D('gal1', 'cab', 3.4, 4.8); D('hrc', 'mars', 3.6, 5.4, -44); D('hrc', 'venus', 3.6, 5.4, 44);
   D('stN1', 'king', 4, 5); D('stS1', 'cab', 4, 5); D('stN1', 'mars', 3.4, 4.8, -37); D('stS1', 'venus', 3.4, 4.8, 37); D('gal1', 'stN1', 4, 4.8, -29.4); D('gal1', 'stS1', 4, 4.8, 29.4);
   D('gN1', 'stN1', 5, 5); D('gS1', 'stS1', 5, 5); D('gW1', 'gN1', 3, 4.4); D('gW1', 'gS1', 3, 4.4); D('gE1', 'gN1', 3, 4.4); D('gE1', 'gS1', 3, 4.4); D('gal1', 'gW1', 4, 5, 0); D('hrc', 'gE1', 4, 5, 0);
-  D('lib', 'batl', 4, 5, -108); D('josh', 'joshB', 4, 4.8); D('josh', 'gal1', 4, 4.8, null); D('josh', 'kid1', 3, 4.4, 14); D('joshB', 'kid1', 3, 4.4, 14); D('cS1', 'josh', 2.8, 4.4, 100);
-  for (let k = 0; k < 3; k++) D('kid' + (k + 1), 'kid' + (k + 2), 2.6, 4.2);
-  D('kid3', 'cS1', 2.6, 4.2, 100); for (let k = 0; k < 8; k++) D('cS1', 'apt' + (k + 9), 2.6, 4.2);
+  D('lib', 'batl', 4, 5, -108);
   D('stN2', 'gb0', 3.4, 4.6, -37); D('stS2', 'gb3', 3.4, 4.6, 37); D('gal2', 'stN2', 4, 4.8, -29.4); D('gal2', 'stS2', 4, 4.8, 29.4); D('gN2', 'stN2', 5, 5); D('gS2', 'stS2', 5, 5);
   D('gW2', 'gN2', 3, 4.4); D('gW2', 'gS2', 3, 4.4); D('gE2', 'gN2', 3, 4.4); D('gE2', 'gS2', 3, 4.4); D('gal2', 'gW2', 4, 5, 0); D('stN2', 'gb1', 3.4, 4.6, -37); D('stS2', 'gb2', 3.4, 4.6, 37);
   D('gb1', 'gb2', 3, 4.4); D('gb0', 'gb1', 3, 4.4); D('gb2', 'gb3', 3, 4.4);
+  /* private wing: real rooms only from the owner bundle (fx/private.enc, which runs after this file loads, so this happens at build time);
+     visitors get sealed, unnamed blocks with no doors */
+  function wing() { if (wing.done) return; wing.done = true;
+    if (typeof P.privWing === 'function' && P.privWing({room, D, roman, WN, FWE})) return;
+    [[0, 1.4, WN, 58.6, 126.6], [0, WN, FWE, 97.4, 118.6], [1, 1.4, WN, 58.6, 126.6], [1, WN, FWE, 97.4, 118.6], [2, 1.4, WN, 58.6, 126.6]]
+      .forEach(([lv, a0, a1, b0, b1], i) => room('pw' + i, '', lv, a0, a1, b0, b1, 'corr', {priv: true, floor: 'marble'})); }
 
   /* ============================== geometry helpers ============================== */
   function slabs(r, holes) { const out = []; (function rec(r, hs) { hs = hs.filter(h => h[0] < r[1] - 0.001 && h[1] > r[0] + 0.001 && h[2] < r[3] - 0.001 && h[3] > r[2] + 0.001);
@@ -130,6 +120,7 @@
 
   /* ============================== build ============================== */
   P.register('interior', 40, function () {
+    wing();
     const K = P.Kit(), KD = P.Kit(), root = new THREE.Group(); root.name = 'palais-interior'; root.userData.palais = 1; const ents = [];
     rooms.forEach(r => { r.priv = !!r.priv; });
     // doors -> shared walls
@@ -263,6 +254,5 @@
     S('palais-bibliotheque', ['palais-library', 'palais-biblio'], 22, -111, 1, 180, 'Bibliothèque du Roi'); S('palais-vestibule', ['palais-entree'], 44.5, 0, 0, 90, "Vestibule d'honneur"); S('palais-galerie-des-glaces', ['palais-galerie', 'palais-glaces'], 4.3, -52, 1, 180, 'Galerie des Glaces');
     S('palais-salle-a-manger', ['palais-dining'], 30, -108, 0, -90, 'Salle à manger'); S('palais-chambre-du-roi', ['palais-bedroom'], 12, -51, 1, -90, 'Chambre du Roi'); S('palais-etude', ['palais-study', 'palais-cabinet'], 14, 51, 1, 180, "Cabinet d'étude");
     S('palais-banque', ['palais-bank', 'bank-of-the-united-states'], 22, -61.5, 0, 0, 'Bank of the United States', {menu: 'Bank of the United States'}); S('palais-coffre', ['palais-vault', 'palais-chambre-forte'], 14, -108, 0, 180, 'the Vault', {menu: 'Bank vault'});
-    S('palais-famille', ['palais-family'], 14, 70, 0, 180, 'Aile de la famille'); S('palais-suite-josh', ['palais-suite'], 14, 66, 1, 180, 'Suite de Josh');
   });
 })();

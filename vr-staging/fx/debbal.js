@@ -1,7 +1,7 @@
 /* Debutante ballrooms (staging only, Nov 28 2026, Josh: "add a debutante ballroom inside the Palais de l'Etang du Roi AND one inside the
    Versailles chateau"). One shared builder (FP_DEBBAL.build) draws a formal ballroom in a local frame (x along the room: orchestra at -x,
    presentation entrance at +x; z across; y up from the finished floor), and two adapters place it:
-   - Palais: dresses the Rotonde (the public double-height grand salon de bal, NOT in palais-famille): orchestra stage at the garden
+   - Palais: dresses the Rotonde (the public double-height grand salon de bal, NOT in the private wing): orchestra stage at the garden
      gallery end, a presentation dais with steps at the Vestibule d'honneur doors, round tables in white linen down both sides, crystal
      chandeliers, marble dance floor. Spot palais-bal. Also the long banquet tables in the Vestibule d'honneur (cotillion Thursday).
    - Versailles: a 50 x 38 m, 15 m high ballroom inside the Aile du Nord (s -79..-41, p 150..200; the wing is s -80..-40), parquet de

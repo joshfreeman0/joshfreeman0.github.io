@@ -2,7 +2,7 @@
    Egyptian temple, modelled loosely on the National Debutante Cotillion in Washington, D.C. No real people's names; plaques blank.
    Spots: cotillion (the schedule board at the palace entrance), cotillion-wed, -thu, -fri, -afterparty, -brunch, -masquerade.
    One schedule board in the palace forecourt + a small easel sign at each venue (canvas text on a plane, built once, lean).
-   Nothing here is in a private zone (palais-famille, the compound and the old house stay owner only). */
+   Nothing here is in a private zone (the private areas stay owner only). */
 (function () {
   'use strict';
   const W3D = window.W3D = window.W3D || {};

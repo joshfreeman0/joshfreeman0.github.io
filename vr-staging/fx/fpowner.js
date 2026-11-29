@@ -1,4 +1,4 @@
-/* Owner pass (staging only): unlock FP_PRIVATE family zones with Josh's passphrase.
+/* Owner pass (staging only): unlock the FP_PRIVATE areas with Josh's passphrase.
    The passphrase is not stored here. We compare a PBKDF2-SHA-256 hash (SubtleCrypto).
    Reuses window.FP_OWNER / FP_PRIVATE.isOwner() so every existing keep-out hook applies.
    Persist: localStorage fp.owner=1. Lock clears it (and the companion pass, so talks reset too). */
@@ -48,12 +48,14 @@
     window.FP_OWNER = true; weSet = true;
     if (pass) { try { localStorage.setItem('fpc.pass', normPass(pass)); } catch (e) {} }
     emit();
+    if (pass && window.FP_PRIV && FP_PRIV.unlocked) FP_PRIV.unlocked(normPass(pass));   // fx/fppriv.js: derive the content key, then reload once
   }
   function lock() {
     try { localStorage.removeItem(KEY); } catch (e) {}
     try { localStorage.removeItem('fpc.pass'); } catch (e) {}
     if (weSet || window.FP_OWNER === true) window.FP_OWNER = false;
     weSet = false; emit();
+    if (window.FP_PRIV && FP_PRIV.locked) FP_PRIV.locked();
   }
   function restore() { if (unlocked()) { window.FP_OWNER = true; weSet = true; } }
 
@@ -73,7 +75,7 @@
     busy = true; if (onFail) onFail('Checking…');
     const ok = await verify(v); busy = false;
     if (!ok) { if (onFail) onFail('That passphrase was not right. Try again.'); return false; }
-    grant(v); hidePrompt(); hideVr(); if (onOk) onOk(); hud('Owner unlocked. You can enter the family areas.'); return true;
+    grant(v); hidePrompt(); hideVr(); if (onOk) onOk(); hud('Owner unlocked. You can enter the private areas.'); return true;
   }
 
   /* ---------- 2D / Quest browser overlay (also has an on-screen keyboard) ---------- */
@@ -92,7 +94,7 @@
       '#fp-owner-prompt .kb{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:12px}' +
       '#fp-owner-prompt .kb b{flex:0 0 calc(9.5% - 4px);min-width:28px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #8a7440;background:#2a2418;color:#ffe9a8;font:16px/1 system-ui,sans-serif;padding:0}' +
       '#fp-owner-prompt .kb b.wide{flex-basis:30%}</style>' +
-      '<div class="box"><h2>Owner unlock</h2><p class="hint">Enter your passphrase to walk into the family areas. This stays saved on this device until you lock it.</p>' +
+      '<div class="box"><h2>Owner unlock</h2><p class="hint">Enter your passphrase to walk into the private areas. This stays saved on this device until you lock it.</p>' +
       '<input class="pw" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' +
       '<div class="kb" aria-hidden="true"></div><div class="row"><button type="button" class="ok">Unlock</button><button type="button" class="no">Cancel</button></div></div>';
     const inp = wrap.querySelector('.pw'), hint = wrap.querySelector('.hint'), kb = wrap.querySelector('.kb');

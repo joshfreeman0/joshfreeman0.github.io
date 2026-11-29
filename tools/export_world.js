@@ -19,13 +19,16 @@ const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromi
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => fs.existsSync(p));
 
-/* Privacy: never export these, whatever the private-zone test says. */
-const DENY = /(^|[-_])(home|homes|compound|famil|famille|family|porch|cottage|cottages|residence|guest|private|owner|josh|suite|chambre|nursery|kids|tree|parcel|michael|sammy|sammi|norma|duettmann|allison)([-_]|$)|famille|family|compound|cottage|porch|oldhouse|old-house|residence/i;
-const PRIVATE_RADIUS = 600;   // metres around world (0,0): the owner's private grounds, never exported
+/* Privacy: never export these, whatever the private-zone test says. Extra words (one per line) can be kept outside the
+   repo in the file named by DENY_FILE (default /workspace/vr-secrets/export-deny.txt). */
+const DENY_WORDS = ['home', 'homes', 'compound', 'famil', 'famille', 'family', 'porch', 'cottage', 'cottages', 'residence', 'guest', 'private', 'owner', 'suite', 'chambre', 'nursery', 'kids', 'tree', 'parcel'];
+try { fs.readFileSync(process.env.DENY_FILE || '/workspace/vr-secrets/export-deny.txt', 'utf8').split(/\r?\n/).map(s => s.trim().toLowerCase()).filter(Boolean).forEach(w => DENY_WORDS.push(w.replace(/[^a-z0-9-]/g, ''))); } catch (e) {}
+const DENY = new RegExp('(^|[-_])(' + DENY_WORDS.join('|') + ')([-_]|$)|famille|family|compound|cottage|porch|oldhouse|old-house|residence', 'i');
+const PRIVATE_RADIUS = 600;   // metres around the world origin: never exported
 
-/* Public geo anchor: Bridgewater town (public), not the world origin. World axes are linear around the
-   anchor at the scale below, which is what engines need; no private location is named. */
-const GEO = {LON0: -71.06797286566898, LAT0: 41.928658149882345, KX: 82938.7775, KY: 111071.9356};
+/* World frame from the web world's own geo.json (public); engines get a public town anchor, not the origin. */
+const G0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'vr', 'w3d', 'geo.json'), 'utf8'));
+const GEO = {LON0: G0.lon0, LAT0: G0.lat0, KX: G0.kx, KY: G0.ky};
 
 (async () => {
   if (!CHROME) { console.error('No Chrome/Edge found; set CHROME=<path>.'); process.exit(1); }

@@ -10,7 +10,8 @@ export const WORLDS = {
   mars: 'Mars, Red Planet Lounge: a colony on the red planet with a domed club and lounge, music and dancing, an orbital station with a cantina and a glass floor, and an ice mine. The rocket and shuttle link it to Fowling Pond on Earth.'
 };
 const MAX_KEEP = 40, SEND = 16;
-// v1.2.13: all 16 women are wives; only wives without resident:false (Astrid) and kids are mounted as residents at the house.
+// v1.2.13: owner-only household characters (roster in the encrypted owner bundle): residents are mounted at the house.
+const RESIDENT = () => (window.FP_FAMILY_ROSTER && FP_FAMILY_ROSTER.residentId) || '';
 const FAMILY = c => !!c && (c.role === 'child' || (c.role === 'wife' && c.resident !== false));
 // family placeholder near the Fowling Pond terrace, used only when neither roster `home`, api.setHome() nor window.FP_HOME gives a spot
 export const FAMILY_PLACEHOLDER = {wife: {x: 844.5, z: -381.5, yaw: 200}, kids: [{x: 840.5, z: -382.5, yaw: 150}, {x: 841.5, z: -376.5, yaw: 120}], play: {x: 842.0, z: -379.5, r: 2.5}};
@@ -67,6 +68,7 @@ class Companion {
     const T = this.T; let ro = this.o.roster || 'roster.json';
     if (typeof ro === 'string') ro = await fetch(new URL(ro, HERE).href).then(r => r.json());
     if (Array.isArray(ro)) ro = {characters: ro};
+    { const FR = window.FP_FAMILY_ROSTER; if (FR && Array.isArray(FR.characters)) ro = Object.assign({}, ro, {characters: (ro.characters || []).concat(FR.characters), default: FR.default || ro.default}); }   // owner-only part, from the encrypted owner bundle (fx/fppriv.js)
     this.rosterBase = typeof this.o.roster === 'string' ? new URL(this.o.roster, HERE).href : HERE;
     this.roster = (ro.characters || []).filter(c => c && c.id && c.avatar);
     // v1.2.11 privacy (opt-in, host option privacy:true): only the owner sees Josh's women and kids; everyone else gets the guys
@@ -137,20 +139,20 @@ class Companion {
     try { const u = new URL(this.proxy); u.searchParams.set('check', '1'); const r = await fetch(u.href, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-FP-Pass': p}, body: '{}'}); return r.ok; } catch (e) { return false; } }
   inWorld(c) { return !Array.isArray(c.worlds) || !c.worlds.length || c.worlds.includes(this.world); }
   firstAdult(def) { const ok = c => c && c.role !== 'child' && this.inWorld(c); const d = this.roster.find(c => c.id === def); return ok(d) ? d.id : (this.roster.find(ok) || this.roster[0]).id; }
-  talkTarget() { if (this.resident) return this; if (this._talkId && this.family.get(this._talkId)) return this.family.get(this._talkId); if (this.o.residentsOnly) return this.family.get('astrid') || [...this.family.values()].find(r => r.ch && r.ch.role === 'wife') || [...this.family.values()][0] || null; return this; }
+  talkTarget() { if (this.resident) return this; if (this._talkId && this.family.get(this._talkId)) return this.family.get(this._talkId); if (this.o.residentsOnly) return this.family.get(RESIDENT()) || [...this.family.values()].find(r => r.ch && r.ch.role === 'wife') || [...this.family.values()][0] || null; return this; }
   setTalkTarget(id) { if (this.roster.some(c => c.id === id)) this._talkId = id; this.relabelTalk(); }
   relabelTalk() {
     const t = (Companion.talker && !Companion.talker.dead && Companion.talker.ch) || (this.talkTarget() && this.talkTarget().ch) || this.ch;
-    const n = (t && t.name) || 'Lila';
+    const n = (t && t.name) || 'Guide';
     if (this.ui && this.ui.btn) this.ui.btn.textContent = 'Talk to ' + n;
     if (this.ui && this.ui.sel && t) try { this.ui.sel.value = t.id; } catch (e) {}
     this.relabelStrip(n);
   }
-  relabelStrip(n) { n = n || ((Companion.talker && Companion.talker.ch && Companion.talker.ch.name) || (this.ch && this.ch.name) || 'Lila'); if (this._talkUi && this._talkUi.inp) this._talkUi.inp.placeholder = 'Type to ' + n; }
+  relabelStrip(n) { n = n || ((Companion.talker && Companion.talker.ch && Companion.talker.ch.name) || (this.ch && this.ch.name) || 'Guide'); if (this._talkUi && this._talkUi.inp) this._talkUi.inp.placeholder = 'Type to ' + n; }
   hookWrist() {
     if (this.resident || this.o.wrist === false) return;
     const paint = (b) => {
-      const hh = Companion.host || this, dismissed = !!hh._dismissed, gg = !dismissed && !(hh.isGuest && hh.isGuest()) && hh.guestHere && hh.guestHere(), nm = ((gg && gg.ch) || hh.ch || {}).name || 'Lila', label = dismissed ? 'Call ' + nm : nm + ' leave';
+      const hh = Companion.host || this, dismissed = !!hh._dismissed, gg = !dismissed && !(hh.isGuest && hh.isGuest()) && hh.guestHere && hh.guestHere(), nm = ((gg && gg.ch) || hh.ch || {}).name || 'Guide', label = dismissed ? 'Call ' + nm : nm + ' leave';
       const c = document.createElement('canvas'); c.width = 256; c.height = 54; const g = c.getContext('2d');
       g.fillStyle = '#ffd9a0'; g.fillRect(0, 0, 256, 54); g.fillStyle = '#111'; g.font = 'bold 26px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, 128, 28);
       const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
@@ -159,9 +161,9 @@ class Companion {
         m.position.z = 0.001; m.renderOrder = 3002; b.object3D.add(m); b.object3D.renderOrder = 3001; b._fpcLabel = m; }
     };
     const place = () => {
-      const wr = document.getElementById('wristpanel'); if (!wr || document.getElementById('fpc-wrist-lila')) return !!document.getElementById('fpc-wrist-lila');
+      const wr = document.getElementById('wristpanel'); if (!wr || document.getElementById('fpc-wrist-guide')) return !!document.getElementById('fpc-wrist-guide');
       const Hh = (wr.object3D && wr.object3D.userData && wr.object3D.userData.H) || (wr.userData && wr.userData.H) || 0.2;
-      const b = document.createElement('a-plane'); b.id = 'fpc-wrist-lila'; b.className = 'btn';
+      const b = document.createElement('a-plane'); b.id = 'fpc-wrist-guide'; b.className = 'btn';
       b.setAttribute('width', 0.2); b.setAttribute('height', 0.042); b.setAttribute('position', '0 ' + (-Hh / 2 - 0.176).toFixed(4) + ' 0.002');
       b.setAttribute('material', 'shader:flat;transparent:true;opacity:0;depthTest:false;depthWrite:false'); wr.appendChild(b);
       b.addEventListener('loaded', () => { paint(b); setTimeout(() => document.querySelectorAll('[raycaster]').forEach(r => r.components.raycaster && r.components.raycaster.refreshObjects()), 300); });
@@ -252,7 +254,7 @@ class Companion {
   }
   namedGuest(t) {
     const host = this.hostOf(), roster = (host && host.roster) || this.roster || [], insts = [...(Companion.alls || [])];
-    if (/\blaila\b/.test(t)) t = t.replace(/\blaila\b/g, 'lila');
+    { const FA = window.FP_FAMILY_ROSTER && FP_FAMILY_ROSTER.asrFix; if (FA) for (const k in FA) t = t.replace(new RegExp('\\b' + k + '\\b', 'g'), FA[k]); }   // owner-only name fixes
     for (const c of roster) {
       if (!c || FAMILY(c)) continue;
       const names = [c.id, c.name].filter(Boolean).map(n => String(n).toLowerCase().replace(/[^a-z0-9]+/g, ''));
@@ -289,7 +291,7 @@ class Companion {
       this.yieldTalk();
       const h = this.hostOf();
       if (h && h !== this) {
-        const prefer = (h._talkId && h._talkId !== (this.ch && this.ch.id)) ? h._talkId : 'astrid';
+        const prefer = (h._talkId && h._talkId !== (this.ch && this.ch.id)) ? h._talkId : RESIDENT();
         const r = h.family.get(prefer) || [...h.family.values()].find(x => x.ch && x.ch.role === 'wife') || [...h.family.values()][0];
         if (r) { h.setTalkTarget(r.ch.id); r.claimTalk(); r.handsFree = true; r.armListen(400); }
       }
@@ -386,7 +388,7 @@ class Companion {
     if (this.model) { this.holder.remove(this.model); dispose(this.model); this.model = null; }
     this.ch = c; this.bones = {}; this._summoned = false; this._lastOut = null;
     const Loader = this.o.GLTFLoader || T.GLTFLoader; if (!Loader) throw new Error('companion: GLTFLoader not found (pass opts.GLTFLoader)');
-    const g = await new Loader().loadAsync(new URL(c.avatar, this.rosterBase).href);
+    const au = new URL(c.avatar, this.rosterBase).href, g = await new Loader().loadAsync(window.FP_PRIV && FP_PRIV.assetURL ? await FP_PRIV.assetURL(au) : au);   // owner-only avatars are encrypted
     if (this.dead) return; const m = g.scene; m.name = 'fpc-' + c.id;
     m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false;
       for (const mt of [].concat(o.material)) { if (mt.map) mt.map.anisotropy = 4; if (mt.alphaTest > 0) mt.alphaToCoverage = !!(this.o.quest); mt.envMapIntensity = 0.6; } } });
@@ -631,7 +633,7 @@ class Companion {
     { const G = {girlfriend: 'Women', companion: 'Women', wife: 'Women', child: 'Kids', guy: 'Guys'}, groups = {};   // v1.2.11: Women / Kids / Guys
       for (const c of this.roster) { if (!this.inWorld(c)) continue; const gn = G[c.role] || 'Companions'; let g = groups[gn];
         if (!g) { g = groups[gn] = document.createElement('optgroup'); g.label = gn; }
-        const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + (c.role === 'wife' ? ' (wife)' : c.role === 'child' ? ' (' + (typeof c.mother === 'string' && c.mother !== 'astrid' ? ((this.roster.find(m => m.id === c.mother) || {}).name || c.mother) + "'s " : '') + (c.relation || 'kid') + ')' : ''); g.appendChild(o); }
+        const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + (c.role === 'wife' ? ' (wife)' : c.role === 'child' ? ' (' + (typeof c.mother === 'string' && c.mother !== RESIDENT() ? ((this.roster.find(m => m.id === c.mother) || {}).name || c.mother) + "'s " : '') + (c.relation || 'kid') + ')' : ''); g.appendChild(o); }
       for (const gn of ['Women', 'Kids', 'Guys', 'Companions']) if (groups[gn]) ui.sel.appendChild(groups[gn]); }
     ui.btn.onclick = () => { const t = this.talkTarget(); if (t && t !== this) t.tap(); else this.tap(); }; ui.mute = q('.mute'); this.syncMuteBtn(); ui.mute.onclick = () => { this.setVoiceOn(!this.voiceOn()); };
     ui.mic = q('.mic'); this.syncMicBtn(); ui.mic.onclick = () => { this.handsFree = !this.handsFree; this.syncMicBtn(); if (this.handsFree) { this.unlockAudio(); this.armListen(100); } else { clearTimeout(this._listenArm); if (this.rec) this.stopListen(); this.state = 'idle'; } };
@@ -666,7 +668,7 @@ class Companion {
   normPass(s) { return String(s || '').replace(/[\u2018\u2019\u201A\u201B]/g, "'").replace(/[\u201C\u201D\u201E]/g, '"').replace(/[\u00A0\u202F\u2007\u2009\u200A\s]+/g, ' ').trim().toLowerCase(); }
   setPass(p) { try { localStorage.setItem('fpc.pass', this.normPass(p)); } catch (e) {} }
   showPassPrompt(reason) {
-    const name = (this.ch && this.ch.name) || 'Lila';
+    const name = (this.ch && this.ch.name) || 'Guide';
     const hint = reason === 'wrong' ? 'That passphrase was not right. Try again.' : 'Enter the companion passphrase, then you can talk.';
     if (this._passUi) { this._passUi.hint.textContent = hint; try { this._passUi.inp.focus(); this._passUi.inp.click(); } catch (e) {} return; }
     const wrap = document.createElement('div'); wrap.className = 'fpc-pass'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-label', 'Companion passphrase');
@@ -702,7 +704,7 @@ class Companion {
   isEcho(t) { const n = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); const a = n(t), b = n(this._lastSpoken); return !!(a && b && (b.includes(a) || a.includes(b) || (a.length > 12 && b.length > 12 && a.slice(0, 24) === b.slice(0, 24)))); }
   showStartGate() {
     if (this.resident || this._gate || this.dead) return;
-    const n = (this.ch && this.ch.name) || 'Lila', d = document.createElement('div'); d.className = 'fpc-gate';
+    const n = (this.ch && this.ch.name) || 'Guide', d = document.createElement('div'); d.className = 'fpc-gate';
     d.innerHTML = '<div><b>Tap to talk with ' + n + '</b>Then just speak — she will listen and answer.</div>';
     d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); this.unlockAudio(); this.beginTalk(); }, {once: true});
     (document.body || document.documentElement).appendChild(d); this._gate = d; this.cleanup.push(() => d.remove());
@@ -711,7 +713,7 @@ class Companion {
   needsTypeFallback() { return this.isQuest() || this._micFailed || Companion.srBroken || !(window.SpeechRecognition || window.webkitSpeechRecognition); }
   showTalkStrip() {
     if (this.dead || this.resident || this._talkUi) return;
-    const name = (Companion.talker && Companion.talker.ch && Companion.talker.ch.name) || (this.talkTarget() && this.talkTarget().ch && this.talkTarget().ch.name) || (this.ch && this.ch.name) || 'Lila';
+    const name = (Companion.talker && Companion.talker.ch && Companion.talker.ch.name) || (this.talkTarget() && this.talkTarget().ch && this.talkTarget().ch.name) || (this.ch && this.ch.name) || 'Guide';
     const d = document.createElement('div'); d.className = 'fpc-type';
     d.innerHTML = '<style>.fpc-type{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9998;width:min(520px,94vw);font:18px/1.3 system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}.fpc-type .row{display:flex;gap:8px}.fpc-type input,.fpc-type button{font:inherit;padding:14px 12px;border-radius:10px;border:1px solid #c9a24a}.fpc-type input{flex:1;min-width:0;background:rgba(16,16,22,.96);color:#fff}.fpc-type button{background:#c9a24a;color:#1a1408;font-weight:700;min-width:5em}</style>' +
       '<div class="row"><input class="txt" type="text" enterkeyhint="send" placeholder="Type to ' + name + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="snd">Send</button></div>';
@@ -730,7 +732,7 @@ class Companion {
     }
     if (!this.pass() && this.needsPassFor()) { this._wantStart = true; this.showTalkStrip(); return this.needPass(); }
     this.showTalkStrip();
-    if (!this._greeted) { this._greeted = true; const n = (this.ch && this.ch.name) || 'Lila'; this.speak('Hi, it\'s ' + n + '. I\'m here with you — go ahead and talk or type to me.'); }
+    if (!this._greeted) { this._greeted = true; const n = (this.ch && this.ch.name) || 'Guide'; this.speak('Hi, it\'s ' + n + '. I\'m here with you — go ahead and talk or type to me.'); }
     else this.armListen(200);
   }
   syncMicBtn() { const b = this.ui && this.ui.mic; if (!b) return; b.textContent = this.handsFree ? 'Mic' : 'Mic off'; b.title = this.handsFree ? 'Listening automatically — tap to pause' : 'Microphone paused — tap to listen'; }
