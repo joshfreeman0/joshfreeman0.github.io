@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Guide invite codes (owner, staging)</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#141a22;color:#eef}main{max-width:760px;margin:0 auto;padding:18px}
+input,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #445;background:#1d2530;color:#eef}button{background:#3a5f8f;cursor:pointer}
+.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border-bottom:1px solid #334;padding:6px;text-align:left;font-size:.95em}
+.code{font-family:ui-monospace,monospace;font-size:1.05em}.off{opacity:.5}.hint{color:#aab;font-size:.9em}#new{font-size:1.4em;font-family:ui-monospace,monospace;color:#9fe39f}
+</style></head><body><main>
+<h1>Guide invite codes</h1>
+<p class="hint">Owner only. Your companion passphrase unlocks this page (it is checked by the Worker and saved on this device like in the world).</p>
+<div class="row" id="passRow"><input id="pass" type="password" placeholder="Companion passphrase"><button id="unlock">Unlock</button></div>
+<div id="app" hidden>
+<p id="spend"></p>
+<h2>Make a code</h2>
+<div class="row"><input id="label" placeholder="Who is it for? (e.g. Mike)"><input id="perDay" type="number" min="1" max="1000" value="60" style="width:7em" title="messages per day"><span class="hint">msgs/day</span>
+<input id="days" type="number" min="0" value="0" style="width:6em" title="days until it expires (0 = never)"><span class="hint">days (0 = never expires)</span><button id="create">Make code</button></div>
+<p id="new"></p>
+<h2>Codes</h2><table><thead><tr><th>Code</th><th>For</th><th>Per day</th><th>Used today</th><th>Expires</th><th></th></tr></thead><tbody id="list"></tbody></table>
+</div>
+<script>
+const W = 'https://fp-companion-staging.tesseractprogram.workers.dev/guest/admin';
+const $ = id => document.getElementById(id);
+const pass = () => (localStorage.getItem('fpc.pass') || '').trim().toLowerCase();
+async function api(body) { const r = await fetch(W, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-FP-Pass': pass() }, body: JSON.stringify(body) }); return { status: r.status, d: await r.json().catch(() => ({})) }; }
+async function refresh() {
+  const { status, d } = await api({ op: 'status' });
+  if (status === 401) { $('app').hidden = true; $('passRow').hidden = false; return false; }
+  $('app').hidden = false; $('passRow').hidden = true;
+  $('spend').textContent = 'Visitor spending today (UTC day ' + d.day + '): $' + (d.spentUsd || 0).toFixed(4) + ' of $' + (+d.capUsd).toFixed(2) + '. Visitor model: ' + d.guestModel + '. Free visitors: ' + d.freePerDay + '/day.';
+  const tb = $('list'); tb.innerHTML = '';
+  for (const v of d.invites || []) {
+    const tr = document.createElement('tr'); if (!v.active) tr.className = 'off';
+    const cells = [v.pretty, v.label || '', v.perDay, v.usedToday, v.expires ? new Date(v.expires).toLocaleDateString() : 'never'];
+    for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); } tr.firstChild.className = 'code';
+    const td = document.createElement('td');
+    if (v.active) { const b = document.createElement('button'); b.textContent = 'Turn off'; b.onclick = async () => { if (confirm('Turn off ' + v.pretty + '? It stops working right away.')) { await api({ op: 'revoke', code: v.code }); refresh(); } }; td.appendChild(b); }
+    else td.textContent = v.revoked ? 'turned off' : 'expired';
+    tr.appendChild(td); tb.appendChild(tr);
+  }
+  return true;
+}
+$('unlock').onclick = async () => { localStorage.setItem('fpc.pass', $('pass').value.trim()); $('pass').value = ''; if (!(await refresh())) alert('That passphrase was not right.'); };
+$('create').onclick = async () => { const { d } = await api({ op: 'create', label: $('label').value, perDay: +$('perDay').value || 60, days: +$('days').value || 0 });
+  if (d.invite) { $('new').textContent = 'New code: ' + d.invite.pretty; $('label').value = ''; } refresh(); };
+refresh();
+</script></main></body></html>

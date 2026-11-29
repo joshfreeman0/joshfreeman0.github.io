@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Fowling Pond guide: visitor test (staging)</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#0f1a14;color:#eef3ee}
+main{max-width:640px;margin:0 auto;padding:18px}h1{font-size:1.3em;margin:.2em 0}.hint{color:#a9bfae;font-size:.9em}
+.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #3a5a45;background:#16261c;color:#eef3ee}
+button{background:#2f6b45;cursor:pointer}button:disabled{opacity:.5}#log{min-height:220px;border:1px solid #2b4434;border-radius:10px;padding:10px;background:#122018}
+.m{margin:6px 0}.me{color:#cfe6ff}.him{color:#ffe7b3}.sys{color:#9bb5a2;font-style:italic;font-size:.9em}#msg{flex:1;min-width:200px}
+</style></head><body><main>
+<h1>Talk to a Fowling Pond guide</h1>
+<p class="hint">Staging test page for visitors. You can chat a little for free. If Josh gave you an invite code, enter it to chat more.</p>
+<div class="row"><input id="code" placeholder="Invite code (optional), e.g. FP-ABCD-EFGH" autocomplete="off"><button id="useCode">Use code</button></div>
+<div class="row"><label>Guide <select id="who">
+<option value="jake">Jake</option><option value="rafael">Rafael</option><option value="daniel">Daniel</option><option value="ethan">Ethan</option><option value="luke">Luke</option><option value="nico">Nico</option><option value="connor">Connor</option><option value="carl">Carl</option><option value="aiden">Aiden</option><option value="marcus">Paul</option>
+</select></label><label><input type="checkbox" id="voice"> Speak replies</label></div>
+<div id="ts"></div>
+<div id="log"></div>
+<div class="row"><input id="msg" placeholder="Say hi..." autocomplete="off"><button id="send">Send</button></div>
+<p class="hint" id="status"></p>
+</main>
+<script type="module">
+import { guestSession } from './guest-session.js?v=1';
+const WORKER = 'https://fp-companion-staging.tesseractprogram.workers.dev';
+const SITEKEY = '0x4AAAAAAGX4cqcKuDeO1b9J';
+const $ = id => document.getElementById(id), log = $('log');
+const add = (cls, t) => { const d = document.createElement('div'); d.className = 'm ' + cls; d.textContent = t; log.appendChild(d); log.scrollTop = 1e9; };
+const g = guestSession({ worker: WORKER, sitekey: SITEKEY, mountEl: $('ts'), onStatus: t => { $('status').textContent = t; } });
+window.FPG = g;
+$('code').value = g.invite();
+let hist = [];
+$('who').onchange = () => { hist = []; add('sys', 'Now talking with ' + $('who').selectedOptions[0].text + '.'); };
+$('useCode').onclick = async () => { g.setInvite($('code').value); try { await g.start(); } catch (e) { $('status').textContent = String(e.message || e); } };
+async function send() {
+  const t = $('msg').value.trim(); if (!t) return; $('msg').value = ''; $('send').disabled = true;
+  add('me', 'You: ' + t); hist.push({ role: 'user', content: t });
+  try {
+    const { status, data } = await g.fetch('/chat', { characterId: $('who').value, world: 'earth', playerName: '', messages: hist.slice(-16) });
+    const who = $('who').selectedOptions[0].text;
+    if (data.reply) { add(status === 200 && !data.resting ? 'him' : 'sys', (status === 200 && !data.resting ? who + ': ' : '') + data.reply); if (status === 200 && !data.resting) hist.push({ role: 'assistant', content: data.reply }); else hist.pop(); }
+    else { add('sys', 'Something went wrong (' + (data.error || status) + ').'); hist.pop(); }
+    if (data.error === 'invite-revoked') { $('code').value = ''; }
+    if ($('voice').checked && status === 200 && data.reply && !data.resting) {
+      const r = await g.fetch('/tts', { text: data.reply, characterId: $('who').value });
+      if (r.status === 200 && r.data.blob) { const a = new Audio(URL.createObjectURL(await r.data.blob())); a.play().catch(() => {}); }
+    }
+  } catch (e) { add('sys', String(e.message || e)); hist.pop(); }
+  $('send').disabled = false; $('msg').focus();
+}
+$('send').onclick = send; $('msg').onkeydown = e => { if (e.key === 'Enter') send(); };
+add('sys', 'Say hi to ' + $('who').selectedOptions[0].text + '.');
+</script></body></html>
