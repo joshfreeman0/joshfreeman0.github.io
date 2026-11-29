@@ -1,0 +1,15 @@
+; Fowling Pond (Godot 4.x starter). Opens with Godot 4.3 or newer.
+config_version=5
+
+[application]
+config/name="Fowling Pond"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+
+[rendering]
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+
+[xr]
+openxr/enabled=true
+shaders/enabled=true

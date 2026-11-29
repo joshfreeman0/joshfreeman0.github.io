@@ -1,0 +1,1655 @@
+{
+ "schema": "fowling-pond-world/1",
+ "generated": "2026-11-29T03:05:43.940Z",
+ "source": "https://joshfreeman.org/vr-staging/ (the web world is the single source of truth)",
+ "units": "metres",
+ "axes": {
+  "x": "east",
+  "y": "up",
+  "z": "south",
+  "handedness": "right-handed (three.js / A-Frame / glTF)",
+  "yaw": "degrees, rotation about +y, 0 = facing -z (north)",
+  "convert": {
+   "godot": "same axes and metres: position (x, y, z), rotation_degrees.y = yawDeg",
+   "unity": "left-handed y-up metres: position (x, y, -z), eulerAngles.y = -yawDeg (glTFast already converts .glb meshes)",
+   "unreal": "left-handed z-up centimetres, X north: location (-z*100, x*100, y*100), yaw = -yawDeg"
+  }
+ },
+ "geo": {
+  "method": "linear local tangent plane: x = (lon - lon0) * kx, z = -(lat - lat0) * ky; valid within ~30 km",
+  "kx": 82938.7775,
+  "ky": 111071.9356,
+  "anchor": {
+   "name": "Bridgewater (public town anchor, same as the web world's place labels)",
+   "lat": 41.9904,
+   "lon": -70.9751,
+   "x": 7702.76,
+   "z": -6857.79
+  },
+  "heightNote": "y is metres above the local ground datum, not ellipsoid height",
+  "cesium": "To line up with Cesium tiles, georeference the engine origin at anchor.lat/lon and offset by -anchor.x, -anchor.z."
+ },
+ "spots": [
+  {
+   "id": "aldensquare",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=aldensquare"
+  },
+  {
+   "id": "aldi",
+   "x": 1846.42,
+   "y": 0,
+   "onGround": true,
+   "z": 2641.33,
+   "yawDeg": -58.44,
+   "url": "https://joshfreeman.org/vr-staging/?spot=aldi"
+  },
+  {
+   "id": "aldi-guide",
+   "x": 1865.85,
+   "y": 0,
+   "onGround": true,
+   "z": 2613.55,
+   "yawDeg": 121.56,
+   "url": "https://joshfreeman.org/vr-staging/?spot=aldi-guide"
+  },
+  {
+   "id": "aldi-in",
+   "x": 1865.76,
+   "y": 0,
+   "onGround": true,
+   "z": 2621.23,
+   "yawDeg": -58.44,
+   "url": "https://joshfreeman.org/vr-staging/?spot=aldi-in"
+  },
+  {
+   "id": "aldi-raynham",
+   "x": 1846.42,
+   "y": 0,
+   "onGround": true,
+   "z": 2641.33,
+   "yawDeg": -58.44,
+   "url": "https://joshfreeman.org/vr-staging/?spot=aldi-raynham"
+  },
+  {
+   "id": "american-legion",
+   "x": 550.03,
+   "y": 21.54,
+   "onGround": false,
+   "z": -689.01,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=american-legion"
+  },
+  {
+   "id": "atrium",
+   "x": 973,
+   "y": 0,
+   "onGround": true,
+   "z": -307.5,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=atrium"
+  },
+  {
+   "id": "ballroom",
+   "x": 9605,
+   "y": 0,
+   "onGround": true,
+   "z": -2964.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=ballroom"
+  },
+  {
+   "id": "bank-of-the-united-states",
+   "x": 1070,
+   "y": 58.3,
+   "onGround": false,
+   "z": -61.5,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=bank-of-the-united-states"
+  },
+  {
+   "id": "boring",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=boring"
+  },
+  {
+   "id": "bridgewater",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=bridgewater"
+  },
+  {
+   "id": "campus",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=campus"
+  },
+  {
+   "id": "cathedrale",
+   "x": 954,
+   "y": 55.64,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=cathedrale"
+  },
+  {
+   "id": "chantier",
+   "x": 600.24,
+   "y": 21.5,
+   "onGround": false,
+   "z": 18.14,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=chantier"
+  },
+  {
+   "id": "church",
+   "x": 954,
+   "y": 55.64,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=church"
+  },
+  {
+   "id": "church-nave",
+   "x": 986,
+   "y": 58.1,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=church-nave"
+  },
+  {
+   "id": "collettis",
+   "x": 1318,
+   "y": 0,
+   "onGround": true,
+   "z": -748,
+   "yawDeg": -105,
+   "url": "https://joshfreeman.org/vr-staging/?spot=collettis"
+  },
+  {
+   "id": "conservatory",
+   "x": 912,
+   "y": 34.3,
+   "onGround": false,
+   "z": -351.8,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=conservatory"
+  },
+  {
+   "id": "dunkin",
+   "x": -1070.91,
+   "y": 0,
+   "onGround": true,
+   "z": -978.5,
+   "yawDeg": 54.4,
+   "url": "https://joshfreeman.org/vr-staging/?spot=dunkin"
+  },
+  {
+   "id": "dunkin-raynham",
+   "x": -1070.91,
+   "y": 0,
+   "onGround": true,
+   "z": -978.5,
+   "yawDeg": 54.4,
+   "url": "https://joshfreeman.org/vr-staging/?spot=dunkin-raynham"
+  },
+  {
+   "id": "eglise",
+   "x": 954,
+   "y": 55.64,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=eglise"
+  },
+  {
+   "id": "eglise-aerien",
+   "x": 942,
+   "y": 96,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": -120,
+   "url": "https://joshfreeman.org/vr-staging/?spot=eglise-aerien"
+  },
+  {
+   "id": "eglise-interieur",
+   "x": 986,
+   "y": 58.1,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=eglise-interieur"
+  },
+  {
+   "id": "eglise-nef",
+   "x": 986,
+   "y": 58.1,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=eglise-nef"
+  },
+  {
+   "id": "egyptian-temple",
+   "x": 650,
+   "y": 22.52,
+   "onGround": false,
+   "z": -194,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=egyptian-temple"
+  },
+  {
+   "id": "foresight",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=foresight"
+  },
+  {
+   "id": "founders",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=founders"
+  },
+  {
+   "id": "gallery",
+   "x": 653,
+   "y": 0,
+   "onGround": true,
+   "z": -285,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=gallery"
+  },
+  {
+   "id": "gallery-guests",
+   "x": 602,
+   "y": 19.79,
+   "onGround": false,
+   "z": -298.5,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=gallery-guests"
+  },
+  {
+   "id": "gallery-inside",
+   "x": 628,
+   "y": 19.79,
+   "onGround": false,
+   "z": -285,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=gallery-inside"
+  },
+  {
+   "id": "hall",
+   "x": 930,
+   "y": 34.3,
+   "onGround": false,
+   "z": -380,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=hall"
+  },
+  {
+   "id": "hangar",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=hangar"
+  },
+  {
+   "id": "lancement",
+   "x": 748,
+   "y": 38.17,
+   "onGround": false,
+   "z": 179,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=lancement"
+  },
+  {
+   "id": "launch-pad-palace",
+   "x": 665,
+   "y": 35.5,
+   "onGround": false,
+   "z": 193,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=launch-pad-palace"
+  },
+  {
+   "id": "launchpad",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=launchpad"
+  },
+  {
+   "id": "legion",
+   "x": 550.03,
+   "y": 21.54,
+   "onGround": false,
+   "z": -689.01,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion"
+  },
+  {
+   "id": "legion-405",
+   "x": 550.03,
+   "y": 21.54,
+   "onGround": false,
+   "z": -689.01,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion-405"
+  },
+  {
+   "id": "legion405",
+   "x": 550.03,
+   "y": 21.54,
+   "onGround": false,
+   "z": -689.01,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion405"
+  },
+  {
+   "id": "legion405-field",
+   "x": 502.85,
+   "y": 19.56,
+   "onGround": false,
+   "z": -693.81,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion405-field"
+  },
+  {
+   "id": "legion405-firepit",
+   "x": 534.87,
+   "y": 19.73,
+   "onGround": false,
+   "z": -738.79,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion405-firepit"
+  },
+  {
+   "id": "legion405-gazebo",
+   "x": 511.46,
+   "y": 19.02,
+   "onGround": false,
+   "z": -739.14,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion405-gazebo"
+  },
+  {
+   "id": "legion405-pavilion",
+   "x": 524.21,
+   "y": 19.41,
+   "onGround": false,
+   "z": -735.94,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=legion405-pavilion"
+  },
+  {
+   "id": "market-basket",
+   "x": -1290.59,
+   "y": 0,
+   "onGround": true,
+   "z": -859.54,
+   "yawDeg": 63.29,
+   "url": "https://joshfreeman.org/vr-staging/?spot=market-basket"
+  },
+  {
+   "id": "market-basket-guide",
+   "x": -1313.82,
+   "y": 0,
+   "onGround": true,
+   "z": -889.69,
+   "yawDeg": -116.71,
+   "url": "https://joshfreeman.org/vr-staging/?spot=market-basket-guide"
+  },
+  {
+   "id": "market-basket-in",
+   "x": -1312.9,
+   "y": 0,
+   "onGround": true,
+   "z": -880.84,
+   "yawDeg": 63.29,
+   "url": "https://joshfreeman.org/vr-staging/?spot=market-basket-in"
+  },
+  {
+   "id": "marketbasket",
+   "x": -1290.59,
+   "y": 0,
+   "onGround": true,
+   "z": -859.54,
+   "yawDeg": 63.29,
+   "url": "https://joshfreeman.org/vr-staging/?spot=marketbasket"
+  },
+  {
+   "id": "menagerie",
+   "x": 854,
+   "y": 36,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=menagerie"
+  },
+  {
+   "id": "menagerie-entree",
+   "x": 898,
+   "y": 35.68,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=menagerie-entree"
+  },
+  {
+   "id": "office",
+   "x": 972,
+   "y": 64,
+   "onGround": false,
+   "z": -378,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=office"
+  },
+  {
+   "id": "padland",
+   "x": 9605,
+   "y": 0,
+   "onGround": true,
+   "z": -2964.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=padland"
+  },
+  {
+   "id": "palace",
+   "x": 942,
+   "y": 52,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palace"
+  },
+  {
+   "id": "palais",
+   "x": 942,
+   "y": 52,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais"
+  },
+  {
+   "id": "palais-aerial",
+   "x": 762,
+   "y": 118,
+   "onGround": false,
+   "z": -40,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-aerial"
+  },
+  {
+   "id": "palais-bal",
+   "x": 1076,
+   "y": 58.3,
+   "onGround": false,
+   "z": 4.5,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-bal"
+  },
+  {
+   "id": "palais-ballroom",
+   "x": 1076,
+   "y": 58.3,
+   "onGround": false,
+   "z": 4.5,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-ballroom"
+  },
+  {
+   "id": "palais-bank",
+   "x": 1070,
+   "y": 58.3,
+   "onGround": false,
+   "z": -61.5,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-bank"
+  },
+  {
+   "id": "palais-banque",
+   "x": 1070,
+   "y": 58.3,
+   "onGround": false,
+   "z": -61.5,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-banque"
+  },
+  {
+   "id": "palais-bedroom",
+   "x": 1080,
+   "y": 66.6,
+   "onGround": false,
+   "z": -51,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-bedroom"
+  },
+  {
+   "id": "palais-biblio",
+   "x": 1070,
+   "y": 66.6,
+   "onGround": false,
+   "z": -111,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-biblio"
+  },
+  {
+   "id": "palais-bibliotheque",
+   "x": 1070,
+   "y": 66.6,
+   "onGround": false,
+   "z": -111,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-bibliotheque"
+  },
+  {
+   "id": "palais-cathedrale",
+   "x": 954,
+   "y": 55.64,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-cathedrale"
+  },
+  {
+   "id": "palais-chantier",
+   "x": 600.24,
+   "y": 21.5,
+   "onGround": false,
+   "z": 18.14,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-chantier"
+  },
+  {
+   "id": "palais-chapelle",
+   "x": 1000,
+   "y": 58,
+   "onGround": false,
+   "z": -190,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-chapelle"
+  },
+  {
+   "id": "palais-chateau",
+   "x": 1032,
+   "y": 58,
+   "onGround": false,
+   "z": -140,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-chateau"
+  },
+  {
+   "id": "palais-coffre",
+   "x": 1078,
+   "y": 58.3,
+   "onGround": false,
+   "z": -108,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-coffre"
+  },
+  {
+   "id": "palais-colline",
+   "x": 762,
+   "y": 118,
+   "onGround": false,
+   "z": -40,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-colline"
+  },
+  {
+   "id": "palais-cour",
+   "x": 942,
+   "y": 52,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-cour"
+  },
+  {
+   "id": "palais-dining",
+   "x": 1062,
+   "y": 58.3,
+   "onGround": false,
+   "z": -108,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-dining"
+  },
+  {
+   "id": "palais-eglise",
+   "x": 954,
+   "y": 55.64,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-eglise"
+  },
+  {
+   "id": "palais-eglise-aerien",
+   "x": 942,
+   "y": 96,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": -120,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-eglise-aerien"
+  },
+  {
+   "id": "palais-eglise-nef",
+   "x": 986,
+   "y": 58.1,
+   "onGround": false,
+   "z": 167,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-eglise-nef"
+  },
+  {
+   "id": "palais-egypte",
+   "x": 650,
+   "y": 22.52,
+   "onGround": false,
+   "z": -194,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-egypte"
+  },
+  {
+   "id": "palais-elephants",
+   "x": 882.65,
+   "y": 35.86,
+   "onGround": false,
+   "z": 223.84,
+   "yawDeg": 67.5,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-elephants"
+  },
+  {
+   "id": "palais-entree",
+   "x": 1047.5,
+   "y": 58.3,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-entree"
+  },
+  {
+   "id": "palais-escalier",
+   "x": 1057.8,
+   "y": 58.3,
+   "onGround": false,
+   "z": 29.5,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-escalier"
+  },
+  {
+   "id": "palais-etang-du-roi",
+   "x": 942,
+   "y": 52,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-etang-du-roi"
+  },
+  {
+   "id": "palais-forecourt",
+   "x": 942,
+   "y": 52,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-forecourt"
+  },
+  {
+   "id": "palais-fusee",
+   "x": 748,
+   "y": 38.17,
+   "onGround": false,
+   "z": 179,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-fusee"
+  },
+  {
+   "id": "palais-galerie",
+   "x": 1087.7,
+   "y": 66.6,
+   "onGround": false,
+   "z": -52,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-galerie"
+  },
+  {
+   "id": "palais-galerie-des-glaces",
+   "x": 1087.7,
+   "y": 66.6,
+   "onGround": false,
+   "z": -52,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-galerie-des-glaces"
+  },
+  {
+   "id": "palais-garage",
+   "x": 600.24,
+   "y": 21.5,
+   "onGround": false,
+   "z": 18.14,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-garage"
+  },
+  {
+   "id": "palais-glaces",
+   "x": 1087.7,
+   "y": 66.6,
+   "onGround": false,
+   "z": -52,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-glaces"
+  },
+  {
+   "id": "palais-grand-escalier",
+   "x": 1057.8,
+   "y": 58.3,
+   "onGround": false,
+   "z": 29.5,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-grand-escalier"
+  },
+  {
+   "id": "palais-hill",
+   "x": 762,
+   "y": 118,
+   "onGround": false,
+   "z": -40,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-hill"
+  },
+  {
+   "id": "palais-lancement",
+   "x": 748,
+   "y": 38.17,
+   "onGround": false,
+   "z": 179,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-lancement"
+  },
+  {
+   "id": "palais-lancement-pad",
+   "x": 665,
+   "y": 35.5,
+   "onGround": false,
+   "z": 193,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-lancement-pad"
+  },
+  {
+   "id": "palais-launch",
+   "x": 748,
+   "y": 38.17,
+   "onGround": false,
+   "z": 179,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-launch"
+  },
+  {
+   "id": "palais-library",
+   "x": 1070,
+   "y": 66.6,
+   "onGround": false,
+   "z": -111,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-library"
+  },
+  {
+   "id": "palais-lot",
+   "x": 611.54,
+   "y": 21.5,
+   "onGround": false,
+   "z": 54.42,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-lot"
+  },
+  {
+   "id": "palais-maison-des-vestales",
+   "x": 723,
+   "y": 33,
+   "onGround": false,
+   "z": -221,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-maison-des-vestales"
+  },
+  {
+   "id": "palais-maison-vestales",
+   "x": 723,
+   "y": 33,
+   "onGround": false,
+   "z": -221,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-maison-vestales"
+  },
+  {
+   "id": "palais-mars",
+   "x": 748,
+   "y": 38.17,
+   "onGround": false,
+   "z": 179,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-mars"
+  },
+  {
+   "id": "palais-menagerie",
+   "x": 854,
+   "y": 36,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-menagerie"
+  },
+  {
+   "id": "palais-rotonde",
+   "x": 1058,
+   "y": 58.3,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-rotonde"
+  },
+  {
+   "id": "palais-rotunde",
+   "x": 1058,
+   "y": 58.3,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-rotunde"
+  },
+  {
+   "id": "palais-salle-a-manger",
+   "x": 1062,
+   "y": 58.3,
+   "onGround": false,
+   "z": -108,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-salle-a-manger"
+  },
+  {
+   "id": "palais-salle-de-bal",
+   "x": 1076,
+   "y": 58.3,
+   "onGround": false,
+   "z": 4.5,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-salle-de-bal"
+  },
+  {
+   "id": "palais-staircase",
+   "x": 1057.8,
+   "y": 58.3,
+   "onGround": false,
+   "z": 29.5,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-staircase"
+  },
+  {
+   "id": "palais-temple-de-vesta",
+   "x": 806,
+   "y": 30.07,
+   "onGround": false,
+   "z": -264,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-temple-de-vesta"
+  },
+  {
+   "id": "palais-temple-egypte",
+   "x": 650,
+   "y": 22.52,
+   "onGround": false,
+   "z": -194,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-temple-egypte"
+  },
+  {
+   "id": "palais-temple-egyptien",
+   "x": 650,
+   "y": 22.52,
+   "onGround": false,
+   "z": -194,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-temple-egyptien"
+  },
+  {
+   "id": "palais-temples",
+   "x": 647,
+   "y": 19.4,
+   "onGround": false,
+   "z": -230,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-temples"
+  },
+  {
+   "id": "palais-terrain",
+   "x": 611.54,
+   "y": 21.5,
+   "onGround": false,
+   "z": 54.42,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-terrain"
+  },
+  {
+   "id": "palais-tour-ronde",
+   "x": 1032,
+   "y": 58,
+   "onGround": false,
+   "z": -140,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-tour-ronde"
+  },
+  {
+   "id": "palais-vault",
+   "x": 1078,
+   "y": 58.3,
+   "onGround": false,
+   "z": -108,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-vault"
+  },
+  {
+   "id": "palais-vesta",
+   "x": 806,
+   "y": 30.07,
+   "onGround": false,
+   "z": -264,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-vesta"
+  },
+  {
+   "id": "palais-vestale",
+   "x": 806,
+   "y": 30.07,
+   "onGround": false,
+   "z": -264,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-vestale"
+  },
+  {
+   "id": "palais-vestibule",
+   "x": 1047.5,
+   "y": 58.3,
+   "onGround": false,
+   "z": 0,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-vestibule"
+  },
+  {
+   "id": "palais-windsor",
+   "x": 1032,
+   "y": 58,
+   "onGround": false,
+   "z": -140,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-windsor"
+  },
+  {
+   "id": "palais-windsor-chapelle",
+   "x": 1000,
+   "y": 58,
+   "onGround": false,
+   "z": -190,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-windsor-chapelle"
+  },
+  {
+   "id": "palais-yard",
+   "x": 600.24,
+   "y": 21.5,
+   "onGround": false,
+   "z": 18.14,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-yard"
+  },
+  {
+   "id": "palais-zoo",
+   "x": 854,
+   "y": 36,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-zoo"
+  },
+  {
+   "id": "palais-zoo-entree",
+   "x": 898,
+   "y": 35.68,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=palais-zoo-entree"
+  },
+  {
+   "id": "pharos",
+   "x": -933,
+   "y": 100.03,
+   "onGround": false,
+   "z": 560.52,
+   "yawDeg": -62,
+   "url": "https://joshfreeman.org/vr-staging/?spot=pharos"
+  },
+  {
+   "id": "phreaklab",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=phreaklab"
+  },
+  {
+   "id": "pit-lot",
+   "x": 611.54,
+   "y": 21.5,
+   "onGround": false,
+   "z": 54.42,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=pit-lot"
+  },
+  {
+   "id": "pit-yard",
+   "x": 600.24,
+   "y": 21.5,
+   "onGround": false,
+   "z": 18.14,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=pit-yard"
+  },
+  {
+   "id": "planet",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=planet"
+  },
+  {
+   "id": "post-405",
+   "x": 550.03,
+   "y": 21.54,
+   "onGround": false,
+   "z": -689.01,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=post-405"
+  },
+  {
+   "id": "post405",
+   "x": 550.03,
+   "y": 21.54,
+   "onGround": false,
+   "z": -689.01,
+   "yawDeg": -19.14,
+   "url": "https://joshfreeman.org/vr-staging/?spot=post405"
+  },
+  {
+   "id": "propulsion",
+   "x": 933,
+   "y": 34.3,
+   "onGround": false,
+   "z": -403.5,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=propulsion"
+  },
+  {
+   "id": "pyramid",
+   "x": 3374.7,
+   "y": 109.38,
+   "onGround": false,
+   "z": -1931.8,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=pyramid"
+  },
+  {
+   "id": "raynham",
+   "x": 1250,
+   "y": 0,
+   "onGround": true,
+   "z": -1184,
+   "yawDeg": 110.6,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham"
+  },
+  {
+   "id": "raynham-center",
+   "x": 1250,
+   "y": 0,
+   "onGround": true,
+   "z": -1184,
+   "yawDeg": 110.6,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-center"
+  },
+  {
+   "id": "raynham-route-1",
+   "x": 541.8,
+   "y": 53.78,
+   "onGround": false,
+   "z": -710,
+   "yawDeg": -62.64,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-1"
+  },
+  {
+   "id": "raynham-route-10",
+   "x": -2098.9,
+   "y": 43.44,
+   "onGround": false,
+   "z": 3006.5,
+   "yawDeg": -62.51,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-10"
+  },
+  {
+   "id": "raynham-route-11",
+   "x": 99.5,
+   "y": 60.95,
+   "onGround": false,
+   "z": -9121.3,
+   "yawDeg": -86.13,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-11"
+  },
+  {
+   "id": "raynham-route-12",
+   "x": 8873.4,
+   "y": 49.09,
+   "onGround": false,
+   "z": -9705.6,
+   "yawDeg": 155.62,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-12"
+  },
+  {
+   "id": "raynham-route-13",
+   "x": 7617.2,
+   "y": 64.23,
+   "onGround": false,
+   "z": -6757.5,
+   "yawDeg": 117.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-13"
+  },
+  {
+   "id": "raynham-route-2",
+   "x": 1249.9,
+   "y": 56.92,
+   "onGround": false,
+   "z": -1166.1,
+   "yawDeg": -144.9,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-2"
+  },
+  {
+   "id": "raynham-route-3",
+   "x": 2556.2,
+   "y": 53.78,
+   "onGround": false,
+   "z": -399.8,
+   "yawDeg": -48.62,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-3"
+  },
+  {
+   "id": "raynham-route-4",
+   "x": 2556.2,
+   "y": 53.78,
+   "onGround": false,
+   "z": -399.8,
+   "yawDeg": 126.27,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-4"
+  },
+  {
+   "id": "raynham-route-5",
+   "x": 446,
+   "y": 42.97,
+   "onGround": false,
+   "z": 1662.3,
+   "yawDeg": 133.71,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-5"
+  },
+  {
+   "id": "raynham-route-6",
+   "x": 1381.8,
+   "y": 54.27,
+   "onGround": false,
+   "z": -735.7,
+   "yawDeg": -178.33,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-6"
+  },
+  {
+   "id": "raynham-route-7",
+   "x": 1339.5,
+   "y": 48.7,
+   "onGround": false,
+   "z": 606.4,
+   "yawDeg": -139.45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-7"
+  },
+  {
+   "id": "raynham-route-8",
+   "x": 2368.9,
+   "y": 64.82,
+   "onGround": false,
+   "z": 2513.4,
+   "yawDeg": 83.11,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-8"
+  },
+  {
+   "id": "raynham-route-9",
+   "x": 2368.9,
+   "y": 64.82,
+   "onGround": false,
+   "z": 2513.4,
+   "yawDeg": -94.79,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-route-9"
+  },
+  {
+   "id": "raynham-routes",
+   "x": 1250,
+   "y": 0,
+   "onGround": true,
+   "z": -1184,
+   "yawDeg": 110.6,
+   "url": "https://joshfreeman.org/vr-staging/?spot=raynham-routes"
+  },
+  {
+   "id": "rockets",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=rockets"
+  },
+  {
+   "id": "saucer",
+   "x": 1000,
+   "y": 0,
+   "onGround": true,
+   "z": -428,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=saucer"
+  },
+  {
+   "id": "showcase",
+   "x": 919,
+   "y": 24,
+   "onGround": false,
+   "z": -380,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=showcase"
+  },
+  {
+   "id": "solarcity",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=solarcity"
+  },
+  {
+   "id": "st-ann",
+   "x": 1296,
+   "y": 0,
+   "onGround": true,
+   "z": -1352,
+   "yawDeg": -72,
+   "url": "https://joshfreeman.org/vr-staging/?spot=st-ann"
+  },
+  {
+   "id": "st-anns",
+   "x": 1296,
+   "y": 0,
+   "onGround": true,
+   "z": -1352,
+   "yawDeg": -72,
+   "url": "https://joshfreeman.org/vr-staging/?spot=st-anns"
+  },
+  {
+   "id": "starfleet",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=starfleet"
+  },
+  {
+   "id": "starmind",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=starmind"
+  },
+  {
+   "id": "t30",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=t30"
+  },
+  {
+   "id": "temple",
+   "x": 866,
+   "y": 0,
+   "onGround": true,
+   "z": -380,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=temple"
+  },
+  {
+   "id": "temple-vesta",
+   "x": 806,
+   "y": 30.07,
+   "onGround": false,
+   "z": -264,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=temple-vesta"
+  },
+  {
+   "id": "temples",
+   "x": 647,
+   "y": 19.4,
+   "onGround": false,
+   "z": -230,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=temples"
+  },
+  {
+   "id": "terafab",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=terafab"
+  },
+  {
+   "id": "terrace",
+   "x": 846,
+   "y": 34.3,
+   "onGround": false,
+   "z": -380,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=terrace"
+  },
+  {
+   "id": "terrain",
+   "x": 611.54,
+   "y": 21.5,
+   "onGround": false,
+   "z": 54.42,
+   "yawDeg": 17.3,
+   "url": "https://joshfreeman.org/vr-staging/?spot=terrain"
+  },
+  {
+   "id": "tesla",
+   "x": 9593,
+   "y": 0,
+   "onGround": true,
+   "z": -2952.9,
+   "yawDeg": -45,
+   "url": "https://joshfreeman.org/vr-staging/?spot=tesla"
+  },
+  {
+   "id": "tesseract",
+   "x": 9635,
+   "y": 0,
+   "onGround": true,
+   "z": -1958,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=tesseract"
+  },
+  {
+   "id": "tower",
+   "x": 971.4,
+   "y": 39.03,
+   "onGround": false,
+   "z": -376.2,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=tower"
+  },
+  {
+   "id": "ufo",
+   "x": 957,
+   "y": 34.3,
+   "onGround": false,
+   "z": -403.5,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=ufo"
+  },
+  {
+   "id": "vault",
+   "x": 931.5,
+   "y": 24,
+   "onGround": false,
+   "z": -380,
+   "yawDeg": -65,
+   "url": "https://joshfreeman.org/vr-staging/?spot=vault"
+  },
+  {
+   "id": "versailles",
+   "x": 11216.15,
+   "y": 14.72,
+   "onGround": false,
+   "z": -574.71,
+   "yawDeg": -111.84,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles"
+  },
+  {
+   "id": "versailles-bedroom",
+   "x": 7.5,
+   "y": 0,
+   "onGround": false,
+   "z": 400000,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-bedroom"
+  },
+  {
+   "id": "versailles-canal",
+   "x": 10610.57,
+   "y": 5.19,
+   "onGround": false,
+   "z": -810.95,
+   "yawDeg": 68.16,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-canal"
+  },
+  {
+   "id": "versailles-court",
+   "x": 11661.7,
+   "y": 14.72,
+   "onGround": false,
+   "z": -396.15,
+   "yawDeg": 68.16,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-court"
+  },
+  {
+   "id": "versailles-gardens",
+   "x": 11112.19,
+   "y": 14.72,
+   "onGround": false,
+   "z": -616.38,
+   "yawDeg": 68.16,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-gardens"
+  },
+  {
+   "id": "versailles-mirrors",
+   "x": 9583,
+   "y": 0,
+   "onGround": true,
+   "z": -2974.9,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-mirrors"
+  },
+  {
+   "id": "versailles-town",
+   "x": 11745.24,
+   "y": 15.51,
+   "onGround": false,
+   "z": -362.66,
+   "yawDeg": -111.84,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-town"
+  },
+  {
+   "id": "versailles-trianon",
+   "x": 10169.45,
+   "y": 11.53,
+   "onGround": false,
+   "z": -1500.55,
+   "yawDeg": -21.84,
+   "url": "https://joshfreeman.org/vr-staging/?spot=versailles-trianon"
+  },
+  {
+   "id": "vesta",
+   "x": 1001.5,
+   "y": 0,
+   "onGround": true,
+   "z": -318,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=vesta"
+  },
+  {
+   "id": "vestal-house",
+   "x": 723,
+   "y": 33,
+   "onGround": false,
+   "z": -221,
+   "yawDeg": 180,
+   "url": "https://joshfreeman.org/vr-staging/?spot=vestal-house"
+  },
+  {
+   "id": "vestal-temple",
+   "x": 806,
+   "y": 30.07,
+   "onGround": false,
+   "z": -264,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=vestal-temple"
+  },
+  {
+   "id": "walker",
+   "x": 96888.41,
+   "y": 0.02,
+   "onGround": false,
+   "z": 60164.87,
+   "yawDeg": 24.1,
+   "url": "https://joshfreeman.org/vr-staging/?spot=walker"
+  },
+  {
+   "id": "windsor",
+   "x": 1032,
+   "y": 58,
+   "onGround": false,
+   "z": -140,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=windsor"
+  },
+  {
+   "id": "windsor-chapel",
+   "x": 1000,
+   "y": 58,
+   "onGround": false,
+   "z": -190,
+   "yawDeg": 0,
+   "url": "https://joshfreeman.org/vr-staging/?spot=windsor-chapel"
+  },
+  {
+   "id": "zoo",
+   "x": 854,
+   "y": 36,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": 90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=zoo"
+  },
+  {
+   "id": "zoo-elephants",
+   "x": 882.65,
+   "y": 35.86,
+   "onGround": false,
+   "z": 223.84,
+   "yawDeg": 67.5,
+   "url": "https://joshfreeman.org/vr-staging/?spot=zoo-elephants"
+  },
+  {
+   "id": "zoo-entree",
+   "x": 898,
+   "y": 35.68,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=zoo-entree"
+  },
+  {
+   "id": "zoo-gate",
+   "x": 898,
+   "y": 35.68,
+   "onGround": false,
+   "z": 207,
+   "yawDeg": -90,
+   "url": "https://joshfreeman.org/vr-staging/?spot=zoo-gate"
+  }
+ ],
+ "assets": [
+  {
+   "id": "alpaca",
+   "path": "/vr/w3d/zoo/alpaca.glb",
+   "bytes": 1053804
+  },
+  {
+   "id": "deer",
+   "path": "/vr/w3d/zoo/deer.glb",
+   "bytes": 1007564
+  },
+  {
+   "id": "horse",
+   "path": "/vr/w3d/zoo/horse.glb",
+   "bytes": 1108124
+  },
+  {
+   "id": "llama",
+   "path": "/vr/w3d/zoo/llama.glb",
+   "bytes": 164708
+  },
+  {
+   "id": "stag",
+   "path": "/vr/w3d/zoo/stag.glb",
+   "bytes": 1044172
+  },
+  {
+   "id": "zebra",
+   "path": "/vr/w3d/zoo/zebra.glb",
+   "bytes": 384288
+  }
+ ],
+ "excluded": {
+  "why": "private areas are never exported (owner-only zones, family areas, private grounds)",
+  "count": 27,
+  "unresolved": 12
+ }
+}

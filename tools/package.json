@@ -1,0 +1,7 @@
+{
+  "name": "fowling-pond-tools",
+  "private": true,
+  "description": "Build helpers for Fowling Pond (shared world export for Blender/Godot/Unity/Unreal).",
+  "scripts": { "export-world": "node export_world.js" },
+  "dependencies": { "puppeteer-core": "^22.15.0" }
+}
