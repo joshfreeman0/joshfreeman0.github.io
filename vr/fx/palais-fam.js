@@ -1,5 +1,6 @@
-/* Palais de l'Étang du Roi - the family lives here: private wing zones, spawns exposed through FP_HOME / FP_HOUSE (same shapes), and the old
-   house + cottages relabelled "Logis des Hôtes" (guest lodgings) once the palace zones are verified. Staging only. Uses B's FP_PRIVATE API. */
+/* Palais de l'Étang du Roi - the family lives here: private wing zones, spawns exposed through FP_HOME / FP_HOUSE (same shapes). The old
+   house, porch, cottages and grounds stay PRIVATE (owner only) alongside palais-famille (Josh, 2026-11-28): they are no longer lifted to guest
+   lodgings. Uses B's FP_PRIVATE API. */
 (function () {
   'use strict';
   const P = window.FP_PALAIS; if (!P || !P.register) return; const W3D = window.W3D = window.W3D || {}, {X, Z, Y0} = P;
@@ -44,20 +45,9 @@
     must.forEach(([id, x, z]) => { if (!pr.isPrivate(x, z)) out.visitorOpen.push(id); }); open.forEach(([id, x, z]) => { if (pr.isPrivate(x, z)) out.visitorBlocked.push(id); });
     const was = window.FP_OWNER; window.FP_OWNER = true; out.ownerOk = !!pr.isOwner(); window.FP_OWNER = was;
     out.ok = !out.visitorOpen.length && !out.visitorBlocked.length && out.ownerOk; out.n = {private: must.length, public: open.length}; return out; }
-  /* guest lodgings: the old family house + cottages become "Logis des Hôtes" once the palace wing is verified private */
-  const LODGE = z => z && (z.id === 'house' || z.id === 'grounds' || /^cottage-/.test(z.id || ''));
+  /* the old family house + porch, cottages and grounds stay private (owner only); never lifted to guest lodgings. This hook only reports. */
+  const OLD = z => z && (z.id === 'house' || z.id === 'grounds' || /^cottage-/.test(z.id || ''));
   P.register('lodging', 95, function () {
-    if (/[?&]lodging=0\b/.test(location.search)) { P.status.lodging = 'off (?lodging=0)'; return; }
-    const v = P.status.privacy || verify(); if (!v.ok) { P.status.lodging = 'NOT lifted: privacy check failed ' + JSON.stringify(v).slice(0, 200); return; }
-    const zz = window.FP_PRIVATE_ZONES, lifted = []; for (let i = zz.length - 1; i >= 0; i--) if (LODGE(zz[i])) lifted.push(zz.splice(i, 1)[0].id);
-    const push = zz.push; if (!zz._palaisPush) { zz._palaisPush = 1; zz.push = function () { return push.apply(this, Array.prototype.filter.call(arguments, z => !LODGE(z))); }; }
-    const priv = window.FP_PRIVATE; P.lodging = {lifted, ts: Date.now()}; P.status.lodging = 'lifted ' + lifted.length + ' zone(s): ' + lifted.join(','); signs(); });
-  function signs() {
-    const sites = []; let tries = 0; const go = () => { const C = window.FP_COMPOUND, Hm = window.FP_HOME;
-      const list = []; if (C && C.cottages) C.cottages.forEach(c => list.push([c.x, c.z, 'cottage ' + c.id])); const hs = Hm && Hm.legacy ? Hm.legacy.site : (Hm && Hm.site && Hm.site.id !== 'palais' ? Hm.site : null); if (hs) list.push([hs.x, hs.z, 'house']);
-      if (!list.length && tries++ < 60) return setTimeout(go, 2000); if (P._signs) return; P._signs = 1;
-      const K = P.Kit(); const g = new THREE.Group(); g.name = 'palais-logis-signs'; g.userData.palais = 1;
-      list.forEach(([x, z], i) => { const y = W3D.terrainH(x, z); const m = P.label(["Logis des Hôtes", "Palais de l'Étang du Roi"], 3.2, 1.1, {bg: 'rgba(36,32,26,0.94)', color: '#e6c25c'}); m.position.set(x, y + 2.6, z - 6); g.add(m); K.cyl('wood', 0xffffff, x - 1.4, y + 1.2, z - 6.1, 0.06, 0.06, 2.4, 6); K.cyl('wood', 0xffffff, x + 1.4, y + 1.2, z - 6.1, 0.06, 0.06, 2.4, 6); });
-      g.add(K.build('logis-posts')); W3D.root.add(g); P.status.lodgingSigns = list.length; };
-    go(); }
+    const zz = window.FP_PRIVATE_ZONES || []; const kept = zz.filter(OLD).map(z => z.id);
+    P.lodging = {lifted: [], kept, ts: Date.now()}; P.status.lodging = 'kept private (owner only): ' + (kept.join(',') || 'house/grounds/cottages register on fp-home-ready'); });
 })();
