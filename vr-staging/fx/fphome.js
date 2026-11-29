@@ -94,7 +94,8 @@
     const api = window.FP_COMPANION || window.FPC; if (!api || typeof api.setHome !== 'function' || !H.spawns) return false;
     let list = []; try { list = (typeof api.list === 'function' ? api.list() : []) || []; } catch (e) {}
     const role = c => ((c.role || '') + ' ' + (c.id || '')).toLowerCase();
-    const wife = list.filter(c => /wife|spouse/.test(role(c))), kids = list.filter(c => /kid|child|son|daughter/.test(role(c)));   // roster order = spawns.kids[0..2]
+    const wife = list.filter(c => /wife|spouse/.test(role(c)) && c.resident !== false),   // v1.2.13: only the resident wife (Astrid) is pinned to the porch; cottage wives are not
+          kids = list.filter(c => /kid|child|son|daughter/.test(role(c)));   // roster order = spawns.kids[0..2]
     const sig = wife.map(c => c.id).join(','); if (!sig || sig === famDone) return !!sig;
     const P = s => ({x: s.position[0], y: s.position[1], z: s.position[2], rotationY: s.rotationY});   // rotationY in degrees, as the companion module reads it
     try { wife.forEach(c => api.setHome(c.id, P(H.spawns.wife))); famDone = sig; } catch (e) {}   // kids: not pinned - the companion module places them at spawns.kids[i] and lets them roam inside `play`
