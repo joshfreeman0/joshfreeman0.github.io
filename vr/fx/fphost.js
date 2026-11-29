@@ -3,7 +3,7 @@
    Privacy: only the owner (B's FP_PRIVATE.isOwner(), window.FP_OWNER, or a companion passphrase the Worker accepts) gets Josh's women
    and kids. Everyone else, family included, gets the guys only, and B's compound figures are hidden for them. */
 const QS = new URLSearchParams(location.search);
-const MOD = new URL('../companion/companion.js?v=1.2.12', import.meta.url).href;
+const MOD = new URL('../companion/companion.js?v=1.2.13', import.meta.url).href;
 const PROXY = 'https://fp-companion.tesseractprogram.workers.dev/chat';
 function playerId() { try { let id = localStorage.getItem('fpc.player'); if (!id) { id = 'p-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('fpc.player', id); } return id; } catch (e) { return 'guest'; } }
 let passOk = false, passTried = '', setOwnerFlag = false;

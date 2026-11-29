@@ -3,14 +3,15 @@
    Replies come from an LLM through a server-side proxy (Cloudflare Worker; the OpenRouter key never reaches the browser).
    See README.md next to this file. */
 const HERE = new URL('./', import.meta.url).href;
-export const VERSION = '1.2.12';
+export const VERSION = '1.2.13';
 export const DEFAULT_PROXY = 'https://fp-companion.tesseractprogram.workers.dev/chat';
 export const WORLDS = {
   earth: 'The year here is 2037. Earth, Fowling Pond: a restored pond in Raynham, Massachusetts, on real terrain. Above it stands an Egyptian-style concept bank compound (terrace pavilion, banking hall, vault, Josh\'s office, conservatory, sphinxes and temple gate). Around it: a pyramid park at Route 24 and I-495, a houseboat, the Pharos lighthouse, King\'s Pond and the Forge River, Vesta\'s house, a zoo, and a launch pad in Bridgewater with a rocket to Mars. Flying saucers visit other cities.',
   mars: 'Mars, Red Planet Lounge: a colony on the red planet with a domed club and lounge, music and dancing, an orbital station with a cantina and a glass floor, and an ice mine. The rocket and shuttle link it to Fowling Pond on Earth.'
 };
 const MAX_KEEP = 40, SEND = 16;
-const FAMILY = r => r === 'wife' || r === 'child';
+// v1.2.13: all 16 women are wives; only wives without resident:false (Astrid) and kids are mounted as residents at the house.
+const FAMILY = c => !!c && (c.role === 'child' || (c.role === 'wife' && c.resident !== false));
 // family placeholder near the Fowling Pond terrace, used only when neither roster `home`, api.setHome() nor window.FP_HOME gives a spot
 export const FAMILY_PLACEHOLDER = {wife: {x: 844.5, z: -381.5, yaw: 200}, kids: [{x: 840.5, z: -382.5, yaw: 150}, {x: 841.5, z: -376.5, yaw: 120}], play: {x: 842.0, z: -379.5, r: 2.5}};
 
@@ -82,7 +83,7 @@ class Companion {
       await this.pick(pick, true);
     }
     this.api = {
-      version: VERSION, list: () => this.roster.map(c => ({id: c.id, name: c.name, gender: c.gender, role: c.role, canTravel: !!c.canTravel})),
+      version: VERSION, list: () => this.roster.map(c => ({id: c.id, name: c.name, gender: c.gender, role: c.role, resident: c.role === 'wife' ? c.resident !== false : undefined, canTravel: !!c.canTravel})),
       current: () => { const c = (this.ch && !this.o.residentsOnly) ? this.ch : (this.talkTarget() && this.talkTarget().ch); return c && {id: c.id, name: c.name}; }, pick: id => this.o.residentsOnly ? this.setTalkTarget(id) : this.pick(id),
       talk: text => text ? this.send(text) : this.listen(), listen: () => this.listen(), say: text => this.speak(text),
       voiceOn: () => this.voiceOn(), setVoiceOn: on => this.setVoiceOn(on), unlockAudio: () => this.unlockAudio(), startTalk: () => this.beginTalk(), setHandsFree: on => { this.handsFree = !!on; if (!on) { clearTimeout(this._listenArm); if (this.rec) this.stopListen(); } else this.armListen(200); },
@@ -130,7 +131,7 @@ class Companion {
     const go = n => { const r = this.family.get(id); if (r && r.model) { r.claimTalk(); r.tap(); } else if (n < 80 && !this.dead) setTimeout(() => go(n + 1), 250); }; go(0); }
   choose(id) {   // one entry point for the 2D picker and the wrist picker
     const c = this.roster.find(x => x.id === id); if (!c) return;
-    if (FAMILY(c.role)) { if (c.lazy && !this.family.get(id)) return this.talkKid(id); this.setTalkTarget(id); const r = this.family.get(id); if (r) r.tap(); return; }
+    if (FAMILY(c)) { if (c.lazy && !this.family.get(id)) return this.talkKid(id); this.setTalkTarget(id); const r = this.family.get(id); if (r) r.tap(); return; }
     if (this._dismissed) this.recall(); if (this.ch && this.ch.id !== id) this.pick(id); this._talkId = id; this.claimTalk(); this.tap(); }
   async verifyPass(p) { p = this.normPass(p); if (!p) return false;
     try { const u = new URL(this.proxy); u.searchParams.set('check', '1'); const r = await fetch(u.href, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-FP-Pass': p}, body: '{}'}); return r.ok; } catch (e) { return false; } }
@@ -213,8 +214,8 @@ class Companion {
   }
 
   hostOf() { return this.resident ? (Companion.host || this) : this; }
-  isFamily() { return !!(this.ch && FAMILY(this.ch.role)); }
-  isGuest() { return !!(this.ch && !FAMILY(this.ch.role)); }
+  isFamily() { return !!(this.ch && FAMILY(this.ch)); }
+  isGuest() { return !!(this.ch && !FAMILY(this.ch)); }
   claimTalk() {
     if (Companion.talker && Companion.talker !== this && !Companion.talker.dead) Companion.talker.yieldTalk();
     Companion.talker = this; const h = this.hostOf(); if (h) { if (this.ch) h._talkId = this.ch.id; h.relabelTalk(); }
@@ -253,7 +254,7 @@ class Companion {
     const host = this.hostOf(), roster = (host && host.roster) || this.roster || [], insts = [...(Companion.alls || [])];
     if (/\blaila\b/.test(t)) t = t.replace(/\blaila\b/g, 'lila');
     for (const c of roster) {
-      if (!c || FAMILY(c.role)) continue;
+      if (!c || FAMILY(c)) continue;
       const names = [c.id, c.name].filter(Boolean).map(n => String(n).toLowerCase().replace(/[^a-z0-9]+/g, ''));
       if (names.some(n => n && new RegExp('\\b' + n + '\\b').test(t))) return insts.find(i => !i.dead && i.ch && i.ch.id === c.id) || null;
     }
@@ -301,7 +302,7 @@ class Companion {
     if (Companion._banterBusy || Companion._banterStarted || this._afterGoodbye) return;
     const z = this.homeZone(); if (!z) return;
     const insts = [...(Companion.alls || [])].filter(i => !i.dead);
-    const wife = insts.find(i => i.ch && i.ch.role === 'wife'), guest = insts.find(i => i.isGuest() && !i._dismissed && !i._leaving);
+    const wife = insts.find(i => i.ch && i.ch.role === 'wife' && i.isFamily()), guest = insts.find(i => i.isGuest() && !i._dismissed && !i._leaving);
     if (!wife || !guest) return;
     const pos = i => i.holder && i.holder.getWorldPosition(new this.T.Vector3()), wp = pos(wife), gp = pos(guest);
     if (!wp || !gp || !z.contains(wp.x, wp.z) || !z.contains(gp.x, gp.z)) return;
@@ -330,7 +331,7 @@ class Companion {
     try {
       const c = speaker.ch;
       const r = await fetch(this.proxy, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-FP-Pass': this.pass()}, body: JSON.stringify({
-        characterId: c.id, role: c.role || 'companion', persona: (c.persona || '') + (c.name ? '\nYour name is ' + c.name + '.' : ''), world: this.world, worldDesc: this.worldDesc, playerName: this.playerName,
+        characterId: c.id, role: c.role || 'companion', fam: 2, persona: (c.persona || '') + (c.name ? '\nYour name is ' + c.name + '.' : ''), world: this.world, worldDesc: this.worldDesc, playerName: this.playerName,
         messages: [{role: 'user', content: 'You are at the family home with ' + (otherName || 'someone') + ' and Josh. ' + (otherName || 'They') + ' just said: "' + String(lastLine || '').slice(0, 240) + '". Reply with ONE short, polite spoken sentence to ' + (otherName || 'them') + '. Do not involve the children. Do not ask Josh a question.'}]})});
       const res = await r.json().catch(() => ({})); return String(res.reply || '').trim().slice(0, 220);
     } catch (e) { return ''; }
@@ -346,7 +347,7 @@ class Companion {
   }
   syncFamily() {   // one resident per family member in this world, except the one that is the active companion
     if (this.resident || this.dead) return;
-    for (const c of this.roster) { if (!FAMILY(c.role)) continue; const want = this.inWorld(c) && !(this.ch && this.ch.id === c.id) && (!c.lazy || this.kidSet().has(c.id)), have = this.family.get(c.id);
+    for (const c of this.roster) { if (!FAMILY(c)) continue; const want = this.inWorld(c) && !(this.ch && this.ch.id === c.id) && (!c.lazy || this.kidSet().has(c.id)), have = this.family.get(c.id);
       if (want && !have) { const r = new Companion(this.sceneEl, this.rootEl, Object.assign({}, this.o, {resident: true, character: c, rosterBase: this.rosterBase, ui: false, follow: false, spawn: null}));
         this.family.set(c.id, r); r.init().then(() => { if (r.dead) return; this.placeFamily(); }).catch(e => { console.warn('[fpc] resident', c.id, e); this.family.delete(c.id); r.destroy(); }); }
       else if (!want && have) { this.family.delete(c.id); have.destroy(); } }
@@ -795,7 +796,7 @@ class Companion {
     if (text) this.hist.push({role: 'user', content: String(text).slice(0, 800)});
     let res; try {
       const r = await fetch(this.proxy, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-FP-Pass': this.pass()}, body: JSON.stringify({
-        characterId: c.id, role: c.role || 'companion', persona: c.role === 'child' ? '' : (c.persona || '') + (c.name ? '\nYour name is ' + c.name + '.' : ''), world: this.world, worldDesc: this.worldDesc, playerName: this.playerName,
+        characterId: c.id, role: c.role || 'companion', fam: 2, persona: c.role === 'child' ? '' : (c.persona || '') + (c.name ? '\nYour name is ' + c.name + '.' : ''), world: this.world, worldDesc: this.worldDesc, playerName: this.playerName,
         messages: this.hist.slice(-SEND), audio: audio || undefined})});
       res = await r.json().catch(() => ({})); res.status = r.status;
     } catch (e) { res = {status: 0, reply: ''}; }
