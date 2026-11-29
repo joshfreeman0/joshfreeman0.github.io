@@ -631,6 +631,7 @@ class Companion {
       '<div class="row more"><input class="txt" placeholder="Type to talk" maxlength="400"><button class="snd" type="button">Send</button></div>' +
       '<div class="row more"><select class="sel"></select><button class="come" type="button">Come here</button><button class="fgt" type="button" title="Forget this conversation">Forget</button></div>' +
       '<div class="row more"><input class="pw" type="password" placeholder="Passphrase" autocomplete="off"><button class="pws" type="button">Save</button></div>' +
+      '<div class="row more fpc-invrow"><input class="inv" placeholder="Invite code (optional)" autocomplete="off" maxlength="24"><button class="invs" type="button">Use code</button></div>' +
       '<div class="log"></div>';
     document.body.appendChild(d); const q = c => d.querySelector(c);
     const ui = this.ui = {el: d, btn: q('.main'), sel: q('.sel'), log: q('.log'), txt: q('.txt')};
@@ -649,6 +650,11 @@ class Companion {
     q('.come').onclick = () => { if (this._dismissed) this.recall(); else this.comeHere(true); }; q('.fgt').onclick = () => { this.hist = []; this.save(); this.subtitle('(conversation cleared)'); };
     q('.pws').onclick = async () => { const v = q('.pw').value; q('.pw').value = ''; if (await this.verifyPass(v)) { this.setPass(v); this.subtitle('Passphrase saved.', ' '); this.emit('owner', {}); } else this.subtitle('That passphrase was not right.', ' '); };
     q('.pw').onkeydown = e => e.stopPropagation();
+    { const inv = q('.inv'), row = q('.fpc-invrow'); if (this.pass()) row.style.display = 'none'; inv.value = gsGet(GS_INV); inv.onkeydown = e => e.stopPropagation();   // [guest-safeguards v1]
+      q('.invs').onclick = async () => { const v = inv.value.trim(); gsSet(GS_INV, v); gsClear(); if (!v) { this.subtitle('Invite code removed.', ' '); return; }
+        this.subtitle('Checking your invite code...', ' ', 20000); const r = await gsStart(this.proxy);
+        if (r.ok && r.invite) this.subtitle('Invite code accepted. You can chat up to ' + r.invite.perDay + ' times a day.', ' ', 6000);
+        else { inv.value = gsGet(GS_INV); this.subtitle(r.ok ? (GS.lastWhy || 'That invite code did not work.') + ' You can still chat a little as a visitor.' : r.why, ' ', 7000); } }; }
     if (this.o.hideUiInXR !== false && this.sceneEl && this.sceneEl.addEventListener) { const f = () => { d.style.display = this.inXR ? 'none' : ''; }; this.sceneEl.addEventListener('enter-vr', f); this.sceneEl.addEventListener('exit-vr', f); }
     this.hookMenuUI(d);
     this.cleanup.push(() => d.remove());
@@ -795,23 +801,29 @@ class Companion {
     this.rec = null; const b64 = r.stop(); if (!b64) { this.state = 'idle'; this._emptyListen = (this._emptyListen || 0) + 1; if (this._emptyListen >= 2) this.showTalkStrip(); if (this.handsFree && !this.dead && !this.speaking) { this.armListen(400); return; } this.showTalkStrip(); this.subtitle('I didn\'t catch that. Type to me in the box at the bottom of the screen.', ' ', 8000); return; } this._emptyListen = 0; this.send(null, b64); }
 
   // ---------- talking to the proxy ----------
-  async send(text, audio) { if (this.o.residentsOnly && !this.resident) { const r = this.talkTarget(); return r ? r.send(text, audio) : undefined; }
+  async send(text, audio, _gs) { if (this.o.residentsOnly && !this.resident) { const r = this.talkTarget(); return r ? r.send(text, audio, _gs) : undefined; }
     this.unlockAudio();
     if (!this.pass() && this.needsPassFor()) { this._afterPass = () => this.send(text, audio); return this.needPass(); }
     if (text) { const who = this.leaveIntent(text); if (who) return who.dismiss(); } this.claimTalk(); const c = this.ch; this.state = 'thinking'; this.subtitle(text ? text : '...', text ? 'You' : ' ', 20000);
     if (text) this.hist.push({role: 'user', content: String(text).slice(0, 800)});
     let res; try {
-      const r = await fetch(this.proxy, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-FP-Pass': this.pass()}, body: JSON.stringify({
+      const r = await fetch(this.proxy, {method: 'POST', headers: gsHeaders({'Content-Type': 'application/json', 'X-FP-Pass': this.pass()}, this.pass()), body: JSON.stringify({
         characterId: c.id, role: c.role || 'companion', fam: 2, persona: c.role === 'child' ? '' : (c.persona || '') + (c.name ? '\nYour name is ' + c.name + '.' : ''), world: this.world, worldDesc: this.worldDesc, playerName: this.playerName,
         messages: this.hist.slice(-SEND), audio: audio || undefined})});
       res = await r.json().catch(() => ({})); res.status = r.status;
     } catch (e) { res = {status: 0, reply: ''}; }
     if (this.dead || this.ch !== c) return;
     this.state = 'idle';
+    if (res.status === 401 && res.error === 'guest-session' && !this.pass()) { if (text) this.hist.pop(); gsClear();   // [guest-safeguards v1] visitor: Turnstile once, then retry
+      if (_gs) { this.subtitle('I can\'t reach my thoughts right now. Try again in a moment.', ' ', 4000); return; }
+      this.subtitle('One moment...', ' ', 20000); const g = await gsStart(this.proxy); if (this.dead || this.ch !== c) return;
+      if (!g.ok) { this.subtitle(g.why, ' ', 6000); return; } return this.send(text, audio, true); }
+    if (res.status === 403 && res.error === 'invite-revoked') { if (text) this.hist.pop(); gsSet(GS_INV, ''); gsClear(); try { const i = this.ui && this.ui.el && this.ui.el.querySelector('.inv'); if (i) i.value = ''; } catch (e) {} this.subtitle(res.reply, ' ', 7000); return; }
+    if (res.resting) { if (text) this.hist.pop(); this.subtitle(res.reply, ' ', 7000); return; }
     if (res.status === 401) { if (text) this.hist.pop(); try { localStorage.removeItem('fpc.pass'); } catch (e) {} this._afterPass = () => this.send(text, audio); return this.needPass('wrong'); }
     if (res.heard) { res.heard = fpNames(res.heard); this.hist.push({role: 'user', content: res.heard}); this.emit('heard', {text: res.heard}); const who = this.leaveIntent(res.heard); if (who) { this.state = 'idle'; return who.dismiss(); } }
     if (!res.reply) { if (text) this.hist.pop(); this.subtitle(res.error === 'no speech' ? 'I didn\'t catch that.' : 'I can\'t reach my thoughts right now. Try again in a moment.', ' ', 4000); this.emit('error', {error: res.error || res.status}); return; }
-    if (res.limited) { this.subtitle(res.reply, ' ', 5000); return; }
+    if (res.limited) { if (text && this.hist.length && this.hist[this.hist.length - 1].role === 'user') this.hist.pop(); this.subtitle(res.reply, ' ', 5000); return; }
     this.hist.push({role: 'assistant', content: res.reply}); this.save();
     this.emit('reply', {text: res.reply, model: res.model, cost: res.cost}); this.speak(res.reply);
   }
@@ -881,9 +893,11 @@ class Companion {
     clearTimeout(this.spT); this.spT = setTimeout(() => { if (gen !== this._speakGen) return; const a = this.player; if (a && !a.paused && !a.ended) return; if (this.speaking) this.afterSpeak(gen); }, 8000 + text.length * 80);
   }
   ttsEndpoint() { return this.ttsUrl || (this.proxy || DEFAULT_PROXY).replace(/\/chat\/?$/, '/tts'); }
-  async fetchTts(text) {
+  async fetchTts(text, _gs) {
     const pass = this.pass(); if (!pass && this.needsPassFor()) return null;
-    const res = await fetch(this.ttsEndpoint(), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-FP-Pass': pass }, body: JSON.stringify({ text, characterId: this.ch && this.ch.id, role: this.ch && this.ch.role, gender: this.ch && this.ch.gender }) });
+    const res = await fetch(this.ttsEndpoint(), { method: 'POST', headers: gsHeaders({ 'Content-Type': 'application/json', 'X-FP-Pass': pass }, pass), body: JSON.stringify({ text, characterId: this.ch && this.ch.id, role: this.ch && this.ch.role, gender: this.ch && this.ch.gender }) });
+    if (res.status === 401 && !pass) { const d = await res.clone().json().catch(() => ({}));   // [guest-safeguards v1]
+      if (d.error === 'guest-session') { gsClear(); if (_gs) throw new Error('tts guest'); const g = await gsStart(this.proxy); if (!g.ok) throw new Error('tts guest'); return this.fetchTts(text, true); } }
     if (res.status === 401) { try { localStorage.removeItem('fpc.pass'); } catch (e) {} this.needPass('wrong'); return {_noauth: true}; } if (!res.ok) throw new Error('tts ' + res.status);
     const blob = await res.blob(); if (!blob || blob.size < 200) return null; this.lastTts = { model: res.headers.get('X-FP-Tts-Model'), voice: res.headers.get('X-FP-Tts-Voice'), cost: res.headers.get('X-FP-Tts-Cost-Est'), bytes: blob.size }; return blob;
   }
@@ -933,6 +947,48 @@ class Companion {
 }
 Companion.alls = Companion.alls || new Set();
 
+
+// ---------- guest session (guest-safeguards v1): visitors without the passphrase pass Cloudflare Turnstile once, get a short-lived
+// session from the Worker (X-FP-Guest), and may enter an invite code from Josh for more messages. The owner passphrase skips all of it.
+const GS_SITEKEY = '0x4AAAAAAGX4cqcKuDeO1b9J', GS_K = 'fpc.gsess', GS_INV = 'fpc.invite';
+const gsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, gsSet = (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} };
+const GS = { busy: null };
+function gsSession() { try { const o = JSON.parse(gsGet(GS_K) || 'null'); return o && o.tok && o.exp > Date.now() + 60000 ? o.tok : ''; } catch (e) { return ''; } }
+function gsClear() { gsSet(GS_K, ''); }
+function gsHeaders(h, pass) { if (!pass) { const t = gsSession(); if (t) h['X-FP-Guest'] = t; } return h; }
+function gsTurnstile() {
+  return new Promise((resolve, reject) => {
+    const go = () => {
+      const box = document.createElement('div'); box.className = 'fpc-ts';
+      box.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10001;background:rgba(8,10,16,.92);color:#fff;font:16px system-ui,sans-serif;padding:16px;border-radius:12px;text-align:center;display:none';
+      box.innerHTML = '<div style="margin-bottom:8px">Quick check that you are a person</div><div class="w"></div>'; document.body.appendChild(box);
+      let done = false; const end = (f, v) => { if (done) return; done = true; clearTimeout(to); try { window.turnstile.remove(wid); } catch (e) {} box.remove(); f(v); };
+      const to = setTimeout(() => end(reject, new Error('turnstile timeout')), 90000);
+      const wid = window.turnstile.render(box.querySelector('.w'), { sitekey: GS_SITEKEY, appearance: 'interaction-only',
+        callback: t => end(resolve, t), 'error-callback': () => end(reject, new Error('turnstile error')), 'before-interactive-callback': () => { box.style.display = 'block'; } });
+    };
+    if (window.turnstile) return go();
+    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.onload = go; s.onerror = () => reject(new Error('turnstile load')); document.head.appendChild(s);
+  });
+}
+// -> {ok, invite?, why?}
+function gsStart(proxy) {
+  if (GS.busy) return GS.busy;
+  GS.busy = (async () => {
+    const base = String(proxy || DEFAULT_PROXY).replace(/\/chat\/?(\?.*)?$/, '');
+    for (let i = 0; i < 2; i++) {
+      let t; try { t = await gsTurnstile(); } catch (e) { return { ok: false, why: 'I could not check that you are a person. Try again in a moment.' }; }
+      const inv = gsGet(GS_INV);
+      const r = await fetch(base + '/guest/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ turnstile: t, invite: inv || undefined }) }).catch(() => null);
+      const d = r ? await r.json().catch(() => ({})) : {};
+      if (r && r.ok && d.session) { gsSet(GS_K, JSON.stringify({ tok: d.session, exp: d.exp || Date.now() + 3600000 })); return { ok: true, invite: d.invite }; }
+      if (d.error === 'invite' && inv) { gsSet(GS_INV, ''); GS.lastWhy = d.why; continue; }   // a bad code: carry on as a free visitor
+      return { ok: false, why: 'I could not start a visitor session. Try again in a moment.' };
+    }
+    return { ok: false, why: GS.lastWhy || 'That invite code did not work.' };
+  })().finally(() => { GS.busy = null; });
+  return GS.busy;
+}
 
 function dispose(o) { o.traverse(n => { if (n.geometry) n.geometry.dispose(); for (const m of n.material ? [].concat(n.material) : []) { for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); } m.dispose(); } }); }
 function round(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
