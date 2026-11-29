@@ -1,4 +1,4 @@
-/* Palais de l'Étang du Roi - boot: runs every registered part after the world is up, then culling and the Go-to menu. Load LAST. Staging only. */
+/* Palais de l'Étang du Roi - boot: runs every registered part after the world is up, then culling and the Go-to menu. Load LAST.  */
 (function () {
   'use strict';
   const W3D = window.W3D = window.W3D || {}, P = window.FP_PALAIS; if (!P || !P.runAll) return;
@@ -31,6 +31,6 @@
         Object.values(P.spotDefs).forEach(sd => { const b = document.createElement('button'); b.type = 'button'; b.textContent = sd.menu || sd.label.replace(/^Palais de l'Étang du Roi:?\s*/, '') || sd.key; b.style.cssText = 'background:#f0e6c4'; b.addEventListener('click', ev => { ev.preventDefault(); if (typeof window.goWorld === 'function') window.goWorld(sd.key); else W3D.spots[sd.key](); }); d.appendChild(b); }); }; add(); setInterval(add, 3000); } }
   (function wait(n) {
     if (!(window.W3D_READY && W3D.root && W3D.terrainH && W3D.teleportTo && window.THREE)) { if (n < 4000) setTimeout(() => wait(n + 1), 200); return; }
-    setTimeout(() => { P.runAll().then(() => { const sp = (new URLSearchParams(location.search).get('spot') || '').toLowerCase(); if (!sp) return; for (const d of Object.values(P.spotDefs)) if (d.key === sp || (d.aliases || []).indexOf(sp) >= 0) { setTimeout(() => W3D.spots[d.key] && W3D.spots[d.key](), 400); break; } }).catch(e => console.error('palais run', e)); }, 600); menus(); setTimeout(menus, 3000); setTimeout(menus, 9000);
+    setTimeout(() => { Promise.resolve(window.FP_PRIV_WAIT).catch(() => false).then(() => P.runAll()).then(() => { const sp = (new URLSearchParams(location.search).get('spot') || '').toLowerCase(); if (!sp) return; for (const d of Object.values(P.spotDefs)) if (d.key === sp || (d.aliases || []).indexOf(sp) >= 0) { setTimeout(() => W3D.spots[d.key] && W3D.spots[d.key](), 400); break; } }).catch(e => console.error('palais run', e)); }, 600); menus(); setTimeout(menus, 3000); setTimeout(menus, 9000);
   })(0);
 })();
