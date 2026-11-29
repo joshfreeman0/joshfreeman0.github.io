@@ -182,10 +182,10 @@
       for (let k = 0; k < 20; k++) { const an = k / 20 * 6.283, a = 22 + Math.cos(an) * 12.55, b = Math.sin(an) * 12.55; if (Math.abs(a - 22) > 12.1 && Math.abs(b) > 12.1) continue; }
       // colonnades along the void edge on each level
       const cols = [];
-      for (let u = -11.5; u <= 11.5; u += 3.83) { cols.push([9.45 + 0.3, u], [34.55 - 0.3, u]); } for (let u = 9.45 + 3.9; u <= 34.55 - 3.9; u += 4.2) { cols.push([u, -12.55 + 0.3], [u, 12.55 - 0.3]); }
+      for (let u = -11.5; u <= 11.5; u += 3.83) { if (Math.abs(u) < 1) continue; cols.push([9.45 + 0.3, u], [34.55 - 0.3, u]); }   // open bays on the axis: the doors, the stage and the presentation dais for (let u = 9.45 + 3.9; u <= 34.55 - 3.9; u += 4.2) { cols.push([u, -12.55 + 0.3], [u, 12.55 - 0.3]); }
       cols.forEach(([a, b]) => { column(K, a, b, F[0], F[1] - 0.3, 0.42); column(K, a, b, F[1], F[2] - 0.3, 0.42); column(K, a, b, F[2], C[2], 0.38); });
       // ground-floor: marble inlay star, mirrors between pilasters
-      R(K, 'marbled', 0xffffff, 12, 32, -8, 8, F[0], F[0] + 0.03); R(K, 'gold', GO, 11.8, 32.2, -8.2, -8, F[0] + 0.03, F[0] + 0.06); R(K, 'gold', GO, 11.8, 32.2, 8, 8.2, F[0] + 0.03, F[0] + 0.06);
+      R(K, 'marbled', 0xffffff, 14.6, 30, -7.6, 7.6, F[0], F[0] + 0.03); R(K, 'gold', GO, 14.4, 30.2, -7.8, -7.6, F[0] + 0.03, F[0] + 0.06); R(K, 'gold', GO, 14.4, 30.2, 7.6, 7.8, F[0] + 0.03, F[0] + 0.06); R(K, 'gold', GO, 14.4, 14.6, -7.6, 7.6, F[0] + 0.03, F[0] + 0.06); R(K, 'gold', GO, 30, 30.2, -7.6, 7.6, F[0] + 0.03, F[0] + 0.06);   // marble dance floor
       wallFrames(K, byId.ball, {mirror: true, hi: 7, step: 3.8, low: 1.2});
       P.stats.ballroomDomeInner = 1; }
     // per-room furnishing
@@ -213,7 +213,7 @@
   function furnish(K, r) {
     const f = F[r.lv], ct = top(r), ac = (r.a0 + r.a1) / 2, bc = (r.b0 + r.b1) / 2, la = r.a1 - r.a0, lb = r.b1 - r.b0, t = r.type;
     const add = tb => tb.draw(K, f);
-    if (t === 'ball') { [[-8, 0], [0, 0], [8, 0]].forEach(([da]) => chand(K, 22 + da, 0, F[1] + 4.8, 1.2)); for (let k = 0; k < 6; k++) { sofa(K, 12.2, -9 + k * 3.6, 2.6, f, false, 1); } return; }
+    if (t === 'ball') { return; }   // dressed as the Bal des débutantes by debbal.js (stage, dais, tables, crystal chandeliers)
     if (t === 'strip') { if (r.lv === 1 && r.id === 'gN1') chand(K, ac, bc, ct, 0.7); return; }
     if (t === 'vest') { for (const u of [-18, -9, 9, 18]) { column(K, r.a0 + 2, u, f, ct, 0.5); column(K, r.a1 - 2, u, f, ct, 0.5); } chand(K, ac, -9, ct, 1.2); chand(K, ac, 9, ct, 1.2); chand(K, ac, 0, ct, 1.5); if (r.id === 'vest') { const sg = P.label(["PALAIS DE L'ÉTANG DU ROI"], 9, 1.0, {bg: 'rgba(20,18,16,0)', color: '#d9b24c', engrave: false}); sg.rotation.y = -Math.PI / 2; sg.position.set(X(r.a1 - 0.2), Y0 + f + 6.3, Z(0)); (P.interiorLabels = P.interiorLabels || []).push(sg); } rug(K, r.a0 + 1, r.a1 - 1, -5, 5, f, 'red'); return; }
     if (t === 'hall') { chand(K, ac, bc, ct, 1.4); if (r.lv === 0) { R(K, 'red', 0xffffff, r.a0 + 0.5, r.a1 - 0.5, bc - 1.2, bc + 1.2, f, f + 0.02); } for (const u of [r.a0 + 1.2, r.a1 - 1.2]) for (const v of [r.b0 + 1.2, r.b1 - 1.2]) column(K, u, v, f, ct, 0.4); return; }
@@ -259,7 +259,7 @@
   P.register('interior-labels', 41, function () { (P.interiorLabels || []).forEach(l => { if (P.interiorGroup) P.interiorGroup.add(l); }); });
   P.register('interior-spots', 42, function () {
     const S = (k, al, a, b, lv, yaw, lbl, o) => P.addSpot(k, al, X(a), Y0 + F[lv], Z(b), yaw, "Palais de l'Étang du Roi: " + lbl, o);
-    S('palais-rotunde', ['palais-rotonde'], 34, 0, 0, -90, 'the Rotonde'); S('palais-salle-de-bal', ['palais-ballroom', 'palais-bal'], 16, 4.5, 0, 90, 'Grand salle de bal'); S('palais-escalier', ['palais-staircase', 'palais-grand-escalier'], 34.2, 29.5, 0, -90, "Escalier d'honneur");
+    S('palais-rotunde', ['palais-rotonde'], 34, 0, 0, -90, 'the Rotonde'); S('palais-salle-de-bal', ['palais-ballroom'], 16, 4.5, 0, 90, 'Grand salle de bal'); S('palais-escalier', ['palais-staircase', 'palais-grand-escalier'], 34.2, 29.5, 0, -90, "Escalier d'honneur");
     S('palais-bibliotheque', ['palais-library', 'palais-biblio'], 22, -111, 1, 180, 'Bibliothèque du Roi'); S('palais-vestibule', ['palais-entree'], 44.5, 0, 0, 90, "Vestibule d'honneur"); S('palais-galerie-des-glaces', ['palais-galerie', 'palais-glaces'], 4.3, -52, 1, 180, 'Galerie des Glaces');
     S('palais-salle-a-manger', ['palais-dining'], 30, -108, 0, -90, 'Salle à manger'); S('palais-chambre-du-roi', ['palais-bedroom'], 12, -51, 1, -90, 'Chambre du Roi'); S('palais-etude', ['palais-study', 'palais-cabinet'], 14, 51, 1, 180, "Cabinet d'étude");
     S('palais-banque', ['palais-bank', 'bank-of-the-united-states'], 22, -61.5, 0, 0, 'Bank of the United States', {menu: 'Bank of the United States'}); S('palais-coffre', ['palais-vault', 'palais-chambre-forte'], 14, -108, 0, 180, 'the Vault', {menu: 'Bank vault'});
