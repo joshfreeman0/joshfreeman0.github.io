@@ -3,7 +3,7 @@
    Privacy: only the owner (B's FP_PRIVATE.isOwner(), window.FP_OWNER, or a companion passphrase the Worker accepts) gets the owner-only
    characters (they ship only inside the encrypted owner bundle). Everyone else gets the public guides. */
 const QS = new URLSearchParams(location.search);
-const MOD = new URL('../companion/companion.js?v=1.2.13g1', import.meta.url).href;
+const MOD = new URL('../companion/companion.js?v=1.2.13g2', import.meta.url).href;
 const PROXY = 'https://fp-companion.tesseractprogram.workers.dev/chat';
 function playerId() { try { let id = localStorage.getItem('fpc.player'); if (!id) { id = 'p-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('fpc.player', id); } return id; } catch (e) { return 'guest'; } }
 let passOk = false, passTried = '', setOwnerFlag = false;

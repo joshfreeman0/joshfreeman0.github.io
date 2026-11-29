@@ -977,13 +977,13 @@ function gsStart(proxy) {
   GS.busy = (async () => {
     const base = String(proxy || DEFAULT_PROXY).replace(/\/chat\/?(\?.*)?$/, '');
     for (let i = 0; i < 2; i++) {
-      let t; try { t = await gsTurnstile(); } catch (e) { return { ok: false, why: 'I could not check that you are a person. Try again in a moment.' }; }
+      let t = ''; try { t = await gsTurnstile(); } catch (e) { t = ''; }   // if Turnstile cannot run here, the Worker decides (it refuses an empty token once Turnstile is enforced)
       const inv = gsGet(GS_INV);
       const r = await fetch(base + '/guest/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ turnstile: t, invite: inv || undefined }) }).catch(() => null);
       const d = r ? await r.json().catch(() => ({})) : {};
       if (r && r.ok && d.session) { gsSet(GS_K, JSON.stringify({ tok: d.session, exp: d.exp || Date.now() + 3600000 })); return { ok: true, invite: d.invite }; }
       if (d.error === 'invite' && inv) { gsSet(GS_INV, ''); GS.lastWhy = d.why; continue; }   // a bad code: carry on as a free visitor
-      return { ok: false, why: 'I could not start a visitor session. Try again in a moment.' };
+      return { ok: false, why: d.error === 'turnstile' ? 'I could not check that you are a person. Try again in a moment.' : 'I could not start a visitor session. Try again in a moment.' };
     }
     return { ok: false, why: GS.lastWhy || 'That invite code did not work.' };
   })().finally(() => { GS.busy = null; });
