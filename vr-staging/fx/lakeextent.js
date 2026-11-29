@@ -2,16 +2,18 @@
    Water follows the pre-drainage outline (USGS 3DEP ≤58 ft ∪ NRCS muck/peat soils,
    ~660 acres / 1.9 mi, moderate confidence; Fobes 1793 “2 miles”) with MassDEP
    solid-waste landfills removed so the waterline is the restored shore, not later fill.
-   King's Pond is joined so both are one Fowling Pond. A single 4-lane ring sits ~45 m
-   back with the original beach. Old shore-parallel streets end at the ring as T-junctions.
+   King's Pond is joined so both are one Fowling Pond. v10: ONE two-lane, two-way road (7.4 m asphalt,
+   dashed yellow centre, white edges, gravel + grass shoulders) runs ~22 m back from the water, with a
+   grass-to-sand strip down to the shore. Old streets on the lake side end under it as T-junctions and the
+   old shore-parallel runs next to it are hidden, so only one road follows the shore.
    Does not edit RPL, the companion module, or protected sites:
    temple, pyramid, launch pad, rivers, bank exterior, gold sun disc, lighthouse, boats.
    Those stay dry on a small island or shore if the new water would reach them. */
 (function () {
   'use strict';
   const W3D = window.W3D = window.W3D || {};
-  const SRC = '/vr-staging/fx/lakeextent.json?v=9';
-  const WATER = 16.5, ROAD_W = 16, BUFFER = 45;
+  const SRC = '/vr-staging/fx/lakeextent.json?v=10';
+  const WATER = 16.5;
   let J = null, mask = null, lakeTex = null, mw = 0, mh = 0, inLake = () => false;
 
   /* Register the spot immediately so ?spot=lake-extent works even if this file's
@@ -41,7 +43,7 @@
     })();
   }
 
-  fetch(SRC).then(r => r.json()).then(data => { J = data; wait(build); })
+  fetch(SRC).then(r => r.json()).then(data => { J = data; houseKeepOut(); wait(build); })
     .catch(e => console.warn('lakeextent: failed to load', e));
 
   /* ---- raster mask: G = water alpha, R = distance-to-shore / 80 m ---- */
@@ -248,117 +250,258 @@
     return removed;
   }
 
+  /* ---- v10 lake road: one two-lane, two-way road ~22 m back from the restored shore ----
+     Cross-section (m from centre): asphalt 3.7 each side (3.6 m lanes, white edge line, dashed yellow centre),
+     gravel shoulder to 4.5, grass verge to 5.2. One merged ribbon + one beach/grass strip down to the water. */
+  const ASPH = 3.7, SHLD = 4.5, HALF = 5.2;
   function roadTex() {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+    /* canvas x = along the road (12 m per repeat: 3 m dash, 9 m gap), canvas y = across, v 0 (lake side) .. 1 */
+    const W = 256, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
-    g.fillStyle = '#3a3a3c'; g.fillRect(0, 0, 256, 64);
-    /* v=0..1 across 16 m width: edge, 2 lanes, yellow median, 2 lanes, edge */
-    const y = v => v * 64;
-    g.fillStyle = '#d8d8d4';
-    g.fillRect(0, y(0.02), 256, 2);
-    g.fillRect(0, y(0.97), 256, 2);
-    g.strokeStyle = '#d8d8d4'; g.lineWidth = 1.4; g.setLineDash([14, 12]);
-    g.beginPath(); g.moveTo(0, y(0.26)); g.lineTo(256, y(0.26)); g.stroke();
-    g.beginPath(); g.moveTo(0, y(0.74)); g.lineTo(256, y(0.74)); g.stroke();
-    g.setLineDash([]);
-    g.strokeStyle = '#e6c84a'; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(0, y(0.485)); g.lineTo(256, y(0.485)); g.stroke();
-    g.beginPath(); g.moveTo(0, y(0.515)); g.lineTo(256, y(0.515)); g.stroke();
+    const Y = m => (m + HALF) / (2 * HALF) * H;     /* metres from centre -> px */
+    let s = 1234567; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    /* grass verge */
+    g.fillStyle = '#5b6f3e'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 2600; i++) { const v = R(); g.fillStyle = v < 0.5 ? 'rgba(70,92,44,.6)' : 'rgba(120,132,80,.45)'; g.fillRect(R() * W, R() * H, 1 + R() * 2, 1 + R() * 3); }
+    /* gravel shoulders */
+    const gravel = (y0, y1) => { g.fillStyle = '#8c8471'; g.fillRect(0, y0, W, y1 - y0);
+      for (let i = 0; i < 1800; i++) { const v = 100 + R() * 90 | 0; g.fillStyle = 'rgba(' + v + ',' + (v - 6) + ',' + (v - 18) + ',.7)'; g.fillRect(R() * W, y0 + R() * (y1 - y0), 1 + R() * 2, 1 + R() * 2); } };
+    gravel(Y(-SHLD), Y(-ASPH)); gravel(Y(ASPH), Y(SHLD));
+    /* asphalt */
+    g.fillStyle = '#3b3c3e'; g.fillRect(0, Y(-ASPH), W, Y(ASPH) - Y(-ASPH));
+    for (let i = 0; i < 9000; i++) { const v = 40 + R() * 40 | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + (v + 2) + ',.55)'; g.fillRect(R() * W, Y(-ASPH) + R() * (Y(ASPH) - Y(-ASPH)), 1, 1); }
+    /* faint wheel-path wear in each lane */
+    [-2.75, -0.95, 0.95, 2.75].forEach(m => { const y0 = Y(m - 0.5), y1 = Y(m + 0.5), gr = g.createLinearGradient(0, y0, 0, y1);
+      gr.addColorStop(0, 'rgba(20,20,22,0)'); gr.addColorStop(0.5, 'rgba(20,20,22,.07)'); gr.addColorStop(1, 'rgba(20,20,22,0)');
+      g.fillStyle = gr; g.fillRect(0, y0, W, y1 - y0); });
+    /* white edge lines (0.15 m, 0.3 m inside the asphalt edge) */
+    g.fillStyle = '#e9e9e4';
+    g.fillRect(0, Y(-ASPH + 0.3), W, Y(-ASPH + 0.45) - Y(-ASPH + 0.3));
+    g.fillRect(0, Y(ASPH - 0.45), W, Y(ASPH - 0.3) - Y(ASPH - 0.45));
+    /* dashed yellow centre line (0.15 m, 3 m dash / 9 m gap) */
+    g.fillStyle = '#e2b93b';
+    g.fillRect(0, Y(-0.075), W * 3 / 12, Y(0.075) - Y(-0.075));
     const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
     t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
   }
 
   function shoreTex() {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+    /* v 0 = road verge (grass) .. 1 = waterline (wet sand) */
+    const W = 256, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
-    const grd = g.createLinearGradient(0, 0, 0, 64);
-    grd.addColorStop(0, '#cbb890');   /* sand at the water */
-    grd.addColorStop(0.35, '#b8a878');
-    grd.addColorStop(0.7, '#6a8a4a');
-    grd.addColorStop(1, '#4d6e38');   /* grass toward the road */
-    g.fillStyle = grd; g.fillRect(0, 0, 256, 64);
-    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
-    t.colorSpace = THREE.SRGBColorSpace; return t;
+    const grd = g.createLinearGradient(0, 0, 0, H);
+    grd.addColorStop(0, '#5b6f3e'); grd.addColorStop(0.55, '#6d7c48'); grd.addColorStop(0.72, '#a79b72');
+    grd.addColorStop(0.86, '#c4b48c'); grd.addColorStop(1, '#9d8e6b');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    let s = 7654321; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 6000; i++) { const y = R() * H, grass = y < H * 0.68; const v = R();
+      g.fillStyle = grass ? (v < 0.5 ? 'rgba(66,88,40,.55)' : 'rgba(128,138,82,.45)') : (v < 0.5 ? 'rgba(150,136,100,.5)' : 'rgba(215,203,170,.45)');
+      g.fillRect(R() * W, y, 1 + R() * 2, grass ? 1 + R() * 3 : 1 + R() * 1.5); }
+    const t = new THREE.CanvasTexture(c); t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+    t.anisotropy = 4; t.colorSpace = THREE.SRGBColorSpace; return t;
   }
 
-  function ribbon(pts, halfW, yFn, tex, name, v0, v1) {
-    if (!pts || pts.length < 2) return null;
-    const pos = [], uv = [], idx = [];
-    let dist = 0;
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i], b = pts[i === pts.length - 1 ? i - 1 : i + 1];
-      let dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
-      if (i === pts.length - 1) { dx = a[0] - b[0]; dz = a[1] - b[1]; L = Math.hypot(dx, dz) || 1; }
-      const nx = -dz / L, nz = dx / L;
-      const y = yFn(a[0], a[1]);
-      const i0 = pos.length / 3;
-      pos.push(a[0] + nx * halfW, y, a[1] + nz * halfW, a[0] - nx * halfW, y, a[1] - nz * halfW);
-      uv.push(dist / 12, v1 == null ? 0 : v0, dist / 12, v1 == null ? 1 : v1);
-      if (i) {
-        const p = i0 - 2;
-        idx.push(p, p + 1, i0, i0, p + 1, i0 + 1);
+  /* Closed centreline -> per-station frame (point, unit normal, arc length, signed curvature radius). */
+  function frames(pts) {
+    const n = pts.length, F = [];
+    let s = 0;
+    for (let i = 0; i < n; i++) {
+      const a = pts[(i - 1 + n) % n], b = pts[i], c = pts[(i + 1) % n];
+      let tx = c[0] - a[0], tz = c[1] - a[1]; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+      const cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+      const A = Math.hypot(c[0] - b[0], c[1] - b[1]), B = Math.hypot(c[0] - a[0], c[1] - a[1]), C = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const rad = Math.abs(cr) < 1e-6 ? 1e9 : A * B * C / (2 * Math.abs(cr));
+      F.push({ x: b[0], z: b[1], nx: -tz, nz: tx, s: s, rad: rad, turn: Math.sign(cr) });
+      s += A;
+    }
+    F.total = s;
+    return F;
+  }
+
+  function lakeSide(F) {
+    /* +1 if the lake is on the +normal side */
+    let p = 0, m = 0;
+    for (let i = 0; i < F.length; i += 7) {
+      const f = F[i];
+      for (let d = 8; d <= 60; d += 4) {
+        if (inLake(f.x + f.nx * d, f.z + f.nz * d)) { p++; break; }
+        if (inLake(f.x - f.nx * d, f.z - f.nz * d)) { m++; break; }
       }
-      if (i < pts.length - 1) dist += Math.hypot(pts[i + 1][0] - a[0], pts[i + 1][1] - a[1]);
+    }
+    return p >= m ? 1 : -1;
+  }
+
+  function roadHeights(F) {
+    /* terrain under the centreline, with short dips (brook/river channels < ~30 m) bridged and the profile eased */
+    const th = (x, z) => { const t = W3D.terrainH ? W3D.terrainH(x, z) : WATER + 1; return isFinite(t) ? t : WATER + 1; };
+    const n = F.length, h0 = F.map(f => th(f.x, f.z)), h1 = new Array(n), h2 = new Array(n);
+    const K = 3;   /* ±3 stations (~±18 m) */
+    for (let i = 0; i < n; i++) {
+      let lo = -1e9, hi = -1e9;
+      for (let k = 1; k <= K; k++) { lo = Math.max(lo, h0[(i - k + n) % n]); hi = Math.max(hi, h0[(i + k) % n]); }
+      h1[i] = Math.max(h0[i], Math.min(lo, hi) - 0.6, WATER + 0.6);
+    }
+    for (let i = 0; i < n; i++) h2[i] = (h1[(i - 1 + n) % n] + 2 * h1[i] + h1[(i + 1) % n]) / 4;
+    return { h: h2, th: th };
+  }
+
+  function buildRing() {
+    const g = new THREE.Group(); g.name = 'lake-ring-road';
+    const pts = J.ring.xz, F = frames(pts), n = F.length, side = lakeSide(F);
+    const RH = roadHeights(F), th = RH.th;
+    /* road: 7 vertices across (verge, shoulder, asphalt edge, centre, asphalt edge, shoulder, verge); v 0 on the lake side */
+    const XS = [-HALF, -SHLD, -ASPH, 0, ASPH, SHLD, HALF];
+    const pos = [], uv = [], idx = [];
+    const vOf = m => (m + HALF) / (2 * HALF);
+    for (let i = 0; i <= n; i++) {
+      const f = F[i % n], s = i === n ? F.total : f.s, hc = RH.h[i % n];
+      for (let k = 0; k < XS.length; k++) {
+        const m = XS[k] * side * -1;   /* XS<0 lies toward the lake */
+        let off = m;
+        /* on the inside of a tight bend keep the ribbon from folding */
+        if (f.turn !== 0 && Math.sign(off) === f.turn && Math.abs(off) > f.rad * 0.85) off = Math.sign(off) * f.rad * 0.85;
+        const x = f.x + f.nx * off, z = f.z + f.nz * off, t = th(x, z);
+        const y = (Math.abs(XS[k]) >= HALF ? Math.max(t + 0.06, hc - 0.25) : Math.max(t, hc)) + 0.18;
+        pos.push(x, y, z); uv.push(s / 12, vOf(XS[k]));
+      }
+      if (i) { const W7 = XS.length, a = (i - 1) * W7, b = i * W7;
+        for (let k = 0; k < W7 - 1; k++) idx.push(a + k, b + k, a + k + 1, a + k + 1, b + k, b + k + 1); }
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     geo.setIndex(idx); geo.computeVertexNormals();
-    const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
-    const mesh = new THREE.Mesh(geo, mat); mesh.name = name; mesh.frustumCulled = false; mesh.renderOrder = 2;
-    return mesh;
+    const mat = new THREE.MeshLambertMaterial({ map: roadTex(), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    mat.name = 'lake-road';
+    const road = new THREE.Mesh(geo, mat); road.name = 'lake-ring'; road.frustumCulled = false; road.renderOrder = 2; road.receiveShadow = true;
+    g.add(road);
+
+    /* beach + grass strip from the lake-side verge down to (just under) the waterline; none where the water is far away */
+    const wid = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const f = F[i]; let w = 0;
+      for (let d = HALF; d <= HALF + 40; d += 1) { if (inLake(f.x + f.nx * d * side, f.z + f.nz * d * side)) { w = d - HALF + 4; break; } }
+      wid[i] = w;
+    }
+    const w2 = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let a = 0, c = 0; for (let k = -2; k <= 2; k++) { const v = wid[(i + k + n) % n]; if (v > 0) { a += v; c++; } } w2[i] = wid[i] > 0 && c ? a / c : 0; }
+    const sp = [], su = [], si = []; const AC = 5;
+    let prevOk = false;
+    for (let i = 0; i <= n; i++) {
+      const f = F[i % n], s = i === n ? F.total : f.s; let w = w2[i % n];
+      /* lake on the inside of the bend: never reach past the bend centre */
+      if (f.turn !== 0 && Math.sign(f.turn) === side && w + HALF > f.rad * 0.9) w = Math.max(0, f.rad * 0.9 - HALF);
+      const ok = w > 1.5;
+      const base = sp.length / 3;
+      for (let k = 0; k <= AC; k++) {
+        const d = HALF - 0.2 + (w + 0.2) * k / AC;
+        const x = f.x + f.nx * d * side, z = f.z + f.nz * d * side;
+        const t = th(x, z);
+        const y = (k === 0 ? Math.max(t + 0.06, RH.h[i % n] - 0.25) + 0.17 : Math.max(t + 0.12, WATER - 0.25));
+        sp.push(x, y, z); su.push(s / 10, k / AC);
+      }
+      if (i && ok && prevOk) { const a = base - (AC + 1), b = base;
+        for (let k = 0; k < AC; k++) si.push(a + k, b + k, a + k + 1, a + k + 1, b + k, b + k + 1); }
+      prevOk = ok;
+    }
+    if (si.length) {
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+      sg.setAttribute('uv', new THREE.Float32BufferAttribute(su, 2));
+      sg.setIndex(si); sg.computeVertexNormals();
+      const sm = new THREE.MeshLambertMaterial({ map: shoreTex(), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      sm.name = 'lake-shore';
+      const strip = new THREE.Mesh(sg, sm); strip.name = 'lake-shore-strip'; strip.frustumCulled = false; strip.renderOrder = 1; strip.receiveShadow = true;
+      g.add(strip);
+    }
+    W3D.root.add(g);
+    W3D.lakeRoad = { pts: pts, frames: F, halfWidth: HALF, asphaltHalf: ASPH, lakeSide: side, miles: J.ring.miles };
+    cullOnRoad(F);
+    return J.ring.miles;
+  }
+
+  /* Trees, grass, shrubs and lanterns off the road surface. */
+  function cullOnRoad(F) {
+    const C = 24, grid = new Map();
+    for (let i = 0; i < F.length; i++) {
+      const a = F[i], b = F[(i + 1) % F.length];
+      const k = Math.floor((a.x + b.x) / 2 / C) + ',' + Math.floor((a.z + b.z) / 2 / C);
+      (grid.get(k) || grid.set(k, []).get(k)).push([a.x, a.z, b.x, b.z]);
+    }
+    const near = (x, z, r) => {
+      const gx = Math.floor(x / C), gz = Math.floor(z / C);
+      for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+        const L = grid.get((gx + dx) + ',' + (gz + dz)); if (!L) continue;
+        for (const s of L) {
+          const vx = s[2] - s[0], vz = s[3] - s[1], l2 = vx * vx + vz * vz || 1;
+          let t = ((x - s[0]) * vx + (z - s[1]) * vz) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t;
+          const px = s[0] + vx * t - x, pz = s[1] + vz * t - z;
+          if (px * px + pz * pz < r * r) return true;
+        }
+      }
+      return false;
+    };
+    let removed = 0;
+    W3D.root.traverse(o => {
+      if (!o.isInstancedMesh) return;
+      const nm = (o.name || '') + ' ' + ((o.parent && o.parent.name) || '');
+      if (!/tree|grass|cover|plant|shrub|bush|aster|fern|reed|weed|rock|boulder|bollard|lantern/i.test(nm) && o.count < 100) return;
+      const e = o.instanceMatrix.array; let ch = false;
+      for (let i = 0; i < o.count; i++) {
+        const off = i * 16; if (e[off] === 0 && e[off + 5] === 0) continue;
+        if (!near(e[off + 12], e[off + 14], HALF + 1.2)) continue;
+        e[off] = e[off + 1] = e[off + 2] = e[off + 4] = e[off + 5] = e[off + 6] = e[off + 8] = e[off + 9] = e[off + 10] = 0;
+        ch = true; removed++;
+      }
+      if (ch) o.instanceMatrix.needsUpdate = true;
+    });
+    if (W3D.lakeRoad) W3D.lakeRoad.culled = removed;
+    return removed;
   }
 
   function clipRoads(tries) {
-    /* Discard existing road-ribbon fragments that fall inside the ring's inner edge.
+    /* Hide old street ribbons on the lake side of the new road (they end under the asphalt as T-junctions) and the
+       shore-parallel runs listed in J.street_clip, so only one road follows the shore.
        streets.js builds road-ribbons after W3D_READY (async json), so retry until they exist. */
     let found = 0;
     W3D.root.traverse(o => { if (o.isMesh && /road-ribbons/i.test(o.name || '')) found++; });
     if (!found && (tries || 0) < 50) return setTimeout(() => clipRoads((tries || 0) + 1), 250);
     if (!found) return;
-    const P = J.pond, w = P.x1 - P.x0, d = P.z1 - P.z0;
-    const c = document.createElement('canvas'); c.width = mw; c.height = mh;
+    const P = J.pond, M = 260, x0 = P.x0 - M, z0 = P.z0 - M, w = P.x1 - P.x0 + 2 * M, d = P.z1 - P.z0 + 2 * M;
+    const cw = 2048, ch = Math.round(cw * d / w), mpp = w / cw;
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
     const g = c.getContext('2d');
-    g.fillStyle = '#000'; g.fillRect(0, 0, mw, mh);
-    g.fillStyle = '#fff';
-    const X = x => (x - P.x0) / w * mw, Z = z => (z - P.z0) / d * mh;
-    const dilatePx = ((BUFFER + ROAD_W * 0.5 + 2) * mw / w);
+    g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#fff'; g.strokeStyle = '#fff';
+    const X = x => (x - x0) / w * cw, Z = z => (z - z0) / d * ch;
+    const poly = (pts, close) => { g.beginPath(); pts.forEach((p, i) => { const x = X(p[0]), y = Z(p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (close) g.closePath(); };
     g.lineJoin = 'round'; g.lineCap = 'round';
-    g.lineWidth = Math.max(2, dilatePx * 2);
-    g.beginPath();
-    (J.shore || []).forEach(ring => {
-      ring.forEach((p, i) => { const x = X(p[0]), y = Z(p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-      g.closePath();
-    });
-    g.fill(); g.stroke();
-    if (J.home_clip && J.home_clip.poly) {
-      g.beginPath();
-      J.home_clip.poly.forEach((p, i) => { const x = X(p[0]), y = Z(p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-      g.closePath();
-      g.fill();
-    }
+    /* lake side of the road centreline, plus the asphalt half on the land side */
+    poly(J.ring.xz, true); g.fill();
+    g.lineWidth = Math.max(2, 2 * (ASPH - 0.6) / mpp); g.stroke();
+    /* the water itself (covers the islands' shores too) */
+    (J.shore || []).forEach(r => { poly(r, true); g.fill(); });
+    /* shore-parallel runs of old streets near the new road */
+    g.lineWidth = Math.max(2, 2 * 7 / mpp);
+    (J.street_clip || []).forEach(r => { poly(r, false); g.stroke(); });
+    if (J.home_clip && J.home_clip.poly) { poly(J.home_clip.poly, true); g.fill(); }
     if (J.holes && J.holes.length) {
       g.globalCompositeOperation = 'destination-out';
-      g.lineWidth = 0;
-      g.beginPath();
-      J.holes.forEach(ring => {
-        ring.forEach((p, i) => { const x = X(p[0]), y = Z(p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-        g.closePath();
-      });
-      g.fill();
+      J.holes.forEach(r => { poly(r, true); g.fill(); });
       g.globalCompositeOperation = 'source-over';
     }
     const tex = new THREE.CanvasTexture(c);
     tex.flipY = false; tex.minFilter = tex.magFilter = THREE.LinearFilter;
     tex.generateMipmaps = false; tex.needsUpdate = true;
-    const uClip = { value: tex }, uRect = { value: new THREE.Vector4(P.x0, P.z0, w, d) };
+    const uClip = { value: tex }, uRect = { value: new THREE.Vector4(x0, z0, w, d) };
     W3D.root.traverse(o => {
       if (!o.isMesh || !o.material) return;
       if (!/road-ribbons|street/i.test(o.name || '') && !(o.parent && /street-labels/i.test(o.parent.name || '') && o.name === 'road-ribbons')) return;
       const mats = [].concat(o.material);
       mats.forEach(mat => {
-        if (!mat || mat.userData.lakeClip) return;
-        mat.userData.lakeClip = 1;
+        if (!mat) return;
+        if (mat.userData.lakeClip) { mat.userData.lakeClip.u.value = tex; mat.userData.lakeClip.r.value.copy(uRect.value); return; }
+        mat.userData.lakeClip = { u: uClip, r: uRect };
         const prev = mat.onBeforeCompile, prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
         mat.onBeforeCompile = (sh, r) => {
           if (prev) prev.call(mat, sh, r);
@@ -374,77 +517,27 @@
     });
   }
 
-
-  function gapRing(pts, avoid) {
-    if (!pts || pts.length < 2) return [];
-    const ax = avoid.x, az = avoid.z, r = avoid.r || 80;
-    const closed = pts.length > 2 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1];
-    const src = closed ? pts.slice(0, -1) : pts.slice();
-    const keep = src.map(p => Math.hypot(p[0] - ax, p[1] - az) >= r);
-    const runs = [];
-    let cur = [];
-    const flush = () => { if (cur.length >= 2) runs.push(cur); cur = []; };
-    src.forEach((p, i) => { if (keep[i]) cur.push(p); else flush(); });
-    flush();
-    if (closed && runs.length >= 2 && keep[0] && keep[src.length - 1]) {
-      const merged = runs[runs.length - 1].concat(runs[0]);
-      runs[0] = merged;
-      runs.pop();
-    }
-    return runs;
+  /* Overture houses that would sit on the new road or its beach strip (J.house_clip = footprint centroids).
+     home3d.js skips any building whose centroid is inside a W3D.keepOut circle; register them as soon as the json lands.
+     If home3d already built its tiles, flatten the triangles around those centroids instead. */
+  function houseKeepOut() {
+    const L = J.house_clip || []; if (!L.length) return;
+    W3D.keepOut = (W3D.keepOut || []).concat(L.map(p => ({ x: p[0], z: p[1], r: 0.6, name: 'the lake road' })));
   }
-
-  function buildRing() {
-    const g = new THREE.Group(); g.name = 'lake-ring-road';
-    const yFn = (x, z) => {
-      const t = W3D.terrainH ? W3D.terrainH(x, z) : WATER + 1;
-      return (isFinite(t) ? t : WATER + 1) + 0.16;
-    };
-    /* One continuous loop. The path already curves south of the family home
-       and compound (centreline stays >= 80 m from the lot). */
-    const ring = ribbon(J.ring.xz, ROAD_W / 2, yFn, roadTex(), 'lake-ring', 0, 1);
-    if (ring) g.add(ring);
-    /* Shore strip between the water (~4 m out) and the inner edge of the ring (~37 m). */
-    const mid = [];
-    const inner = BUFFER - ROAD_W * 0.5;
-    const shoreW = Math.max(8, inner - 6);
-    /* Offset the shoreline outward by ~4 + shoreW/2 metres for the strip centreline. */
-    const shoreLine = offsetOut(J.shore[0], 4 + shoreW / 2);
-    const strip = ribbon(shoreLine, shoreW / 2, (x, z) => {
-      const t = W3D.terrainH ? W3D.terrainH(x, z) : WATER + 0.05;
-      return Math.max(WATER + 0.04, (isFinite(t) ? t : WATER) + 0.04);
-    }, shoreTex(), 'lake-shore-strip', 0, 1);
-    if (strip) { strip.renderOrder = 1; g.add(strip); }
-    W3D.root.add(g);
-    return J.ring.miles;
-  }
-
-  function offsetOut(ring, dist) {
-    /* Outward offset of a closed ring (positive = away from water, assuming CCW or CW). */
-    if (!ring || ring.length < 4) return ring;
-    const pts = ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? ring.slice(0, -1) : ring.slice();
-    let area = 0;
-    for (let i = 0; i < pts.length; i++) {
-      const b = pts[(i + 1) % pts.length];
-      area += pts[i][0] * b[1] - b[0] * pts[i][1];
-    }
-    const sign = area > 0 ? 1 : -1; /* CCW in (x, z) with z south: positive area → left is outward? */
-    /* In world x-east z-south, a lake drawn CCW has interior to the left if we use standard. We want outward = away from interior. */
-    const out = [];
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[(i - 1 + pts.length) % pts.length], b = pts[i], c = pts[(i + 1) % pts.length];
-      let dx1 = b[0] - a[0], dz1 = b[1] - a[1], l1 = Math.hypot(dx1, dz1) || 1;
-      let dx2 = c[0] - b[0], dz2 = c[1] - b[1], l2 = Math.hypot(dx2, dz2) || 1;
-      let nx = sign * (-dz1 / l1 - dz2 / l2), nz = sign * (dx1 / l1 + dx2 / l2);
-      const nl = Math.hypot(nx, nz) || 1;
-      nx /= nl; nz /= nl;
-      /* If this lands in the lake, flip. */
-      let x = b[0] + nx * dist, z = b[1] + nz * dist;
-      if (inLake(x, z)) { x = b[0] - nx * dist; z = b[1] - nz * dist; }
-      out.push([x, z]);
-    }
-    out.push(out[0]);
-    return out;
+  function clipBuiltHouses() {
+    const H = W3D.home3d, L = J.house_clip || [];
+    if (!H || !H.ready || !L.length || H._lakeRoadClipped) return;
+    H._lakeRoadClipped = 1;
+    const r2 = 9 * 9; let n = 0;
+    H.tiles.forEach(m => {
+      const p = m.geometry.attributes.position, a = p.array; let ch = false;
+      for (let i = 0; i < a.length; i += 9) {
+        const cx = (a[i] + a[i + 3] + a[i + 6]) / 3, cz = (a[i + 2] + a[i + 5] + a[i + 8]) / 3;
+        for (const q of L) { const dx = cx - q[0], dz = cz - q[1]; if (dx * dx + dz * dz < r2) { for (let k = 0; k < 9; k++) a[i + k] = a[i + (k % 3)]; ch = true; n++; break; } }
+      }
+      if (ch) p.needsUpdate = true;
+    });
+    return n;
   }
 
   function addPlaque() {
@@ -629,8 +722,9 @@
     W3D.root.traverse(o => { if (o.name === 'kings-pond') o.visible = false; });
     clipTiles();
     cullTrees();
-    clipRoads();
     buildRing();
+    clipRoads();
+    clipBuiltHouses();
     addPlaque();
     addContractor();
     hookPlan();
