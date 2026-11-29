@@ -10,6 +10,10 @@ export const WORLDS = {
   mars: 'Mars, Red Planet Lounge: a colony on the red planet with a domed club and lounge, music and dancing, an orbital station with a cantina and a glass floor, and an ice mine. The rocket and shuttle link it to Fowling Pond on Earth.'
 };
 const MAX_KEEP = 40, SEND = 16;
+// spoken-name corrector: speech-to-text mishearings of Fowling Pond / Tesseract (only these names; everything else is left as said)
+export const fpNames = t => String(t || '')
+  .replace(/\b(?:follow(?:ing|in)|fowl(?:er|ers|ing|in)?|frown(?:ing|in)|fall(?:ing|in)|foul(?:ing|in)?|foal(?:ing|in)?)(?:['’]s)?\s+pond\b/gi, 'Fowling Pond')
+  .replace(/\b(?:tess?a\s*(?:right|act|ract)|tess?er\s*act|tesserae|tess?eract|tesla\s+act)(?:\s+program(?:me)?)?\b/gi, m => /program/i.test(m) ? 'Tesseract Program' : 'Tesseract');
 // v1.2.13: owner-only household characters (roster in the encrypted owner bundle): residents are mounted at the house.
 const RESIDENT = () => (window.FP_FAMILY_ROSTER && FP_FAMILY_ROSTER.residentId) || '';
 const FAMILY = c => !!c && (c.role === 'child' || (c.role === 'wife' && c.resident !== false));
@@ -758,7 +762,7 @@ class Companion {
         else { this.state = 'idle'; if (!this.handsFree) this.subtitle('I didn\'t catch that.', ' ', 2500); } };
       this.rec = {kind: 'sr', r, hold, t0: performance.now(), take};
       r.onresult = e => { if (this.speaking) return; let f = '', i = ''; for (let k = 0; k < e.results.length; k++) { const x = e.results[k]; if (x.isFinal) f += x[0].transcript; else i += x[0].transcript; }
-        final = f; interim = i; this.subtitle((f || i).trim(), 'You', 15000); if (sil) clearTimeout(sil);
+        f = fpNames(f); i = fpNames(i); final = f; interim = i; this.subtitle((f || i).trim(), 'You', 15000); if (sil) clearTimeout(sil);
         if (!hold && (f.trim() || i.trim())) sil = setTimeout(take, f.trim() ? 550 : 1500); };
       r.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') return; if (/not-allowed|service-not-allowed/.test(e.error)) { Companion.srBroken = true; this.rec = null; this.state = 'idle'; this.subtitle('I can\'t hear the microphone. You can type to me instead.', ' ', 5000); return; } if (/network|language/.test(e.error)) Companion.srBroken = !final && !interim; };
       r.onend = () => { if (!(this.rec && this.rec.r === r)) return; if (sil) { clearTimeout(sil); sil = 0; } const t = (final || interim).trim(); this.rec = null;
@@ -805,7 +809,7 @@ class Companion {
     if (this.dead || this.ch !== c) return;
     this.state = 'idle';
     if (res.status === 401) { if (text) this.hist.pop(); try { localStorage.removeItem('fpc.pass'); } catch (e) {} this._afterPass = () => this.send(text, audio); return this.needPass('wrong'); }
-    if (res.heard) { this.hist.push({role: 'user', content: res.heard}); this.emit('heard', {text: res.heard}); const who = this.leaveIntent(res.heard); if (who) { this.state = 'idle'; return who.dismiss(); } }
+    if (res.heard) { res.heard = fpNames(res.heard); this.hist.push({role: 'user', content: res.heard}); this.emit('heard', {text: res.heard}); const who = this.leaveIntent(res.heard); if (who) { this.state = 'idle'; return who.dismiss(); } }
     if (!res.reply) { if (text) this.hist.pop(); this.subtitle(res.error === 'no speech' ? 'I didn\'t catch that.' : 'I can\'t reach my thoughts right now. Try again in a moment.', ' ', 4000); this.emit('error', {error: res.error || res.status}); return; }
     if (res.limited) { this.subtitle(res.reply, ' ', 5000); return; }
     this.hist.push({role: 'assistant', content: res.reply}); this.save();
