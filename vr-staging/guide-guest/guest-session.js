@@ -13,7 +13,7 @@ export function guestSession({ worker, sitekey, mountEl, onStatus }) {
   async function tsToken() {
     await loadTs();
     return new Promise((res, rej) => {
-      const opts = { sitekey, callback: t => res(t), 'error-callback': () => rej(new Error('turnstile error')), 'expired-callback': () => {}, appearance: 'interaction-only' };
+      const opts = { sitekey, callback: t => res(t), 'error-callback': () => rej(new Error('turnstile error')), 'expired-callback': () => {}, 'before-interactive-callback': () => say('Tick the box to show you are a person, then your message goes through.'), appearance: 'interaction-only' };
       if (widgetId !== null) { try { window.turnstile.remove(widgetId); } catch (e) {} }
       widgetId = window.turnstile.render(mountEl, opts);
     });
