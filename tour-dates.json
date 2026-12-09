@@ -1,0 +1,5 @@
+{
+  "_readme": "Add shows to the 'dates' list and they appear on tour.html automatically. Keep it empty until a show is confirmed. Fields: date (YYYY-MM-DD), venue, city, region, ticketUrl (optional), note (optional).",
+  "_example": {"date":"2027-01-01","venue":"Venue name","city":"City","region":"ST","ticketUrl":"https://example.com/tickets","note":"optional"},
+  "dates": []
+}

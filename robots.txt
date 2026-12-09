@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /$
-Allow: /index.html
-Allow: /images/
-Disallow: /
+Allow: /
