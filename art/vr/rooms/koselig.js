@@ -1,6 +1,6 @@
 // World room: Koselig — a dusk clearing of purple-leaved trees and aster meadows.
 // Astrid: friendly stylized figure from Josh's description (tall Nordic blonde, short swept blond hair), not a likeness.
-import {kit, skyAndLight, flat, panel, tag, navPost, person, animate, button} from './common.js?v=1';
+import {kit, skyAndLight, flat, panel, tag, navPost, person, animate, button} from './common.js?v=2';
 
 let onTick = null;
 
@@ -11,8 +11,14 @@ const ROOM = {
   blocked: (x, z) => Math.hypot(x, z) > 38 || Math.hypot(x - 1.1, z + 0.4) < 0.4,
   async mount(sceneEl, rootEl, ctx) {
     const T = ctx.THREE, g = new T.Group(); rootEl.object3D.add(g);
-    // violet dusk sky, soft lavender horizon, purple-earth fill light
-    skyAndLight(T, g, 0x2a1840, 0xc9a0d8, 0x4a3558, [35, 55, -20], 1.15);
+    // violet dusk sky; warm-lavender key so meshes match the dome (Art review)
+    skyAndLight(T, g, 0x2a1840, 0xc9a0d8, 0x4a3558, [18, 22, -28], 0.7);
+    if (g.children.length) {
+      const hemi = g.children.find(c => c.isHemisphereLight);
+      if (hemi) hemi.intensity = 0.75;
+      const sun = g.children.find(c => c.isDirectionalLight);
+      if (sun) { sun.color.setHex(0xffc8e8); sun.intensity = 0.75; }
+    }
     flat(T, g, 900, 0x3d4a32, -0.04);
 
     const K = kit(T);
@@ -49,7 +55,7 @@ const ROOM = {
       K.ico(0.35 * s, 0x7a4a94, [x + 0.2 * s, 0.7 * s, z], [1.1, 0.65, 1.1]);
     });
 
-    // aster / wildflower dots on the meadow
+    // aster / wildflower dots with warm centers
     const petals = [0x8f7ac8, 0xb08ad8, 0xd4a0e8, 0x6a4aa0, 0xc9a0d8];
     for (let i = 0; i < 48; i++) {
       const a = i * 1.37, r = 2.2 + (i % 7) * 1.15 + (i % 3) * 0.35;
@@ -57,45 +63,72 @@ const ROOM = {
       if (Math.hypot(x - 1.1, z + 0.4) < 1.2) continue;
       K.cyl(0.012, 0.012, 0.28, 0x3a6a38, [x, 0.14, z], 4);
       K.sph(0.055, petals[i % petals.length], [x, 0.32, z], null, 5);
+      K.sph(0.02, 0xf0d060, [x, 0.36, z], null, 4);
     }
 
-    // floating dusk motes (built into scenery mesh; a few more as animated sprites below)
-    for (let i = 0; i < 12; i++) {
-      const a = i / 12 * Math.PI * 2, r = 4 + (i % 4);
-      K.sph(0.04, 0xe8c8ff, [Math.cos(a) * r, 1.2 + (i % 5) * 0.35, Math.sin(a) * r - 3], null, 4);
-    }
+    g.add(K.build({jitter: 0.07}));
 
-    // Astrid — stylized public gardener (kit figure like Mana / Anna). Mauve dress #8a6f9e.
-    const AX = 1.1, AZ = -0.4;
-    const af = K.frame(AX, 0, AZ, -18);
-    person(K, af, {
+    // —— Astrid: taller gardener, swept blonde, mauve dress + apron, watering can, wave arm ——
+    const AX = 1.1, AZ = -0.4, AH = 1.8, AS = AH / 1.68;
+    const astrid = new T.Group(); astrid.position.set(AX, 0, AZ); astrid.rotation.y = -18 * Math.PI / 180; g.add(astrid);
+
+    const BK = kit(T);
+    person(BK, BK.frame(0, 0, 0, 0), {
       skin: 0xf2d0b4,
       hair: 0xead7a8,
-      hairStyle: 'bob',
+      hairStyle: 'swept',
       top: 0x8a6f9e,
       bottom: 0x8a6f9e,
       dress: true,
       shoes: 0x5a4860,
-      h: 1.8
+      h: AH,
+      noRightArm: true
     });
-    // small watering can at her feet (gardening)
-    K.cyl(0.07, 0.09, 0.14, 0x6a7a88, [AX - 0.45, 0.1, AZ + 0.25], 8);
-    K.box(0.16, 0.03, 0.04, 0x6a7a88, [AX - 0.58, 0.16, AZ + 0.25], [0, 0, 25]);
-    K.box(0.05, 0.08, 0.02, 0x6a7a88, [AX - 0.38, 0.18, AZ + 0.25]);
+    // soft apron + belt over the dress
+    BK.cyl(0.19 * AS, 0.28 * AS, 0.42 * AS, 0xb9a3c8, [0, 0.78 * AS, 0.04 * AS], 9);
+    BK.box(0.36 * AS, 0.04 * AS, 0.22 * AS, 0x5a4860, [0, 0.98 * AS, 0.02 * AS]);
+    // left arm holds the watering can
+    BK.cyl(0.045 * AS, 0.04 * AS, 0.32 * AS, 0xf2d0b4, [-0.22 * AS, 1.22 * AS, 0.06 * AS], 6, [-35, 0, -25]);
+    BK.cyl(0.04 * AS, 0.036 * AS, 0.28 * AS, 0xf2d0b4, [-0.28 * AS, 1.02 * AS, 0.18 * AS], 6, [-85, 15, -10]);
+    BK.sph(0.045 * AS, 0xf2d0b4, [-0.3 * AS, 0.9 * AS, 0.28 * AS], null, 5);
+    BK.cyl(0.07, 0.09, 0.14, 0x6a7a88, [-0.32 * AS, 0.78 * AS, 0.3 * AS], 8);
+    BK.box(0.14, 0.03, 0.04, 0x6a7a88, [-0.44 * AS, 0.84 * AS, 0.3 * AS], [0, 0, 20]);
+    BK.box(0.05, 0.07, 0.02, 0x6a7a88, [-0.24 * AS, 0.86 * AS, 0.3 * AS]);
+    astrid.add(BK.build({jitter: 0.05}));
 
-    g.add(K.build({jitter: 0.07}));
-    tag(T, g, 'Astrid', [AX, 2.05, AZ], 0);
+    // right arm (wave) — separate mesh like Mana's strum arm
+    const arm = new T.Group(); arm.position.set(0.22 * AS, 1.38 * AS, 0.02);
+    const AK = kit(T);
+    AK.sph(0.07 * AS, 0x8a6f9e, [0, 0, 0], null, 6);
+    AK.cyl(0.045 * AS, 0.04 * AS, 0.34 * AS, 0xf2d0b4, [0.02 * AS, -0.16 * AS, 0.04 * AS], 6, [-20, 0, 8]);
+    AK.cyl(0.04 * AS, 0.035 * AS, 0.28 * AS, 0xf2d0b4, [0.04 * AS, -0.38 * AS, 0.08 * AS], 6, [-15, 0, 5]);
+    AK.sph(0.045 * AS, 0xf2d0b4, [0.05 * AS, -0.54 * AS, 0.1 * AS], null, 5);
+    arm.add(AK.build({jitter: 0}));
+    astrid.add(arm);
 
-    // soft swaying light motes
+    tag(T, g, 'Astrid', [AX, 2.08, AZ], 0);
+
+    // soft glowing dusk motes (basic material so they read at night)
     const motes = new T.Group(); g.add(motes);
     const MK = kit(T);
-    for (let i = 0; i < 10; i++) MK.sph(0.035, 0xf0d8ff, [(i % 5) * 1.6 - 3.2, 0, Math.floor(i / 5) * 2.2 - 1], null, 4);
-    const moteMesh = MK.build({jitter: 0}); moteMesh.material = new T.MeshBasicMaterial({color: 0xf0d8ff, transparent: true, opacity: 0.55, depthWrite: false});
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2, r = 3.5 + (i % 5) * 0.7;
+      MK.sph(0.035, 0xf0d8ff, [Math.cos(a) * r, (i % 4) * 0.35, Math.sin(a) * r - 2], null, 4);
+    }
+    const moteMesh = MK.build({jitter: 0});
+    moteMesh.material = new T.MeshBasicMaterial({color: 0xf0d8ff, transparent: true, opacity: 0.55, depthWrite: false});
     motes.add(moteMesh);
-    let t = 0;
+
+    let t = 0, wave = 0;
     onTick = (dt) => {
       t += dt;
-      motes.position.y = 1.4 + Math.sin(t * 0.7) * 0.12;
+      if (wave > 0) wave = Math.max(0, wave - dt);
+      const w = wave > 0 ? Math.sin((0.85 - wave) * Math.PI * 2.2) * 0.55 : 0;
+      arm.rotation.z = -0.15 + w;
+      arm.rotation.x = wave > 0 ? -0.35 - Math.abs(w) * 0.4 : Math.sin(t * 0.9) * 0.04;
+      astrid.position.y = Math.sin(t * 1.1) * 0.012;
+      astrid.rotation.y = -18 * Math.PI / 180 + Math.sin(t * 0.35) * 0.03;
+      motes.position.y = 1.35 + Math.sin(t * 0.7) * 0.12;
       motes.rotation.y = t * 0.15;
       moteMesh.material.opacity = 0.4 + Math.sin(t * 1.8) * 0.15;
     };
@@ -109,6 +142,7 @@ const ROOM = {
     ], {p: [-3.6, 1.65, 3.4], ry: 35, w: 2.4, pxh: 700, fs: 32, bg: '#1a1228', edge: '#c9a0d8', title: '#e8c8ff'});
 
     button(rootEl, 'Wave to Astrid', [2.4, 1.15, 2.8], -25, '#d4b0e8', () => {
+      wave = 0.85;
       ctx.toast('Astrid smiles and lifts a hand — Koselig stays quiet.');
     }, 1.6);
 

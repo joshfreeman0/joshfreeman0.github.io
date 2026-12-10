@@ -3,7 +3,7 @@
    picker; on the 2D menu a 'World rooms' group under Go to. Links: ?room=nz | australia | samoa | hawaii | royal | koselig.
    Coming back returns you to the spot you left from. */
 (function () {
-  const V = '5';
+  const V = '6';
   const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family'], ['koselig', 'Koselig']];
   // Aliases are place names only (same rule as sydney/buckingham) — no character-name deep links.
   // purplegrove / purple-grove / purple keep working as legacy aliases for Koselig.

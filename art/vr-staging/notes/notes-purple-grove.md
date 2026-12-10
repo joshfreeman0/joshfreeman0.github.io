@@ -4,9 +4,10 @@ Official name: **Koselig**. Staging note for the public world room at `vr/rooms/
 
 ## What shipped
 - New FP_ROOMS guest room **Koselig**: dusk violet sky, purple-leaved trees, aster meadow, stone path, bench.
-- Stylized public gardener figure **Astrid** in the clearing (kit-style Nordic blonde, mauve dress `#8a6f9e`). Same figure language as Mana / Anna — not a likeness, not a companion GLB, not on the public roster.
-- Wired into `w3d/worldrooms.js` and `w3d/menutabs.js` (Go to > Rooms), cache bumps `worldrooms.js?v=5`, `menutabs.js?v=18`.
+- Stylized public gardener figure **Astrid** in the clearing: tall Nordic blonde with short *swept* hair (new kit style), mauve dress `#8a6f9e` + apron, watering can in hand, idle sway, and a real wave arm on the button (Mana-style). Not a likeness, not a companion GLB, not on the public roster.
+- Wired into `w3d/worldrooms.js` and `w3d/menutabs.js` (Go to > Rooms), cache bumps `worldrooms.js?v=6`, `menutabs.js?v=18`, `common.js?v=2`.
 - Links: `?room=koselig` (also legacy `purplegrove` / `purple-grove` / `purple`).
+- fal character sheets still blocked until the fal account + credits are opened once.
 
 ## Boundary
 Public scenery only. Owner-only characters stay in the encrypted owner bundle and private notes — this room does not load them, chat with them, or deep-link by private names.
