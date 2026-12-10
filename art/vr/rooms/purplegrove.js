@@ -5,7 +5,7 @@ import {kit, skyAndLight, flat, panel, tag, navPost, person, animate, button} fr
 let onTick = null;
 
 const ROOM = {
-  env: {background: 0x6a4a7a, fog: [0x7a5a8a, 40, 420], far: 2200},
+  env: {background: 0x6a4a7a, fog: [0x7a5a8a, 40, 420], far: 2500},
   spawn: {x: 0, y: 0, z: 6.5, yaw: 0},
   ground: () => 0,
   blocked: (x, z) => Math.hypot(x, z) > 38 || Math.hypot(x - 1.1, z + 0.4) < 0.4,
