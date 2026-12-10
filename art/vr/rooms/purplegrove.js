@@ -5,7 +5,7 @@ import {kit, skyAndLight, flat, panel, tag, navPost, person, animate, button} fr
 let onTick = null;
 
 const ROOM = {
-  env: {background: 0x6a4a7a, fog: [0x7a5a8a, 40, 420], far: 900},
+  env: {background: 0x6a4a7a, fog: [0x7a5a8a, 40, 420], far: 2200},
   spawn: {x: 0, y: 0, z: 6.5, yaw: 0},
   ground: () => 0,
   blocked: (x, z) => Math.hypot(x, z) > 38 || Math.hypot(x - 1.1, z + 0.4) < 0.4,
@@ -65,7 +65,7 @@ const ROOM = {
       K.sph(0.04, 0xe8c8ff, [Math.cos(a) * r, 1.2 + (i % 5) * 0.35, Math.sin(a) * r - 3], null, 4);
     }
 
-    // Astrid in the clearing — tall Nordic blonde, short swept hair, mauve dress (her companion tint)
+    // Astrid — stylized public gardener (kit figure like Mana / Anna). Mauve dress #8a6f9e.
     const AX = 1.1, AZ = -0.4;
     const af = K.frame(AX, 0, AZ, -18);
     person(K, af, {
@@ -104,8 +104,8 @@ const ROOM = {
     panel(T, g, [
       'Purple Grove',
       'A quiet dusk clearing ringed by purple-leaved trees and New England aster meadows.',
-      'Astrid likes to garden here at the end of the day — watering, walking the path, and watching the light change.',
-      'Stylized figures only; not a portrait of anyone.'
+      'Astrid, a friendly drawn gardener, tends the flowers here at dusk — watering, walking the path, and watching the light change.',
+      'A stylized figure, not a portrait.'
     ], {p: [-3.6, 1.65, 3.4], ry: 35, w: 2.4, pxh: 700, fs: 32, bg: '#1a1228', edge: '#c9a0d8', title: '#e8c8ff'});
 
     button(rootEl, 'Wave to Astrid', [2.4, 1.15, 2.8], -25, '#d4b0e8', () => {
@@ -117,4 +117,5 @@ const ROOM = {
   unmount() { onTick = null; }
 };
 
-window.FP_ROOMS.register(window.FP_ROOMS.pending || 'purplegrove', ROOM);
+export default ROOM;
+if (window.FP_ROOMS && window.FP_ROOMS.register) window.FP_ROOMS.register(window.FP_ROOMS.pending || 'purplegrove', ROOM);

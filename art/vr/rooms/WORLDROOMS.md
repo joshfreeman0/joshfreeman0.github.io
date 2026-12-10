@@ -16,9 +16,9 @@ Open them from the menu: **Go to > World rooms** (VR: a picker panel; 2D: the "W
 
 Shared code: `common.js` (merged vertex-coloured low-poly kit, panels, buttons, figures, dog). Menu/loader glue: `vr/w3d/worldrooms.js`.
 
-Open Purple Grove from **Go to > World rooms**, or `/art/vr/?room=purplegrove` (also `?room=purple-grove` / `?room=astrid`).
+Open Purple Grove from **Go to > Rooms**, or `/art/vr/?room=purplegrove` (also `?room=purple-grove` / `?room=purple`).
 
-All people are friendly stylized figures made from simple shapes, drawn from Josh's descriptions, not likenesses or photos.
+All people are friendly stylized figures made from simple shapes, drawn from Josh's descriptions, not likenesses or photos. Character names on tags (Mana, Anna, Astrid) are scenery labels — not companion roster entries and not deep-link aliases.
 
 ## Audio sources and licences
 

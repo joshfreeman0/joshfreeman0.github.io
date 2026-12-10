@@ -20,7 +20,7 @@
   const VERS = [['gardens', 'Gardens'], ['canal', 'Grand Canal'], ['trianon', 'Trianon'], ['town', 'Town'], ['mirrors', 'Hall of Mirrors'], ['bedroom', "King's bedroom"],
     ['apartments', 'State Apartments'], ['chapel', 'Chapel'], ['opera', 'Opera'], ['jeudepaume', 'Jeu de Paume']];
   const BOS = window.FP_BOSAREA || [], LDN = window.FP_LDNAREA || [];   // London sub-list (londonarea.js)   // Boston & area sub-list (bostonarea.js, loaded first)
-  const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family']];
+  const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family'], ['purplegrove', 'Purple Grove']];
   const TABS = [['go', 'Go to'], ['people', 'People'], ['read', 'Read'], ['set', 'Settings']];
   const SECS = [['pond', 'Fowling Pond'], ['bank', 'Bank compound'], ['rooms', 'Rooms'], ['earth', 'Earth places'], ['space', 'Space'], ['exh', 'Exhibits']];
   const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -32,7 +32,7 @@
     'w:terrace': ['gs-bank', 0], 'w:hall': ['gs-bank', 1], 'w:vault': ['gs-bank', 2], 'w:showcase': ['gs-bank', 3], 'w:office': ['gs-bank', 4], 'w:residence': ['gs-bank', 5],
     'w:guest': ['gs-bank', 6], 'w:conservatory': ['gs-bank', 7], 'w:propulsion': ['gs-bank', 8], 'w:ufo': ['gs-bank', 9],
     tessroomlink: ['gs-space', 5, 'Tesseract room'], ballroomlink: ['gs-rooms', 0], 'room:nz': ['gs-rooms', 1], 'room:australia': ['gs-rooms', 2], 'room:samoa': ['gs-rooms', 3],
-    'room:hawaii': ['gs-rooms', 4], 'room:royal': ['gs-rooms', 5], 'wr-home2d': ['gs-rooms', 9, 'Leave room'],
+    'room:hawaii': ['gs-rooms', 4], 'room:royal': ['gs-rooms', 5], 'room:purplegrove': ['gs-rooms', 6], 'wr-home2d': ['gs-rooms', 9, 'Leave room'],
     'w:raynham': ['gs-earth', 0], 'w:dunkin': ['gs-earth', 1], 'w:raynham-lighthouse': ['gs-earth', 1], 'w:davol-park': ['gs-earth', 1], 'w:bridgewater': ['gs-earth', 2], 'w:aldensquare': ['gs-earth', 3], 'w:walker': ['gs-earth', 4], placesbtn: ['gs-earth', 9, 'Places (Real Earth)'],
     'w:versailles': ['gs-vers', 0, 'Château (front court)'],
     rplgo: ['gs-space', 0, 'Red Planet Lounge (Mars)'], 'w:launchpad': ['gs-space', 1, 'Launch pad'], 'w:rockets': ['gs-space', 2], 'w:starfleet': ['gs-space', 3], 'w:saucer': ['gs-space', 4],
@@ -149,7 +149,7 @@
     'w:home': ['pond', 0, 'Home'], 'w:pondview': ['pond', 1, 'Pond view'], 'w:pyramid': ['pond', 2, 'Pyramid park'], 'w:houseboat': ['pond', 3, 'Houseboat'], pharosvr: ['pond', 4],
     'w:terrace': ['bank', 0], 'w:hall': ['bank', 1], 'w:vault': ['bank', 2], 'w:showcase': ['bank', 3, 'Wampum showcase'], 'w:office': ['bank', 4], 'jfv-residence': ['bank', 5],
     'jfv-guest': ['bank', 6], 'w:conservatory': ['bank', 7], 'w:propulsion': ['bank', 8], 'w:ufo': ['bank', 9],
-    'jfv-ballroom': ['rooms', 0], 'jfv-room-nz': ['rooms', 1], 'jfv-room-australia': ['rooms', 2], 'jfv-room-samoa': ['rooms', 3], 'jfv-room-hawaii': ['rooms', 4], 'jfv-room-royal': ['rooms', 5], 'jfv-room-back': ['rooms', 9],
+    'jfv-ballroom': ['rooms', 0], 'jfv-room-nz': ['rooms', 1], 'jfv-room-australia': ['rooms', 2], 'jfv-room-samoa': ['rooms', 3], 'jfv-room-hawaii': ['rooms', 4], 'jfv-room-royal': ['rooms', 5], 'jfv-room-purplegrove': ['rooms', 6], 'jfv-room-back': ['rooms', 9],
     raynhamvr: ['earth', 0, 'Raynham Center'], dunkinvr: ['earth', 1, "Dunkin'"], lighthousevr: ['earth', 1], davolvr: ['earth', 1], 'w:bridgewater': ['earth', 2, 'Corporate Base'], 'w:aldensquare': ['earth', 3, 'Alden Square'], 'w:walker': ['earth', 4, 'Walker Memorial'],
     'jfv-vers-open': ['earth', 5], 'jfv-bos-open': ['earth', 6], 'jfv-ldn-open': ['earth', 7], placesvr: ['earth', 9], 'jfv-bos-back': ['bos', 0], 'jfv-ldn-back': ['ldn', 0],
     'jfv-vers-back': ['vers', 0], 'w:versailles': ['vers', 1, 'Château'], 'w:versailles-mirrors': ['vers', 6, 'Hall of Mirrors'],

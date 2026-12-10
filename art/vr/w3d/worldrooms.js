@@ -3,9 +3,10 @@
    picker; on the 2D menu a 'World rooms' group under Go to. Links: ?room=nz | australia | samoa | hawaii | royal | purplegrove.
    Coming back returns you to the spot you left from. */
 (function () {
-  const V = '3';
+  const V = '4';
   const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family'], ['purplegrove', 'Purple Grove']];
-  const ALIAS = {nz: 'nz', 'new-zealand': 'nz', newzealand: 'nz', australia: 'australia', sydney: 'australia', samoa: 'samoa', hawaii: 'hawaii', royal: 'royal', 'royal-family': 'royal', buckingham: 'royal', london: 'royal', purplegrove: 'purplegrove', 'purple-grove': 'purplegrove', purple: 'purplegrove', astrid: 'purplegrove'};
+  // Aliases are place names only (same rule as sydney/buckingham) — no character-name deep links.
+  const ALIAS = {nz: 'nz', 'new-zealand': 'nz', newzealand: 'nz', australia: 'australia', sydney: 'australia', samoa: 'samoa', hawaii: 'hawaii', royal: 'royal', 'royal-family': 'royal', buckingham: 'royal', london: 'royal', purplegrove: 'purplegrove', 'purple-grove': 'purplegrove', purple: 'purplegrove'};
   let back = null, picker = null;
   function catalog() { if (!window.FP_ROOMS) return false; const C = FP_ROOMS.CATALOG;
     ROOMS.forEach(([k, t]) => { if (!C[k]) C[k] = {title: t, module: '/art/vr/rooms/' + k + '.js?v=' + V, fallbackUrl: null}; }); return true; }
@@ -26,7 +27,7 @@
     if (b) W3D.teleportTo(b.x, b.y, b.z, b.yaw); }
   window.FP_WORLDROOMS = {ROOMS, go, home};
 
-  // VR picker: small panel in front of you with the five rooms (+ back home when in a room)
+  // VR picker: small panel in front of you with the world rooms (+ back home when in a room)
   function mk(parent, label, x, y, color, fn, w) { const p = document.createElement('a-plane'); p.className = 'btn'; p.setAttribute('width', w || 1.3); p.setAttribute('height', 0.26);
     p.setAttribute('position', x + ' ' + y + ' 0.01'); p.setAttribute('material', 'shader:flat;color:' + color);
     const t = document.createElement('a-text'); t.setAttribute('value', label); t.setAttribute('align', 'center'); t.setAttribute('color', '#111'); t.setAttribute('width', 2.0); t.setAttribute('position', '0 0 0.005');
