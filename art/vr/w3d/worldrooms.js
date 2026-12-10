@@ -1,12 +1,13 @@
-/* World rooms (T-29+): New Zealand, Australia, Samoa, Hawaii, Royal Family and Purple Grove, each an FP_ROOMS guest room (vr/rooms/*.js)
+/* World rooms (T-29+): New Zealand, Australia, Samoa, Hawaii, Royal Family and Koselig, each an FP_ROOMS guest room (vr/rooms/*.js)
    built inside this same page, loaded on enter and disposed on exit. Menu: one 'World rooms' button under Go to (VR) opens a small
-   picker; on the 2D menu a 'World rooms' group under Go to. Links: ?room=nz | australia | samoa | hawaii | royal | purplegrove.
+   picker; on the 2D menu a 'World rooms' group under Go to. Links: ?room=nz | australia | samoa | hawaii | royal | koselig.
    Coming back returns you to the spot you left from. */
 (function () {
-  const V = '4';
-  const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family'], ['purplegrove', 'Purple Grove']];
+  const V = '5';
+  const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family'], ['koselig', 'Koselig']];
   // Aliases are place names only (same rule as sydney/buckingham) — no character-name deep links.
-  const ALIAS = {nz: 'nz', 'new-zealand': 'nz', newzealand: 'nz', australia: 'australia', sydney: 'australia', samoa: 'samoa', hawaii: 'hawaii', royal: 'royal', 'royal-family': 'royal', buckingham: 'royal', london: 'royal', purplegrove: 'purplegrove', 'purple-grove': 'purplegrove', purple: 'purplegrove'};
+  // purplegrove / purple-grove / purple keep working as legacy aliases for Koselig.
+  const ALIAS = {nz: 'nz', 'new-zealand': 'nz', newzealand: 'nz', australia: 'australia', sydney: 'australia', samoa: 'samoa', hawaii: 'hawaii', royal: 'royal', 'royal-family': 'royal', buckingham: 'royal', london: 'royal', koselig: 'koselig', purplegrove: 'koselig', 'purple-grove': 'koselig', purple: 'koselig'};
   let back = null, picker = null;
   function catalog() { if (!window.FP_ROOMS) return false; const C = FP_ROOMS.CATALOG;
     ROOMS.forEach(([k, t]) => { if (!C[k]) C[k] = {title: t, module: '/art/vr/rooms/' + k + '.js?v=' + V, fallbackUrl: null}; }); return true; }

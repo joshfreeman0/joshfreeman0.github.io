@@ -1,4 +1,4 @@
-# Notes for Art (visual / fal) — Purple Grove + Astrid
+# Notes for Art (visual / fal) — Koselig + Astrid
 
 ## What shipped without fal
 - Procedural dusk grove: violet sky, purple crowns, aster meadow, path, bench.

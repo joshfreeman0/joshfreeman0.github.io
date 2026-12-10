@@ -1,4 +1,4 @@
-// World room: Purple Grove — a dusk clearing of purple-leaved trees and aster meadows.
+// World room: Koselig — a dusk clearing of purple-leaved trees and aster meadows.
 // Astrid: friendly stylized figure from Josh's description (tall Nordic blonde, short swept blond hair), not a likeness.
 import {kit, skyAndLight, flat, panel, tag, navPost, person, animate, button} from './common.js?v=1';
 
@@ -27,7 +27,7 @@ const ROOM = {
     // low stone bench
     K.box(1.6, 0.12, 0.45, 0x6e6878, [-2.4, 0.28, 0.6]); K.box(0.18, 0.28, 0.4, 0x5a5464, [-3.05, 0.14, 0.6]); K.box(0.18, 0.28, 0.4, 0x5a5464, [-1.75, 0.14, 0.6]);
 
-    // purple grove trees: dark trunks + layered violet / plum crowns
+    // koselig grove trees: dark trunks + layered violet / plum crowns
     const tree = (x, z, s, lean) => {
       const f = K.frame(x, 0, z, lean || 0);
       K.cyl(0.14 * s, 0.22 * s, 2.6 * s, 0x3a2a28, [0, 1.3 * s, 0], 7, null, f);
@@ -102,20 +102,20 @@ const ROOM = {
     animate(rootEl, dt => onTick && onTick(dt));
 
     panel(T, g, [
-      'Purple Grove',
+      'Koselig',
       'A quiet dusk clearing ringed by purple-leaved trees and New England aster meadows.',
       'Astrid, a friendly drawn gardener, tends the flowers here at dusk — watering, walking the path, and watching the light change.',
       'A stylized figure, not a portrait.'
     ], {p: [-3.6, 1.65, 3.4], ry: 35, w: 2.4, pxh: 700, fs: 32, bg: '#1a1228', edge: '#c9a0d8', title: '#e8c8ff'});
 
     button(rootEl, 'Wave to Astrid', [2.4, 1.15, 2.8], -25, '#d4b0e8', () => {
-      ctx.toast('Astrid smiles and lifts a hand — the grove stays quiet.');
+      ctx.toast('Astrid smiles and lifts a hand — Koselig stays quiet.');
     }, 1.6);
 
-    navPost(rootEl, 'purplegrove', [-2.8, 1.3, 4.2], 40);
+    navPost(rootEl, 'koselig', [-2.8, 1.3, 4.2], 40);
   },
   unmount() { onTick = null; }
 };
 
 export default ROOM;
-if (window.FP_ROOMS && window.FP_ROOMS.register) window.FP_ROOMS.register(window.FP_ROOMS.pending || 'purplegrove', ROOM);
+if (window.FP_ROOMS && window.FP_ROOMS.register) window.FP_ROOMS.register(window.FP_ROOMS.pending || 'koselig', ROOM);
