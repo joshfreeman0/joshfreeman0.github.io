@@ -1,11 +1,11 @@
-/* World rooms (T-29): New Zealand, Australia, Samoa, Hawaii and the Royal Family, each an FP_ROOMS guest room (vr/rooms/*.js)
+/* World rooms (T-29+): New Zealand, Australia, Samoa, Hawaii, Royal Family and Purple Grove, each an FP_ROOMS guest room (vr/rooms/*.js)
    built inside this same page, loaded on enter and disposed on exit. Menu: one 'World rooms' button under Go to (VR) opens a small
-   picker; on the 2D menu a 'World rooms' group under Go to. Links: ?room=nz | australia | samoa | hawaii | royal.
+   picker; on the 2D menu a 'World rooms' group under Go to. Links: ?room=nz | australia | samoa | hawaii | royal | purplegrove.
    Coming back returns you to the spot you left from. */
 (function () {
-  const V = '1';
-  const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family']];
-  const ALIAS = {nz: 'nz', 'new-zealand': 'nz', newzealand: 'nz', australia: 'australia', sydney: 'australia', samoa: 'samoa', hawaii: 'hawaii', royal: 'royal', 'royal-family': 'royal', buckingham: 'royal', london: 'royal'};
+  const V = '3';
+  const ROOMS = [['nz', 'New Zealand'], ['australia', 'Australia'], ['samoa', 'Samoa'], ['hawaii', 'Hawaii'], ['royal', 'Royal Family'], ['purplegrove', 'Purple Grove']];
+  const ALIAS = {nz: 'nz', 'new-zealand': 'nz', newzealand: 'nz', australia: 'australia', sydney: 'australia', samoa: 'samoa', hawaii: 'hawaii', royal: 'royal', 'royal-family': 'royal', buckingham: 'royal', london: 'royal', purplegrove: 'purplegrove', 'purple-grove': 'purplegrove', purple: 'purplegrove', astrid: 'purplegrove'};
   let back = null, picker = null;
   function catalog() { if (!window.FP_ROOMS) return false; const C = FP_ROOMS.CATALOG;
     ROOMS.forEach(([k, t]) => { if (!C[k]) C[k] = {title: t, module: '/art/vr/rooms/' + k + '.js?v=' + V, fallbackUrl: null}; }); return true; }
@@ -33,12 +33,13 @@
     p.appendChild(t); p.addEventListener('click', fn); parent.appendChild(p); return p; }
   function buildPicker() { const sc = document.querySelector('a-scene'); if (!sc) return null;
     const e = document.createElement('a-entity'); e.id = 'wr-picker'; e.setAttribute('visible', false);
-    const bg = document.createElement('a-plane'); bg.className = 'btn'; bg.dataset.blocker = '1'; bg.setAttribute('width', 3.0); bg.setAttribute('height', 1.55); bg.setAttribute('position', '0 0.05 -0.01');
+    const rows = Math.ceil(ROOMS.length / 2);
+    const bg = document.createElement('a-plane'); bg.className = 'btn'; bg.dataset.blocker = '1'; bg.setAttribute('width', 3.0); bg.setAttribute('height', 1.2 + rows * 0.32); bg.setAttribute('position', '0 0.05 -0.01');
     bg.setAttribute('material', 'shader:flat;color:#0b1d26;opacity:0.88;transparent:true'); e.appendChild(bg);
-    const t = document.createElement('a-text'); t.setAttribute('value', 'WORLD ROOMS'); t.setAttribute('align', 'center'); t.setAttribute('color', '#FFD700'); t.setAttribute('width', 3); t.setAttribute('position', '0 0.66 0.01'); e.appendChild(t);
-    ROOMS.forEach(([k, label], i) => mk(e, label, (i % 2 ? 0.7 : -0.7), 0.36 - Math.floor(i / 2) * 0.32, '#FFD700', () => go(k)));
-    e._home = mk(e, 'Back to Fowling Pond', 0.7, 0.36 - 2 * 0.32, '#9ffcff', () => home());
-    mk(e, 'Close', 0, -0.6, '#c9a24a', () => showPicker(false), 0.8);
+    const t = document.createElement('a-text'); t.setAttribute('value', 'WORLD ROOMS'); t.setAttribute('align', 'center'); t.setAttribute('color', '#FFD700'); t.setAttribute('width', 3); t.setAttribute('position', '0 ' + (0.42 + rows * 0.16) + ' 0.01'); e.appendChild(t);
+    ROOMS.forEach(([k, label], i) => mk(e, label, (i % 2 ? 0.7 : -0.7), 0.28 - Math.floor(i / 2) * 0.32, '#FFD700', () => go(k)));
+    e._home = mk(e, 'Back to Fowling Pond', 0, 0.28 - rows * 0.32, '#9ffcff', () => home(), 1.9);
+    mk(e, 'Close', 0, 0.28 - rows * 0.32 - 0.36, '#c9a24a', () => showPicker(false), 0.8);
     sc.appendChild(e); return e; }
   function showPicker(on) { if (!picker) { if (!on) return; picker = buildPicker(); if (!picker) return; }
     if (on) { JFVR.placeInFront && JFVR.placeInFront(picker, 1.9, 0.25); picker._home.setAttribute('visible', !!(window.FP_ROOMS && FP_ROOMS.current)); }
