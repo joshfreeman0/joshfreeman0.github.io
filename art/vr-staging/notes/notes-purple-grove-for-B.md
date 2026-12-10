@@ -4,18 +4,18 @@ Nothing in your owned live modules was edited beyond the shared world-rooms wiri
 
 ## What this PR adds
 - New public FP_ROOMS guest room: `vr/rooms/koselig.js` (Koselig).
-- Menu + aliases in `w3d/worldrooms.js` (`?room=koselig` / `purple-grove` / `purple` / `astrid`), cache bump `worldrooms.js?v=3` in `vr/index.html`.
+- Menu + aliases in `w3d/worldrooms.js` (`?room=koselig` / legacy `purplegrove` / `purple-grove` / `purple`), cache bump `worldrooms.js?v=6` / `menutabs.js?v=18` in `vr/index.html`.
 - Doc row in `vr/rooms/WORLDROOMS.md`.
+- Listed in `menutabs.js` Go to > Rooms (2D + VR).
 
 ## Why this is your lane
 - Guest rooms mount through `FP_ROOMS` / worldrooms picker — same contract as the other world rooms.
-- Public scenic place only. No owner passphrase path, no `FP_PRIVATE`, no encrypted roster touch.
-- Alias `astrid` → purplegrove is intentional for Go-to / deep links; it must **not** unlock or hint at the owner-only companion.
+- Public scenic place only. No owner passphrase path, no `FP_PRIVATE`, no owner-bundle touch.
+- Place aliases only (no character-name deep links).
 
 ## Ask
 1. Confirm the room register + mount/unmount pattern matches your other world rooms (no own `a-scene`, uses `FPX` / THREE kit).
 2. Confirm privacy: nothing in this room should trip owner-only hooks or leak companion IDs.
-3. If you want a different default Go-to label or to drop the `astrid` alias, say so in a reply note — I will adjust.
 
 ## Try
 `/art/vr/?room=koselig` (PR branch `cursor/astrid-purple-grove-6e11`, GitHub PR #2).

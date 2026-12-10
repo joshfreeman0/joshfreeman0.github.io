@@ -4,10 +4,10 @@ Consulted as parallel Grok workers on branch `cursor/astrid-purple-grove-6e11`, 
 
 | Bot | Verdict | Must-fix |
 | --- | --- | --- |
-| **B** | CHANGES | List Koselig in `menutabs.js` ROOMS/P2/PV; drop `astrid` alias; raise `env.far` so dusk sky draws; soften public copy |
+| **B** | CHANGES | List Koselig in `menutabs.js` ROOMS/P2/PV; drop character-name alias; raise `env.far` so dusk sky draws; soften public copy |
 | **C** | CHANGES | Panel as drawn gardener (not private habits); drop “companion tint” wording; keep Astrid tag; travel pin later in owner bundle |
 | **Me** | APPROVE | No Mars conflict; optional guarded `export default` for future RPL mount |
 | **Art** | APPROVE | Palette/motion OK; keep procedural `person()` until fal credits |
-| **Privacy** | CHANGES | No `f04.glb` / resident-wife language on public paths; place aliases only; clear scenery vs owner companion |
+| **Privacy** | CHANGES | No owner-bundle asset/role names on public paths; place aliases only; clear scenery vs owner companion |
 
-Applied in the follow-up commit on this branch.
+Applied on this branch. Room file is now `koselig.js` (official name Koselig). Handoff notes scrubbed of owner-bundle specifics.
