@@ -18,21 +18,34 @@
       list.hidden=false;empty.hidden=true;
     }).catch(function(){});
   }
-  // Sign up: no list service yet. With data-endpoint set, POST there; otherwise open a pre-filled email.
   var f=document.getElementById('signup-form');
   if(f){
+    var url='https://joshfreeman-signup.tesseractprogram.workers.dev/subscribe';
     f.addEventListener('submit',function(e){
       e.preventDefault();
-      var email=f.elements.email.value.trim(); if(!email)return;
-      var ep=f.getAttribute('data-endpoint');
-      if(ep){
-        fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
-          .then(function(){document.getElementById('signup-note').textContent='Thanks. You are on the list.';f.reset()})
-          .catch(function(){document.getElementById('signup-note').textContent='Something went wrong. Please try again.'});
-        return;
-      }
-      var to=f.getAttribute('data-mailto');
-      location.href='mailto:'+to+'?subject='+encodeURIComponent('Sign me up')+'&body='+encodeURIComponent('Please add me to the Josh Freeman list:\n'+email);
+      var email=(f.elements.email.value||'').trim(); if(!email)return;
+      var name=(f.elements.name&&f.elements.name.value||'').trim();
+      var website=f.elements.website?f.elements.website.value:'';
+      var btn=f.querySelector('button[type="submit"]');
+      var note=document.getElementById('signup-note');
+      if(btn)btn.disabled=true;
+      fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name,website:website,source:location.pathname})})
+        .then(function(r){return r.json().catch(function(){return {ok:false,error:'Something went wrong. Please try again.'};});})
+        .then(function(d){
+          if(d&&d.ok){
+            var p=document.createElement('p');
+            p.className='lede';
+            p.textContent="Thanks, you're on the list.";
+            f.replaceWith(p);
+          }else{
+            if(note)note.textContent=(d&&d.error)||'Something went wrong. Please try again.';
+            if(btn)btn.disabled=false;
+          }
+        })
+        .catch(function(){
+          if(note)note.textContent='Something went wrong. Please try again.';
+          if(btn)btn.disabled=false;
+        });
     });
   }
 })();

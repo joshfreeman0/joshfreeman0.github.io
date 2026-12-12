@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest?v=3">
 <link rel="preload" href="fonts/stint.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Freeman", "url": "https://joshfreeman.org/", "jobTitle": "Singer-songwriter", "image": "https://joshfreeman.org/og-share.jpg?v=3", "sameAs": ["https://soundcloud.com/joshfreeman0", "https://open.spotify.com/user/12152167929", "https://www.youtube.com/@joshfreeman0"]}</script>
 </head>
 <body class="inner inner-signup">
@@ -39,11 +39,15 @@
   <figure class="photo2 photo2-wide"><img src="img/portrait.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Josh Freeman in profile"></figure>
   <div class="signup-copy">
     <p class="lede">Get tour dates, new songs and news first.</p>
-    <form id="signup-form" class="form" action="mailto:josh@joshfreeman.org" method="post" enctype="text/plain" data-mailto="josh@joshfreeman.org" data-endpoint="">
+    <form id="signup-form" class="form" method="post" action="https://joshfreeman-signup.tesseractprogram.workers.dev/subscribe">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name">
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="hp" for="website">Website</label>
+      <input class="hp" id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       <button class="btn btn-solid" type="submit">Sign up</button>
-      <p class="fine" id="signup-note">No mailing-list service is connected yet. Pressing Sign Up opens your email app with a ready-made message to josh@joshfreeman.org. I will add you by hand. I will never share your address.</p>
+      <p class="fine" id="signup-note">I will never share your address.</p>
     </form>
   </div>
 </section>
@@ -54,5 +58,5 @@
 <li><a href="https://open.spotify.com/user/12152167929" target="_blank" rel="noopener">Spotify</a></li>
 <li><a href="https://www.youtube.com/@joshfreeman0" target="_blank" rel="noopener">YouTube</a></li>
 </ul><p>&copy; 2026 Josh Freeman</p></footer>
-<script src="js/site.js?v=3" defer></script>
+<script src="js/site.js?v=4" defer></script>
 </body></html>
