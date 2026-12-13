@@ -11,7 +11,7 @@
   const ROOM_ORIGIN = {x: 0, y: 0, z: 400000};
   const okUrl = u => typeof u === 'string' && /^\/art\/vr\/rooms\/[\w-]+\.js$/.test(u);
   const CATALOG = {
-    mars: {title: 'Red Planet Lounge', module: '/art/vr/rooms/mars.js?v=3', fallbackUrl: null},   // adapter around Me's mountRPL (T-2); never falls back to a page change (Nov 28)
+    mars: {title: '', module: '/art/vr/rooms/mars.js?v=3', fallbackUrl: null},   // adapter around Me's mountRPL (T-2); never falls back to a page change (Nov 28)
     tesseract: {title: 'Tesseract room', module: '/art/vr/rooms/tesseract.js?v=1', fallbackUrl: null},                     // T-21, entered via tesseractgate.js
     stub: {title: 'Test room', module: '/art/vr/rooms/stub.js?v=1', fallbackUrl: null}
   };

@@ -4,7 +4,7 @@
    Music: "On the Beautiful Blue Danube" (Johann Strauss II, 1866-67, public domain), synthesized live with WebAudio from our own
    note list - no recording, no downloaded asset. Everything else is procedural (no files fetched).
    Shared FP_ROOMS module (contract: vr/ROOMS.md): mount(sceneEl, rootEl, ctx) / unmount(), no scene, renderer or XR session of its
-   own, so Fowling Pond loads it with ?room=ballroom and other worlds (Red Planet Lounge) can mount the same file.
+   own, so Fowling Pond loads it with ?room=ballroom and other worlds () can mount the same file.
    Budget: ~25 draw calls, ~40k triangles, three 512 px canvas textures; lite (iPhone 12) drops the point lights and half the dancers. */
 const W = 14, ZS = -22, ZE = 12, H = 12, BAL_Y = 5, STAGE_Z = -17.5, STAGE_H = 0.9;   // half-width, stage end, entrance end, ceiling
 const FLOOR_C = -4;                                                                       // dance-floor centre (z)

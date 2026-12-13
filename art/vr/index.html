@@ -32,7 +32,7 @@
 <script src="/art/vr/fx/fpreal.js?v=3"></script>
 <script src="/art/vr/fx/palais-road.js?v=1"></script>
 <script>
-/* Quest cross-site hand-off (Red Planet Lounge <-> Fowling Pond): a page reached by navigating from inside an immersive session gets
+/* Quest cross-site hand-off ( <-> Fowling Pond): a page reached by navigating from inside an immersive session gets
    navigator.xr 'sessiongranted' and may start its own immersive session without a click. Listen as early as possible (before the
    scene exists), then enter as soon as the scene's renderer is up - never waiting for the world's assets. A-Frame's own listener is
    registered later (when <a-scene> attaches) and can call enterVR() before the headset check has resolved, which would drop into
@@ -262,9 +262,8 @@ body{margin:0;font-family:system-ui,sans-serif}
   <button data-w="walker">Walker Memorial (Boston)</button></div>
   </div>
   <div class="pane" id="pane-worlds">
-  <div class="grp" id="worlds-rpl"><span class="sec">Red Planet Lounge (Mars)</span>
-  <button data-w="launchpad">Board the rocket at the launch pad</button>
-  <button id="rplgo" type="button" style="background:#ff9a6b">Go straight to the Red Planet Lounge</button></div>
+  <div class="grp" id="worlds-rpl"><span class="sec">Launch</span>
+  <button data-w="launchpad">Board the rocket at the launch pad</button></div>
   <div class="grp" id="worlds-links"><span class="sec">Websites</span></div>
   </div>
   <div class="pane" id="pane-bank">
@@ -341,9 +340,9 @@ function watchGL(){
 }
 if (scn.canvas) watchGL(); else scn.addEventListener('render-target-loaded', watchGL);
 setTimeout(() => { if (!window.W3D_READY) window.JFVR_fail('The 3D world is taking too long to load (over 3 minutes). Check the connection and try again.'); }, 180000);
-/* ?spot=<id> lands you at a named spot (invite links, Red Planet Lounge return shuttle); ?from=redplanetlounge says welcome back
+/* ?spot=<id> lands you at a named spot (invite links,  return shuttle); ?from= says welcome back
    and, with no spot, lands at the Bridgewater launch pad beside the rocket */
-const QS = new URLSearchParams(location.search), FROM_MARS = /^redplanet/i.test(QS.get('from') || '');
+const QS = new URLSearchParams(location.search), FROM_MARS = false;
 const SPOT_ALIAS = {'market-basket': 'market-basket', marketbasket: 'market-basket', 'market-basket-in': 'market-basket-in', 'market-basket-guide': 'market-basket-guide', aldi: 'aldi', 'aldi-guide': 'aldi-guide', 'aldi-raynham': 'aldi', 'aldi-in': 'aldi-in', 'lake-extent': 'lake-extent', 'historic-lake': 'lake-extent', 'restored-lake': 'lake-extent', lakeextent: 'lake-extent', 'post-405': 'post-405', post405: 'post-405', legion: 'post-405', 'american-legion': 'post-405', legion405: 'legion405', 'legion-405': 'legion405', 'legion405-pavilion': 'legion405-pavilion', 'legion405-firepit': 'legion405-firepit', 'legion405-gazebo': 'legion405-gazebo', 'legion405-porch': 'legion405-porch', 'legion405-field': 'legion405-field', debutante: 'debutante-hotel', 'debutante-hotel': 'debutante-hotel', debhotel: 'debutante-hotel', pond: 'marker', temple: 'temple', bank: 'hall', vesta: 'vesta', saucer: 'saucer', launchpad: 'launchpad', starfleet: 'starfleet', 'star-fleet': 'starfleet', founders: 'founders', 'founders-hall': 'founders', hangar: 'hangar', drone: 'hangar', 'drone-hangar': 'hangar', h18: 'hangar', phreaklab: 'phreaklab', lab: 'phreaklab', phreak: 'phreaklab', crunch: 'phreaklab', draper: 'phreaklab', 'john-draper': 'phreaklab', johndraper: 'phreaklab', 'draper-exhibit': 'phreaklab', foresight: 'foresight', planet: 'planet', starmind: 'starmind', terafab: 'terafab', tesla: 'tesla', boring: 'boring', loop: 'boring', solarcity: 'solarcity', 'solar-city': 'solarcity', campus: 'campus', 'launch-pad': 'launchpad', pad: 'launchpad', mars: 'launchpad', rpl: 'launchpad', 'red-planet': 'launchpad',
   terrace: 'terrace', hall: 'hall', vault: 'vault', office: 'office', conservatory: 'conservatory', propulsion: 'propulsion', ufo: 'ufo', showcase: 'showcase', pyramid: 'pyramid', marker: 'marker', home: 'familyhome', 'family-home': 'familyhome', familyhome: 'familyhome', house: 'familyhome', walker: 'walker', 'walker-memorial': 'walker', pharos: 'pharos', lighthouse: 'pharos', houseboat: 'houseboat', 'house-boat': 'houseboat', residence: 'residence', guest: 'guest', tower: 'tower', bridgewater: 'bridgewater', base: 'bridgewater', aldensquare: 'aldensquare', alden: 'aldensquare', 'alden-square': 'aldensquare', rockets: 'rockets', versailles: 'versailles', chateau: 'versailles', 'versailles-court': 'versailles-court', 'versailles-canal': 'versailles-canal', 'versailles-gardens': 'versailles-gardens', 'versailles-trianon': 'versailles-trianon', 'versailles-town': 'versailles-town', 'versailles-mirrors': 'versailles-mirrors', 'hall-of-mirrors': 'versailles-mirrors', 'versailles-bedroom': 'versailles-bedroom', 'versailles-apartments': 'versailles-apartments', 'versailles-queen': 'versailles-queen', 'versailles-chapel': 'versailles-chapel', 'versailles-opera': 'versailles-opera', 'versailles-jeudepaume': 'versailles-jeudepaume', 'jeu-de-paume': 'versailles-jeudepaume'};
 function arrivalSpot(){ const sp = (QS.get('spot') || '').toLowerCase(); let k = SPOT_ALIAS[sp] || (/^(davol|davol-park|davol-pickleball|raynham-lighthouse|lighthouse|structure|fp-structure|plan|master-plan|timeline)$/.test(sp) ? sp : '') || (/^(bos|ldn)-[a-z]+$/.test(sp) ? sp : sp === 'boston' ? 'bos-common' : sp === 'london' ? 'ldn-stpauls' : '');

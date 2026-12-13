@@ -5,7 +5,7 @@
    Nov 26: also a "Bank Ledger" button/link (Bank of the United States, Third Edition play-money ledger at vr/bank/) beside it.
    Nov 28 (never leave VR): in a headset neither link loads a page any more (that dropped Quest out of VR); the link is saved and
    offered as a 2D link the moment you take the headset off. Desktop/phone behaviour is unchanged.
-   Nov 26 (menu clean-up): portal plaza - Red Planet Lounge and Bank Ledger doorways beside the unchanged Tesseract sign; 2D links go in the tabs. */
+   Nov 26 (menu clean-up): portal plaza -  and Bank Ledger doorways beside the unchanged Tesseract sign; 2D links go in the tabs. */
 (function () {
   const URL_T = 'https://tesseractprogram.pages.dev/';
   let pending = null, bar = null;
@@ -36,7 +36,7 @@
   function txt(parent, value, y, width, color) { const t = document.createElement('a-text'); t.setAttribute('value', value); t.setAttribute('align', 'center');
     t.setAttribute('color', color); t.setAttribute('width', width); t.setAttribute('position', '0 ' + y + ' 0.012'); parent.appendChild(t); return t; }
   /* Portal plaza (Nov 26 menu clean-up): the Tesseract sign stays exactly where it was, unchanged; two matching doorways stand
-     to its left (away from the arrival view), slightly smaller - Red Planet Lounge (takes you to the launch pad rocket), then the Bank Ledger.
+     to its left (away from the arrival view), slightly smaller -  (takes you to the launch pad rocket), then the Bank Ledger.
      Room is left behind/above for a future multiverse map. */
   function panel(g, id, x, yaw, bg, frame, lines, onClick) {
     const e = document.createElement('a-entity'); if (id) e.id = id; e.setAttribute('position', x + ' -0.08 ' + (-Math.abs(x) * 0.12).toFixed(2)); e.setAttribute('rotation', '0 ' + yaw + ' 0'); e.setAttribute('scale', '0.82 0.82 0.82');

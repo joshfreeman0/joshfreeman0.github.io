@@ -1,7 +1,7 @@
 /* DIA Papers reader (T-28, Nov 27 2026; Josh: yes). The 37 DIRDs (Defense Intelligence Reference Documents, AAWSAP) in an in-world
    reader that never leaves Fowling Pond or the VR session: no links, no navigation. Same pattern as the Tesseract reader
    (tesseractreader.js): a canvas panel with laser-clickable buttons and a backing that stops the laser.
-   Content: Red Planet Lounge's cleaned OCR (index.json + d01..d37.json, copied unchanged into vr/dia/ - same origin, no CORS):
+   Content: 's cleaned OCR (index.json + d01..d37.json, copied unchanged into vr/dia/ - same origin, no CORS):
    title, metadata, 'In plain words' guide (DIRD 13), full text with 'PDF page' markers.
    Headset: opens ~1 m in front of you at the contents list (DIRD 13 first). Text 64 px on a 2048 px panel (A- / A+ 48..104 px,
    remembered), page buttons, Sections (headings in the paper), Closer / Farther, and grab-to-move (point at the panel, hold grip).

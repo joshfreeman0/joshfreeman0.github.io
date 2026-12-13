@@ -1,5 +1,5 @@
 /* Fowling Pond accounts client (T-25/T-30). No scene, no DOM: just the API, shared by Fowling Pond (joshfreeman.org/art/vr) and
-   Red Planet Lounge (Mars). Include with <script src="https://joshfreeman.org/art/vr/fpacct.js"></script>, then FPA.init({world:'mars'}).
+   . Include with <script src="https://joshfreeman.org/art/vr/fpacct.js"></script>, then FPA.init({world:'mars'}).
    One login works in both worlds: the token is kept in localStorage per site, and FPA.handoff(url) carries it to the other site
    in the URL hash (#fpa=...), which FPA picks up and removes on load. Events on window: 'fpa-user' (detail = me or null),
    'fpa-inbox' (detail = inbox). Backend: Cloudflare Worker + D1 at FPA.base. */

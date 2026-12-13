@@ -6,10 +6,10 @@
      circle / chevrons / name, flame trench + deflector, edge lights, service tower + umbilical arm and a full-size copy of the
      nuclear thermal rocket from the Propulsion hall.
    - Pulling the right trigger (or click / tap) on that rocket boards it and flies a ~15 s scripted Earth half of the trip (lift-off, climb, Earth shrinking, Moon flyby, stars), built on demand and
-     disposed afterwards; once only stars are left Red Planet Lounge is mounted in this same page (FP_ROOMS 'mars'): no page change, same WebXR session.
+     disposed afterwards; once only stars are left  is mounted in this same page (FP_ROOMS 'mars'): no page change, same WebXR session.
    - Multi-rider (Josh): several people board (trigger/click on the rocket), anyone aboard presses Launch, and every rider gets the
      same 3 s countdown and flight from one shared start (p2p room action 'rkt': launch phase + rider list; riders stand side by
-     side on one gallery). Boarding closes once the countdown starts. In deep space everyone opens Red Planet Lounge together.
+     side on one gallery). Boarding closes once the countdown starts. In deep space everyone opens  together.
      Solo / ?nomp=1 works the same (board, Launch).
    - Far-edge haze: radial fog closes in as you fly out east so the 16 km edge of the terrain never shows against the sky. */
 (function () {
@@ -156,20 +156,20 @@ function rocketProxy(rocket, pad) {
 
 /* ---------- navigation: NEVER leaves the page (Nov 28, Josh: "i don't like being thrown out of vr when flying to or from mars").
    Mars is the FP_ROOMS 'mars' room (rooms/mars.js wraps Me's mountRPL) built inside this same A-Frame scene, so the WebXR session,
-   the rig and the page all stay. The old window.location hand-off to /art/vr/mars/ (and from there to redplanetlounge.pages.dev, a
-   different origin that drops Quest to 2D) is gone: if Red Planet Lounge can't load, we retry once in place, then put you back on
+   the rig and the page all stay. The old window.location hand-off to /art/vr/mars/ (and from there to , a
+   different origin that drops Quest to 2D) is gone: if  can't load, we retry once in place, then put you back on
    the launch pad with a message - still in VR. /art/vr/mars/ itself stays for direct links only. ---------- */
 let going = false;
 const MARS_PAGE = '/art/vr/mars/?spot=pad&from=joshfreeman-vr';   // direct-link page only; never navigated to from inside the world
 const marsRoom = () => !!(window.FP_ROOMS && FP_ROOMS.has('mars'));
 const marsMsg = m => { if (W3D.toast) W3D.toast(m, 5000); else hud(m); };
-function goMars() { if (marsRoom()) return goMarsRoom('menu'); marsMsg('Red Planet Lounge is not available right now - you are still in Fowling Pond'); }
-// warm Red Planet Lounge while the rocket climbs: the adapter module registers, and <link rel=modulepreload> fetches + parses RPL's
+function goMars() { if (marsRoom()) return goMarsRoom('menu'); marsMsg(' is not available right now - you are still in Fowling Pond'); }
+// warm  while the rocket climbs: the adapter module registers, and <link rel=modulepreload> fetches + parses RPL's
 // module graph WITHOUT running it (the per-mount main.js?mount=N then reuses the parsed helper modules). Lean for Quest: no assets yet.
 let warmed = false;
 function warmMars() { if (warmed || !marsRoom()) return; warmed = true;
   try { if (FP_ROOMS.load) FP_ROOMS.load('mars').catch(() => {}); } catch (e) {}
-  const R = 'https://redplanetlounge.pages.dev/';
+  const R = '';
   for (const f of ['rpl-module.js', 'js-m/main.js']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = R + f; l.crossOrigin = 'anonymous'; document.head.appendChild(l); } }
 W3D.warmMars = warmMars;
 async function goMarsRoom(via, spot) { if (going) return; const R = window.FP_ROOMS;
@@ -178,7 +178,7 @@ async function goMarsRoom(via, spot) { if (going) return; const R = window.FP_RO
     if (R.current) await R.leave({});                                                   // from another room (Tesseract, ballroom ...): step out first
     let ok = await R.enter('mars', {via: via || 'rocket', spot: spot || 'pad'});
     if (!ok) { marsMsg('Still reaching Mars - one more try...'); await new Promise(r => setTimeout(r, 1500)); ok = await R.enter('mars', {via: via || 'rocket', spot: spot || 'pad', retry: 1}); }
-    if (!ok) { if (W3D.spots && W3D.spots.padland) W3D.spots.padland(); marsMsg('Could not reach Red Planet Lounge - you are back on the launch pad. Try the rocket again.'); }
+    if (!ok) { if (W3D.spots && W3D.spots.padland) W3D.spots.padland(); marsMsg('Could not reach  - you are back on the launch pad. Try the rocket again.'); }
   } finally { going = false; } }
 // menus, saucer, Tesseract link, palace rocket: straight into the in-page Mars room
 W3D.goMars = () => goMars();
@@ -228,7 +228,7 @@ function startFlight(o) {
   const stars = new THREE.Points(starG, new THREE.PointsMaterial({color: 0xffffff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false})); stars.renderOrder = -8; F.add(stars);
   const shell = new THREE.Mesh(new THREE.SphereGeometry(6000, 24, 12), new THREE.MeshBasicMaterial({color: 0x000004, side: THREE.BackSide, transparent: true, opacity: 0, fog: false, depthWrite: false})); shell.renderOrder = -9; F.add(shell);
   const earth = new THREE.Mesh(new THREE.SphereGeometry(6000, 48, 24), new THREE.MeshLambertMaterial({map: earthTex()})); earth.visible = false; F.add(earth);
-  // Moon for the flyby (Mars itself is Red Planet Lounge's half of the trip)
+  // Moon for the flyby (Mars itself is 's half of the trip)
   const moon = new THREE.Mesh(new THREE.SphereGeometry(1700, 32, 16), new THREE.MeshLambertMaterial(W3D.transitTex ? {map: W3D.transitTex.moon()} : {color: 0x9c9a94})); moon.visible = false; F.add(moon);
   const sunL = new THREE.DirectionalLight(0xffffff, 1.6); sunL.position.set(1, 0.6, 0.4); F.add(sunL); F.add(sunL.target); F.add(new THREE.AmbientLight(0x404050, 0.6));
   const fade = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 8), new THREE.MeshBasicMaterial({color: 0x000000, side: THREE.BackSide, transparent: true, opacity: 1, depthTest: false, depthWrite: false, fog: false})); fade.renderOrder = 1e4; cam.add(fade);
@@ -290,7 +290,7 @@ function startFlight(o) {
         const s = 6 + age * 5; sp.scale.set(s, s, 1); sp.material.opacity = age > 0 ? Math.min(0.7, age * 0.5) * Math.max(0, 1 - age / 12) : 0; });
       const k = smooth((t - T.count - 2) / (T.lift - T.count - 2)); shell.material.opacity = k * 0.97; stars.material.opacity = smooth((k - 0.5) * 2);
       if (W3D.fog) { W3D.fog.color.copy(fogC).lerp(black, k); W3D.fog.near = 2000 * (1 - k) + 300; W3D.fog.far = 8200 * (1 - k) + 2500; } s3.background = W3D.fog ? W3D.fog.color : black;
-    } else {                                              // 3-5: Earth shrinks away below, close Moon flyby, then stars only -> Red Planet Lounge
+    } else {                                              // 3-5: Earth shrinks away below, close Moon flyby, then stars only -> 
       // the background is black now; hide the (transparent, depth-tested) sky shell or it would paint over the Moon and Earth beyond its 6 km radius
       world(false); s3.background = black; smoke.forEach(sp => sp.visible = false); shell.visible = false; stars.material.opacity = 1;
       place(yAt(T.lift)); flame.visible = t < T.stars; flame.scale.setScalar(t < T.space ? 1 : 0.6);

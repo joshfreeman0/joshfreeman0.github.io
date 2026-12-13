@@ -1,4 +1,4 @@
-/* Shared AI companion module for Josh Freeman's worlds (Earth: Fowling Pond, Mars: Red Planet Lounge).
+/* Shared AI companion module for Josh Freeman's worlds (Earth: Fowling Pond, Mars: ).
    ES module. mount(sceneEl, rootEl, opts) / unmount(). Attaches to the host's scene: no a-scene, renderer or XR session of its own.
    Replies come from an LLM through a server-side proxy (Cloudflare Worker; the OpenRouter key never reaches the browser).
    See README.md next to this file. */
@@ -8,7 +8,7 @@ const RESIDENT = () => (window.FP_FAMILY_ROSTER && FP_FAMILY_ROSTER.residentId) 
 export const DEFAULT_PROXY = 'https://fp-companion.tesseractprogram.workers.dev/chat';
 export const WORLDS = {
   earth: 'The year here is 2037. Earth, Fowling Pond: a restored pond in Raynham, Massachusetts, on real terrain. Above it stands an Egyptian-style concept bank compound (terrace pavilion, banking hall, vault, Josh\'s office, conservatory, sphinxes and temple gate). Around it: a pyramid park at Route 24 and I-495, a houseboat, the Pharos lighthouse, King\'s Pond and the Forge River, Vesta\'s house, a zoo, and a launch pad in Bridgewater with a rocket to Mars. Flying saucers visit other cities.',
-  mars: 'Mars, Red Planet Lounge: a colony on the red planet with a domed club and lounge, music and dancing, an orbital station with a cantina and a glass floor, and an ice mine. The rocket and shuttle link it to Fowling Pond on Earth.'
+  mars: 'Mars.'
 };
 const MAX_KEEP = 40, SEND = 16;
 // (owner-only household notes are kept in the owner's private notes)

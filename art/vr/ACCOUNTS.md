@@ -1,7 +1,7 @@
-# Fowling Pond accounts (shared by Fowling Pond and Mars / Red Planet Lounge)
+# Fowling Pond accounts (shared by Fowling Pond and Mars / )
 
 Backend: Cloudflare Worker `fp-accounts` + D1 database `fp-accounts` (free tier), https://fp-accounts.tesseractprogram.workers.dev
-Source of the Worker is kept off this public repo. CORS allows joshfreeman.org, joshfreeman0.github.io, *.redplanetlounge.pages.dev,
+Source of the Worker is kept off this public repo. CORS allows joshfreeman.org, joshfreeman0.github.io, *.,
 *.tesseractprogram.pages.dev and localhost. Auth is a bearer token (no cookies). Admin = the account with verified email josh@joshfreeman.org.
 
 ## Client (no scene, no DOM)

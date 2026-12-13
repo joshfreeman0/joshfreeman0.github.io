@@ -28,7 +28,7 @@
   const MISSION = [{t: 'Department of the Star Fleet', s: 'title'}, {t: 'The mission', s: 'sub'},
     {t: 'The Department of the Star Fleet works on better ways for people to travel, on Earth and to Mars.'},
     {t: 'The Earth and Mars rockets and flying saucers in the Fowling Pond 3D world are the department\u2019s design models: ideas for how craft could look and work, shown in a place you can walk around.'},
-    {t: 'Red Planet Lounge is a Mars colony world. It is a design model for what living and arriving on Mars could look like.'},
+    {t: ' is a Mars colony world. It is a design model for what living and arriving on Mars could look like.'},
     {t: 'These are 3D design models, not working vehicles.', s: 'small'}];
   const HISTORY = [{t: 'Founded in Newport, 2005', s: 'title'}, {t: 'History', s: 'sub'},
     {t: 'Josh Freeman founded Department of the Star Fleet Inc. in Newport, Rhode Island on June 16, 2005. Its stated purpose was:'},

@@ -5,7 +5,7 @@
    4 point at the console: destination menu with tabs Space (Mars) / Earth (cities) / Here (world spots); pick one, then Launch
    5 ten-second countdown (hop on / off still allowed)   6 at zero the ramp folds up and the door seals
    7 slow lift-off, gentle tilt, smooth cruise - free look, no steering   8 soft landing, ramp down; walk out or 'Leave saucer'
-   9 Mars: straight up, fade out, everyone aboard opens Red Planet Lounge at its pad.
+   9 Mars: straight up, fade out, everyone aboard opens  at its pad.
    Multiplayer: seats, destination, countdown and flight ride on the existing p2p room (action 'ufo'): every client
    animates the same deterministic flight from the shared start time. Solo / ?nomp=1 works the same. */
 (function () {
@@ -262,7 +262,7 @@ function buildClouds() {
   clouds.userData = {tex, mat}; clouds.visible = false; document.querySelector('a-scene').object3D.add(clouds);
 }
 function disposeClouds() { if (!clouds) return; clouds.parent && clouds.parent.remove(clouds); clouds.userData.tex.dispose(); clouds.userData.mat.dispose(); clouds = null; }
-// navigate with the immersive session still live (Red Planet Lounge auto-enters on sessiongranted); never session.end() first
+// navigate with the immersive session still live ( auto-enters on sessiongranted); never session.end() first
 function goMars() { if (navDone) return; navDone = true; if (W3D.goMars) return W3D.goMars(); window.location.assign(MARS_URL); }
 W3D.saucerNav = goMars;
 

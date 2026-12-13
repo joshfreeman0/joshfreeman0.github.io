@@ -1,6 +1,6 @@
-/* Mars room (T-2, Nov 27 2026): Red Planet Lounge mounted INSIDE the Fowling Pond page by FP_ROOMS (fprooms.js, contract vr/ROOMS.md),
+/* Mars room (T-2, Nov 27 2026):  mounted INSIDE the Fowling Pond page by FP_ROOMS (fprooms.js, contract vr/ROOMS.md),
    so on Quest the rocket lands you on Mars with no page change and the same XR session.
-   RPL is Me's code, loaded live from https://redplanetlounge.pages.dev/rpl-module.js (mountRPL / unmountRPL, docs README-mount.md);
+   RPL is Me's code, loaded live from  (mountRPL / unmountRPL, docs README-mount.md);
    this file is only the Fowling Pond side of the hand-shake and never changes anything in RPL.
    - RPL drives the rig itself (walk, snap turn, fly, its own laser and wrist menu), so FP_ROOMS skips its spawn teleport (ownRig) and
      this adapter pauses Fowling Pond's controls while mounted: w3d-physics / w3d-keys on #rig, both laser-controls entities (snap-turn,
@@ -14,7 +14,7 @@
    Nov 28 (seamless): while RPL builds, a head-locked 'Approaching Mars' card with a moving star field shows inside the black fade
    (so a long load on Quest never looks frozen); a retry re-imports the module with a fresh URL (a failed import is cached);
    RPL's 2D 'Leave' / Fowling Pond links (age notice) are caught and leave the room in place instead of loading a new page. */
-const RPL_URL = 'https://redplanetlounge.pages.dev/rpl-module.js';
+const RPL_URL = '';
 const MOUNT_TIMEOUT = 90000;
 let mod = null, host = null, exitH = null, btn2d = null, card = null, linkH = null, tries = 0;
 
@@ -31,7 +31,7 @@ function showCard(sceneEl) {
   cam.add(g); const t0 = performance.now(); let last = -1;
   const draw = sec => { c.clearRect(0, 0, 512, 160); c.fillStyle = 'rgba(14,8,6,0.82)'; c.fillRect(0, 0, 512, 160); c.strokeStyle = '#ff9a6b'; c.lineWidth = 4; c.strokeRect(2, 2, 508, 156);
     c.fillStyle = '#ffd2b8'; c.font = 'bold 40px Arial, sans-serif'; c.textAlign = 'center'; c.fillText('Approaching Mars', 256, 64);
-    c.fillStyle = '#fff'; c.font = '26px Arial, sans-serif'; c.fillText((tries > 1 ? 'Retrying' : 'Red Planet Lounge loading') + '.'.repeat(1 + sec % 3), 256, 112); tex.needsUpdate = true; };
+    c.fillStyle = '#fff'; c.font = '26px Arial, sans-serif'; c.fillText((tries > 1 ? 'Retrying' : ' loading') + '.'.repeat(1 + sec % 3), 256, 112); tex.needsUpdate = true; };
   const tick = () => { if (!card) return; const sec = Math.floor((performance.now() - t0) / 600); if (sec !== last) { last = sec; draw(sec); }
     for (let i = 0; i < n; i++) { let z = pos[i * 3 + 2] + 0.012; if (z > -0.4) z = -2.0; pos[i * 3 + 2] = z; } sg.attributes.position.needsUpdate = true; };
   card = {g};
@@ -43,7 +43,7 @@ function hideCard(sceneEl) { if (!card) return; const k = card; card = null;
   if (k.g.parent) k.g.parent.remove(k.g); k.g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
 // RPL's own 2D links back to Fowling Pond (age notice 'Leave', etc.) would load a new page: leave the Mars room in place instead
 function catchLinks(ctx) { linkH = e => { const a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    if (/joshfreeman\.org\/art\/vr(\/|\?|$)|redplanetlounge\.pages\.dev/.test(a.href) && (a.closest('#rpl-age') || a.closest('#rpl-mount-ui') || a.closest('[id^="rpl-"]'))) { e.preventDefault(); e.stopPropagation(); ctx.leave({arrive: true}); } };
+    if (/joshfreeman\.org\/art\/vr(\/|\?|$)|\.pages\.dev/.test(a.href) && (a.closest('#rpl-age') || a.closest('#rpl-mount-ui') || a.closest('[id^="rpl-"]'))) { e.preventDefault(); e.stopPropagation(); ctx.leave({arrive: true}); } };
   document.addEventListener('click', linkH, true); }
 async function loadRPL() { tries++;
   try { return await import(tries > 1 ? RPL_URL + '?r=' + Date.now() : RPL_URL); }
@@ -98,7 +98,7 @@ const ROOM = {
     try {
       const h = await Promise.race([
         mod.mountRPL(sceneEl, rootEl, {spot, rig: document.querySelector('#rig') || undefined, hideHost: true}),
-        new Promise((_, rej) => { to = setTimeout(() => rej(new Error('Red Planet Lounge took too long to load')), MOUNT_TIMEOUT); })]);
+        new Promise((_, rej) => { to = setTimeout(() => rej(new Error(' took too long to load')), MOUNT_TIMEOUT); })]);
       clearTimeout(to);
       window.FP_MARS = {rpl: h.rpl, ready: h.ready, requestExit: h.requestExit, leave: () => ctx.leave({arrive: true})};
       h.ready.then(() => console.log('rooms: mars ready')).catch(() => {});

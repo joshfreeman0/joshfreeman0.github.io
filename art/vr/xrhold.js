@@ -1,7 +1,7 @@
 /* xrhold.js - hold a Quest in-VR hand-off session from the very first moment of page load (Fowling Pond and /art/vr/mars/).
    Quest Browser carries an immersive session across a SAME-ORIGIN navigation: the new page gets navigator.xr 'sessiongranted'
    and has a short window (about 5 s) to call requestSession and start submitting frames, or the compositor ends the session
-   and drops you to Meta Home. Both of our destination pages are heavy (A-Frame world / Red Planet Lounge), so waiting for the
+   and drops you to Meta Home. Both of our destination pages are heavy (A-Frame world / ), so waiting for the
    engine missed that window. Load this as the FIRST script: on sessiongranted it requests the session at once, draws black
    frames to keep it alive, and gives that same session to the engine when the engine calls requestSession('immersive-vr').
    data-features on the script tag = the engine's own session features (JSON). window.JFXR exposes state for the page. */

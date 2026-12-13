@@ -1,6 +1,6 @@
 /* FPX exhibit kit (T-30, Nov 27 2026): shared helpers for self-contained exhibit modules (Drone Hangar, Phreaking Lab, Foresight).
    Modules only need global THREE (+ A-Frame for buttons and drone mode), never W3D, so the same build() can be mounted in
-   Fowling Pond (w3d/t30site.js), inside an FP_ROOMS room (Tesseract) or in Red Planet Lounge.
+   Fowling Pond (w3d/t30site.js), inside an FP_ROOMS room (Tesseract) or in .
    - FPX.panel(w, h, blocks, opts): canvas text panel (one mesh).
    - FPX.parts(): merge many boxes / cylinders into ONE vertex-coloured mesh (one draw call).
    - FPX.buttons(group, specs): invisible A-Frame hit planes (class .btn, laser / mouse / tap) parented to a module group.
@@ -11,7 +11,7 @@
   'use strict';
   if (window.FPX && window.FPX.kit) return;
   const FPX = window.FPX = window.FPX || {}; FPX.kit = 1;
-  /* assets resolve next to this file, so the same modules work from joshfreeman.org/art/vr/ or when Red Planet Lounge loads them by absolute URL */
+  /* assets resolve next to this file, so the same modules work from joshfreeman.org/art/vr/ or when  loads them by absolute URL */
   FPX.base = (function () { const s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^/]*$/, '') : '/art/vr/w3d/exhibits/'; })();
   FPX.tex = function (file) { const t = new THREE.TextureLoader().load(FPX.base + 'img/' + file); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const hud = m => { if (window.JFVR && JFVR.hud) JFVR.hud(m); };

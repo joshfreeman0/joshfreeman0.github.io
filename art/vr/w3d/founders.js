@@ -20,7 +20,7 @@
 
   /* ---------- join a friend (invites) ---------- */
   let joinT = null;
-  // also called by Red Planet Lounge in host mode (a Fowling Pond invite accepted on Mars): leave the Mars room first, cleanly via
+  // also called by  in host mode (a Fowling Pond invite accepted on Mars): leave the Mars room first, cleanly via
   // FP_ROOMS (deferred a tick so RPL is not unmounted inside its own handler), then find the friend on Earth
   window.FPJOIN = async acct => { clearInterval(joinT);
     if (window.FP_ROOMS && FP_ROOMS.current) { await new Promise(r => setTimeout(r, 0)); if (FP_ROOMS.current) await FP_ROOMS.leave({arrive: false}); }

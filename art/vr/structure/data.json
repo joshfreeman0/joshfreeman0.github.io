@@ -10,7 +10,7 @@
 ],
 [
 "Realms",
-"Earth / Fowling Pond - Mars / Red Planet Lounge - Tesseract - Wampum World",
+"Earth / Fowling Pond - Mars /  - Tesseract - Wampum World",
 "Each realm runs itself under the charter.",
 "Realm Steward: 1-year term, max 3 in a row"
 ],
@@ -58,7 +58,7 @@
 "Gardens"
 ]
 },
-"Mars - Red Planet Lounge": {},
+"Mars - ": {},
 "Tesseract": {},
 "Wampum World": {}
 }
@@ -112,7 +112,7 @@
 55
 ],
 [
-"Mars - Red Planet Lounge",
+"Mars - ",
 20
 ],
 [

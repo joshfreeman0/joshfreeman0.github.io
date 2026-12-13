@@ -1,13 +1,13 @@
-/* Rocket transit, Earth halves (Josh, 3:26 AM). Red Planet Lounge plays the Mars halves; the page change happens in deep space with
+/* Rocket transit, Earth halves (Josh, 3:26 AM).  plays the Mars halves; the page change happens in deep space with
    only stars showing.
-   ARRIVAL (?from=redplanetlounge, ~15 s): you open in a star field standing in the rocket's cabin, pass close by the Moon, Earth grows
+   ARRIVAL (?from=, ~15 s): you open in a star field standing in the rocket's cabin, pass close by the Moon, Earth grows
    ahead, atmosphere entry (glow), then the cabin descends over Raynham / Bridgewater onto the launch pad. It starts as soon as the scene
    can render (right after the sessiongranted auto-enter) and plays while the world loads; if the world is not ready by the descent it
    holds in cloud until it is. Skip: B / Escape / the Skip button. ?notransit=1 turns it off.
    Light for Quest: procedural canvas textures (Earth 512x256, Moon 256x128), ~1500 star points, a few low-poly meshes.
    Everything steps on the A-Frame tick (the XR frame loop), never window.requestAnimationFrame. */
 (function () {
-  const QS = new URLSearchParams(location.search), FROM = /^redplanet/i.test(QS.get('from') || '') && QS.get('notransit') !== '1';
+  const QS = new URLSearchParams(location.search), FROM = false;
   const PAD = {x: 9617.0, z: -2976.9}, LAND = {x: PAD.x - 12, z: PAD.z + 12};
   const LITE = !!window.JFVR_LITE;
   const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);

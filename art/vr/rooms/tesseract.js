@@ -4,7 +4,7 @@
      public pages at tesseractprogram.pages.dev; each "Read more" opens the existing in-world readers (tesseractreader.js / diareader.js).
      No Tesseract artwork or branding is copied; the site is only read and linked.
    - East wall: the walk-in propulsion lab corner (advanced propulsion, NASA BPP, Frontiers of Propulsion Science, robotics) with props.
-   - Centre: the multiverse map hub - Fowling Pond, Red Planet Lounge, Tesseract, USE - glowing orbs you can point at to travel.
+   - Centre: the multiverse map hub - Fowling Pond, , Tesseract, USE - glowing orbs you can point at to travel.
    - North wall: Bank of the United States USE Eagle exchange desk (1 Eagle = 10 Fowling Pond dollars), a play-money calculator.
    - South wall: doors back to the Star Fleet base or the bank terrace.
    Lean: ~70 meshes, Lambert/Basic materials, no shadows, canvas text; everything is disposed by FP_ROOMS on leave. */
@@ -70,7 +70,7 @@ const EAST = [
     {t: 'Related now: AAWSAP\u2019s twelve technical areas include control, human interface and human effects.'}, {t: 'Fowling Pond lab display', s: 'small'}]}];
 const MAP = [{t: 'The multiverse map', s: 'title'},
   {t: 'Fowling Pond', s: 'sub', c: '#7fffa0'}, {t: 'The home world. Every trip starts and ends here.'},
-  {t: 'Red Planet Lounge (Mars)', s: 'sub', c: '#ff9a6a'}, {t: 'A Mars colony world. Ride the rocket from the Bridgewater launch pad.'},
+  {t: '', s: 'sub', c: '#ff9a6a'}, {t: 'A Mars colony world. Ride the rocket from the Bridgewater launch pad.'},
   {t: 'Tesseract', s: 'sub', c: '#9ffcff'}, {t: 'This room, a neighbouring universe. Enter from the Star Fleet base gateway or the bank terrace portal.'},
   {t: 'USE: United States Eagle', s: 'sub', c: '#FFD700'}, {t: 'The foreign currency shared across the worlds. Change it at the Bank of the United States desk: 1 Eagle = 10 Fowling Pond dollars.'},
   {t: 'Point at a glowing orb to travel.', s: 'small'}];
@@ -125,7 +125,7 @@ function lab() {
 function hub() {
   const dais = new T.Mesh(new T.CylinderGeometry(3, 3.1, 0.15, 48), new T.MeshLambertMaterial({color: 0x1d3150})); dais.position.set(0, 0.075, -9); root.add(dais);
   const ped = new T.Mesh(new T.CylinderGeometry(0.45, 0.6, 1.0, 24), new T.MeshLambertMaterial({color: 0xc9a43a, emissive: 0x2a1e00})); ped.position.set(0, 0.6, -9); root.add(ped);
-  const W = [{k: 'fp', n: 'Fowling Pond', s: 'home world', c: 0x7fffa0, x: 0, z: -6.8}, {k: 'mars', n: 'Red Planet Lounge', s: 'Mars', c: 0xff7a45, x: 2.2, z: -9},
+  const W = [{k: 'fp', n: 'Fowling Pond', s: 'home world', c: 0x7fffa0, x: 0, z: -6.8}, {k: 'mars', n: '', s: 'Mars', c: 0xff7a45, x: 2.2, z: -9},
     {k: 'tess', n: 'Tesseract', s: 'you are here', c: 0x59e1ff, x: 0, z: -11.2}, {k: 'use', n: 'USE Eagle', s: 'currency', c: 0xFFD700, x: -2.2, z: -9}];
   const act = {fp: () => ctx.leave({spot: 'terrace'}), mars: () => { ctx.toast('To Mars: board the rocket at the launch pad'); ctx.leave({spot: 'launchpad'}); },
     tess: () => ctx.toast('You are in the Tesseract room'), use: () => ctx.teleport(5, 0, -16.6, 0)};

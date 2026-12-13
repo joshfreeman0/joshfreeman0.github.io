@@ -35,7 +35,7 @@
     'room:hawaii': ['gs-rooms', 4], 'room:royal': ['gs-rooms', 5], 'wr-home2d': ['gs-rooms', 9, 'Leave room'],
     'w:raynham': ['gs-earth', 0], 'w:dunkin': ['gs-earth', 1], 'w:raynham-lighthouse': ['gs-earth', 1], 'w:davol-park': ['gs-earth', 1], 'w:bridgewater': ['gs-earth', 2], 'w:aldensquare': ['gs-earth', 3], 'w:walker': ['gs-earth', 4], placesbtn: ['gs-earth', 9, 'Places (Real Earth)'],
     'w:versailles': ['gs-vers', 0, 'Château (front court)'],
-    rplgo: ['gs-space', 0, 'Red Planet Lounge (Mars)'], 'w:launchpad': ['gs-space', 1, 'Launch pad'], 'w:rockets': ['gs-space', 2], 'w:starfleet': ['gs-space', 3], 'w:saucer': ['gs-space', 4],
+    rplgo: ['gs-space', 0, ''], 'w:launchpad': ['gs-space', 1, 'Launch pad'], 'w:rockets': ['gs-space', 2], 'w:starfleet': ['gs-space', 3], 'w:saucer': ['gs-space', 4],
     'w:founders': ['gs-exh', 0], 'w:hangar': ['gs-exh', 1, 'Drone Hangar (H18)'], 'w:structure': ['gs-exh', 30], 'w:plan': ['gs-exh', 31], designbtn: ['gs-exh', 32], svbtn: ['gs-earth', 8],
     friendsbtn: ['pp', 0], mpvoice: ['pp', 1], mpcount: ['pp', 2], voicerange: ['pp', 3], invitebtn: ['pp', 4], fpabtn: ['pp', 5], 'jf-fpc-come': ['pp', 6], 'jf-fpc-talk': ['pp', 7],
     diabtn: ['rd', 0, 'DIA Papers (37 DIRDs)'], tesseractlink: ['rd', 1, 'Tesseract Program'], bankledgerlink: ['rd', 2], structlink: ['rd', 3], planlink: ['rd', 4], overlaylink: ['rd', 5],
@@ -180,7 +180,6 @@
   function extras(bar) {
     mkBtn(bar, 'jfv-residence', "Josh's residence", '#FFD700', go('residence'));
     mkBtn(bar, 'jfv-guest', 'Guest apartment', '#FFD700', go('guest'));
-    mkBtn(bar, 'jfv-rplgo', 'Red Planet Lounge', '#ff9a6b', mars);
     mkBtn(bar, 'jfv-tessroom', 'Tesseract room', '#b9a6ff', go('tesseract'));
     ROOMS.forEach(([k, l]) => mkBtn(bar, 'jfv-room-' + k, l, '#7fe0a8', room(k)));
     mkBtn(bar, 'jfv-room-back', 'Leave room', '#9ffcff', roomHome);

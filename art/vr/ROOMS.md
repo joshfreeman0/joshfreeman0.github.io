@@ -1,6 +1,6 @@
 # FP_ROOMS: guest worlds inside the Fowling Pond page
 
-Quest Browser drops out of VR when a page changes to another website, and even a same-site page change has to start drawing within about 5 seconds. FP_ROOMS avoids both by never changing page. A guest world (Red Planet Lounge, later the Tesseract room) is an ES module that Fowling Pond imports and builds inside its own `<a-scene>`, using the same renderer and the same XR session.
+Quest Browser drops out of VR when a page changes to another website, and even a same-site page change has to start drawing within about 5 seconds. FP_ROOMS avoids both by never changing page. A guest world (, later the Tesseract room) is an ES module that Fowling Pond imports and builds inside its own `<a-scene>`, using the same renderer and the same XR session.
 
 Loader: `vr/w3d/fprooms.js` (`window.FP_ROOMS`). Test room: `vr/rooms/stub.js`.
 
@@ -59,11 +59,11 @@ Rules for a guest module:
 - **Memory:** keep it to about 150 MB GPU on Quest 3S, much less on lite (iPhone 12).
 - **Clean up everything in `unmount()`:** audio, WebRTC (Trystero) rooms, intervals, DOM you added.
 
-## Red Planet Lounge (Me), wired in Nov 27 2026 (T-2)
+##  (Me), wired in Nov 27 2026 (T-2)
 
-Mars is an in-page room: `CATALOG.mars.module` = `/art/vr/rooms/mars.js`, an adapter around Me's `mountRPL` / `unmountRPL` from `https://redplanetlounge.pages.dev/rpl-module.js` (docs: `https://redplanetlounge.pages.dev/README-mount.md`). RPL is Me's: nothing in RPL or its repo is changed from here.
+Mars is an in-page room: `CATALOG.mars.module` = `/art/vr/rooms/mars.js`, an adapter around Me's `mountRPL` / `unmountRPL` from ` (docs: `). RPL is Me's: nothing in RPL or its repo is changed from here.
 
-- **Ways in:** the rocket at the Bridgewater launch pad (board, Launch; after the ~15 s Earth half you land on RPL's pad, same page, same XR session), `W3D.goMars()` (the "Red Planet: go now" buttons, the saucer's Mars trip, the Tesseract link), and the links `?room=mars` / `?spot=mars` (also `rpl`, `red-planet`, or `mars-<RPL spot>` such as `?room=mars-bar`; you land at the launch pad first, then go to Mars once the world is ready).
+- **Ways in:** the rocket at the Bridgewater launch pad (board, Launch; after the ~15 s Earth half you land on RPL's pad, same page, same XR session), `W3D.goMars()` (the saucer's Mars trip, the Tesseract link), and the links `?room=mars` / `?spot=mars` (also `rpl`, `red-planet`, or `mars-<RPL spot>` such as `?room=mars-bar`; you land at the launch pad first, then go to Mars once the world is ready).
 - **Way out:** RPL's ARES-7 shuttle / Return to Earth fires `rpl-exit-request`; the adapter calls `FP_ROOMS.leave({arrive: true})`: rocket ride home onto the launch pad. In 2D there is also a "Return to Earth" button at the bottom of the screen. The Fowling Pond menu buttons (`goWorld`) leave Mars first, then go to the spot.
 - **Room flag `ownRig: true`:** RPL places and drives the rig, so FP_ROOMS skips its spawn teleport. RPL holds the room entity at identity (absolute coordinates, pad about (-24, 0, 146)).
 - **While mounted** the adapter pauses `w3d-physics` / `w3d-keys` on `#rig`, pauses and hides both `laser-controls` entities (snap turn, teleport, stick walking, menu toggle, pointer) and the desktop cursor, and closes the VR menu bar. RPL hides the other top-level scene children (`hideHost`) and swaps tone mapping, fog, background and environment. FP_ROOMS hides the home world and Real Earth (`W3D.spaceView`; tiles are hidden and not reloaded, no new `root.json`). All of it is put back on unmount, plus the rig pose and three's `DefaultLoadingManager` handlers (RPL's texture loader sets them).

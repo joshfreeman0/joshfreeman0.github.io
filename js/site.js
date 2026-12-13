@@ -48,4 +48,17 @@
         });
     });
   }
+  function widget(url){
+    return 'https://w.soundcloud.com/player/?url='+encodeURIComponent(url)+'&color=%23b82222&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false';
+  }
+  document.querySelectorAll('[data-sc]').forEach(function(root){
+    var frame=root.querySelector('iframe');
+    var buttons=root.querySelectorAll('[data-track]');
+    if(!frame||!buttons.length)return;
+    function load(btn){
+      frame.src=widget(btn.getAttribute('data-track'));
+      buttons.forEach(function(b){b.setAttribute('aria-pressed', b===btn?'true':'false');});
+    }
+    buttons.forEach(function(b){b.addEventListener('click',function(){load(b);});});
+  });
 })();

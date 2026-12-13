@@ -1,4 +1,4 @@
-/* Accounts panel (2D, HTML only, no scene) for Fowling Pond and Red Planet Lounge. Needs fpacct.js first.
+/* Accounts panel (2D, HTML only, no scene) for Fowling Pond and . Needs fpacct.js first.
    FPAUI.mount(toolsEl?) adds an "Account" button (into toolsEl, else a small fixed chip) and FPAUI.open(tab) shows the panel:
    Profile | Friends | People | Founders | Intros (Josh also sees intros waiting for his approval and reports). All text is set with
    textContent (never innerHTML from the server). */
