@@ -1,1 +1,0 @@
-window.DSJW_CATALOG=[];
