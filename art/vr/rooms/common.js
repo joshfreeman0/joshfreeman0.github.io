@@ -93,7 +93,7 @@ export function navPost(rootEl, here, p, ry) {
 }
 
 // ---------- friendly stylized figures (simple shapes, no faces copied from anyone) ----------
-// o: {skin, hair, hairStyle:'bob'|'long'|'pony'|'short', top, bottom, dress, shoes, h (height m), male}
+// o: {skin, hair, hairStyle:'bob'|'swept'|'long'|'pony'|'short', top, bottom, dress, shoes, h (height m), male, noRightArm, noLeftArm}
 export function person(K, f, o) {
   const s = (o.h || 1.68) / 1.68, sk = o.skin;
   const legC = o.dress ? sk : o.bottom;
@@ -116,6 +116,13 @@ export function person(K, f, o) {
   const h = o.hair;
   K.sph(0.125 * s, h, [0, 1.65 * s, -0.012 * s], [1.02, 0.9, 1.04], 10, null, f);   // cap
   if (o.hairStyle === 'bob') { K.cyl(0.13 * s, 0.14 * s, 0.2 * s, h, [0, 1.52 * s, -0.035 * s], 10, null, f); }
+  // short swept: bob length with an asymmetric fringe (Astrid)
+  if (o.hairStyle === 'swept') {
+    K.cyl(0.125 * s, 0.135 * s, 0.16 * s, h, [0, 1.53 * s, -0.03 * s], 10, null, f);
+    K.box(0.15 * s, 0.11 * s, 0.055 * s, h, [0.09 * s, 1.58 * s, 0.05 * s], [12, -25, 28], f);
+    K.box(0.07 * s, 0.09 * s, 0.045 * s, h, [-0.1 * s, 1.56 * s, 0.02 * s], [8, 18, -12], f);
+    K.sph(0.05 * s, h, [0.11 * s, 1.5 * s, 0.02 * s], [1.1, 0.85, 0.9], 6, null, f);
+  }
   if (o.hairStyle === 'long') { K.box(0.25 * s, 0.4 * s, 0.09 * s, h, [0, 1.42 * s, -0.08 * s], null, f); }
   if (o.hairStyle === 'pony') { K.sph(0.06 * s, h, [0, 1.6 * s, -0.14 * s], null, 6, null, f); K.cone(0.05 * s, 0.3 * s, h, [0, 1.42 * s, -0.17 * s], 6, [180, 0, 0], f); }
 }
