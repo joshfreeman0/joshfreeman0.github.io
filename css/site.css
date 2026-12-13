@@ -206,7 +206,7 @@ a { color: inherit; }
   color: var(--bronze);
 }
 
-h1, h2, h3, .wordmark, .tagline, .index-title, .email a, .footer-name, .pager strong {
+h1, h2, h3, .wordmark, .tagline, .index-title, .email a, .footer-name, .pager strong, .related strong {
   font-family: var(--serif);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -624,6 +624,42 @@ html[data-project-filter="restoration"] [data-category="concept"] { display: non
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--bronze);
+}
+
+.related {
+  margin: 1.75rem 0 0;
+  max-width: 42rem;
+}
+
+.related a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding: 0.95rem 0;
+  border-block: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.related strong {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.related em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+@media (hover: hover) {
+  .related a:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--bronze-line);
+    text-underline-offset: 0.16em;
+  }
 }
 
 .pager {
