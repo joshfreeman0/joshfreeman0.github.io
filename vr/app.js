@@ -7,15 +7,15 @@ const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
 
 
 // Fowling Pond, about the year 1600: no landfills, no roads, no bridges. Footpaths, old-growth woods and Wampanoag villages.
-const world = await (await fetch('world.json?v=1600-1')).json();
+const world = await (await fetch('world.json?v=1600-2')).json();
 const M = world.meta;
 // ---------- heights (R,G = height, B = water flag: 255 pond, 128 river) ----------
-const himg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'height.png?v=1600-1'; });
+const himg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'height.png?v=1600-2'; });
 const cv = document.createElement('canvas'); cv.width = M.gw; cv.height = M.gh;
 const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(himg, 0, 0);
 const px = cx.getImageData(0, 0, M.gw, M.gh).data;
 const HGT = new Float32Array(M.gw * M.gh), WET = new Uint8Array(M.gw * M.gh);
-for (let i = 0; i < HGT.length; i++) { HGT[i] = M.lo + ((px[i * 4] << 8) | px[i * 4 + 1]) / 65535 * (M.hi - M.lo); WET[i] = px[i * 4 + 2] > 200 ? 1 : px[i * 4 + 2] > 60 ? 2 : 0; }
+for (let i = 0; i < HGT.length; i++) { HGT[i] = M.lo + ((px[i * 4] << 8) | px[i * 4 + 1]) / 65535 * (M.hi - M.lo); const bb = px[i * 4 + 2]; WET[i] = bb > 230 ? 1 : bb > 170 ? 3 : bb > 60 ? 2 : 0; }
 function heightAt(x, z) {
   let c = (x - M.x0) / M.cell - 0.5, r = (z - M.z0) / M.cell - 0.5;
   c = Math.max(0, Math.min(M.gw - 1.001, c)); r = Math.max(0, Math.min(M.gh - 1.001, r));
@@ -25,7 +25,7 @@ function heightAt(x, z) {
   return (a * (1 - fc) + b * fc) * (1 - fr) + (d * (1 - fc) + e * fc) * fr;
 }
 function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
-const groundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : h; };
+const groundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -53,7 +53,7 @@ const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffffff
 stars.visible = false; scene.add(stars);
 
 // ---------- terrain ----------
-const tex = new THREE.TextureLoader().load('terrain.jpg?v=1600-1', () => status(''));
+const tex = new THREE.TextureLoader().load('terrain.jpg?v=1600-2', () => status(''));
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
 const tw = (M.gw - 1) * M.cell, td = (M.gh - 1) * M.cell;
 const tg = new THREE.PlaneGeometry(tw, td, M.gw - 1, M.gh - 1); tg.rotateX(-Math.PI / 2);
@@ -63,7 +63,7 @@ terrain.position.set(M.x0 + M.cell / 2 + tw / 2, 0, M.z0 + M.cell / 2 + td / 2);
 scene.add(terrain);
 const ground = [terrain];
 
-// ---------- water: the restored pond and the tidal Taunton River ----------
+// ---------- water: the restored pond, the great pond to the west, the tidal Taunton River, brooks ----------
 function shapeFrom(p) { const s = new THREE.Shape(p.outer.map(([x, z]) => new THREE.Vector2(x, -z))); for (const h of p.holes) s.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z)))); return s; }
 const ripC = document.createElement('canvas'); ripC.width = ripC.height = 128; { const g = ripC.getContext('2d'); const id = g.createImageData(128, 128); for (let i = 0; i < id.data.length; i += 4) { const v = 110 + Math.random() * 40; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
 const ripT = new THREE.CanvasTexture(ripC); ripT.wrapS = ripT.wrapT = THREE.RepeatWrapping; ripT.repeat.set(0.02, 0.02);
@@ -71,6 +71,7 @@ const waterMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab8
 const wg = new THREE.ShapeGeometry(world.water.map(shapeFrom)); wg.rotateX(-Math.PI / 2);
 const water = new THREE.Mesh(wg, waterMat); water.position.y = 0.05; scene.add(water); ground.push(water);
 if (world.river.length) { const rg = new THREE.ShapeGeometry(world.river.map(shapeFrom)); rg.rotateX(-Math.PI / 2); const river = new THREE.Mesh(rg, waterMat); river.position.y = M.riverY + 0.05; scene.add(river); ground.push(river); }
+if (world.lake && world.lake.length) { const lg = new THREE.ShapeGeometry(world.lake.map(shapeFrom)); lg.rotateX(-Math.PI / 2); const lake = new THREE.Mesh(lg, waterMat); lake.position.y = M.lakeY + 0.05; scene.add(lake); ground.push(lake); }
 
 // ---------- helpers ----------
 const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
@@ -267,10 +268,32 @@ const FV = buildVillage(world.villages.fowling, { seed: 40, houses: 4, ring: 12,
   for (const side of [-1, 1]) for (let i = 0; i < 26; i++) { const a = d + side * 1.15; const x = ox + Math.sin(a) * i * 0.9 + Math.sin(d) * i * 0.35, z = oz + Math.cos(a) * i * 0.9 + Math.cos(d) * i * 0.35; stakes.push([x, M.riverY - 1, z, 0, 1, 2.6 + hash(i) * 0.6]); }
   instances(poleG, wood, stakes); }
 
-// ---------- Pharos site marker (planned lighthouse, not built in 1600) ----------
-const PH = { x: world.pharos[0], z: world.pharos[1] }; PH.y = groundAt(PH.x, PH.z);
-signBoard(['In 1600 this was wooded pond shore. It is the planned site of the Pharøs lighthouse, shown in the 2026 Fowling Pond world.'], PH.x + 6, PH.z + 6, faceTo(PH.x + 6, PH.z + 6, PH.x + 30, PH.z + 30), 2.8, 1.3, 'Pharøs site');
-label('Future Pharøs site', PH.x, PH.y + 16, PH.z, 0.7, { bg: 'rgba(150,30,30,0.7)' });
+// ---------- rivers and brooks (MassDEP hydrography, joined the way the water runs) ----------
+const streamMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab8c8, shininess: 70, bumpMap: ripT, bumpScale: 0.4, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+{
+  const pos = [], idx = []; let base = 0; const reeds = [], best = {};
+  for (const s of world.streams) {
+    const P = s.pts; if (P.length < 2) continue;
+    let len = 0; for (let i = 1; i < P.length; i++) len += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    if (s.name !== 'brook' && (!best[s.name] || best[s.name].len < len)) best[s.name] = { len, s };
+    for (let i = 0; i < P.length; i++) {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+      let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+      const hw = s.w / 2, nx = -dz * hw, nz = dx * hw; const [x, z] = P[i];
+      const wc = wetAt(x, z); const y = wc ? groundAt(x, z) - 0.3 : Math.min(groundAt(x + nx, z + nz), groundAt(x - nx, z - nz), groundAt(x, z)) + 0.28;
+      pos.push(x + nx, y, z + nz, x - nx, y, z - nz);
+      if (i > 0) { const k = base + i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+      if (!wc && i % 2 === 0) for (const side of [-1, 1]) { const h = hash(x * 3.1 + z * 1.7 + side); if (h < 0.55) continue; const o = hw + 0.6 + h * 1.6; const rx = x + side * (-dz) * o, rz = z + side * dx * o; reeds.push([rx, groundAt(rx, rz) - 0.1, rz, h * 6, 0.7 + h * 0.6, 1]); }
+    }
+    base += P.length * 2;
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  scene.add(new THREE.Mesh(geo, streamMat));
+  const reedG = new THREE.ConeGeometry(0.12, 2.2, 3); reedG.translate(0, 1.1, 0);
+  instances(reedG, mat(0xffffff), reeds, (c, i) => { c.set(hash(i + 0.7) < 0.5 ? 0x8a8a3e : 0x6d8436); });
+  for (const n in best) { const P = best[n].s.pts, p = P[Math.floor(P.length * 0.45)]; label(n, p[0], groundAt(p[0], p[1]) + 16, p[1], 0.75, { bg: 'rgba(20,60,110,0.7)' }); }
+}
+{ const k = world.lake && world.lake[0]; if (k) { let cx = 0, cz = 0; for (const [x, z] of k.outer) { cx += x; cz += z; } cx /= k.outer.length; cz /= k.outer.length; label('Great pond (today Lake Sabbatia)', cx, M.lakeY + 30, cz, 1.0, { bg: 'rgba(20,60,110,0.7)' }); } }
 
 // ---------- pond labels ----------
 label('Fowling Pond, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,110,0.78)' });
@@ -286,7 +309,7 @@ function setNight(v) {
   sun.intensity = v ? 0.3 : 1.55; sun.color.set(v ? 0xa8b8ff : 0xffeccc);
   stars.visible = v;
   for (const L of fireLights) L.intensity = v ? 3 : 0;
-  waterMat.color.set(v ? 0x0f2633 : 0x2c5f78);
+  waterMat.color.set(v ? 0x0f2633 : 0x2c5f78); streamMat.color.set(v ? 0x0f2633 : 0x2c5f78);
   $('night').textContent = v ? 'Day' : 'Night';
 }
 
@@ -295,12 +318,17 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 8; controls.maxDistance = 9000;
 controls.screenSpacePanning = false;
 const views = {
+  southfill: { p: [-1289, groundAt(-1029, 463) + 220, 723], t: [-1029, groundAt(-1029, 463), 463] },
+  eastfill: { p: [511, groundAt(771, 13) + 220, 273], t: [771, groundAt(771, 13), 13] },
+  nwfill: { p: [-2489, groundAt(-2229, -987) + 220, -727], t: [-2229, groundAt(-2229, -987), -987] },
+  forge: { p: [1161, groundAt(1421, 1163) + 220, 1423], t: [1421, groundAt(1421, 1163), 1163] },
+  mill: { p: [-2789, groundAt(-2529, 1413) + 220, 1673], t: [-2529, groundAt(-2529, 1413), 1413] },
+  outlet: { p: [861, groundAt(1121, -587) + 220, -327], t: [1121, groundAt(1121, -587), -587] },
   overview: { p: [-1000, 1150, 2000], t: [0, 0, 300] },
   village: { p: [SV.V.x - 80, SV.V.y + 45, SV.V.z + 85], t: [SV.V.x, SV.V.y, SV.V.z] },
   landing: { p: [SV.shore.x - 40, SV.V.y + 20, SV.shore.z + 50], t: [SV.shore.x, 0, SV.shore.z] },
   river: { p: [RV.V.x - 70, RV.V.y + 40, RV.V.z - 80], t: [RV.V.x, RV.V.y, RV.V.z] },
   fowling: { p: [FV.V.x + 60, FV.V.y + 35, FV.V.z - 70], t: [FV.V.x, FV.V.y, FV.V.z] },
-  pharos: { p: [PH.x + 60, PH.y + 40, PH.z + 90], t: [PH.x, PH.y, PH.z] },
 };
 let fly = null;
 function goTo(name) { const v = views[name]; fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...v.p), q1: new THREE.Vector3(...v.t) }; }
@@ -318,7 +346,6 @@ const xrSpots = [
   () => ({ x: SV.shore.x - Math.sin(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, z: SV.shore.z - Math.cos(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, face: [SV.shore.x, SV.shore.z] }),
   () => ({ x: RV.V.x - 5, z: RV.V.z + 8, face: [RV.shore.x, RV.shore.z] }),
   () => ({ x: FV.V.x + 5, z: FV.V.z - 6, face: [FV.shore.x, FV.shore.z] }),
-  () => ({ x: PH.x + 12, z: PH.z + 14, face: [0, 0] }),
 ];
 let spotIdx = 0;
 function placeRig(s) { if (!s) return; const y = s.y ?? groundAt(s.x, s.z); rig.position.set(s.x, y, s.z); rig.rotation.set(0, Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z)), 0); }
