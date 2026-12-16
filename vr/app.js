@@ -338,7 +338,7 @@ document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click'
 $('night').addEventListener('click', () => setNight(!night));
 $('info-toggle').addEventListener('click', () => $('info').classList.toggle('hide'));
 const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
-renderer.domElement.addEventListener('dblclick', (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(ground)[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
+renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(ground)[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
 
 // ---------- WebXR ----------
 document.body.appendChild(VRButton.createButton(renderer));
@@ -353,8 +353,8 @@ const xrSpots = [
 let spotIdx = 0;
 function placeRig(s) { if (!s) return; const y = s.y ?? groundAt(s.x, s.z); rig.position.set(s.x, y, s.z); rig.rotation.set(0, Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z)), 0); }
 const savedCam = { p: new THREE.Vector3(), t: new THREE.Vector3() };
-renderer.xr.addEventListener('sessionstart', () => { savedCam.p.copy(camera.position); savedCam.t.copy(controls.target); controls.enabled = false; placeRig(xrSpots[0]()); document.body.classList.add('in-xr'); });
-renderer.xr.addEventListener('sessionend', () => { rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); camera.position.copy(savedCam.p); controls.target.copy(savedCam.t); controls.enabled = true; document.body.classList.remove('in-xr'); });
+renderer.xr.addEventListener('sessionstart', () => { if (flyOn) { flyOn = false; resetFlyUi(); handBackToOrbit(); } landing = false; flyVel.set(0, 0, 0); savedCam.p.copy(camera.position); savedCam.t.copy(controls.target); controls.enabled = false; placeRig(xrSpots[0]()); document.body.classList.add('in-xr'); });
+renderer.xr.addEventListener('sessionend', () => { if (flyOn) { flyOn = false; resetFlyUi(); } landing = false; flyVel.set(0, 0, 0); rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); camera.position.copy(savedCam.p); controls.target.copy(savedCam.t); controls.enabled = true; document.body.classList.remove('in-xr'); });
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.6, 24), new THREE.MeshBasicMaterial({ color: 0x66ccff })); marker.rotation.x = -Math.PI / 2; marker.visible = false; scene.add(marker);
 const ctrls = [0, 1].map(i => { const c = renderer.xr.getController(i); const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]); const ln = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0x99ddff })); ln.scale.z = 50; c.add(ln); rig.add(c);
   c.addEventListener('selectstart', () => c.userData.aim = true);
@@ -364,23 +364,108 @@ const tmpM = new THREE.Matrix4();
 let snapReady = true, btnPrev = {};
 const xrWalk = (dt) => {
   const s = renderer.xr.getSession(); if (!s) return;
+  fin.mx = fin.mz = fin.vy = 0; fin.fast = false;
   for (const src of s.inputSources) { const gp = src.gamepad; if (!gp) continue; const ax = gp.axes.length >= 4 ? [gp.axes[2], gp.axes[3]] : [gp.axes[0], gp.axes[1]];
     const fast = gp.buttons[1] && gp.buttons[1].pressed; // squeeze = fast
-    if (src.handedness === 'left') { if (Math.abs(ax[0]) > 0.15 || Math.abs(ax[1]) > 0.15) { const dir = new THREE.Vector3(); camera.getWorldDirection(dir); dir.y = 0; dir.normalize(); const right = new THREE.Vector3(-dir.z, 0, dir.x); const sp = (fast ? 40 : 5) * dt; rig.position.addScaledVector(dir, -ax[1] * sp).addScaledVector(right, ax[0] * sp); const gy = Math.max(groundAt(rig.position.x, rig.position.z), 0); rig.position.y = gy; } }
-    if (src.handedness === 'right') { if (Math.abs(ax[0]) > 0.7 && snapReady) { rig.rotation.y -= Math.sign(ax[0]) * Math.PI / 6; snapReady = false; } if (Math.abs(ax[0]) < 0.3) snapReady = true; }
-    const key = src.handedness; const b4 = gp.buttons[4] && gp.buttons[4].pressed, b5 = gp.buttons[5] && gp.buttons[5].pressed; const prev = btnPrev[key] || {};
+    if (src.handedness === 'left' && flyOn) { fin.mx = ax[0]; fin.mz = -ax[1]; fin.fast = fin.fast || !!fast; }
+    else if (src.handedness === 'left') { if (Math.abs(ax[0]) > 0.15 || Math.abs(ax[1]) > 0.15) { const dir = new THREE.Vector3(); camera.getWorldDirection(dir); dir.y = 0; dir.normalize(); const right = new THREE.Vector3(-dir.z, 0, dir.x); const sp = (fast ? 40 : 5) * dt; rig.position.addScaledVector(dir, -ax[1] * sp).addScaledVector(right, ax[0] * sp); const gy = Math.max(groundAt(rig.position.x, rig.position.z), 0); rig.position.y = rig.position.y > gy + 0.01 ? Math.max(gy, rig.position.y - 25 * dt) : gy; } }
+    if (src.handedness === 'right' && flyOn) { fin.vy = -ax[1]; fin.fast = fin.fast || !!fast; }
+    if (src.handedness === 'right') { if (Math.abs(ax[0]) > 0.7 && (!flyOn || Math.abs(ax[1]) < 0.6) && snapReady) { rig.rotation.y -= Math.sign(ax[0]) * Math.PI / 6; snapReady = false; } if (Math.abs(ax[0]) < 0.3) snapReady = true; }
+    const key = src.handedness; const b3 = gp.buttons[3] && gp.buttons[3].pressed, b4 = gp.buttons[4] && gp.buttons[4].pressed, b5 = gp.buttons[5] && gp.buttons[5].pressed; const prev = btnPrev[key] || {};
+    if (b3 && !prev.b3) { setFly(!flyOn); try { const h = gp.hapticActuators && gp.hapticActuators[0]; if (h && h.pulse) h.pulse(0.4, 90); } catch (e) {} }
     if (b4 && !prev.b4) setNight(!night); if (b5 && !prev.b5) { spotIdx = (spotIdx + 1) % xrSpots.length; placeRig(xrSpots[spotIdx]()); }
-    btnPrev[key] = { b4, b5 }; }
+    btnPrev[key] = { b3, b4, b5 }; }
+  flyStepVR(dt);
   for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const h = ray.intersectObjects(ground)[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
 };
+
+// ---------- flying ----------
+// Desktop/phone: Fly button (or F). VR: click a thumbstick. Gentle acceleration, speed cap, never below terrain.
+const FLY = { base: 18, boost: 80, vbase: 9, vboost: 40, accel: 3.5 };
+let flyOn = false, landing = false, flyYaw = 0, flyPitch = 0;
+const flyVel = new THREE.Vector3(), fin = { mx: 0, mz: 0, vy: 0, fast: false };
+const flyBtn = $('flybtn'), flyHint = $('flyhint'), keys = {}, joy = { x: 0, y: 0 }, tbtn = { up: false, down: false, fast: false };
+// small FLYING / LANDING tag in front of the camera (shows in VR too)
+const flyTag = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, fog: false })); sp.scale.set(0.32, 0.08, 1); sp.position.set(0, -0.2, -0.8); sp.renderOrder = 999; sp.visible = false; sp.userData.c = c; sp.userData.t = t; camera.add(sp); return sp; })();
+let flyTagT = 0;
+function showFlyTag(on) { const c = flyTag.userData.c, g = c.getContext('2d'); g.clearRect(0, 0, 256, 64); g.fillStyle = 'rgba(20,38,63,.85)'; g.beginPath(); g.roundRect(4, 8, 248, 48, 24); g.fill(); g.fillStyle = '#fff'; g.font = 'bold 28px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(on ? 'FLYING' : 'LANDING', 128, 33); flyTag.userData.t.needsUpdate = true; flyTagT = 2.2; flyTag.material.opacity = 1; flyTag.visible = true; }
+const _e = new THREE.Euler();
+function syncAngles() { _e.setFromQuaternion(camera.quaternion, 'YXZ'); flyYaw = _e.y; flyPitch = _e.x; }
+function setFly(on) {
+  on = !!on; if (on === flyOn) return; flyOn = on; flyVel.set(0, 0, 0);
+  resetFlyUi();
+  if (renderer.xr.isPresenting) { landing = !on; showFlyTag(on); return; }
+  if (on) { fly = null; controls.enabled = false; syncAngles(); showFlyTag(on); flyHint.classList.add('show'); setTimeout(() => flyHint.classList.remove('show'), 6000); }
+  else handBackToOrbit();
+}
+function resetFlyUi() {
+  document.body.classList.toggle('flying', flyOn); flyBtn.textContent = flyOn ? 'Land' : 'Fly'; flyBtn.classList.toggle('on', flyOn);
+  if (!flyOn) { flyHint.classList.remove('show'); joy.x = joy.y = 0; tbtn.up = tbtn.down = tbtn.fast = false; for (const b of ['fup', 'fdown', 'ffast']) $(b).classList.remove('on'); }
+}
+function handBackToOrbit() { // give the camera back to the orbit controls, looking at the same spot
+  fly = null; {
+    const dir = new THREE.Vector3(); camera.getWorldDirection(dir); ray.set(camera.position, dir); ray.far = 20000; const h = ray.intersectObjects(ground)[0];
+    if (h && h.distance > 30) controls.target.copy(h.point); else { dir.y = Math.min(dir.y, -0.1); dir.normalize(); controls.target.copy(camera.position).addScaledVector(dir, 300); }
+    controls.enabled = true; controls.update(); }
+}
+// shared mover: velocity eases toward the stick direction; dir is where the user is looking
+const _r = new THREE.Vector3(), _t = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function flyMove(pos, dir, mx, mz, vy, fast, dt, minAbove) {
+  const dz = (v) => { const a = Math.abs(v); return a < 0.12 ? 0 : Math.sign(v) * (a - 0.12) / 0.88; };
+  mx = dz(mx); mz = dz(mz); vy = dz(vy);
+  const m = Math.hypot(mx, mz); if (m > 1) { mx /= m; mz /= m; }
+  vy = Math.max(-1, Math.min(1, vy));
+  _r.crossVectors(dir, UP).normalize();
+  const sp = fast ? FLY.boost : FLY.base;
+  _t.set(0, 0, 0).addScaledVector(dir, mz * sp).addScaledVector(_r, mx * sp); _t.y += vy * (fast ? FLY.vboost : FLY.vbase);
+  const cap = FLY.boost * 1.05; if (_t.length() > cap) _t.setLength(cap);
+  flyVel.lerp(_t, 1 - Math.exp(-FLY.accel * dt));
+  pos.addScaledVector(flyVel, dt);
+  const g = Math.max(groundAt(pos.x, pos.z), 0) + minAbove;
+  if (pos.y < g) { pos.y = g; if (flyVel.y < 0) flyVel.y = 0; }
+  if (pos.y > 2500) { pos.y = 2500; if (flyVel.y > 0) flyVel.y = 0; }
+}
+const _d = new THREE.Vector3();
+function flyStepVR(dt) {
+  if (flyOn) { camera.getWorldDirection(_d); flyMove(rig.position, _d, fin.mx, fin.mz, fin.vy, fin.fast, dt, 0.3); }
+  else if (landing) { const gy = Math.max(groundAt(rig.position.x, rig.position.z), 0); rig.position.y = Math.max(gy, rig.position.y - 25 * dt); if (rig.position.y <= gy + 0.001) landing = false; }
+}
+function flyStepDesktop(dt) {
+  const k = (c) => keys[c] ? 1 : 0;
+  const mx = k('KeyD') + k('ArrowRight') - k('KeyA') - k('ArrowLeft') + joy.x;
+  const mz = k('KeyW') + k('ArrowUp') - k('KeyS') - k('ArrowDown') - joy.y;
+  const vy = k('Space') + k('KeyE') + (tbtn.up ? 1 : 0) - k('ShiftLeft') - k('ShiftRight') - k('KeyQ') - (tbtn.down ? 1 : 0);
+  camera.rotation.set(flyPitch, flyYaw, 0, 'YXZ'); camera.updateMatrixWorld(true); camera.getWorldDirection(_d);
+  flyMove(camera.position, _d, mx, mz, vy, keys.KeyB || tbtn.fast, dt, 3);
+}
+flyBtn.addEventListener('click', () => setFly(!flyOn));
+addEventListener('keydown', (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey) { setFly(!flyOn); return; } if (flyOn && /^(Key[WASDEQB]|Arrow.*|Space|Shift.*)$/.test(e.code)) { keys[e.code] = true; e.preventDefault(); } });
+addEventListener('keyup', (e) => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const c in keys) keys[c] = false; });
+// look by dragging (mouse or one finger) while flying
+let lookId = null, lx = 0, ly = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => { if (!flyOn || renderer.xr.isPresenting || lookId !== null) return; lookId = e.pointerId; lx = e.clientX; ly = e.clientY; try { renderer.domElement.setPointerCapture(e.pointerId); } catch (x) {} });
+renderer.domElement.addEventListener('pointermove', (e) => { if (e.pointerId !== lookId) return; flyYaw -= (e.clientX - lx) * 0.005; flyPitch = Math.max(-1.5, Math.min(1.5, flyPitch - (e.clientY - ly) * 0.005)); lx = e.clientX; ly = e.clientY; });
+for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, (e) => { if (e.pointerId === lookId) lookId = null; });
+// on-screen stick + hold buttons (phones)
+{ const el = $('joy'), kn = $('joyk'); let id = null;
+  const mv = (e) => { const r = el.getBoundingClientRect(); let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2); const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } joy.x = dx; joy.y = dy; kn.style.transform = 'translate(' + dx * 38 + 'px,' + dy * 38 + 'px)'; };
+  el.addEventListener('pointerdown', (e) => { id = e.pointerId; el.setPointerCapture(e.pointerId); mv(e); e.preventDefault(); });
+  el.addEventListener('pointermove', (e) => { if (e.pointerId === id) mv(e); });
+  for (const ev of ['pointerup', 'pointercancel']) el.addEventListener(ev, (e) => { if (e.pointerId === id) { id = null; joy.x = joy.y = 0; kn.style.transform = ''; } });
+  for (const [bid, key] of [['fup', 'up'], ['fdown', 'down'], ['ffast', 'fast']]) { const b = $(bid); b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); if (key === 'fast') { tbtn.fast = !tbtn.fast; b.classList.toggle('on', tbtn.fast); } else { tbtn[key] = true; b.classList.add('on'); } e.preventDefault(); });
+    if (key !== 'fast') for (const ev of ['pointerup', 'pointercancel']) b.addEventListener(ev, () => { tbtn[key] = false; b.classList.remove('on'); }); }
+}
 
 // ---------- loop ----------
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
-  if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / 1600); const e = k * k * (3 - 2 * k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (k >= 1) fly = null; }
-  if (!renderer.xr.isPresenting) { controls.update(); const g = groundAt(camera.position.x, camera.position.z) + 3; if (camera.position.y < g) camera.position.y = g; }
+  if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / 1600); const e = k * k * (3 - 2 * k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (flyOn) { camera.lookAt(controls.target); syncAngles(); } if (k >= 1) fly = null; }
+  if (flyTagT > 0) { flyTagT -= dt; flyTag.material.opacity = Math.max(0, Math.min(1, flyTagT / 0.6)); flyTag.visible = flyTagT > 0; }
+  if (!renderer.xr.isPresenting) { if (flyOn) flyStepDesktop(dt); else controls.update(); const g = groundAt(camera.position.x, camera.position.z) + 3; if (camera.position.y < g) camera.position.y = g; }
   else xrWalk(dt);
   ripT.offset.set(t * 0.002, t * 0.0013);
   beamGroup.rotation.y = t * 0.9;
@@ -389,4 +474,4 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 if (innerWidth < 700) $('info').classList.add('hide');
-window.__fp = { goTo, setNight, ready: true };
+window.__fp = { goTo, setNight, setFly, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), ready: true };

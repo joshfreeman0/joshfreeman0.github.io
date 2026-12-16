@@ -39,6 +39,16 @@ canvas{display:block}
 #status:empty{display:none}
 body.in-xr #hud,body.in-xr #info{display:none}
 #VRButton{bottom:auto!important;top:12px;right:12px;left:auto!important;width:auto!important;padding:10px 14px!important}
+#hud button#flybtn{background:#b4541a}#hud button#flybtn.on{background:#e07a2c}
+#flyui{display:none;position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));padding:0 14px;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5}
+body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
+#joy{position:relative;width:120px;height:120px;border-radius:50%;background:rgba(20,38,63,.35);border:2px solid rgba(255,255,255,.7);pointer-events:auto;touch-action:none}
+#joyk{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:rgba(20,38,63,.85);pointer-events:none}
+#flyr{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#flyr button{width:64px;height:48px;border:0;border-radius:14px;font-size:20px;font-weight:700;color:#fff;background:rgba(20,38,63,.82);touch-action:none;user-select:none;-webkit-user-select:none}
+#flyr button.on{background:#e07a2c}#ffast{font-size:13px!important}
+#flyhint{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,63,.9);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;max-width:80%;text-align:center;z-index:6}
+#flyhint.show{display:block}
 @media (max-width:600px){#info{max-width:calc(100% - 40px);font-size:12px}#hud button{padding:8px 10px;font-size:13px}}
 </style>
 </head>
@@ -48,11 +58,14 @@ body.in-xr #hud,body.in-xr #info{display:none}
 <p>Pine Swamp, Raynham / Taunton MA, with the old Fowling Pond filled back in at 17.0 m. Ground shape is real USGS 3DEP elevation (heights ×2 so the hills read).</p>
 <ul><li>Pharøs lighthouse at the southwest shore pin</li><li>King Philip's summer village (interpretation)</li><li>King Philip St on bridges over the water and marsh</li><li>Railroad in a tunnel under the pond, portals 1 mile out</li></ul>
 <p><b>Controls:</b> drag to look around, pinch or scroll to zoom, two fingers to pan, double tap to fly to a spot. In VR: point and pull the trigger to teleport, left stick to walk (hold grip for fast), right stick to turn, B/Y next place, A/X day or night.</p>
+<p><b>Flying:</b> tap <b>Fly</b> (or press F). Phone: drag to look, use the stick to move the way you look, ▲▼ to climb, Fast to speed up. Desktop: WASD to move, Space up, Shift down, hold B to boost, drag to look. In VR: click either thumbstick to fly or land. Left stick moves where you look, right stick up or down climbs, grip boosts. Landing settles you back on the ground.</p>
 <p style="color:#6a5a40">The shoreline is an estimate, not a survey.</p></div>
+<div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Up">▲</button><button id="fdown" aria-label="Down">▼</button><button id="ffast">Fast</button></div></div>
+<div id="flyhint">Flying: drag to look, stick to move, ▲▼ to climb (desktop: WASD, Space up, Shift down, B boost, F to land)</div>
 <div id="status">Loading Fowling Pond…</div>
 <div id="hud">
-<button data-view="overview">Overview</button><button data-view="lighthouse">Lighthouse</button><button data-view="village">Village</button><button data-view="bridge">Bridge</button><button data-view="north">North tunnel</button><button data-view="south">South tunnel</button><button id="night">Night</button>
+<button data-view="overview">Overview</button><button data-view="lighthouse">Lighthouse</button><button data-view="village">Village</button><button data-view="bridge">Bridge</button><button data-view="north">North tunnel</button><button data-view="south">South tunnel</button><button id="night">Night</button><button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=fly1"></script>
 </body>
 </html>
