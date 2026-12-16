@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fowling Pond VR (2026 world)</title>
+<meta name="description" content="Walk the lost Fowling Pond in Raynham, MA in 3D or VR: the pond rebuilt from real USGS elevation, King Philip's summer village, the King Philip St bridge, the railroad tunnel and the Pharøs lighthouse.">
+<link rel="canonical" href="https://joshfreeman.org/vr/2026/">
+<meta name="theme-color" content="#14263f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Freeman">
+<meta property="og:title" content="Fowling Pond VR">
+<meta property="og:description" content="The lost Fowling Pond in Raynham, MA, rebuilt in 3D and VR from real elevation data, with King Philip's village and the Pharøs lighthouse.">
+<meta property="og:url" content="https://joshfreeman.org/vr/">
+<meta property="og:image" content="https://joshfreeman.org/vr/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D view of the reconstructed Fowling Pond with the Pharøs lighthouse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fowling Pond VR">
+<meta name="twitter:description" content="The lost Fowling Pond in Raynham, MA, rebuilt in 3D and VR from real elevation data.">
+<meta name="twitter:image" content="https://joshfreeman.org/vr/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe0ee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none}
+canvas{display:block}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none}
+#hud button{pointer-events:auto;border:0;border-radius:18px;padding:9px 13px;font-size:14px;font-weight:600;background:rgba(20,38,63,.82);color:#fff}
+#hud button:active{background:#2f6f9c}
+#info{position:fixed;top:10px;left:10px;max-width:340px;background:rgba(255,255,255,.9);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.4;color:#1d2a38;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#info h1{font-size:18px;margin:0 0 6px}
+#info.hide p,#info.hide ul{display:none}
+#info ul{margin:6px 0;padding-left:18px}
+#info-toggle{position:absolute;top:8px;right:10px;border:0;background:none;font-size:16px;cursor:pointer}
+#status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;color:#14263f;background:rgba(255,255,255,.85);padding:10px 16px;border-radius:10px}
+#status:empty{display:none}
+body.in-xr #hud,body.in-xr #info{display:none}
+#VRButton{bottom:auto!important;top:12px;right:12px;left:auto!important;width:auto!important;padding:10px 14px!important}
+#hud button#flybtn{background:#b4541a}#hud button#flybtn.on{background:#e07a2c}
+#flyui{display:none;position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));padding:0 14px;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5}
+body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
+#joy{position:relative;width:120px;height:120px;border-radius:50%;background:rgba(20,38,63,.35);border:2px solid rgba(255,255,255,.7);pointer-events:auto;touch-action:none}
+#joyk{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:rgba(20,38,63,.85);pointer-events:none}
+#flyr{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#flyr button{width:64px;height:48px;border:0;border-radius:14px;font-size:20px;font-weight:700;color:#fff;background:rgba(20,38,63,.82);touch-action:none;user-select:none;-webkit-user-select:none}
+#flyr button.on{background:#e07a2c}#ffast{font-size:13px!important}
+#flyhint{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,63,.9);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;max-width:80%;text-align:center;z-index:6}
+#flyhint.show{display:block}
+@media (max-width:600px){#info{max-width:calc(100% - 40px);font-size:12px}#hud button{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div id="info"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
+<h1>Fowling Pond VR</h1>
+<p>Pine Swamp, Raynham / Taunton MA, with the old Fowling Pond filled back in at 17.0 m. Ground shape is real USGS 3DEP elevation (heights ×2 so the hills read).</p>
+<ul><li>Pharøs lighthouse at the southwest shore pin</li><li>King Philip's summer village (interpretation)</li><li>King Philip St on bridges over the water and marsh</li><li>Railroad in a tunnel under the pond, portals 1 mile out</li></ul>
+<p><b>Controls:</b> drag to look around, pinch or scroll to zoom, two fingers to pan, double tap to fly to a spot. In VR: point and pull the trigger to teleport, left stick to walk (hold grip for fast), right stick to turn, B/Y next place, A/X day or night.</p>
+<p><b>Flying:</b> tap <b>Fly</b> (or press F). Phone: drag to look, use the stick to move the way you look, ▲▼ to climb, Fast to speed up. Desktop: WASD to move, Space up, Shift down, hold B to boost, drag to look. In VR: click either thumbstick to fly or land. Left stick moves where you look, right stick up or down climbs, grip boosts. Landing settles you back on the ground.</p>
+<p style="color:#6a5a40">The shoreline is an estimate, not a survey. <a href="../">Back to the 1600 world</a></p></div>
+<div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Up">▲</button><button id="fdown" aria-label="Down">▼</button><button id="ffast">Fast</button></div></div>
+<div id="flyhint">Flying: drag to look, stick to move, ▲▼ to climb (desktop: WASD, Space up, Shift down, B boost, F to land)</div>
+<div id="status">Loading Fowling Pond…</div>
+<div id="hud">
+<button data-view="overview">Overview</button><button data-view="lighthouse">Lighthouse</button><button data-view="village">Village</button><button data-view="bridge">Bridge</button><button data-view="north">North tunnel</button><button data-view="south">South tunnel</button><button id="night">Night</button><button id="flybtn">Fly</button>
+</div>
+<script type="module" src="app.js?v=fly1"></script>
+</body>
+</html>
