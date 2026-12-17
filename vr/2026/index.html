@@ -31,14 +31,14 @@ canvas{display:block}
 #hud button{pointer-events:auto;border:0;border-radius:18px;padding:9px 13px;font-size:14px;font-weight:600;background:rgba(20,38,63,.82);color:#fff}
 #hud button:active{background:#2f6f9c}
 #info{position:fixed;top:10px;left:10px;max-width:340px;background:rgba(255,255,255,.9);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.4;color:#1d2a38;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-#info h1{font-size:18px;margin:0 0 6px}
+#info h1{font-size:18px;margin:0 0 6px;padding-right:22px}
 #info.hide p,#info.hide ul{display:none}
 #info ul{margin:6px 0;padding-left:18px}
 #info-toggle{position:absolute;top:8px;right:10px;border:0;background:none;font-size:16px;cursor:pointer}
 #status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;color:#14263f;background:rgba(255,255,255,.85);padding:10px 16px;border-radius:10px}
 #status:empty{display:none}
 body.in-xr #hud,body.in-xr #info{display:none}
-#VRButton{bottom:auto!important;top:12px;right:12px;left:auto!important;width:auto!important;padding:10px 14px!important}
+#VRButton{bottom:auto!important;top:12px!important;right:12px!important;left:auto!important;transform:none!important;width:auto!important;padding:10px 14px!important;z-index:7}
 #hud button#flybtn{background:#b4541a}#hud button#flybtn.on{background:#e07a2c}
 #flyui{display:none;position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));padding:0 14px;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5}
 body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
@@ -66,6 +66,6 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <div id="hud">
 <button data-view="overview">Overview</button><button data-view="lighthouse">Lighthouse</button><button data-view="village">Village</button><button data-view="bridge">Bridge</button><button data-view="north">North tunnel</button><button data-view="south">South tunnel</button><button id="night">Night</button><button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=fly1"></script>
+<script type="module" src="app.js?v=fly1-xr"></script>
 </body>
 </html>

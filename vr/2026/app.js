@@ -341,7 +341,7 @@ const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
 renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(ground)[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
 
 // ---------- WebXR ----------
-document.body.appendChild(VRButton.createButton(renderer));
+if (navigator.xr && navigator.xr.isSessionSupported) { navigator.xr.isSessionSupported('immersive-vr').then((ok) => { if (ok) document.body.appendChild(VRButton.createButton(renderer)); }).catch(() => {}); }
 const xrSpots = [
   () => ({ x: LH.x + 25, z: LH.z - 30, face: [0, 0] }),
   () => ({ x: V.x - 8, z: V.z + 10, face: [V.x, V.z - 50] }),
