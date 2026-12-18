@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
-import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia1';
+import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia2';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) s.textContent = t; };

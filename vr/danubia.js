@@ -68,7 +68,7 @@ function makeLabel(group, text, x, y, z, size = 1, bg = 'rgba(19,41,75,0.82)', f
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: true, fog: false, sizeAttenuation: false }));
-  const h = 0.030 * size * (window.innerWidth < 700 ? 0.72 : 1);
+  const h = 0.019 * size * (window.innerWidth < 700 ? 0.72 : 1);
   sp.scale.set(h * c.width / c.height, h, 1);
   sp.position.set(x, y, z);
   group.add(sp);

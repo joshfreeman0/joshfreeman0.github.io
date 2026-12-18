@@ -33,10 +33,10 @@ canvas{display:block}
 #hud button.world-btn{background:rgba(19,41,75,.72);border:1.5px solid rgba(197,155,39,.55)}
 #hud button.world-btn.active{background:#C59B27;color:#13294B;border-color:#C59B27}
 #hud a.hud-link.slides-btn{background:#9E1B32;color:#fff}
-.fp-only{display:inline-flex}
-.danubia-only{display:none}
-body.world-danubia .fp-only{display:none}
-body.world-danubia .danubia-only{display:inline-flex}
+#hud button.fp-only{display:inline-flex}
+#hud button.danubia-only{display:none}
+body.world-danubia #hud button.fp-only{display:none}
+body.world-danubia #hud button.danubia-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;max-height:calc(100vh - 110px);overflow-y:auto;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info h1{font-size:17px;margin:0 0 6px;padding-right:24px;color:#13294B}
 #info.hide #info-fp,#info.hide #info-danubia{display:none}
@@ -97,6 +97,6 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button id="night">Night</button>
 <button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=danubia1"></script>
+<script type="module" src="app.js?v=danubia2"></script>
 </body>
 </html>
