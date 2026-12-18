@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
+import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia1';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
@@ -25,7 +26,9 @@ function heightAt(x, z) {
   return (a * (1 - fc) + b * fc) * (1 - fr) + (d * (1 - fc) + e * fc) * fr;
 }
 function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
-const groundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
+const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
+let activeWorld = 'fowling', danubia = null;
+const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -52,6 +55,8 @@ const starG = new THREE.BufferGeometry(); { const p = []; for (let i = 0; i < 25
 const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, fog: false }));
 stars.visible = false; scene.add(stars);
 
+const fpGroup = new THREE.Group(); scene.add(fpGroup);
+
 // ---------- terrain ----------
 const tex = new THREE.TextureLoader().load('terrain.jpg?v=1600-2', () => status(''));
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -60,7 +65,7 @@ const tg = new THREE.PlaneGeometry(tw, td, M.gw - 1, M.gh - 1); tg.rotateX(-Math
 { const pos = tg.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, HGT[i]); tg.computeVertexNormals(); }
 const terrain = new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ map: tex }));
 terrain.position.set(M.x0 + M.cell / 2 + tw / 2, 0, M.z0 + M.cell / 2 + td / 2);
-scene.add(terrain);
+fpGroup.add(terrain);
 const ground = [terrain];
 
 // ---------- water: the restored pond, the great pond to the west, the tidal Taunton River, brooks ----------
@@ -69,9 +74,9 @@ const ripC = document.createElement('canvas'); ripC.width = ripC.height = 128; {
 const ripT = new THREE.CanvasTexture(ripC); ripT.wrapS = ripT.wrapT = THREE.RepeatWrapping; ripT.repeat.set(0.02, 0.02);
 const waterMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab8c8, shininess: 80, transparent: true, opacity: 0.92, bumpMap: ripT, bumpScale: 0.6 });
 const wg = new THREE.ShapeGeometry(world.water.map(shapeFrom)); wg.rotateX(-Math.PI / 2);
-const water = new THREE.Mesh(wg, waterMat); water.position.y = 0.05; scene.add(water); ground.push(water);
-if (world.river.length) { const rg = new THREE.ShapeGeometry(world.river.map(shapeFrom)); rg.rotateX(-Math.PI / 2); const river = new THREE.Mesh(rg, waterMat); river.position.y = M.riverY + 0.05; scene.add(river); ground.push(river); }
-if (world.lake && world.lake.length) { const lg = new THREE.ShapeGeometry(world.lake.map(shapeFrom)); lg.rotateX(-Math.PI / 2); const lake = new THREE.Mesh(lg, waterMat); lake.position.y = M.lakeY + 0.05; scene.add(lake); ground.push(lake); }
+const water = new THREE.Mesh(wg, waterMat); water.position.y = 0.05; fpGroup.add(water); ground.push(water);
+if (world.river.length) { const rg = new THREE.ShapeGeometry(world.river.map(shapeFrom)); rg.rotateX(-Math.PI / 2); const river = new THREE.Mesh(rg, waterMat); river.position.y = M.riverY + 0.05; fpGroup.add(river); ground.push(river); }
+if (world.lake && world.lake.length) { const lg = new THREE.ShapeGeometry(world.lake.map(shapeFrom)); lg.rotateX(-Math.PI / 2); const lake = new THREE.Mesh(lg, waterMat); lake.position.y = M.lakeY + 0.05; fpGroup.add(lake); ground.push(lake); }
 
 // ---------- helpers ----------
 const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
@@ -82,7 +87,7 @@ function label(text, x, y, z, size = 1, opts = {}) {
   g.fillStyle = opts.fg || '#fff'; g.textBaseline = 'middle'; g.fillText(text, 20, c.height / 2 + 2);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: opts.depthTest ?? true, fog: false, sizeAttenuation: false }));
-  const h = 0.032 * size * (innerWidth < 700 ? 0.72 : 1); s.scale.set(h * c.width / c.height, h, 1); s.position.set(x, y, z); scene.add(s); return s;
+  const h = 0.032 * size * (innerWidth < 700 ? 0.72 : 1); s.scale.set(h * c.width / c.height, h, 1); s.position.set(x, y, z); fpGroup.add(s); return s;
 }
 function signBoard(lines, x, z, rotY, w = 3.2, h = 2.2, title = '') {
   const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w); const g = c.getContext('2d');
@@ -96,7 +101,7 @@ function signBoard(lines, x, z, rotY, w = 3.2, h = 2.2, title = '') {
   const board = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t })); board.position.y = 1.0 + h / 2; grp.add(board);
   const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, h + 0.1, 0.08), mat(0x5a3c22)); back.position.set(0, 1.0 + h / 2, -0.05); grp.add(back);
   for (const sx of [-w / 2 + 0.2, w / 2 - 0.2]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.0 + h, 0.14), mat(0x5a3c22)); p.position.set(sx, (1.0 + h) / 2, -0.12); grp.add(p); }
-  grp.position.set(x, gy, z); grp.rotation.y = rotY; scene.add(grp); return grp;
+  grp.position.set(x, gy, z); grp.rotation.y = rotY; fpGroup.add(grp); return grp;
 }
 const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
 function ribbonGeo(pts, width, y0) { // pts [[x,y,z],...]
@@ -116,7 +121,7 @@ function instances(geo, material, list, colorFn) {
   if (!list.length) return null;
   const im = new THREE.InstancedMesh(geo, material, list.length);
   list.forEach((t, i) => { _q.setFromAxisAngle(_up, t[3] || 0); const k = t[4] || 1; _s.set(k, k * (t[5] || 1), k); _p.set(t[0], t[1], t[2]); _m4.compose(_p, _q, _s); im.setMatrixAt(i, _m4); if (colorFn) { colorFn(_c, i, t); im.setColorAt(i, _c); } });
-  scene.add(im); return im;
+  fpGroup.add(im); return im;
 }
 const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -167,7 +172,7 @@ const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
   const pm = new THREE.MeshLambertMaterial({ color: 0x7a5f3e, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  scene.add(new THREE.Mesh(geo, pm));
+  fpGroup.add(new THREE.Mesh(geo, pm));
   const named = {}; for (const t of world.trails) if (t.name !== 'landing' && !named[t.name]) { named[t.name] = 1; const p = t.pts[Math.floor(t.pts.length * 0.5)]; label(t.name, p[0], groundAt(p[0], p[1]) + 14, p[1], 0.55, { bg: 'rgba(95,70,40,0.62)' }); }
 }
 
@@ -202,15 +207,15 @@ function buildVillage(v, o) {
     const door = new THREE.Mesh(doorG, dark); door.scale.set(1, 1.6, 1); door.position.set(0, 0.02, r * 0.99); g.add(door);
     for (let k = 0; k < (long > 1.5 ? 2 : 1); k++) { const hole = new THREE.Mesh(holeG, dark); hole.scale.setScalar(r * 0.12); hole.rotation.x = -Math.PI / 2; hole.position.set(long > 1.5 ? (k - 0.5) * r * long * 0.8 : 0, r * 0.75 + 0.02, 0); g.add(hole); smokeAt(smoke, x + Math.cos(rot) * hole.position.x, y + r * 0.75 + 0.3, z - Math.sin(rot) * hole.position.x, 6); }
     for (const a of [0.55, -0.55]) { const rb = new THREE.Mesh(ribG, ribM); rb.scale.set(r * long * 1.01, r * 0.76, r * 1.01); rb.rotation.y = a; g.add(rb); }
-    g.position.set(x, y - 0.05, z); g.rotation.y = rot; scene.add(g);
+    g.position.set(x, y - 0.05, z); g.rotation.y = rot; fpGroup.add(g);
   };
   const hearth = (x, z, light) => { const y = heightAt(x, z); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; stones.push([x + Math.cos(a) * 1.1, y + 0.1, z + Math.sin(a) * 1.1, a, 1]); }
-    for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.6, 6), wood); l.rotation.z = Math.PI / 2; l.rotation.y = i * 1.05; l.position.set(x, y + 0.15, z); scene.add(l); }
-    const f = new THREE.Mesh(flameG, flameM); f.position.set(x, y + 0.1, z); scene.add(f); fires.push(f); smokeAt(smoke, x, y + 1.6, z, 12);
-    if (light) { const L = new THREE.PointLight(0xff9a40, 0, 60, 1.5); L.position.set(x, y + 2, z); scene.add(L); fireLights.push(L); } };
+    for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.6, 6), wood); l.rotation.z = Math.PI / 2; l.rotation.y = i * 1.05; l.position.set(x, y + 0.15, z); fpGroup.add(l); }
+    const f = new THREE.Mesh(flameG, flameM); f.position.set(x, y + 0.1, z); fpGroup.add(f); fires.push(f); smokeAt(smoke, x, y + 1.6, z, 12);
+    if (light) { const L = new THREE.PointLight(0xff9a40, 0, 60, 1.5); L.position.set(x, y + 2, z); fpGroup.add(L); fireLights.push(L); } };
   const rack = (x, z, rot, smoky) => { const y = heightAt(x, z); const c = Math.cos(rot), s = Math.sin(rot);
     for (const sx of [-1.6, 1.6]) poles.push([x + c * sx, y, z - s * sx, 0, 1, 2.2]);
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 6), wood); bar.rotation.z = Math.PI / 2; bar.rotation.y = rot; bar.position.set(x, y + 2.1, z); scene.add(bar);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 6), wood); bar.rotation.z = Math.PI / 2; bar.rotation.y = rot; bar.position.set(x, y + 2.1, z); fpGroup.add(bar);
     for (let i = 0; i < 7; i++) { const u = -1.3 + i * 0.43; fish.push([x + c * u, y + 1.75, z - s * u, rot, 1]); }
     if (smoky) { for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; stones.push([x + Math.cos(a) * 0.6, y + 0.08, z + Math.sin(a) * 0.6, a, 0.8]); } smokeAt(smoke, x, y + 0.6, z, 10); } };
   // houses in a loose ring around a central open area, doors facing the middle
@@ -235,11 +240,11 @@ function buildVillage(v, o) {
   }
   // landing with mishoon (dugout canoes) drawn up on the shore
   const dir = toShore;
-  for (let i = 0; i < o.canoes; i++) { const off = (i - (o.canoes - 1) / 2) * 2.3; const x = shore.x - Math.sin(dir) * 3 + Math.cos(dir) * off, z = shore.z - Math.cos(dir) * 3 - Math.sin(dir) * off; const g = new THREE.Group(); g.add(new THREE.Mesh(canoeG, canoeM)); for (const e of [-3.1, 3.1]) { const end = new THREE.Mesh(canoeEndG, canoeM); end.rotation.y = Math.PI / 2; end.position.x = e; g.add(end); } g.position.set(x, groundAt(x, z) + 0.42, z); g.rotation.y = dir + Math.PI / 2; scene.add(g); }
+  for (let i = 0; i < o.canoes; i++) { const off = (i - (o.canoes - 1) / 2) * 2.3; const x = shore.x - Math.sin(dir) * 3 + Math.cos(dir) * off, z = shore.z - Math.cos(dir) * 3 - Math.sin(dir) * off; const g = new THREE.Group(); g.add(new THREE.Mesh(canoeG, canoeM)); for (const e of [-3.1, 3.1]) { const end = new THREE.Mesh(canoeEndG, canoeM); end.rotation.y = Math.PI / 2; end.position.x = e; g.add(end); } g.position.set(x, groundAt(x, z) + 0.42, z); g.rotation.y = dir + Math.PI / 2; fpGroup.add(g); }
   instances(stoneG, stoneM, stones); instances(poleG, wood, poles); instances(fishG, fishM, fish);
   // smoke drifting up from the hearths and smoke holes
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(smoke.length * 3), 3));
-  const pts = new THREE.Points(sg, new THREE.PointsMaterial({ map: smokeTex, size: 3.2, transparent: true, depthWrite: false, opacity: 0.55, color: 0xdedbd2 })); pts.frustumCulled = false; scene.add(pts);
+  const pts = new THREE.Points(sg, new THREE.PointsMaterial({ map: smokeTex, size: 3.2, transparent: true, depthWrite: false, opacity: 0.55, color: 0xdedbd2 })); pts.frustumCulled = false; fpGroup.add(pts);
   smokeSets.push({ pts, smoke });
   label(o.title, V.x, V.y + 24, V.z, 1.0, { bg: 'rgba(110,60,25,0.82)' });
   const sx = V.x + Math.sin(toShore) * (o.ring + 8), sz = V.z + Math.cos(toShore) * (o.ring + 8);
@@ -288,7 +293,7 @@ const streamMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab
     base += P.length * 2;
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-  scene.add(new THREE.Mesh(geo, streamMat));
+  fpGroup.add(new THREE.Mesh(geo, streamMat));
   const reedG = new THREE.ConeGeometry(0.12, 2.2, 3); reedG.translate(0, 1.1, 0);
   instances(reedG, mat(0xffffff), reeds, (c, i) => { c.set(hash(i + 0.7) < 0.5 ? 0x8a8a3e : 0x6d8436); });
   for (const n in best) { const P = best[n].s.pts, p = P[Math.floor(P.length * 0.45)]; label(n, p[0], groundAt(p[0], p[1]) + 16, p[1], 0.75, { bg: 'rgba(20,60,110,0.7)' }); }
@@ -330,14 +335,75 @@ const views = {
   river: { p: [RV.V.x - 70, RV.V.y + 40, RV.V.z - 80], t: [RV.V.x, RV.V.y, RV.V.z] },
   fowling: { p: [FV.V.x + 60, FV.V.y + 35, FV.V.z - 70], t: [FV.V.x, FV.V.y, FV.V.z] },
 };
+danubia = await buildDanubia(waterMat);
+danubia.group.visible = false;
+scene.add(danubia.group);
+Object.assign(views, danubia.views);
+
+// VR Portal inside Fowling Pond (near Summer Village spawn) to enter Danubia without leaving VR
+const fpPortal = makeVrPortal(
+  'danubia', 'Danubia', 'European Federal Capital',
+  SV.V.x - 14, fpGroundAt(SV.V.x - 14, SV.V.z + 5), SV.V.z + 5,
+  faceTo(SV.V.x - 14, SV.V.z + 5, SV.V.x - 6, SV.V.z + 9)
+);
+fpGroup.add(fpPortal.group);
+
+const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : ground;
+const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : [fpPortal.hitMesh];
+const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : xrSpots;
+
+function showBanner(text) {
+  const c = flyTag.userData.c, g = c.getContext('2d');
+  g.clearRect(0, 0, 256, 64);
+  g.fillStyle = 'rgba(19,41,75,.92)'; g.beginPath(); g.roundRect(4, 8, 248, 48, 24); g.fill();
+  g.strokeStyle = '#C59B27'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#fff'; g.font = 'bold 20px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 128, 33);
+  flyTag.userData.t.needsUpdate = true; flyTagT = 2.6; flyTag.material.opacity = 1; flyTag.visible = true;
+}
+
+function switchWorld(name, opts = {}) {
+  if (name !== 'danubia' && name !== 'fowling') return;
+  activeWorld = name;
+  fpGroup.visible = (name === 'fowling');
+  danubia.group.visible = (name === 'danubia');
+  document.body.classList.toggle('world-danubia', name === 'danubia');
+  document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
+  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia');
+  if (titleEl) titleEl.textContent = name === 'danubia' ? 'Danubia — European Federal Capital' : 'Fowling Pond VR, about 1600';
+  if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
+  if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
+  if (!opts.keepUrl) {
+    try {
+      const u = new URL(location.href);
+      if (name === 'danubia') u.searchParams.set('spot', 'danubia'); else u.searchParams.delete('spot');
+      history.replaceState(null, '', u.pathname + u.search);
+    } catch (e) {}
+  }
+  spotIdx = 0;
+  if (renderer.xr.isPresenting) {
+    placeRig(activeXrSpots()[0]());
+    showBanner(name === 'danubia' ? 'DANUBIA CAPITAL' : 'FOWLING POND 1600');
+  } else {
+    const v = views[name === 'danubia' ? 'd-overview' : 'overview'];
+    if (opts.instant) {
+      fly = null;
+      camera.position.set(...v.p); controls.target.set(...v.t); controls.update();
+    } else {
+      goTo(name === 'danubia' ? 'd-overview' : 'overview');
+    }
+  }
+}
+
 let fly = null;
-function goTo(name) { const v = views[name]; fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...v.p), q1: new THREE.Vector3(...v.t) }; }
+function goTo(name) { const v = views[name]; if (!v) return; fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...v.p), q1: new THREE.Vector3(...v.t) }; }
 camera.position.set(...views.overview.p); controls.target.set(...views.overview.t);
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.view)));
+document.querySelectorAll('[data-world]').forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.world)));
 $('night').addEventListener('click', () => setNight(!night));
 $('info-toggle').addEventListener('click', () => $('info').classList.toggle('hide'));
 const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
-renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(ground)[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
+renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
 
 // ---------- WebXR ----------
 if (navigator.xr && navigator.xr.isSessionSupported) { navigator.xr.isSessionSupported('immersive-vr').then((ok) => { if (ok) document.body.appendChild(VRButton.createButton(renderer)); }).catch(() => {}); }
@@ -350,12 +416,12 @@ const xrSpots = [
 let spotIdx = 0;
 function placeRig(s) { if (!s) return; const y = s.y ?? groundAt(s.x, s.z); rig.position.set(s.x, y, s.z); rig.rotation.set(0, Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z)), 0); }
 const savedCam = { p: new THREE.Vector3(), t: new THREE.Vector3() };
-renderer.xr.addEventListener('sessionstart', () => { if (flyOn) { flyOn = false; resetFlyUi(); handBackToOrbit(); } landing = false; flyVel.set(0, 0, 0); savedCam.p.copy(camera.position); savedCam.t.copy(controls.target); controls.enabled = false; placeRig(xrSpots[0]()); document.body.classList.add('in-xr'); });
+renderer.xr.addEventListener('sessionstart', () => { if (flyOn) { flyOn = false; resetFlyUi(); handBackToOrbit(); } landing = false; flyVel.set(0, 0, 0); savedCam.p.copy(camera.position); savedCam.t.copy(controls.target); controls.enabled = false; placeRig(activeXrSpots()[0]()); document.body.classList.add('in-xr'); });
 renderer.xr.addEventListener('sessionend', () => { if (flyOn) { flyOn = false; resetFlyUi(); } landing = false; flyVel.set(0, 0, 0); rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); camera.position.copy(savedCam.p); controls.target.copy(savedCam.t); controls.enabled = true; document.body.classList.remove('in-xr'); });
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.6, 24), new THREE.MeshBasicMaterial({ color: 0x66ccff })); marker.rotation.x = -Math.PI / 2; marker.visible = false; scene.add(marker);
 const ctrls = [0, 1].map(i => { const c = renderer.xr.getController(i); const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]); const ln = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0x99ddff })); ln.scale.z = 50; c.add(ln); rig.add(c);
   c.addEventListener('selectstart', () => c.userData.aim = true);
-  c.addEventListener('selectend', () => { c.userData.aim = false; if (c.userData.hit) { const p = c.userData.hit; rig.position.set(p.x, p.y, p.z); } c.userData.hit = null; marker.visible = false; });
+  c.addEventListener('selectend', () => { c.userData.aim = false; if (c.userData.portalHit) { const tw = c.userData.portalHit; c.userData.portalHit = null; marker.visible = false; switchWorld(tw); return; } if (c.userData.hit) { const p = c.userData.hit; rig.position.set(p.x, p.y, p.z); } c.userData.hit = null; marker.visible = false; });
   return c; });
 const tmpM = new THREE.Matrix4();
 let snapReady = true, btnPrev = {};
@@ -370,10 +436,10 @@ const xrWalk = (dt) => {
     if (src.handedness === 'right') { if (Math.abs(ax[0]) > 0.7 && (!flyOn || Math.abs(ax[1]) < 0.6) && snapReady) { rig.rotation.y -= Math.sign(ax[0]) * Math.PI / 6; snapReady = false; } if (Math.abs(ax[0]) < 0.3) snapReady = true; }
     const key = src.handedness; const b3 = gp.buttons[3] && gp.buttons[3].pressed, b4 = gp.buttons[4] && gp.buttons[4].pressed, b5 = gp.buttons[5] && gp.buttons[5].pressed; const prev = btnPrev[key] || {};
     if (b3 && !prev.b3) { setFly(!flyOn); try { const h = gp.hapticActuators && gp.hapticActuators[0]; if (h && h.pulse) h.pulse(0.4, 90); } catch (e) {} }
-    if (b4 && !prev.b4) setNight(!night); if (b5 && !prev.b5) { spotIdx = (spotIdx + 1) % xrSpots.length; placeRig(xrSpots[spotIdx]()); }
+    if (b4 && !prev.b4) setNight(!night); if (b5 && !prev.b5) { const sp = activeXrSpots(); spotIdx = (spotIdx + 1) % sp.length; placeRig(sp[spotIdx]()); }
     btnPrev[key] = { b3, b4, b5 }; }
   flyStepVR(dt);
-  for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const h = ray.intersectObjects(ground)[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
+  for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
 };
 
 // ---------- flying ----------
@@ -402,7 +468,7 @@ function resetFlyUi() {
 }
 function handBackToOrbit() { // give the camera back to the orbit controls, looking at the same spot
   fly = null; {
-    const dir = new THREE.Vector3(); camera.getWorldDirection(dir); ray.set(camera.position, dir); ray.far = 20000; const h = ray.intersectObjects(ground)[0];
+    const dir = new THREE.Vector3(); camera.getWorldDirection(dir); ray.set(camera.position, dir); ray.far = 20000; const h = ray.intersectObjects(activeGroundMeshes())[0];
     if (h && h.distance > 30) controls.target.copy(h.point); else { dir.y = Math.min(dir.y, -0.1); dir.normalize(); controls.target.copy(camera.position).addScaledVector(dir, 300); }
     controls.enabled = true; controls.update(); }
 }
@@ -471,4 +537,6 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 if (innerWidth < 700) $('info').classList.add('hide');
-window.__fp = { goTo, setNight, setFly, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), ready: true };
+const initSpot = new URLSearchParams(location.search).get('spot');
+if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
+window.__fp = { goTo, setNight, setFly, switchWorld, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), ready: true };

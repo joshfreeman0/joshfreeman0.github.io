@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DANUBIA — A Purpose-Built Federal Capital for Europe</title>
+<meta name="description" content="Interactive presentation of Danubia (48.0067° N, 17.1605° E): a 10×10 statute mile European federal capital at the Austria–Slovakia–Hungary Danube tri-border, with 5-layer flood defense, a Fort Santiago–inspired riverfront citadel, 10-year Residence Act, and 3D WebXR VR.">
+<link rel="canonical" href="https://joshfreeman.org/danubia/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DANUBIA — A Purpose-Built Federal Capital for Europe">
+<meta property="og:description" content="10×10 statute mile tri-border diamond at 48.0067° N, 17.1605° E · Master Plan, Riverfront Citadel, 5-Layer Flood Defense, Governance Charter & 3D VR.">
+<meta property="og:url" content="https://joshfreeman.org/danubia/">
+<meta property="og:image" content="https://joshfreeman.org/danubia/assets/danube-capital-floor-plan-v2.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1A32;
+  --navy-soft:#1E3A63;
+  --gold:#C59B27;
+  --gold-light:#E5C97B;
+  --crimson:#9E1B32;
+  --white:#FFFFFF;
+  --ivory:#FAF8F3;
+  --ink:#1B2533;
+  --muted:#4E5D70;
+  --line:#DDD6C7;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* Top Chrome */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:30;
+  background:rgba(11,26,50,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(197,155,39,.35);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
+.brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.chapters{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{
+  background:transparent;border:1px solid transparent;color:rgba(255,255,255,.72);
+  font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.chapters button:hover{color:#fff;border-color:rgba(197,155,39,.45)}
+.chapters button.active{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-btn{
+  background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.top-btn:hover{background:rgba(255,255,255,.16);border-color:var(--gold)}
+.top-btn.vr-cta{background:var(--crimson);border-color:var(--crimson)}
+.top-btn.vr-cta:hover{background:#b8223d}
+
+/* Deck Stage */
+.deck{
+  position:fixed;top:54px;bottom:56px;left:0;right:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,2vw,24px);
+}
+.slide{
+  display:none;width:100%;max-width:1240px;height:100%;max-height:760px;
+  background:var(--ivory);border-radius:14px;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.48);border:1px solid rgba(197,155,39,.35);
+  position:relative;padding:clamp(22px,3.2vw,44px) clamp(22px,3.8vw,52px);
+}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:fadeIn .26s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Dark Hero Slide */
+.slide.hero{
+  background:radial-gradient(circle at 82% 20%,rgba(197,155,39,.18),transparent 46%),
+             linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#18355E 100%);
+  color:#fff;border-color:rgba(197,155,39,.55);
+}
+.slide.hero .kicker{color:var(--gold-light)}
+.slide.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.14em;line-height:1.02;margin:10px 0 14px}
+.slide.hero .subtitle{color:#E4E9F1;font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:400;max-width:42rem;line-height:1.4}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  font-size:13px;font-weight:600;border:1px solid rgba(197,155,39,.55);background:rgba(19,41,75,.65);color:#fff;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-gold{
+  background:var(--gold);color:var(--navy-deep);border:0;border-radius:10px;padding:12px 22px;
+  font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{
+  background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:12px 20px;
+  font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* Standard Slide Typography */
+.kicker{
+  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--crimson);margin-bottom:6px;display:flex;align-items:center;gap:10px;
+}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.5rem,2.9vw,2.25rem);line-height:1.18;margin-bottom:14px}
+.lead{color:var(--muted);font-size:clamp(.95rem,1.35vw,1.08rem);line-height:1.52;margin-bottom:18px;max-width:64rem}
+
+/* Grids & Cards */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);
+  border-radius:10px;padding:15px 16px;box-shadow:0 2px 8px rgba(19,41,75,.05);
+}
+.card.gold{border-top-color:var(--gold)}
+.card.crimson{border-top-color:var(--crimson)}
+.card h3{font-family:var(--serif);color:var(--navy);font-size:1.03rem;margin-bottom:6px}
+.card p,.card li{font-size:.89rem;line-height:1.45;color:var(--ink)}
+.card ul{padding-left:17px;margin-top:4px}
+.card li+li{margin-top:3px}
+
+/* Stat Row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;border-bottom:3px solid var(--gold)}
+.stat .num{font-family:var(--serif);font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:700;color:var(--gold-light)}
+.stat .lbl{font-size:.78rem;color:#DCE4F0;margin-top:3px;line-height:1.3}
+
+/* Comparison Table */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:.88rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr.selected{background:#FFF9E8;font-weight:600}
+tr.selected td:first-child{border-left:4px solid var(--gold);color:var(--navy)}
+
+/* Visual Plates */
+.plate-wrap{
+  display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:center;min-height:0;
+}
+.plate-full{display:flex;flex-direction:column;gap:10px;min-height:0}
+.plate-img{
+  width:100%;max-height:500px;object-fit:contain;background:#fff;
+  border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(19,41,75,.12);
+}
+.plate-wrap .plate-img{max-height:470px}
+.caption{font-size:.8rem;color:var(--muted);text-align:center}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.t-step{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:10px}
+.t-step .yr{font-weight:800;color:var(--crimson);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.t-step p{font-size:.79rem;line-height:1.35;margin-top:4px;color:var(--ink)}
+
+/* Resource Links Grid (Slide 11) */
+.links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.res-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);
+  border-radius:10px;padding:13px 16px;text-decoration:none;color:var(--ink);transition:all .15s;
+}
+.res-link:hover{border-left-color:var(--gold);transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,41,75,.1)}
+.res-link.primary{background:var(--navy);color:#fff;border-color:var(--gold);border-left-width:5px}
+.res-link.primary .r-sub{color:#DCE4F0}
+.res-link .r-title{font-family:var(--serif);font-weight:700;font-size:1rem}
+.res-link .r-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.res-link .arrow{font-size:1.25rem;color:var(--gold);font-weight:700;flex-shrink:0}
+
+/* Bottom Bar */
+.bottombar{
+  position:fixed;bottom:0;left:0;right:0;height:56px;z-index:30;
+  background:rgba(11,26,50,.96);border-top:1px solid rgba(197,155,39,.35);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+}
+.progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1)}
+.progress-fill{height:100%;background:var(--gold);width:9%;transition:width .25s ease}
+.nav-controls{display:flex;align-items:center;gap:10px}
+.nav-btn{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.nav-btn:hover:not(:disabled){background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.counter{color:#DCE4F0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.hint{color:rgba(255,255,255,.55);font-size:12px}
+
+/* Overview Grid Mode */
+body.overview-mode .deck{overflow-y:auto;align-items:flex-start;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:18px}
+body.overview-mode .slide{display:flex;flex-direction:column;height:240px;max-height:240px;overflow:hidden;cursor:pointer;padding:16px;font-size:70%}
+body.overview-mode .slide:hover{outline:3px solid var(--gold)}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid-2,.grid-3,.grid-4,.plate-wrap,.stats,.timeline,.links-grid{grid-template-columns:1fr}
+  .chapters,.hint{display:none}
+  .slide{justify-content:flex-start;padding:20px 18px}
+  .plate-img{max-height:300px}
+}
+
+/* Print */
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .topbar,.bottombar{display:none!important}
+  .deck{position:static;display:block;padding:0}
+  .slide{display:block!important;height:auto;max-height:none;box-shadow:none;page-break-after:always;border:0;margin:0;padding:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#slide-1"><span class="diamond"></span>DANUBIA</a>
+  <nav class="chapters" id="chapters" aria-label="Slide chapters"></nav>
+  <div class="top-actions">
+    <button class="top-btn" id="overviewBtn" title="Toggle slide overview (O)">Overview</button>
+    <a class="top-btn vr-cta" href="/vr/?spot=danubia">Enter 3D VR ↗</a>
+    <a class="top-btn" href="/">joshfreeman.org</a>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide hero active" data-title="Danubia" id="slide-1">
+    <div class="kicker">European Federal Capital Master Plan &amp; Institutional Charter</div>
+    <h1>DANUBIA</h1>
+    <p class="subtitle">A Purpose-Built, Flood-Resilient Federal Capital for Europe at the Austria–Slovakia–Hungary Danube Tri-Border</p>
+    <div class="hero-meta">
+      <span class="pill">48.0067° N, 17.1605° E</span>
+      <span class="pill">10 × 10 Statute Mile Diamond · 259 km²</span>
+      <span class="pill">5-Layer HQ1000+ Flood Defense</span>
+      <span class="pill">Fort Santiago–Inspired Riverfront Citadel</span>
+      <span class="pill">10-Year European Residence Act</span>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="go(1)">Start Presentation →</button>
+      <a class="btn-outline" href="/vr/?spot=danubia">Explore Danubia in 3D &amp; WebXR VR ↗</a>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide" data-title="The Problem" id="slide-2">
+    <div class="kicker">01 · Institutional Geography</div>
+    <h2>The Problem: Europe's Split Capital</h2>
+    <p class="lead">Europe's institutional footprint was improvised over decades of postwar compromises rather than designed for a continental union of 450 million citizens.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">4 Cities</div><div class="lbl">Brussels · Strasbourg · Luxembourg · Frankfurt</div></div>
+      <div class="stat"><div class="num">12× / yr</div><div class="lbl">430 km Parliament shuttle Brussels ↔ Strasbourg</div></div>
+      <div class="stat"><div class="num">€110M+</div><div class="lbl">Annual direct cost of the dual-seat commute</div></div>
+      <div class="stat"><div class="num">~19,000 t</div><div class="lbl">Annual CO₂ emissions from moving trucks &amp; travel</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card crimson">
+        <h3>Fragmented &amp; Western-Skewed</h3>
+        <ul>
+          <li>To voters in Central, Eastern, and Southeastern Europe, "Brussels" feels like a distant Western European enclave.</li>
+          <li>Agencies were traded like diplomatic chips across aging national quarters never planned for federal scale.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>The Federal Precedent</h3>
+        <ul>
+          <li>When the United States (Washington, D.C.), Australia (Canberra), and Brazil (Brasília) needed a neutral federal seat, they surveyed open ground belonging to no single state.</li>
+          <li><b>Danubia</b> applies that proven civic logic to Europe — anchored on the continent's most international river.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: 5-SITE COMPARISON -->
+  <section class="slide" data-title="Why Danube" id="slide-3">
+    <div class="kicker">02 · Site Selection</div>
+    <h2>Why the Danube Tri-Border Won</h2>
+    <p class="lead">Five cross-border European locations were evaluated for buildable terrain, high-speed rail &amp; airport access, inland navigation, flood engineering, and geopolitical balance.</p>
+    <table>
+      <thead>
+        <tr><th>Candidate Site</th><th>Borders</th><th>Terrain &amp; Flood Engineering</th><th>Air / Rail &amp; Geopolitical Fit</th></tr>
+      </thead>
+      <tbody>
+        <tr class="selected">
+          <td>1. Danube Tri-Border — SELECTED</td>
+          <td>AT / SK / HU</td>
+          <td>Flat western Pannonian alluvial plain; proven Vienna <i>Donauinsel</i> bypass engineering</td>
+          <td>15 min Bratislava Airport (BTS), 30 min Vienna Airport (VIE); HSR to Vienna (25m), Bratislava (12m), Budapest (90m)</td>
+        </tr>
+        <tr>
+          <td>2. Oder–Warta Confluence</td>
+          <td>DE / PL</td>
+          <td>Flat buildable plain; strong runner-up</td>
+          <td>Weaker immediate dual-capital air and high-speed rail density</td>
+        </tr>
+        <tr>
+          <td>3. Moselle / Schengen Tri-Border</td>
+          <td>LU / DE / FR</td>
+          <td>Steep river valleys fracture a contiguous 10×10 mile grid</td>
+          <td>Reinforces Western core–periphery concentration</td>
+        </tr>
+        <tr>
+          <td>4. Lake Constance</td>
+          <td>DE / AT / CH</td>
+          <td>Alpine relief, dense shoreline development, lake bisection</td>
+          <td>Non-EU Swiss border complicates federal district jurisdiction</td>
+        </tr>
+        <tr>
+          <td>5. Passau–Linz Corridor</td>
+          <td>DE / AT</td>
+          <td>Narrow Danube gorge &amp; rolling hills restrict radial expansion</td>
+          <td>Constrained buildable footprint for 259 km² diamond</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 4: MASTER PLAN FLOOR PLAN V2 -->
+  <section class="slide" data-title="Floor Plan" id="slide-4">
+    <div class="kicker">03 · Urban Geometry</div>
+    <h2>Master Plan Floor Plan (v2)</h2>
+    <div class="plate-full">
+      <img class="plate-img" src="assets/danube-capital-floor-plan-v2.png" alt="Danubia Federal Capital Master Plan (v2) architectural floor plan">
+      <div class="caption">10×10 statute mile diamond (48.0067° N, 17.1605° E) · Grand European Mall, Parliamentary Triangle, Danube Riverfront Citadel, 5-Layer Flood Defense, Four Garden Wards &amp; 40 Civic Boundary Stones.</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: REAL DANUBE & 5-LAYER FLOOD DEFENSE -->
+  <section class="slide" data-title="Flood Defense" id="slide-5">
+    <div class="kicker">04 · Hydrology &amp; Resilience</div>
+    <h2>Anchored to the Real Danube &amp; 5-Layer Flood Defense</h2>
+    <div class="plate-wrap">
+      <div>
+        <img class="plate-img" src="assets/preview.png" alt="Danubia 7-layer GIS map anchored to real OSM Danube channels">
+        <div class="caption">Aligned to OpenStreetMap channels of the Danube, Old Danube, and Mosoni-Duna.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card">
+          <h3>1. Parallel Flood-Relief Bypass (<i>Donauinsel</i>)</h3>
+          <p>Automated upstream intake &amp; downstream outfall weirs shave crest velocity off the main navigation channel during surges.</p>
+        </div>
+        <div class="card">
+          <h3>2. Heavy Steel Sector Locks L1 &amp; L2</h3>
+          <p>Harbor Lock <b>L1</b> and Naval Basin Lock <b>L2</b> completely seal internal civic canals from the Danube during high water.</p>
+        </div>
+        <div class="card gold">
+          <h3>3. +6 m Civic Plinth &amp; Retention Wetlands S1–S4</h3>
+          <p>Monumental core elevated +6 m (Capitol Island +9 m) above the 500-year flood line; sacrificial eastern marshes absorb surge volume.</p>
+        </div>
+        <div class="card crimson">
+          <h3>4 &amp; 5. Pumps P1–P3, Floodwalls &amp; Telemetry</h3>
+          <p>South Basin buffer + Pump Stations <b>P1–P3</b>; quick-deploy aluminum floodwalls; SCADA telemetry tied to Austrian dams &amp; <b>Gabčíkovo</b> (18–36 hr warning).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ARCHITECTURE, RIVERFRONT CITADEL & 40 STONES -->
+  <section class="slide" data-title="Architecture" id="slide-6">
+    <div class="kicker">05 · Civic Architecture &amp; Waterfront Citadel</div>
+    <h2>Parliamentary Core, Riverfront Citadel &amp; 40 Civic Stones</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Parliamentary Triangle</h3>
+        <ul>
+          <li><b>Tri-Border Obelisk</b> anchoring the 4.4 km Grand European Mall.</li>
+          <li><b>European Parliament</b> on +9 m Capitol Island (Rotunda + Senate &amp; House hemicycles).</li>
+          <li><b>Executive Palace</b> (north), <b>Supreme Court</b> (south), and 5-sided <b>Defense HQ</b> overlooking Naval Basin.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Danube Riverfront Citadel</h3>
+        <p><b>Inspired by Fort Santiago (Intramuros, Manila):</b> a historic Spanish-style stone riverside bastion fortress anchoring the harbor waterfront and linking straight into the civic center.</p>
+        <ul>
+          <li>Dressed-stone curtain walls, angular river bastions &amp; corner <i>garita</i> watchtowers.</li>
+          <li>Arched sally-port gatehouse over a moat bridge, inner <i>Plaza de Armas</i>, and fortified ceremonial promenade up to the Grand Mall.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Transit, Culture &amp; 40 Stones</h3>
+        <ul>
+          <li><b>12-Track Central Euro-Rail Terminal</b> + zero-emission Federal Tram Loop.</li>
+          <li><b>Financial (ECB)</b>, <b>Embassy Row</b>, <b>Cultural Quarter</b> (Opera, Library, Federal University of Europe) &amp; <b>Four Garden Wards</b>.</li>
+          <li><b>40 Granite Boundary Markers</b> at 1-mile intervals — strictly civic ETRS89/WGS84 geodetic benchmarks, <b>zero Masonic symbolism</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: ECONOMIC GEOGRAPHY -->
+  <section class="slide" data-title="Economics" id="slide-7">
+    <div class="kicker">06 · Economic Geography &amp; Spatial Political Economy</div>
+    <h2>Rebalancing Europe East of the "Blue Banana"</h2>
+    <p class="lead">Where a continent places its institutions determines where wealth, talent, and democratic legitimacy accumulate.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">€45–€65B</div><div class="lbl">10-year blended capital buildout</div></div>
+      <div class="stat"><div class="num">99-Year</div><div class="lbl">Public value-capture ground leases</div></div>
+      <div class="stat"><div class="num">2 TEN-T</div><div class="lbl">Rhine–Danube &amp; Baltic–Adriatic crossroads</div></div>
+      <div class="stat"><div class="num">3 Regions</div><div class="lbl">Burgenland · Bratislava · Győr-Moson-Sopron</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Agglomeration Without Megacity Gridlock</h3>
+        <p>Taps the deep, multilingual <b>Vienna–Bratislava–Budapest</b> metropolitan corridor ("Twin City" Vienna–Bratislava plus Győr) on open alluvial terrain, transforming a former Cold War borderland into a continental growth pole.</p>
+      </div>
+      <div class="card gold">
+        <h3>Spatial Justice &amp; Blended Finance</h3>
+        <p>Combines 30–50 year <b>EIB-backed EU Capital Bonds</b> and TEN-T/Cohesion funds with <b>99-year public ground leases</b> in Commercial, Embassy, and Innovation Quarters — funding a Tri-Regional Spatial-Equity Fund, Agricultural Land Bank, and polycentric village rail.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TREATIES & RIVER GOVERNANCE -->
+  <section class="slide" data-title="Treaties" id="slide-8">
+    <div class="kicker">07 · Law, Parliaments &amp; River Governance</div>
+    <h2>Treaties, Host Parliaments &amp; Danube Frameworks</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>EU Treaty Path &amp; Offsets</h3>
+        <p><b>Art. 341 TFEU / Protocol No. 6</b> amended via Art. 48 TEU Ordinary Revision with treaty-entrenched offsets:</p>
+        <ul>
+          <li><b>Strasbourg:</b> Human Rights, Cultural &amp; Judicial Archive Campus.</li>
+          <li><b>Brussels:</b> Diplomatic, Trade &amp; EU–NATO Regulatory Hub.</li>
+          <li><b>Luxembourg:</b> Permanent EIB, ESM, Eurostat &amp; Sovereign Cloud Center.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Tri-National Condominium</h3>
+        <p><i>Sui generis</i> federal condominium avoids statelessness while requiring synchronized supermajorities + <b>8 municipal referenda</b>:</p>
+        <ul>
+          <li><b>Austria:</b> 2/3 <i>Nationalrat</i>, <i>Bundesrat</i> &amp; Burgenland <i>Landtag</i> (reconciling 1955 Neutrality).</li>
+          <li><b>Slovakia:</b> 3/5 National Council (≥90/150 MPs), protecting <i>Gerulata</i> &amp; Danubiana.</li>
+          <li><b>Hungary:</b> 2/3 National Assembly + <i>Kisalföld</i> farmland swaps.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Danube River Governance</h3>
+        <ul>
+          <li><b>1948 Belgrade Convention (Danube Commission):</b> Class VIb/VII bridges (≥9.10 m air-draft), certified Locks L1/L2.</li>
+          <li><b>ICPDR (1994 Convention):</b> HQ1000+ "no-harm" downstream verification + Natura 2000 corridor restoration.</li>
+          <li><b>Trilateral Telemetry Protocol:</b> Links Freudenau/Altenwörth (AT), Čunovo–Gabčíkovo (SK), and OVF Szigetköz (HU).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: 10-YEAR RESIDENCE ACT -->
+  <section class="slide" data-title="Residence Act" id="slide-9">
+    <div class="kicker">08 · Statutory Transition</div>
+    <h2>The 10-Year European Residence Act</h2>
+    <p class="lead">Modeled on the disciplined 10-year clock of the U.S. Residence Act of 1790 — while deliberately fixing its historic flaws of disenfranchisement, land speculation, and uncertified terrain.</p>
+    <div class="grid-4">
+      <div class="card"><h3>Day-One Voting</h3><p>Full EU Parliament representation + elected Municipal Council &amp; Mayor with protected home rule.</p></div>
+      <div class="card gold"><h3>Voluntary-First Land</h3><p>9-member audited Commission; voluntary swaps/leases first; <b>+25–40% statutory relocation premium</b> if compulsory.</p></div>
+      <div class="card crimson"><h3>HQ1000+ Flood Gate</h3><p>No permanent parliament, court, or ward opens until ICPDR &amp; Danube Commission certify all 5 flood layers.</p></div>
+      <div class="card"><h3>40 Civic Stones Law</h3><p>Section 3 mandates strictly civic, scientific ETRS89/WGS84 survey — explicit statutory <b>no-Masonic rule</b>.</p></div>
+    </div>
+    <div class="timeline">
+      <div class="t-step"><div class="yr">Year 1</div><p>40-stone survey, 8 municipal referenda &amp; Land Bank.</p></div>
+      <div class="t-step"><div class="yr">Year 3</div><p>5-layer flood certification &amp; Euro-Rail spine.</p></div>
+      <div class="t-step"><div class="yr">Year 5</div><p>+6 m Civic Plinth, Citadel, core halls &amp; first 2 Garden Wards.</p></div>
+      <div class="t-step"><div class="yr">Year 7</div><p>Supreme Court, ECB &amp; federal agencies relocate.</p></div>
+      <div class="t-step"><div class="yr">Year 9</div><p>Full Parliamentary test sessions on Capitol Island.</p></div>
+      <div class="t-step"><div class="yr">Year 10</div><p>Formal seat transfer &amp; legacy-city offsets active.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CONSTITUTION, DEFENSE & DEMOGRAPHICS -->
+  <section class="slide" data-title="Constitution" id="slide-10">
+    <div class="kicker">09 · Governance, Security &amp; Renewal</div>
+    <h2>Federal Constitution, Unified Defense &amp; Demographic Renewal</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Limited Federal Constitution</h3>
+        <ul>
+          <li>Strict conferral + <b>Subsidiarity "Red Card"</b> (1/3 national parliaments suspend bills for review).</li>
+          <li><b>Bicameral Parliament:</b> House of Citizens + Senate of Member States.</li>
+          <li><b>Accountable Executive</b> (14-day emergency sunset) &amp; <b>Supreme Court</b> (single 12-year term).</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Unified Defense Force</h3>
+        <ul>
+          <li>Civilian democratic control (72-hr bicameral self-defense ratification) at the 5-sided Danube Defense HQ &amp; Riverfront Citadel.</li>
+          <li>5 joint commands including <b>60,000 Rapid-Reaction Corps</b>; full <b>NATO STANAG</b> interoperability.</li>
+          <li><b>Permanent Neutrality Opt-Out</b> (Austria, Ireland) via non-combat civil-defense, medical &amp; cyber track.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Borders &amp; 5-Pillar Family Compact</h3>
+        <ul>
+          <li><b>Balanced Borders:</b> Upgraded Frontex, 7-day screening, 12-week adjudication, Flexible Solidarity Pool, points-based Talent Portal.</li>
+          <li><b>Closing the Fertility Gap</b> (EU-27 ~1.38–1.46 vs. ~2.0–2.2 desired): Starter Family Mortgages, universal childcare, 12–16 mo paid shared leave, family tax relief &amp; polycentric regional hubs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: EXPLORE DANUBIA -->
+  <section class="slide" data-title="Explore" id="slide-11">
+    <div class="kicker">10 · Interactive Resources &amp; Full Package</div>
+    <h2>Explore Danubia</h2>
+    <p class="lead">Step inside the 3D master plan in WebXR VR, inspect every coordinate on the 7-layer GIS map, or read the full published essays and 12-page institutional charter.</p>
+    <div class="links-grid">
+      <a class="res-link primary" href="https://joshfreeman.org/vr/?spot=danubia">
+        <div><div class="r-title">Enter Danubia in 3D &amp; WebXR VR</div><div class="r-sub">Interactive 3D diamond, Fort Santiago–inspired Riverfront Citadel &amp; Quest 3S VR</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://www.google.com/maps/d/viewer?mid=12DfxQrEwiuUNti0zBcQIRVjN4Qwonas" target="_blank" rel="noopener">
+        <div><div class="r-title">Interactive 7-Layer Google My Map</div><div class="r-sub">125 real-coordinate placemarks across AT / SK / HU tri-border</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://www.google.com/maps/d/viewer?mid=1ZwohRRonnTY553aed6AACK6wUBQSviQ" target="_blank" rel="noopener">
+        <div><div class="r-title">5-Site Comparison Map</div><div class="r-sub">Danube vs. Oder–Warta, Schengen, Lake Constance &amp; Passau–Linz</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://drive.google.com/file/d/1RUdYVn67yRJKBRovr8NoYCdGqpPNpchg/view?usp=sharing" target="_blank" rel="noopener">
+        <div><div class="r-title">Master Plan (v2) PDF</div><div class="r-sub">Buildings, waterways, 5-layer flood defense &amp; Garden Wards</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://drive.google.com/file/d/1l7rmOrq2KQvYKuhnAZcFEJb3DkXIX8A6/view?usp=sharing" target="_blank" rel="noopener">
+        <div><div class="r-title">12-Page Charter, Residence Act &amp; Policy PDF</div><div class="r-sub">Treaty roadmap, 10-Year Residence Act, Federal Constitution &amp; Family Compact</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://medium.com/@joshfreeman0/why-europe-needs-a-purpose-built-federal-capital-and-why-it-belongs-on-the-danube-39d43a02b380" target="_blank" rel="noopener">
+        <div><div class="r-title">Medium — Part 1: Why It Belongs on the Danube</div><div class="r-sub">Physical master plan, site selection &amp; 5-layer flood engineering</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://medium.com/@joshfreeman0/how-to-build-a-european-federal-capital-law-economic-geography-a-10-year-plan-part-2-81dc6f3d7e6a" target="_blank" rel="noopener">
+        <div><div class="r-title">Medium — Part 2: Law, Economics &amp; 10-Year Plan</div><div class="r-sub">Economic geography, EU treaties, Residence Act &amp; demographic renewal</div></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottombar">
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn">← Prev</button>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </div>
+  <div class="counter" id="counter">1 / 11</div>
+  <div class="hint">Keys: ← → · Swipe · O Overview · P Print</div>
+</footer>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const chapNav = document.getElementById('chapters');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const overviewBtn = document.getElementById('overviewBtn');
+let idx = 0;
+
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.textContent = (i + 1) + '. ' + s.dataset.title;
+  b.addEventListener('click', () => { exitOverview(); go(i); });
+  chapNav.appendChild(b);
+  s.addEventListener('click', () => {
+    if (document.body.classList.contains('overview-mode')) { exitOverview(); go(i); }
+  });
+});
+
+function exitOverview() {
+  document.body.classList.remove('overview-mode');
+  overviewBtn.textContent = 'Overview';
+}
+
+function go(n, updateHash = true) {
+  idx = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  Array.from(chapNav.children).forEach((b, i) => b.classList.toggle('active', i === idx));
+  counter.textContent = (idx + 1) + ' / ' + slides.length;
+  progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === slides.length - 1;
+  slides[idx].scrollTop = 0;
+  if (updateHash) history.replaceState(null, '', '#slide-' + (idx + 1));
+}
+
+prevBtn.addEventListener('click', () => go(idx - 1));
+nextBtn.addEventListener('click', () => go(idx + 1));
+overviewBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('overview-mode');
+  overviewBtn.textContent = on ? 'Close Overview' : 'Overview';
+});
+
+addEventListener('keydown', (e) => {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !document.body.classList.contains('overview-mode'))) { e.preventDefault(); go(idx + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  else if (e.key === 'o' || e.key === 'O') { overviewBtn.click(); }
+  else if (e.key === 'p' || e.key === 'P') { window.print(); }
+  else if (e.key === 'Escape') { exitOverview(); }
+});
+
+// Touch / swipe support
+let sx = 0, sy = 0;
+document.getElementById('deck').addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) return;
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+}, { passive: true });
+document.getElementById('deck').addEventListener('touchend', (e) => {
+  if (document.body.classList.contains('overview-mode') || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) go(idx + 1); else go(idx - 1);
+  }
+}, { passive: true });
+
+// Hash routing
+function syncHash() {
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  if (m) go(parseInt(m[1], 10) - 1, false);
+  else go(0, false);
+}
+addEventListener('hashchange', syncHash);
+syncHash();
+</script>
+</body>
+</html>
