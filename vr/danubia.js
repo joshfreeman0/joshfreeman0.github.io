@@ -149,175 +149,371 @@ export function makeVrPortal(targetWorld, title, subtitle, x, y, z, rotY = 0) {
   return { group: grp, hitMesh: hit, pane };
 }
 
-function buildRiverfrontCitadel(group, waterMat, groundMeshes) {
-  // Fort Santiago (Intramuros, Manila)-inspired historic Spanish stone riverside bastion fortress
-  // Positioned on the Danube riverfront approach at km (4.65, 1.42) overlooking Federal Harbor & Naval Basin,
-  // with a fortified stone ceremonial promenade leading west-southwest straight to Capitol Island & Grand Mall.
-  const cx = toX(4.65), cz = toZ(1.42);
-  const yBase = 6.0; // On elevated plinth above flood level
-  const cit = new THREE.Group();
-  cit.position.set(cx, yBase, cz);
-  cit.rotation.y = 0.28; // Aligned to face Danube riverfront & harbor channel
+function createDanubeAshlarTextures(mode = 'limestone') {
+  const w = 512, h = 512;
+  const cCol = document.createElement('canvas'); cCol.width = w; cCol.height = h;
+  const cBmp = document.createElement('canvas'); cBmp.width = w; cBmp.height = h;
+  const ctx = cCol.getContext('2d');
+  const btx = cBmp.getContext('2d');
 
-  const stoneMat = new THREE.MeshLambertMaterial({ color: 0xc8b28a });     // Warm dressed limestone / adobe stone
-  const stoneDark = new THREE.MeshLambertMaterial({ color: 0x9c8662 });    // Weathered bastion base & trim
-  const roofTerracotta = new THREE.MeshLambertMaterial({ color: 0x9e3b2b }); // Spanish terracotta roofs
-  const plazaMat = new THREE.MeshLambertMaterial({ color: 0xd9cbb0 });     // Plaza de Armas courtyard paving
-  const goldAccent = new THREE.MeshLambertMaterial({ color: 0xc59b27 });
-  const moatMat = waterMat;
+  // Mortar bed
+  ctx.fillStyle = mode === 'granite' ? '#5c5852' : mode === 'paving' ? '#7a756c' : '#857d70';
+  ctx.fillRect(0, 0, w, h);
+  btx.fillStyle = '#383838';
+  btx.fillRect(0, 0, w, h);
 
-  // Water moat surrounding the citadel on landward sides
-  const moat = new THREE.Mesh(new THREE.BoxGeometry(74, 0.8, 58), moatMat);
-  moat.position.set(0, -0.35, 0);
-  cit.add(moat);
+  let seed = mode === 'granite' ? 41 : mode === 'paving' ? 97 : 13;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
-  // Raised stone plinth / glacis inside the moat
-  const glacis = new THREE.Mesh(new THREE.BoxGeometry(62, 1.6, 46), stoneDark);
-  glacis.position.set(0, 0.8, 0);
-  cit.add(glacis);
-  groundMeshes.push(glacis);
+  const rows = mode === 'paving' ? 12 : 8;
+  const cols = mode === 'paving' ? 8 : 4;
+  const rh = h / rows, cw = w / cols;
+  const gap = mode === 'paving' ? 2.2 : 3.2;
 
-  // Inner Plaza de Armas courtyard
-  const plaza = new THREE.Mesh(new THREE.BoxGeometry(50, 0.4, 34), plazaMat);
-  plaza.position.set(0, 1.7, 0);
-  cit.add(plaza);
-  groundMeshes.push(plaza);
-
-  // Thick battered curtain walls (North, South, East riverfront, West with gate opening)
-  const wallH = 9.5, wallT = 4.2;
-  const wallN = new THREE.Mesh(new THREE.BoxGeometry(56, wallH, wallT), stoneMat);
-  wallN.position.set(0, 1.6 + wallH / 2, -20);
-  cit.add(wallN);
-
-  const wallS = new THREE.Mesh(new THREE.BoxGeometry(56, wallH, wallT), stoneMat);
-  wallS.position.set(0, 1.6 + wallH / 2, 20);
-  cit.add(wallS);
-
-  // East river-facing artillery parapet wall with embrasure merlons
-  const wallE = new THREE.Mesh(new THREE.BoxGeometry(wallT + 1.2, wallH + 1.0, 42), stoneMat);
-  wallE.position.set(27, 1.6 + (wallH + 1.0) / 2, 0);
-  cit.add(wallE);
-  for (let mz = -17; mz <= 17; mz += 4.2) {
-    const merlon = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 2.4), stoneDark);
-    merlon.position.set(29.2, 1.6 + wallH + 2.0, mz);
-    cit.add(merlon);
-  }
-
-  // West curtain wall split for the monumental arched Sally-Port Gatehouse
-  for (const sz of [-13.5, 13.5]) {
-    const wSeg = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, 16), stoneMat);
-    wSeg.position.set(-27, 1.6 + wallH / 2, sz);
-    cit.add(wSeg);
-  }
-
-  // Monumental Spanish-style Arched Gatehouse (inspired by Fort Santiago's main gate)
-  const gateGroup = new THREE.Group();
-  gateGroup.position.set(-27.8, 1.6, 0);
-  const gateUpper = new THREE.Mesh(new THREE.BoxGeometry(6.2, 6.4, 13.5), stoneMat);
-  gateUpper.position.set(0, 9.6, 0);
-  gateGroup.add(gateUpper);
-  for (const pz of [-5.2, 5.2]) {
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(6.6, 7.2, 3.2), stoneDark);
-    pier.position.set(0, 3.6, pz);
-    gateGroup.add(pier);
-  }
-  // Ornate pediment & civic crest relief above the sally-port arch
-  const pediment = new THREE.Mesh(new THREE.ConeGeometry(7.2, 4.2, 4), stoneDark);
-  pediment.rotation.y = Math.PI / 4;
-  pediment.scale.set(0.55, 1, 1.15);
-  pediment.position.set(0, 14.8, 0);
-  gateGroup.add(pediment);
-  const crest = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.5, 20), goldAccent);
-  crest.rotation.z = Math.PI / 2;
-  crest.position.set(-3.3, 10.6, 0);
-  gateGroup.add(crest);
-  cit.add(gateGroup);
-
-  // Stone arched bridge over the moat from the Gatehouse
-  const moatBridge = new THREE.Mesh(new THREE.BoxGeometry(16, 1.4, 9.5), stoneDark);
-  moatBridge.position.set(-36, 1.0, 0);
-  cit.add(moatBridge);
-  groundMeshes.push(moatBridge);
-  for (const pz of [-4.4, 4.4]) {
-    const parapet = new THREE.Mesh(new THREE.BoxGeometry(16, 1.4, 0.7), stoneMat);
-    parapet.position.set(-36, 2.2, pz);
-    cit.add(parapet);
-  }
-
-  // Four angular projecting corner star bastions + cylindrical Spanish bartizan watchtowers (garitas)
-  const bastionCorners = [
-    [29, -22, 0.3], [29, 22, -0.3], [-29, -22, -0.3], [-29, 22, 0.3]
-  ];
-  for (const [bx, bz, ang] of bastionCorners) {
-    const bast = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 11.2, wallH + 1.4, 5), stoneDark);
-    bast.position.set(bx, 1.6 + (wallH + 1.4) / 2, bz);
-    bast.rotation.y = ang;
-    cit.add(bast);
-
-    // Bartizan / garita turret at the outer salient point
-    const gx = bx + Math.sign(bx) * 5.8;
-    const gz = bz + Math.sign(bz) * 4.8;
-    const turret = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 1.8, 5.2, 12), stoneMat);
-    turret.position.set(gx, 1.6 + wallH + 3.4, gz);
-    cit.add(turret);
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), roofTerracotta);
-    dome.position.set(gx, 1.6 + wallH + 6.0, gz);
-    cit.add(dome);
-  }
-
-  // Inner colonnaded stone barracks / casemate pavilions flanking the Plaza de Armas
-  for (const sz of [-12.5, 12.5]) {
-    const bldg = new THREE.Mesh(new THREE.BoxGeometry(32, 6.2, 7.2), stoneMat);
-    bldg.position.set(2, 1.8 + 3.1, sz);
-    cit.add(bldg);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(33, 1.6, 8.0), roofTerracotta);
-    roof.position.set(2, 1.8 + 6.8, sz);
-    cit.add(roof);
-  }
-
-  // Central Plaza de Armas stone monument & fountain
-  const fBase = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.8, 1.2, 16), stoneDark);
-  fBase.position.set(2, 2.3, 0);
-  cit.add(fBase);
-  const fCol = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.2, 5.5, 12), stoneMat);
-  fCol.position.set(2, 5.2, 0);
-  cit.add(fCol);
-
-  group.add(cit);
-
-  // Fortified Stone Ceremonial Approach Promenade linking the Riverfront Citadel up to Capitol Island & Grand Mall
-  const approachPts = [
-    [4.22, 1.30],
-    [3.55, 0.72],
-    [3.15, 0.25],
-    [2.85, 0.0]
-  ];
-  const prom = ribbonLine(approachPts, 14, 6.32, new THREE.MeshLambertMaterial({ color: 0xd4c3a3 }));
-  group.add(prom);
-  groundMeshes.push(prom);
-
-  // Low fortified stone balustrades & lantern obelisks along the ceremonial approach
-  for (let i = 0; i < approachPts.length - 1; i++) {
-    const [x0, y0] = approachPts[i], [x1, y1] = approachPts[i + 1];
-    for (let k = 1; k <= 3; k++) {
-      const f = k / 4;
-      const px = toX(x0 + (x1 - x0) * f);
-      const pz = toZ(y0 + (y1 - y0) * f);
-      const dx = toX(x1 - x0), dz = toZ(y1 - y0);
-      const l = Math.hypot(dx, dz) || 1;
-      const nx = -dz / l * 8.2, nz = dx / l * 8.2;
-      for (const s of [-1, 1]) {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(1.4, 3.6, 1.4), stoneDark);
-        post.position.set(px + nx * s, 8.1, pz + nz * s);
-        group.add(post);
-        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 8), goldAccent);
-        lamp.position.set(px + nx * s, 10.2, pz + nz * s);
-        group.add(lamp);
+  for (let r = 0; r < rows; r++) {
+    const offset = (r % 2) * (cw * 0.5);
+    for (let c = -1; c <= cols; c++) {
+      const x = c * cw + offset;
+      const y = r * rh;
+      const v = (rnd() - 0.5) * 18;
+      // Subtle lower-course Danube river patina
+      const pat = mode === 'limestone' ? (r / rows) * 8 : 0;
+      let R, G, B;
+      if (mode === 'granite') {
+        R = Math.round(138 + v); G = Math.round(133 + v); B = Math.round(124 + v);
+      } else if (mode === 'paving') {
+        R = Math.round(196 + v * 0.8); G = Math.round(189 + v * 0.8); B = Math.round(176 + v * 0.8);
+      } else {
+        R = Math.round(212 + v - pat); G = Math.round(201 + v - pat); B = Math.round(178 + v - pat * 0.8);
       }
+      ctx.fillStyle = 'rgb(' + R + ',' + G + ',' + B + ')';
+      ctx.fillRect(x + gap, y + gap, cw - gap * 2, rh - gap * 2);
+
+      // Subtle beveled dressed-stone highlight & shadow edge
+      ctx.fillStyle = 'rgba(255,252,242,0.22)';
+      ctx.fillRect(x + gap, y + gap, cw - gap * 2, 2.5);
+      ctx.fillStyle = 'rgba(55,48,38,0.20)';
+      ctx.fillRect(x + gap, y + rh - gap - 2.5, cw - gap * 2, 2.5);
+
+      // Mineral grain speckles
+      for (let g = 0; g < 14; g++) {
+        const gx = x + gap + rnd() * (cw - gap * 2);
+        const gy = y + gap + rnd() * (rh - gap * 2);
+        ctx.fillStyle = rnd() > 0.5 ? 'rgba(60,55,45,0.10)' : 'rgba(255,252,245,0.12)';
+        ctx.fillRect(gx, gy, 2 + rnd() * 4, 1.5 + rnd() * 2.5);
+      }
+
+      // Bump map block face (brighter = raised ashlar block)
+      const bv = Math.round(195 + (rnd() - 0.5) * 35);
+      btx.fillStyle = 'rgb(' + bv + ',' + bv + ',' + bv + ')';
+      btx.fillRect(x + gap + 1, y + gap + 1, cw - gap * 2 - 2, rh - gap * 2 - 2);
     }
   }
 
-  makeLabel(group, 'Danube Riverfront Citadel (Fort Santiago Bastion)', cx, 26, cz, 0.95, 'rgba(130,45,30,0.88)');
+  const map = new THREE.CanvasTexture(cCol);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.colorSpace = THREE.SRGBColorSpace;
+  const bumpMap = new THREE.CanvasTexture(cBmp);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  return { map, bumpMap };
+}
+
+function makeBatteredWall(len, h, baseT, topT, mat) {
+  // Trapezoid cross-section extruded along wall length (genuine sloped Danube masonry)
+  const sh = new THREE.Shape();
+  sh.moveTo(-baseT / 2, 0);
+  sh.lineTo(baseT / 2, 0);
+  sh.lineTo(topT / 2, h);
+  sh.lineTo(-topT / 2, h);
+  sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false });
+  geo.translate(0, 0, -len / 2);
+  const mesh = new THREE.Mesh(geo, mat);
+  return mesh;
+}
+
+function makeArchedGateFacade(w, h, depth, archW, archH, mat, trimMat) {
+  const sh = new THREE.Shape();
+  sh.moveTo(-w / 2, 0);
+  sh.lineTo(w / 2, 0);
+  sh.lineTo(w / 2, h);
+  sh.lineTo(-w / 2, h);
+  sh.closePath();
+  const hole = new THREE.Path();
+  const r = archW / 2;
+  const springY = archH - r;
+  hole.moveTo(-r, 0);
+  hole.lineTo(-r, springY);
+  hole.absarc(0, springY, r, Math.PI, 0, true);
+  hole.lineTo(r, 0);
+  hole.closePath();
+  sh.holes.push(hole);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.16, bevelSegments: 2 });
+  geo.translate(0, 0, -depth / 2);
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(geo, mat));
+
+  // Carved stone voussoirs + projecting keystone around the semicircular arch
+  const vCount = 9;
+  for (let i = 0; i < vCount; i++) {
+    const ang = Math.PI - (i + 0.5) * (Math.PI / vCount);
+    const isKey = i === Math.floor(vCount / 2);
+    const vw = isKey ? 1.05 : 0.78;
+    const vh = isKey ? 1.65 : 1.15;
+    const vMesh = new THREE.Mesh(new THREE.BoxGeometry(vw, vh, depth + (isKey ? 0.85 : 0.5)), trimMat);
+    vMesh.position.set(Math.cos(ang) * (r + vh * 0.42), springY + Math.sin(ang) * (r + vh * 0.42), 0);
+    vMesh.rotation.z = ang - Math.PI / 2;
+    grp.add(vMesh);
+  }
+  return grp;
+}
+
+function addStoneBalustrade(parent, x0, z0, x1, z1, y, stoneMat, trimMat) {
+  const dx = x1 - x0, dz = z1 - z0;
+  const len = Math.hypot(dx, dz);
+  if (len < 1) return;
+  const ang = Math.atan2(dx, dz);
+  const g = new THREE.Group();
+  g.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
+  g.rotation.y = ang;
+  // Plinth & heavy coping rail
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, len), trimMat);
+  plinth.position.y = 0.18;
+  g.add(plinth);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.28, len), trimMat);
+  rail.position.y = 1.42;
+  g.add(rail);
+  // Turned stone balusters
+  const count = Math.max(2, Math.floor(len / 1.35));
+  for (let i = 0; i <= count; i++) {
+    const lz = -len / 2 + (len * i) / count;
+    const isPier = i === 0 || i === count || i % 6 === 0;
+    const bal = isPier
+      ? new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.56, 0.72), trimMat)
+      : new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.96, 8), stoneMat);
+    bal.position.set(0, isPier ? 0.78 : 0.84, lz);
+    g.add(bal);
+  }
+  parent.add(g);
+}
+
+function addBronzeLantern(parent, x, y, z, bronzeMat, glowMat) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, 3.6, 8), bronzeMat);
+  post.position.y = 1.8;
+  g.add(post);
+  const globe = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.68, 6), glowMat);
+  globe.position.y = 3.92;
+  g.add(globe);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.42, 6), bronzeMat);
+  cap.position.y = 4.45;
+  g.add(cap);
+  parent.add(g);
+}
+
+function buildDanubeBastion(group, waterMat, groundMeshes) {
+  // The Danube Bastion — Monumental Central European / Danube ashlar stonework
+  // Positioned along the Danube riverfront approach at km (4.65, 1.42) overlooking Federal Harbor & Naval Basin.
+  const cx = toX(4.65), cz = toZ(1.42);
+  const yBase = 6.0;
+  const bastion = new THREE.Group();
+  bastion.position.set(cx, yBase, cz);
+  bastion.rotation.y = 0.28;
+
+  const limTex = createDanubeAshlarTextures('limestone');
+  limTex.map.repeat.set(5, 2.2); limTex.bumpMap.repeat.set(5, 2.2);
+  const granTex = createDanubeAshlarTextures('granite');
+  granTex.map.repeat.set(4, 1.6); granTex.bumpMap.repeat.set(4, 1.6);
+  const pavTex = createDanubeAshlarTextures('paving');
+  pavTex.map.repeat.set(8, 6); pavTex.bumpMap.repeat.set(8, 6);
+
+  const ashlarMat = new THREE.MeshStandardMaterial({
+    map: limTex.map, bumpMap: limTex.bumpMap, bumpScale: 0.35, roughness: 0.86, metalness: 0.04
+  });
+  const graniteBaseMat = new THREE.MeshStandardMaterial({
+    map: granTex.map, bumpMap: granTex.bumpMap, bumpScale: 0.4, roughness: 0.88, metalness: 0.06
+  });
+  const pavingMat = new THREE.MeshStandardMaterial({
+    map: pavTex.map, bumpMap: pavTex.bumpMap, bumpScale: 0.2, roughness: 0.84, metalness: 0.04
+  });
+  const trimStoneMat = new THREE.MeshStandardMaterial({ color: 0xe3dac7, roughness: 0.78, metalness: 0.04 });
+  const slateCopperMat = new THREE.MeshStandardMaterial({ color: 0x3f5d57, roughness: 0.55, metalness: 0.25 }); // Central European patinated copper roof
+  const bronzeMat = new THREE.MeshStandardMaterial({ color: 0x2b2926, roughness: 0.42, metalness: 0.78 });
+  const lanternGlow = new THREE.MeshBasicMaterial({ color: 0xffe29c });
+  const goldAccent = new THREE.MeshStandardMaterial({ color: 0xc99a2e, roughness: 0.32, metalness: 0.72 });
+  const lindenMat = new THREE.MeshLambertMaterial({ color: 0x3f6e3a });
+  const cypressMat = new THREE.MeshLambertMaterial({ color: 0x2b5030 });
+  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c4632 });
+
+  // Riverfront basin water channel framing the granite embankment
+  const waterBasin = new THREE.Mesh(new THREE.BoxGeometry(78, 0.8, 62), waterMat);
+  waterBasin.position.set(2, -0.38, 0);
+  bastion.add(waterBasin);
+
+  // Rusticated granite waterline plinth & stepped river quay
+  const lowerPlinth = new THREE.Mesh(new THREE.BoxGeometry(66, 2.0, 50), graniteBaseMat);
+  lowerPlinth.position.set(0, 1.0, 0);
+  bastion.add(lowerPlinth);
+  groundMeshes.push(lowerPlinth);
+
+  // Upper paved Danube Promenade Terrace
+  const terrace = new THREE.Mesh(new THREE.BoxGeometry(58, 0.5, 42), pavingMat);
+  terrace.position.set(-1, 2.25, 0);
+  bastion.add(terrace);
+  groundMeshes.push(terrace);
+
+  // Battered (sloped) coursed Danube limestone retaining walls (North, South, East riverfront, West entrance)
+  const wallH = 8.4;
+  // North battered wall
+  const wallN = makeBatteredWall(56, wallH, 5.0, 3.2, ashlarMat);
+  wallN.rotation.y = Math.PI / 2;
+  wallN.position.set(-1, 2.0, -21);
+  bastion.add(wallN);
+  // Carved cornice / coping ledge along North wall
+  const cornN = new THREE.Mesh(new THREE.BoxGeometry(57.2, 0.75, 4.1), trimStoneMat);
+  cornN.position.set(-1, 2.0 + wallH + 0.35, -21);
+  bastion.add(cornN);
+
+  // South battered wall
+  const wallS = makeBatteredWall(56, wallH, 5.0, 3.2, ashlarMat);
+  wallS.rotation.y = Math.PI / 2;
+  wallS.position.set(-1, 2.0, 21);
+  bastion.add(wallS);
+  const cornS = new THREE.Mesh(new THREE.BoxGeometry(57.2, 0.75, 4.1), trimStoneMat);
+  cornS.position.set(-1, 2.0 + wallH + 0.35, 21);
+  bastion.add(cornS);
+
+  // East riverfront battered bastion walls flanking the Arched Riverfront Watergate
+  for (const sz of [-13.5, 13.5]) {
+    const wallESeg = makeBatteredWall(15, wallH + 0.6, 5.6, 3.6, ashlarMat);
+    wallESeg.position.set(27.5, 2.0, sz);
+    bastion.add(wallESeg);
+    const cornE = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.8, 15.8), trimStoneMat);
+    cornE.position.set(27.5, 2.0 + wallH + 0.95, sz);
+    bastion.add(cornE);
+  }
+
+  // Dignified Arched Riverfront Watergate (East, facing the Danube & Federal Harbor)
+  const watergate = makeArchedGateFacade(13.0, 11.4, 5.2, 6.8, 8.2, ashlarMat, trimStoneMat);
+  watergate.rotation.y = Math.PI / 2;
+  watergate.position.set(27.8, 2.0, 0);
+  bastion.add(watergate);
+  // Classical cornice & pediment over Watergate
+  const wgCornice = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.9, 14.4), trimStoneMat);
+  wgCornice.position.set(27.8, 13.7, 0);
+  bastion.add(wgCornice);
+  const wgCrest = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.45, 20), goldAccent);
+  wgCrest.rotation.z = Math.PI / 2;
+  wgCrest.position.set(30.6, 11.6, 0);
+  bastion.add(wgCrest);
+
+  // Wide Granite River Steps descending from the Watergate to the Danube water level
+  for (let st = 0; st < 6; st++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.36, 12.6 + st * 0.6), graniteBaseMat);
+    step.position.set(31.2 + st * 1.15, 2.0 - st * 0.34, 0);
+    bastion.add(step);
+  }
+
+  // West Monumental Ceremonial Archway (facing Capitol Island & Grand Mall)
+  for (const sz of [-13.5, 13.5]) {
+    const wallWSeg = makeBatteredWall(15, wallH, 4.8, 3.2, ashlarMat);
+    wallWSeg.position.set(-28.5, 2.0, sz);
+    bastion.add(wallWSeg);
+    const cornW = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.75, 15.8), trimStoneMat);
+    cornW.position.set(-28.5, 2.0 + wallH + 0.35, sz);
+    bastion.add(cornW);
+  }
+  const westGate = makeArchedGateFacade(13.0, 12.0, 5.4, 7.2, 8.6, ashlarMat, trimStoneMat);
+  westGate.rotation.y = Math.PI / 2;
+  westGate.position.set(-28.6, 2.0, 0);
+  bastion.add(westGate);
+  const westEntab = new THREE.Mesh(new THREE.BoxGeometry(6.6, 1.0, 14.6), trimStoneMat);
+  westEntab.position.set(-28.6, 14.3, 0);
+  bastion.add(westEntab);
+
+  // Four Monumental Chamfered Granite Corner Bastions (Central European star-bastion piers)
+  for (const [bx, bz] of [[28.5, -21.5], [28.5, 21.5], [-28.5, -21.5], [-28.5, 21.5]]) {
+    const bBase = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.8, wallH + 1.2, 8), graniteBaseMat);
+    bBase.position.set(bx, 2.0 + (wallH + 1.2) / 2, bz);
+    bBase.rotation.y = Math.PI / 8;
+    bastion.add(bBase);
+    const bCornice = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 5.8, 0.85, 8), trimStoneMat);
+    bCornice.position.set(bx, 2.0 + wallH + 1.55, bz);
+    bCornice.rotation.y = Math.PI / 8;
+    bastion.add(bCornice);
+    const bDeck = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 0.35, 8), pavingMat);
+    bDeck.position.set(bx, 2.0 + wallH + 2.05, bz);
+    bDeck.rotation.y = Math.PI / 8;
+    bastion.add(bDeck);
+  }
+
+  // Vaulted 7-Bay Central European Stone Loggia Arcade along North & South Inner Terraces
+  for (const lz of [-15.2, 15.2]) {
+    const loggiaBack = new THREE.Mesh(new THREE.BoxGeometry(36, 7.2, 1.2), ashlarMat);
+    loggiaBack.position.set(-1, 5.8, lz + (lz < 0 ? -2.8 : 2.8));
+    bastion.add(loggiaBack);
+    const loggiaRoof = new THREE.Mesh(new THREE.BoxGeometry(38, 1.4, 7.6), slateCopperMat);
+    loggiaRoof.position.set(-1, 10.2, lz);
+    bastion.add(loggiaRoof);
+    const loggiaEntab = new THREE.Mesh(new THREE.BoxGeometry(37.4, 0.8, 7.0), trimStoneMat);
+    loggiaEntab.position.set(-1, 9.3, lz);
+    bastion.add(loggiaEntab);
+    for (let i = 0; i <= 7; i++) {
+      const px = -18.5 + i * 5.0;
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(1.1, 6.8, 1.1), trimStoneMat);
+      pier.position.set(px, 5.6, lz + (lz < 0 ? 2.6 : -2.6));
+      bastion.add(pier);
+    }
+  }
+
+  // Carved Stone Balustrades crowning the upper riverfront promenade & wall walks
+  addStoneBalustrade(bastion, -22, -19.5, 22, -19.5, 2.0 + wallH + 0.72, ashlarMat, trimStoneMat);
+  addStoneBalustrade(bastion, -22, 19.5, 22, 19.5, 2.0 + wallH + 0.72, ashlarMat, trimStoneMat);
+  addStoneBalustrade(bastion, 26.2, -19.5, 26.2, -7.2, 2.0 + wallH + 1.32, ashlarMat, trimStoneMat);
+  addStoneBalustrade(bastion, 26.2, 7.2, 26.2, 19.5, 2.0 + wallH + 1.32, ashlarMat, trimStoneMat);
+
+  // Bronze / Wrought-Iron Riverfront Lanterns along terrace & river steps
+  for (const [lx, ly, lz] of [
+    [32.5, 2.0, -7.2], [32.5, 2.0, 7.2], [20, 2.5, -8.5], [20, 2.5, 8.5],
+    [0, 2.5, -8.5], [0, 2.5, 8.5], [-20, 2.5, -8.5], [-20, 2.5, 8.5],
+    [-33.5, 2.0, -6.5], [-33.5, 2.0, 6.5],
+  ]) {
+    addBronzeLantern(bastion, lx, ly, lz, bronzeMat, lanternGlow);
+  }
+
+  // Landscaped Linden & Cypress Promenade Terraces (stone planters + Central European trees)
+  for (const [tx, tz, isCypress] of [
+    [-12, -9.8, false], [0, -9.8, false], [12, -9.8, false],
+    [-12, 9.8, false], [0, 9.8, false], [12, 9.8, false],
+    [22, -13, true], [22, 13, true], [-22, -13, true], [-22, 13, true],
+  ]) {
+    const planter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 3.2), trimStoneMat);
+    planter.position.set(tx, 2.85, tz);
+    bastion.add(planter);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 2.6, 7), trunkMat);
+    trunk.position.set(tx, 4.4, tz);
+    bastion.add(trunk);
+    const canopy = isCypress
+      ? new THREE.Mesh(new THREE.ConeGeometry(1.4, 5.8, 9), cypressMat)
+      : new THREE.Mesh(new THREE.SphereGeometry(2.35, 10, 8), lindenMat);
+    canopy.position.set(tx, isCypress ? 7.6 : 6.6, tz);
+    bastion.add(canopy);
+  }
+
+  // Ceremonial Stone Approach Promenade linking The Danube Bastion west-southwest to Capitol Island & Grand Mall
+  const promX0 = cx - Math.cos(0.28) * 32, promZ0 = cz + Math.sin(0.28) * 32;
+  const promX1 = toX(3.52), promZ1 = toZ(0.45);
+  const promLen = Math.hypot(promX1 - promX0, promZ1 - promZ0);
+  const promAng = Math.atan2(promX1 - promX0, promZ1 - promZ0);
+  const prom = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.65, promLen), pavingMat);
+  prom.position.set((promX0 + promX1) / 2, yBase + 0.35, (promZ0 + promZ1) / 2);
+  prom.rotation.y = promAng;
+  group.add(prom);
+  groundMeshes.push(prom);
+
+  group.add(bastion);
+  makeLabel(group, 'The Danube Bastion', cx, 26, cz, 0.95, 'rgba(30,45,70,0.90)');
 }
 
 export async function buildDanubia(waterMat) {
@@ -526,8 +722,8 @@ export async function buildDanubia(waterMat) {
   makeLabel(group, 'Eastern Retention Wetlands (S1–S4)', toX(7.0), 24, toZ(-0.9), 0.8, 'rgba(30,90,60,0.85)');
   makeLabel(group, 'Donauinsel Flood-Relief Bypass', toX(4.8), 26, toZ(5.2), 0.82, 'rgba(20,60,110,0.85)');
 
-  // 7. Fort Santiago (Manila)-Inspired Danube Riverfront Citadel & Fortified Ceremonial Approach
-  buildRiverfrontCitadel(group, waterMat, groundMeshes);
+  // 7. The Danube Bastion — Monumental Central European Danube Ashlar Stonework
+  buildDanubeBastion(group, waterMat, groundMeshes);
 
   // 8. Instanced Garden Ward European Perimeter Blocks (4 wards, fast single draw call)
   {
@@ -563,24 +759,59 @@ export async function buildDanubia(waterMat) {
     group.add(im);
   }
 
-  // 9. Forty Strictly Civic Granite Geodetic Boundary Markers (4 corners + 9 intermediate per 10-mi side = 40)
+  // 9. Sixty-Four Strictly Civic Quadrilingual 1-km Granite Boundary Markers (16x16 km = 256 km², 64 km perimeter)
   {
-    const R = 11.375;
+    const R = 11.3137; // 16.000 / sqrt(2) km
     const corners = [[0, R], [R, 0], [0, -R], [-R, 0]];
+    const edgeNames = ['NE', 'SE', 'SW', 'NW'];
+    const cornerLabels = ['NORTH CORNER', 'EAST CORNER', 'SOUTH CORNER', 'WEST CORNER'];
+    const stateNames = ['SLOWAKEI', 'UNGARN', 'UNGARN / ÖSTERREICH', 'ÖSTERREICH'];
+
+    function makeStoneFaceMat(langTag, line1, line2) {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 384;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#cfc9bc'; ctx.fillRect(0, 0, 256, 384);
+      ctx.strokeStyle = '#7e776a'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, 236, 364);
+      ctx.fillStyle = '#2d3138'; ctx.textAlign = 'center';
+      ctx.font = 'bold 16px sans-serif'; ctx.fillText(langTag, 128, 52);
+      ctx.font = 'bold 18px serif';
+      const words = line1.split(' ');
+      let y = 110, buf = '';
+      for (const w of words) {
+        if ((buf + ' ' + w).trim().length > 16) {
+          ctx.fillText(buf.trim(), 128, y); y += 26; buf = w;
+        } else buf = (buf + ' ' + w).trim();
+      }
+      if (buf) { ctx.fillText(buf, 128, y); y += 34; }
+      ctx.font = 'bold 20px monospace'; ctx.fillStyle = '#13294b';
+      ctx.fillText(line2, 128, y + 26);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, metalness: 0.05 });
+    }
+
+    // 4-face material array on BoxGeometry: [+X (EN), -X (SK), +Y (top), -Y (bot), +Z (DE), -Z (HU)]
+    const matEN = makeStoneFaceMat('ENGLISH', 'JURISDICTION OF THE EUROPEAN UNION', 'KM 1–15');
+    const matDE = makeStoneFaceMat('DEUTSCH', 'HOHEITSGEBIET DER EUROPÄISCHEN UNION', 'AT · SK · HU');
+    const matSK = makeStoneFaceMat('SLOVENČINA', 'PRÁVOMOC EURÓPSKEJ ÚNIE', '2026 · ETRS89 · EFGS');
+    const matHU = makeStoneFaceMat('MAGYAR', 'AZ EURÓPAI UNIÓ JOGHATÓSÁGA', "VAR. 5° 18' E");
+    const stoneMats = [matEN, matSK, mGranite, mGranite, matDE, matHU];
+
     const stonePositions = [];
     for (let side = 0; side < 4; side++) {
       const a = corners[side], b = corners[(side + 1) % 4];
-      for (let k = 0; k < 10; k++) {
-        const f = k / 10;
-        stonePositions.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, k === 0]);
+      for (let k = 0; k < 16; k++) {
+        const f = k / 16;
+        stonePositions.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, k === 0, side, k]);
       }
     }
-    const sGeo = new THREE.BoxGeometry(5.5, 16, 5.5);
-    sGeo.translate(0, 8, 0);
-    const imStones = new THREE.InstancedMesh(sGeo, mGranite, stonePositions.length);
-    const capGeo = new THREE.ConeGeometry(4.2, 4.5, 4);
+
+    const sGeo = new THREE.BoxGeometry(5.2, 15.5, 5.2);
+    sGeo.translate(0, 7.75, 0);
+    const imStones = new THREE.InstancedMesh(sGeo, stoneMats, stonePositions.length);
+    const capGeo = new THREE.ConeGeometry(3.9, 3.8, 4);
     capGeo.rotateY(Math.PI / 4);
-    capGeo.translate(0, 18.2, 0);
+    capGeo.translate(0, 17.4, 0);
     const imCaps = new THREE.InstancedMesh(capGeo, mGold, stonePositions.length);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3();
     stonePositions.forEach(([kx, ky, isCorner], i) => {
@@ -593,32 +824,33 @@ export async function buildDanubia(waterMat) {
     });
     group.add(imStones);
     group.add(imCaps);
-    makeLabel(group, 'North Corner Stone #1 (Bratislava Gate)', toX(0), 38, toZ(R), 0.78);
-    makeLabel(group, 'West Corner Stone #31 (Vienna Gate)', toX(-R), 38, toZ(0), 0.78);
-    makeLabel(group, 'South Corner Stone #21 (Hungary Gate)', toX(0), 38, toZ(-R), 0.78);
-    makeLabel(group, 'East Corner Stone #11 (Danube Gate)', toX(R), 38, toZ(0), 0.78);
+    makeLabel(group, 'North Corner Stone N (Km 0 · Bratislava)', toX(0), 38, toZ(R), 0.78);
+    makeLabel(group, 'East Corner Stone E (Km 16 · Danube)', toX(R), 38, toZ(0), 0.78);
+    makeLabel(group, 'South Corner Stone S (Km 32 · Hungary)', toX(0), 38, toZ(-R), 0.78);
+    makeLabel(group, 'West Corner Stone W (Km 48 · Austria)', toX(-R), 38, toZ(0), 0.78);
   }
 
   // 10. VR Return Portals back to Fowling Pond (inside same WebXR session)
   const portalMall = makeVrPortal('fowling', 'Fowling Pond', '1600 VR World', -32, 6.0, 26, Math.PI * 0.22);
   group.add(portalMall.group);
 
-  const portalCitadel = makeVrPortal('fowling', 'Fowling Pond', '1600 VR World', toX(4.32), 6.0, toZ(1.36), Math.PI * 0.5);
-  group.add(portalCitadel.group);
+  const portalBastion = makeVrPortal('fowling', 'Fowling Pond', '1600 VR World', toX(4.32), 6.0, toZ(1.36), Math.PI * 0.5);
+  group.add(portalBastion.group);
 
   // Height lookup for Danubia walking/flying
   function groundAt(x, z) {
     const kx = x / S, ky = -z / S;
     if (Math.hypot(kx - 2.85, ky) < 0.75) return 9.0; // Capitol Hill Terrace
     if (Math.abs(kx) < 5.5 && Math.abs(ky) < 4.5 && Math.abs(kx) + Math.abs(ky) < 7.8) return 6.0; // Elevated Civic Plinth
-    if (Math.abs(kx) + Math.abs(ky) <= 11.4) return 2.1; // 10x10 mile Diamond
+    if (Math.abs(kx) + Math.abs(ky) <= 11.35) return 2.1; // 16x16 km Diamond
     return 0.0;
   }
 
   const views = {
     'd-overview': { p: [-950, 920, 1280], t: [120, 10, -80] },
     'd-mall':     { p: [-180, 75, 190], t: [160, 18, 0] },
-    'd-citadel':  { p: [toX(3.85), 88, toZ(0.65)], t: [toX(4.65), 14, toZ(1.42)] },
+    'd-bastion':  { p: [toX(5.12), 34, toZ(1.05)], t: [toX(4.65), 10, toZ(1.42)] },
+    'd-citadel':  { p: [toX(5.12), 34, toZ(1.05)], t: [toX(4.65), 10, toZ(1.42)] },
     'd-parl':     { p: [toX(1.75), 95, toZ(-0.95)], t: [toX(2.85), 25, toZ(0)] },
     'd-flood':    { p: [toX(7.9), 185, toZ(3.1)], t: [toX(5.9), 8, toZ(1.1)] },
     'd-rail':     { p: [-160, 110, toZ(2.5)], t: [0, 14, toZ(3.7)] },
@@ -626,7 +858,7 @@ export async function buildDanubia(waterMat) {
 
   const xrSpots = [
     () => ({ x: -24, y: 6.1, z: 32, face: [toX(2.85), 0] }),                                   // Grand Mall & Obelisk
-    () => ({ x: toX(4.36), y: 6.3, z: toZ(1.36), face: [toX(4.75), toZ(1.45)] }),              // Riverfront Citadel Gatehouse
+    () => ({ x: toX(4.36), y: 6.3, z: toZ(1.36), face: [toX(4.75), toZ(1.45)] }),              // The Danube Bastion Promenade Gate
     () => ({ x: toX(2.25), y: 9.1, z: 18, face: [toX(2.85), 0] }),                             // Capitol Island Parliament
     () => ({ x: toX(3.35) - 55, y: 6.1, z: toZ(2.25) + 55, face: [toX(3.35), toZ(2.25)] }),    // Defense HQ & Naval Basin
     () => ({ x: -30, y: 6.1, z: toZ(3.15), face: [0, toZ(3.7)] }),                             // Central Euro-Rail Terminal
@@ -639,6 +871,6 @@ export async function buildDanubia(waterMat) {
     groundAt,
     views,
     xrSpots,
-    portals: [portalMall.hitMesh, portalCitadel.hitMesh],
+    portals: [portalMall.hitMesh, portalBastion.hitMesh],
   };
 }
