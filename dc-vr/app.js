@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../vr/lib/OrbitControls.js';
 import { VRButton } from '../vr/lib/VRButton.js';
+import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum } from './expansion.js';
 
 const statusEl = document.getElementById('status');
 const infoEl = document.getElementById('info');
@@ -19,7 +20,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bc7eb);
 scene.fog = new THREE.FogExp2(0xcde0f2, 0.00095);
 
-const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.15, 2200);
+const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.15, 3800);
 const rig = new THREE.Group();
 rig.add(camera);
 scene.add(rig);
@@ -50,7 +51,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.07;
 controls.maxPolarAngle = Math.PI * 0.495;
 controls.minDistance = 1.2;
-controls.maxDistance = 680;
+controls.maxDistance = 1550;
 
 // ---------------------------------------------------------------------------
 // Procedural Architectural Textures
@@ -405,7 +406,7 @@ const world = new THREE.Group();
 scene.add(world);
 
 // Vast parkland ground
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(1800, 1800), MAT.lawn);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(3400, 3400), MAT.lawn);
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 world.add(ground);
@@ -592,14 +593,8 @@ for (let i = 0; i < 6; i++) {
   whGroup.add(col);
 }
 
-// East Wing Pavilion (x = +43 to +66)
-whGroup.add(box(23, 10.6, 20, MAT.whiteHouse, 54.5, 5.3, -1));
-whGroup.add(box(23.8, 0.9, 20.8, MAT.whiteTrim, 54.5, 10.9, -1));
-whGroup.add(box(23.2, 1.0, 20.2, MAT.whiteTrim, 54.5, 11.8, -1));
-for (const wx of [46.5, 50.5, 54.5, 58.5, 62.5]) {
-  whGroup.add(box(1.8, 3.2, 0.35, MAT.windowGlass, wx, 5.4, 9.05, false, false));
-  whGroup.add(box(1.8, 3.2, 0.35, MAT.windowGlass, wx, 5.4, -11.05, false, false));
-}
+// New Classical White House State Ballroom (East Wing exterior & walkable gilded interior)
+buildStateBallroom(THREE, whGroup, MAT, { box, makeColumn, makePediment, addFloodLight });
 
 // West Wing Pavilion (surrounding the real walkable Oval Office at local x = -47, z = 8.5!)
 // North West Wing office block (local z = -10 to +2.8)
@@ -695,11 +690,11 @@ function addFenceLine(x1, z1, x2, z2, piers = 10) {
   }
 }
 addFenceLine(-84, -58, -10, -58, 7); // North fence west of gate
-addFenceLine(10, -58, 84, -58, 7);   // North fence east of gate
+addFenceLine(10, -58, 90, -58, 7);   // North fence east of gate
 addFenceLine(-84, 88, -12, 88, 7);   // South fence west
-addFenceLine(12, 88, 84, 88, 7);     // South fence east
+addFenceLine(12, 88, 90, 88, 7);     // South fence east
 addFenceLine(-84, -58, -84, 88, 12); // West fence
-addFenceLine(84, -58, 84, 88, 12);   // East fence
+addFenceLine(90, -58, 90, 88, 12);   // East fence
 
 // ---------------------------------------------------------------------------
 // 2. WALKABLE OVAL OFFICE INTERIOR (Built seamlessly in West Wing SE Bay!)
@@ -1198,8 +1193,8 @@ for (let x = 44; x <= 232; x += 15) {
 // White House South Lawn & North Lawn mature trees (keeping clear sightlines!)
 for (const [tx, tz, ts] of [
   [-56, -78, 1.25], [-66, -92, 1.3], [-48, -68, 1.1], [56, -78, 1.25], [66, -92, 1.3], [48, -68, 1.1],
-  [-72, -112, 1.2], [72, -112, 1.2], [-64, -172, 1.15], [64, -172, 1.15],
-  [-42, -186, 1.0], [42, -186, 1.0], [-74, -155, 1.2], [74, -155, 1.2],
+  [-72, -112, 1.2], [86, -102, 1.2], [-64, -172, 1.15], [64, -172, 1.15],
+  [-42, -186, 1.0], [42, -186, 1.0], [-74, -155, 1.2], [86, -168, 1.2],
   [-112, -130, 1.25], [-116, -95, 1.2], [112, -130, 1.25], [116, -95, 1.2],
   [-245, -45, 1.25], [-245, 45, 1.25], [248, -68, 1.25], [248, 68, 1.25],
 ]) {
@@ -1237,15 +1232,37 @@ addFloodLight(264, 48, 0, 0xffe9c7, 0, 170);    // U.S. Capitol Dome
 addFloodLight(-246, 18, 0, 0xffe9c7, 0, 110);   // Lincoln Memorial
 
 // ---------------------------------------------------------------------------
+// 8B. RESTORED 10x10-MILE FEDERAL DIAMOND (VIRGINIA RETURNED), ALL 40 REPLACEMENT
+//     BOUNDARY MARKERS, JONES POINT RECONSTRUCTION & BOUNDARY MARKER MUSEUM
+// ---------------------------------------------------------------------------
+const diamondData = buildFederalDiamondAndMarkers(THREE, world, MAT, { box });
+buildJonesPointReconstruction(THREE, world, MAT, { box, makeColumn, makeFlagpole, addLampPost, addFloodLight });
+buildBoundaryMarkerMuseum(THREE, world, MAT, { box, makeColumn, makePediment, addFloodLight });
+
+// ---------------------------------------------------------------------------
 // 9. CAMERA PRESETS & TELEPORT SPOTS
 // ---------------------------------------------------------------------------
 const SPOTS = {
   whitehouse: {
     label: 'White House',
-    pos: [18, 12.8, -60],
-    target: [0, 9.5, -138],
-    vrPos: [0, 0, -76],
+    pos: [34, 15.5, -52],
+    target: [18, 9.5, -138],
+    vrPos: [14, 0, -72],
+    vrYaw: 0.12,
+  },
+  ballroom: {
+    label: 'State Ballroom',
+    pos: [62, 4.2, -118.5],
+    target: [62, 4.8, -148],
+    vrPos: [62, 0.98, -122],
     vrYaw: 0,
+  },
+  'ballroom-ext': {
+    label: 'Ballroom Ext.',
+    pos: [104, 14.5, -92],
+    target: [56, 8.8, -138],
+    vrPos: [88, 0, -100],
+    vrYaw: 0.65,
   },
   oval: {
     label: 'Oval Office',
@@ -1282,6 +1299,27 @@ const SPOTS = {
     vrPos: [215, 0, 0],
     vrYaw: -Math.PI / 2,
   },
+  'jones-point': {
+    label: 'Jones Point',
+    pos: [-22, 13.5, 728],
+    target: [8, 5.5, 674],
+    vrPos: [-16, 1.6, 708],
+    vrYaw: -0.45,
+  },
+  'marker-museum': {
+    label: 'Marker Museum',
+    pos: [-44, 3.2, 642.2],
+    target: [-44, 3.1, 623.0],
+    vrPos: [-44, 1.0, 640.5],
+    vrYaw: 0,
+  },
+  diamond: {
+    label: '10×10 Diamond',
+    pos: [-580, 750, 940],
+    target: [-10, 0, 45],
+    vrPos: [-360, 440, 580],
+    vrYaw: -0.45,
+  },
   aerial: {
     label: 'Aerial DC',
     pos: [-150, 165, 195],
@@ -1290,12 +1328,20 @@ const SPOTS = {
     vrYaw: -0.35,
   },
 };
+const SPOT_ALIASES = {
+  'virginia-return': 'diamond',
+  'state-ballroom': 'ballroom',
+  'museum': 'marker-museum',
+  'south-marker': 'jones-point',
+  'ballroom-exterior': 'ballroom-ext',
+};
 const SPOT_KEYS = Object.keys(SPOTS);
 let currentSpot = 'whitehouse';
 
 function goToSpot(key) {
-  const s = SPOTS[key] || SPOTS.whitehouse;
-  currentSpot = SPOTS[key] ? key : 'whitehouse';
+  const resolved = SPOT_ALIASES[key] || key;
+  const s = SPOTS[resolved] || SPOTS.whitehouse;
+  currentSpot = SPOTS[resolved] ? resolved : 'whitehouse';
   if (renderer.xr.isPresenting) {
     rig.position.set(s.vrPos[0], s.vrPos[1], s.vrPos[2]);
     rig.rotation.y = s.vrYaw;
@@ -1322,21 +1368,21 @@ document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
 const LIGHT_MODES = [
   {
     name: '☀ Day',
-    sky: 0x9bc7eb, fog: 0xcde0f2, fogD: 0.00085,
+    sky: 0x9bc7eb, fog: 0xcde0f2, fogD: 0.00038,
     sunColor: 0xfff7e6, sunInt: 1.55, sunPos: [140, 190, 120],
     hemiSky: 0xd9ecff, hemiGnd: 0x5c734c, hemiInt: 0.72,
     floodInt: 0, lampEm: 0.65, winEm: 0.25, exp: 1.06,
   },
   {
     name: '🌇 Dusk',
-    sky: 0xd98a5b, fog: 0xd49674, fogD: 0.00105,
+    sky: 0xd98a5b, fog: 0xd49674, fogD: 0.00052,
     sunColor: 0xffa65c, sunInt: 1.35, sunPos: [-210, 52, 70],
     hemiSky: 0xffc694, hemiGnd: 0x3f4038, hemiInt: 0.56,
     floodInt: 2.2, lampEm: 1.5, winEm: 0.85, exp: 1.02,
   },
   {
     name: '🌙 Night',
-    sky: 0x0d1b30, fog: 0x102038, fogD: 0.00115,
+    sky: 0x0d1b30, fog: 0x102038, fogD: 0.00058,
     sunColor: 0x92b4e0, sunInt: 0.35, sunPos: [-120, 160, -100],
     hemiSky: 0x2a456e, hemiGnd: 0x161f29, hemiInt: 0.36,
     floodInt: 5.5, lampEm: 2.4, winEm: 1.35, exp: 1.08,
@@ -1419,17 +1465,23 @@ function makeVrButton(label, action, x, y, w = 0.44, h = 0.13) {
   vrButtons.push(mesh);
 }
 
-// Build 2-column floating VR teleport panel
+// Build 2-column floating VR teleport panel (dynamically sized for all spots + lighting)
+const vrRows = Math.ceil((SPOT_KEYS.length + 1) / 2);
+const vrRowStep = 0.145;
+const vrPanelH = vrRows * vrRowStep + 0.12;
+const vrTopY = (vrPanelH / 2) - 0.12;
 const menuBg = new THREE.Mesh(
-  new THREE.PlaneGeometry(1.02, 0.72),
-  new THREE.MeshBasicMaterial({ color: 0x0b1626, transparent: true, opacity: 0.84, side: THREE.DoubleSide })
+  new THREE.PlaneGeometry(1.04, vrPanelH),
+  new THREE.MeshBasicMaterial({ color: 0x0b1626, transparent: true, opacity: 0.86, side: THREE.DoubleSide })
 );
 vrMenu.add(menuBg);
 SPOT_KEYS.forEach((k, i) => {
   const col = i % 2, row = Math.floor(i / 2);
-  makeVrButton(SPOTS[k].label, () => goToSpot(k), col === 0 ? -0.24 : 0.24, 0.24 - row * 0.155);
+  makeVrButton(SPOTS[k].label, () => goToSpot(k), col === 0 ? -0.25 : 0.25, vrTopY - row * vrRowStep, 0.45, 0.12);
 });
-makeVrButton('Day / Dusk / Night', () => applyLightMode(lightIdx + 1), 0.24, 0.24 - 3 * 0.155);
+const lightRow = Math.floor(SPOT_KEYS.length / 2);
+const lightCol = SPOT_KEYS.length % 2;
+makeVrButton('Day / Dusk / Night', () => applyLightMode(lightIdx + 1), lightCol === 0 ? -0.25 : 0.25, vrTopY - lightRow * vrRowStep, 0.45, 0.12);
 scene.add(vrMenu);
 
 function positionVrMenu() {
@@ -1600,4 +1652,4 @@ renderer.setAnimationLoop(() => {
 });
 
 // Expose simple debug handle for automated verification
-window.__DC_VR__ = { goToSpot, applyLightMode, SPOTS };
+window.__DC_VR__ = { goToSpot, applyLightMode, SPOTS, markerCount: diamondData.markers.length, markers: diamondData.markers };
