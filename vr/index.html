@@ -43,7 +43,7 @@ body.world-danubia #hud .fp-only,body.world-danubia #hud .palaces-only{display:n
 body.world-danubia #hud .danubia-only{display:inline-flex}
 body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only{display:none}
 body.world-palaces #hud .palaces-only{display:inline-flex}
-#info{position:fixed;top:10px;left:10px;max-width:355px;max-height:calc(100vh - 110px);overflow-y:auto;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
+#info{position:fixed;top:10px;left:10px;max-width:355px;box-sizing:border-box;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
 #info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-palaces,#info.hide #info-more{display:none}
 #info ul{margin:6px 0;padding-left:18px}
@@ -64,6 +64,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 #flyr button.on{background:#e07a2c}#ffast{font-size:13px!important}
 #flyhint{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,63,.9);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;max-width:80%;text-align:center;z-index:6}
 #flyhint.show{display:block}
+@media (max-width:700px){#info{max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}}
 @media (max-width:600px){#info{max-width:calc(100% - 40px);font-size:12px}#hud button,#hud a.hud-link,#hud select{padding:7px 10px;font-size:12px}#hud select{max-width:190px}}
 </style>
 </head>
@@ -131,5 +132,28 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button id="flybtn">Fly</button>
 </div>
 <script type="module" src="app.js?v=vr5"></script>
+<script>
+(function(){
+  var info=document.getElementById('info'), hud=document.getElementById('hud');
+  if(!info||!hud) return;
+  function fitInfo(){
+    var top=Infinity, els=hud.querySelectorAll('button,a,select');
+    for(var k=0;k<els.length;k++){var r=els[k].getBoundingClientRect(); if(r.height>0&&r.width>0&&r.top<top) top=r.top;}
+    if(!isFinite(top)) top=hud.getBoundingClientRect().top;
+    var fly=document.getElementById('flyui');
+    if(fly&&document.body.classList.contains('flying')){var f=fly.getBoundingClientRect(); if(f.height>0&&f.top<top) top=f.top;}
+    var it=info.getBoundingClientRect().top;
+    var max=Math.max(90, Math.floor(top-it-10));
+    if(info.style.maxHeight!==max+'px') info.style.maxHeight=max+'px';
+  }
+  fitInfo();
+  addEventListener('resize',fitInfo);
+  addEventListener('orientationchange',function(){setTimeout(fitInfo,250);});
+  if(window.visualViewport) visualViewport.addEventListener('resize',fitInfo);
+  if(window.ResizeObserver){var ro=new ResizeObserver(fitInfo); ro.observe(hud); ro.observe(info); ro.observe(document.body);}
+  hud.addEventListener('click',function(){setTimeout(fitInfo,0);});
+  addEventListener('load',fitInfo);
+})();
+</script>
 </body>
 </html>
