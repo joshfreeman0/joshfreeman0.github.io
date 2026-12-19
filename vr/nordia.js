@@ -531,12 +531,13 @@ export async function buildNordia(waterMat) {
 
   // Camera Views & Walkable WebXR Spots
   const views = {
-    'n-overview':   { p: [-115, 78, 92], t: [0, 10, -45] },
+    'n-overview':   { p: [-300, 250, 330], t: [0, 0, -10] },
     'n-parliament': { p: [0, pY + 7.5, -62], t: [0, pY + 12, -104] },
     'n-bridges':    { p: [-16, 13.5, 22], t: [0, 12, -88] },
     'n-terraces':   { p: [0, 17.5, -60], t: [0, 6, 10] },
     'n-fortress':   { p: [104, 34, -8], t: [135, 26, -42] },
     'n-court':      { p: [0, cY + 6.5, 42], t: [0, cY + 10, 78] },
+    'n-ring':       { p: [0, 330, 430], t: [0, 0, 0] },
   };
 
   const xrSpots = [
