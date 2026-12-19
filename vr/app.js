@@ -370,7 +370,7 @@ function switchWorld(name, opts = {}) {
   document.body.classList.toggle('world-danubia', name === 'danubia');
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
   const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia');
-  if (titleEl) titleEl.textContent = name === 'danubia' ? 'Danubia — European Federal Capital' : 'Fowling Pond VR, about 1600';
+  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : 'VR · Fowling Pond';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
   if (!opts.keepUrl) {
