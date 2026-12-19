@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-const S = 120; // 1 km = 120 Three.js units (10x10 mi diamond radius ~1365 units)
+const S = 120; // 1 km = 120 Three.js units (16 × 16 km diamond half-diagonal ~1358 units)
 const toX = (kx) => kx * S;
 const toZ = (ky) => -ky * S;
 
@@ -523,7 +523,7 @@ export async function buildDanubia(waterMat) {
 
   // Materials — Navy, Antique Gold, Warm Limestone, Crimson, River Blue, Park Green
   const mOuter = new THREE.MeshLambertMaterial({ color: 0x7a9668 });      // Alluvial Pannonian plain
-  const mDiamond = new THREE.MeshLambertMaterial({ color: 0x8fb076 });    // 10x10 mi Federal District
+  const mDiamond = new THREE.MeshLambertMaterial({ color: 0x8fb076 });    // 16 × 16 km Federal District
   const mPlinth = new THREE.MeshLambertMaterial({ color: 0xe6e0d2 });     // +6m Elevated Civic Plinth
   const mCapitol = new THREE.MeshLambertMaterial({ color: 0xf0eadb });    // +9m Capitol Hill Terrace
   const mMall = new THREE.MeshLambertMaterial({ color: 0x6ba05c });       // Grand European Mall lawn
@@ -592,7 +592,7 @@ export async function buildDanubia(waterMat) {
 
   // 1. District Diamond & Plinths
   for (const f of geo.plinth) {
-    if (f.name.includes('Boundary (10x10')) {
+    if (f.name.includes('Boundary (16 km') || f.name.includes('Boundary (10x10') || f.name.includes('Federal District Boundary')) {
       const m = extrudePoly(f.pts, 2.0, 0, mDiamond);
       group.add(m); groundMeshes.push(m);
     } else if (f.name.includes('Civic Plinth')) {
