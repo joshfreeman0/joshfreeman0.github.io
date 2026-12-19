@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Danubia Parliament &amp; Observer Parliaments — 92 + 1 NUTS 1 Chamber</title>
+<meta name="description" content="Interactive Classical Baroque chamber of the Danubia European Federal Parliament: all 92 official Eurostat NUTS 2024 EU-27 regional benches + DN0 Danubia, Double-Lock Majority simulator, and 5 Observer Parliaments for all non-EU European countries and territories.">
+<link rel="canonical" href="https://joshfreeman.org/danubia/parliament/">
+<meta name="theme-color" content="#13294B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1A32;
+  --navy-soft:#1E3A63;
+  --gold:#C59B27;
+  --gold-light:#E5C97B;
+  --gold-pale:#FAF5E4;
+  --crimson:#9E1B32;
+  --cream:#F6F3EC;
+  --marble:#FFFDF9;
+  --ink:#1B2432;
+  --muted:#5A6678;
+  --line:#DCD5C5;
+  --green:#1E6B47;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:var(--navy);text-decoration-color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--crimson)}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,26,50,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold);color:#fff}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.08em;font-size:.98rem}
+.diamond{width:14px;height:14px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-links a{color:#E4EAF3;text-decoration:none;font-size:.82rem;padding:6px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.14);transition:.15s}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff;border-color:var(--gold-light)}
+.nav-links a.cta{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);font-weight:700}
+.nav-links a.cta:hover{background:var(--gold-light);color:var(--navy-deep)}
+
+.hero{background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 58%,#1B3863 100%);color:#fff;border-bottom:4px solid var(--crimson);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(197,155,39,.16),transparent 52%);pointer-events:none}
+.hero-inner{max-width:1280px;margin:0 auto;padding:40px 20px 36px;position:relative}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.1;margin:8px 0 12px;font-weight:700}
+.hero .lead{max-width:52rem;color:#DCE4F0;font-size:clamp(.98rem,1.6vw,1.1rem)}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:22px}
+.hstat{background:rgba(255,255,255,.07);border:1px solid rgba(229,201,123,.28);border-top:3px solid var(--gold);border-radius:10px;padding:12px 14px}
+.hstat .num{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold-light);line-height:1.1}
+.hstat .lbl{font-size:.78rem;color:#DCE4F0;margin-top:4px}
+
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
+section.block{background:var(--marble);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:24px;margin-bottom:26px;box-shadow:0 8px 26px rgba(19,41,75,.06)}
+section.block.gold-top{border-top-color:var(--gold)}
+section.block.crimson-top{border-top-color:var(--crimson)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);font-weight:700}
+h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.35rem,2.5vw,1.9rem);line-height:1.2;margin-top:3px}
+.sec-sub{color:var(--muted);font-size:.92rem;max-width:48rem;margin-top:4px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.search-input{flex:1 1 250px;padding:9px 13px;border:1px solid #C9C0AE;border-radius:9px;font-size:.92rem;background:#fff;color:var(--ink)}
+.search-input:focus{outline:2px solid var(--gold);border-color:var(--navy)}
+.chip{background:#F1ECE0;border:1px solid #D5CCB8;color:var(--navy);padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.15s}
+.chip:hover{background:var(--gold-pale);border-color:var(--gold)}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.chamber-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media(max-width:960px){.chamber-grid{grid-template-columns:1fr}}
+.svg-card{background:linear-gradient(180deg,#FAF7F0 0%,#F3EEE2 100%);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.svg-card svg{width:100%;height:auto;display:block}
+.seat{cursor:pointer;transition:opacity .15s}
+.seat:hover circle{stroke:#0B1A32;stroke-width:2.4}
+.seat.dim{opacity:.18}
+.seat.selected circle{stroke:var(--crimson);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.77rem;color:var(--muted)}
+.leg-item{display:flex;align-items:center;gap:6px}
+.leg-dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+.detail-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:18px}
+.detail-badge{display:inline-block;background:var(--navy);color:var(--gold-light);font-family:var(--serif);font-weight:700;font-size:.95rem;padding:4px 10px;border-radius:6px;letter-spacing:.05em}
+.detail-badge.dn0{background:var(--gold);color:var(--navy-deep)}
+.detail-title{font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:10px 0 3px}
+.detail-meta{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.detail-row{padding:8px 0;border-top:1px solid #EFEAE0;font-size:.88rem}
+.detail-row b{color:var(--navy)}
+.n2-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.n2-tag{background:#F4F1EA;border:1px solid #DDD5C4;border-radius:6px;padding:3px 7px;font-size:.75rem;color:var(--ink)}
+.special-banner{background:var(--gold-pale);border:1px solid var(--gold);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:.82rem;color:var(--navy);font-weight:600}
+
+.cards-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.info-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:10px;padding:15px}
+.info-card.gold{border-top-color:var(--gold)}
+.info-card.crimson{border-top-color:var(--crimson)}
+.info-card h3{font-family:var(--serif);color:var(--navy);font-size:1.05rem;margin-bottom:6px}
+.info-card p,.info-card li{font-size:.88rem;color:#333E4F}
+.info-card ul{padding-left:18px;margin-top:6px}
+
+.sim-top{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:center;background:#F8F5EC;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+@media(max-width:820px){.sim-top{grid-template-columns:1fr}}
+.meter-head{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.bar{height:16px;background:#E5DFD2;border-radius:999px;overflow:hidden;position:relative}
+.bar-fill{height:100%;background:var(--navy);transition:width .2s}
+.bar-fill.pass{background:var(--green)}
+.bar-fill.fail{background:var(--crimson)}
+.bar-mark{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);z-index:2}
+.verdict{padding:12px 18px;border-radius:10px;font-family:var(--serif);font-weight:700;font-size:.96rem;text-align:center;min-width:190px}
+.verdict.pass{background:#E6F4EC;color:#145334;border:2px solid #1E6B47}
+.verdict.fail{background:#FCEBEC;color:#7E1426;border:2px solid var(--crimson)}
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.c-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;cursor:pointer}
+.c-name{font-weight:700;font-size:.86rem;color:var(--navy)}
+.c-state-pill{font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:999px}
+.c-state-pill.yea{background:#E6F4EC;color:#145334}
+.c-state-pill.nay{background:#FCEBEC;color:#7E1426}
+.c-state-pill.tie{background:#F1ECE0;color:#5A6678}
+.b-pills{display:flex;flex-wrap:wrap;gap:5px}
+.b-pill{border:1px solid transparent;border-radius:6px;padding:3px 7px;font-size:.74rem;font-weight:700;cursor:pointer;transition:.12s}
+.b-pill.yea{background:#E8F5EE;color:#145334;border-color:#A8D8BE}
+.b-pill.nay{background:#FCEBEC;color:#8E182B;border-color:#E7B1BA}
+.b-pill.abs{background:#F1EFEA;color:#5A6678;border-color:#D4CEC0}
+
+.obs-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.obs-tab{background:#F2EDE2;border:1px solid #D5CCB8;color:var(--navy);padding:9px 14px;border-radius:9px;font-size:.84rem;font-weight:700;cursor:pointer;transition:.15s}
+.obs-tab:hover{border-color:var(--gold)}
+.obs-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.obs-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.obs-scope{background:var(--gold-pale);border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;font-size:.86rem;margin:10px 0 14px;color:var(--navy)}
+.obs-group{margin-top:14px}
+.obs-group h4{font-family:var(--serif);color:var(--navy);font-size:1rem;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #ECE6D8}
+.obs-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:9px}
+.obs-item{background:#FAF8F3;border:1px solid #E3DCCB;border-radius:8px;padding:9px 11px}
+.obs-item .ocode{display:inline-block;background:var(--navy);color:var(--gold-light);font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:5px;margin-right:6px}
+.obs-item .oname{font-weight:700;font-size:.86rem;color:var(--ink)}
+.obs-item .odet{font-size:.79rem;color:var(--muted);margin-top:4px;line-height:1.4}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 12px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+td{padding:10px 12px;border-bottom:1px solid #E7E1D3;vertical-align:top}
+tr:nth-child(even) td{background:#FAF8F3}
+td:first-child{font-weight:700;color:var(--navy);width:20%}
+
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/danubia/"><span class="diamond"></span>DANUBIA PARLIAMENT</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#chamber">92 + 1 Chamber</a>
+      <a href="#how-it-works">How It Works &amp; Vote Sim</a>
+      <a href="#observers">5 Observer Parliaments</a>
+      <a href="#comparison">EP Comparison &amp; Parties</a>
+      <a href="/danubia/">Danubia Slides</a>
+      <a href="/nordia/">Nordia</a>
+      <a class="cta" href="/danubia/Danubia-Parliament-Complete.pdf" target="_blank" rel="noopener">Complete PDF ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">European Federal Constitutional Architecture · Official Eurostat NUTS 2024</div>
+    <h1>The Danubia Parliament &amp; Five Observer Parliaments</h1>
+    <p class="lead">A Classical Baroque regional parliament seated strictly by Europe’s <b>92 official Eurostat NUTS 1 macro-regions</b> across all 27 EU member states, anchored by the <b>DN0 Danubia Federal Capital District</b> (16 × 16 km tri-border diamond) and ringed by <b>5 dedicated Observer Parliaments</b> representing every non-EU European state and overseas territory.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">92 + 1</div><div class="lbl">EU-27 NUTS 1 Benches + DN0 Danubia Dais</div></div>
+      <div class="hstat"><div class="num">27 States</div><div class="lbl">Double-Lock Majority (Benches &amp; Member States)</div></div>
+      <div class="hstat"><div class="num">5 Chambers</div><div class="lbl">Observer Parliaments for All Non-EU Europe &amp; OCTs</div></div>
+      <div class="hstat"><div class="num">3 Capitals</div><div class="lbl">Danubia (16×16 km) · Nordia (10 km) · NL3 Oval (8×5 km)</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="block" id="chamber">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Section 01 · Main Chamber</div>
+        <h2>Interactive 92 + 1 Main Chamber Hemicycle</h2>
+        <p class="sec-sub">Every seat corresponds to one verified Eurostat NUTS 2024 Level 1 region, grouped contiguously by member state and macro-region. Click any bench or the central <b>DN0</b> dais to inspect its NUTS 2 structure, major cities, and voting weight.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="seatSearch" class="search-input" placeholder="Search NUTS 1 code, region, country, or city (e.g. NL3, DEA, BE2, SE2, Utrecht, Antwerp, Dortmund, Vienna)...">
+      <button class="chip active" data-preset="all">All 92 + 1</button>
+      <button class="chip" data-preset="trio">Capital Trio Anchors</button>
+      <button class="chip" data-preset="single">12 Single-NUTS-1 States</button>
+      <button class="chip" data-preset="rup">EU Outermost Regions (4)</button>
+      <button class="chip" data-preset="large">5 Largest Federations</button>
+      <button class="chip" data-preset="corridor">North Sea–Rhine–Nordic</button>
+    </div>
+
+    <div class="chamber-grid">
+      <div class="svg-card">
+        <svg id="hemicycleSvg" viewBox="0 0 820 475" role="img" aria-label="Danubia Parliament 92 plus 1 Hemicycle"></svg>
+        <div class="legend" id="zoneLegend"></div>
+      </div>
+
+      <aside class="detail-card" id="detailPanel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="block gold-top" id="how-it-works">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Section 02 · Constitutional Mechanics</div>
+        <h2>How It Works &amp; Double-Lock Majority Vote Simulator</h2>
+        <p class="sec-sub">Unlike today’s European Parliament, Danubia’s 92 regional benches initiate legislation directly and enact law under a constitutional <b>Double-Lock Majority</b> that protects both large federal regions and small sovereign states simultaneously.</p>
+      </div>
+    </div>
+
+    <div class="cards-3">
+      <div class="info-card">
+        <h3>1. Direct Regional Initiative</h3>
+        <p>Any coalition of <b>≥ 5 NUTS 1 benches</b> (or ≥ 3 member states) may introduce federal legislation directly onto the floor—ending the unelected European Commission’s monopoly on legislative initiative.</p>
+      </div>
+      <div class="info-card gold">
+        <h3>2. The Double-Lock Majority</h3>
+        <ul>
+          <li><b>Simple Federal Law:</b> ≥ <b>47 of 92</b> NUTS 1 benches <i>AND</i> ≥ <b>14 of 27</b> member states (a state counts Yea when a majority of its own NUTS 1 benches vote Yea).</li>
+          <li><b>Constitutional / Treaty Law:</b> ≥ <b>62 of 92</b> benches (2/3) <i>AND</i> ≥ <b>19 of 27</b> member states.</li>
+        </ul>
+      </div>
+      <div class="info-card crimson">
+        <h3>3. DN0 Dais &amp; Three-Capital Calendar</h3>
+        <ul>
+          <li><b>DN0 Danubia (16 × 16 km diamond):</b> Permanent Federal Seat, Plenary &amp; Presiding Civic Chair (neutral non-voting procedural guardian).</li>
+          <li><b>Nordia (10 km circle, Svinesund):</b> Northern, Arctic &amp; EFTA Joint Session.</li>
+          <li><b>NL3 Groene Hart Oval (8 × 5 km):</b> Western / Day Capital for Atlantic &amp; North Sea committee sittings (<a href="https://www.google.com/maps/d/viewer?mid=1zk9iD4mSpFhsYoqQdKLA_swAkIoIKYI" target="_blank" rel="noopener">My Maps ↗</a>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="toolbar">
+        <button class="chip active" id="modeSimple">Simple Law (47/92 &amp; 14/27)</button>
+        <button class="chip" id="modeConst">Constitutional / Treaty (62/92 &amp; 19/27)</button>
+        <button class="chip" id="simAllYea">All Yea</button>
+        <button class="chip" id="simSmallVsLarge">Demo: Large States Only (Fails Lock 2)</button>
+        <button class="chip" id="simSmallOnly">Demo: Small States Only (Fails Lock 1)</button>
+        <button class="chip" id="simReset">Reset (All Abstain)</button>
+      </div>
+
+      <div class="sim-top">
+        <div>
+          <div class="meter-head"><span>Lock 1 · NUTS 1 Regional Benches</span><span id="benchCountLbl">0 / 92 (need 47)</span></div>
+          <div class="bar"><div class="bar-mark" id="benchMark"></div><div class="bar-fill" id="benchFill" style="width:0%"></div></div>
+        </div>
+        <div>
+          <div class="meter-head"><span>Lock 2 · EU Member States</span><span id="stateCountLbl">0 / 27 (need 14)</span></div>
+          <div class="bar"><div class="bar-mark" id="stateMark"></div><div class="bar-fill" id="stateFill" style="width:0%"></div></div>
+        </div>
+        <div class="verdict fail" id="simVerdict">FAILS LOCK</div>
+      </div>
+
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Tip: Click any <b>Country header</b> to toggle all of its benches Yea/Nay, or click any individual <b>NUTS 1 badge</b> to cycle <b>Yea → Nay → Abstain</b>.</p>
+      <div class="country-grid" id="simCountryGrid"></div>
+    </div>
+  </section>
+
+  <section class="block crimson-top" id="observers">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Section 03 · Continental &amp; Overseas Wing</div>
+        <h2>The Five Observer Parliaments (Non-EU Europe &amp; Territories)</h2>
+        <p class="sec-sub">Every non-EU European sovereign state, British ITL region, Crown Dependency, British Overseas Territory, microstate, candidate country, and European OCT holds a formal constitutional seat in the outer Observer Gallery.</p>
+      </div>
+    </div>
+
+    <div class="cards-3" style="margin-bottom:16px">
+      <div class="info-card">
+        <h3>Speaking &amp; Treaty Committee Rights</h3>
+        <p>Observer delegations enjoy full floor speaking rights in Continental Plenaries and co-equal voting inside <b>Joint Treaty &amp; Corridor Committees</b> covering trade, customs, airspace, Schengen, Arctic routes, and maritime law.</p>
+      </div>
+      <div class="info-card gold">
+        <h3>Tax &amp; Budget Firewall</h3>
+        <p>Observer Parliaments hold <b>zero vote on internal EU-27 domestic taxation, cohesion budgets, or internal EU directives</b>—preserving democratic accountability ("no voting on taxes you do not pay").</p>
+      </div>
+      <div class="info-card crimson">
+        <h3>Automatic Accession Upgrade Path</h3>
+        <p>Whenever a sovereign European state joins the European Union, its Eurostat candidate NUTS 1 units (e.g., <code>AL0</code>, <code>ME0</code>, <code>RS1/RS2</code>, <code>NO0</code>, <code>IS0</code>) promote seamlessly from the Observer Gallery into full voting benches inside the Main Chamber.</p>
+      </div>
+    </div>
+
+    <div class="svg-card" style="margin-bottom:16px">
+      <svg id="observerSvg" viewBox="0 0 820 230" role="img" aria-label="Five Observer Parliaments Gallery Schematic"></svg>
+    </div>
+
+    <div class="obs-tabs" id="obsTabs"></div>
+    <div class="obs-panel" id="obsPanel"></div>
+  </section>
+
+  <section class="block" id="comparison">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Section 04 · Institutional Comparison &amp; Party Rule</div>
+        <h2>Danubia Parliament vs. Current European Parliament (720 MEPs)</h2>
+        <p class="sec-sub">How a territorial NUTS 1 chamber replaces Brussels–Strasbourg shuttles and national party-list blocs with grounded regional governance.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Current European Parliament (720 MEPs)</th>
+            <th>Danubia Parliament (92 + 1) &amp; 5 Observer Parliaments</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seat Basis</td>
+            <td>720 MEPs elected largely from national party lists; seated left-to-right in 8 transnational ideological party groups.</td>
+            <td><b>92 official Eurostat NUTS 1 regional benches + DN0 Danubia</b>; seated strictly by geography so every seat answers to a living European region.</td>
+          </tr>
+          <tr>
+            <td>Legislative Initiative</td>
+            <td>Cannot formally introduce legislation on its own; only the unelected European Commission holds right of initiative.</td>
+            <td><b>Direct Regional Initiative:</b> ≥ 5 NUTS 1 benches (or ≥ 3 states) introduce bills directly onto the chamber floor.</td>
+          </tr>
+          <tr>
+            <td>Voting Threshold</td>
+            <td>Simple majority of MEPs, paired with separate closed-door Council of the EU QMV negotiations.</td>
+            <td><b>Transparent Double-Lock Majority</b> on one floor: ≥ 47/92 benches AND ≥ 14/27 states (62/92 &amp; 19/27 for constitutional/treaty acts).</td>
+          </tr>
+          <tr>
+            <td>Physical Seat</td>
+            <td>12× per year 430 km traveling circus shuttling thousands of staff between Brussels and Strasbourg.</td>
+            <td>One permanent Classical Baroque capital at <b>Danubia (16 × 16 km tri-border diamond)</b>, supported by <b>Nordia</b> (10 km circle) and <b>NL3 Groene Hart Oval</b> (8 × 5 km) for scheduled regional sessions.</td>
+          </tr>
+          <tr>
+            <td>Non-EU Europe &amp; Territories</td>
+            <td>No formal parliamentary chamber; ad-hoc diplomatic delegations outside the Treaty architecture.</td>
+            <td><b>5 Formal Observer Parliaments</b> covering EFTA, UK (12 ITL 1 + Crown Dependencies + 13 BOTs), 4 Microstates, Western Balkans / Eastern Europe, and European OCTs.</td>
+          </tr>
+          <tr>
+            <td>Political Parties</td>
+            <td>Party whips control speaking time, committee chairs, funding, and hemicycle seating.</td>
+            <td><b>Non-Partisan Territorial Benches + Voluntary Issue Caucuses:</b> no official party seating blocks, no party whips, and committees allocated by NUTS 1 geography.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:20px">
+      <h3 style="font-family:var(--serif);color:var(--navy);font-size:1.25rem;margin-bottom:8px">Political Parties &amp; Non-Partisan Regional Benches</h3>
+      <p style="font-size:.92rem;color:#333E4F;max-width:62rem">Danubia’s Parliament is built on the <b>Non-Partisan Territorial Hemicycle</b> model (echoing Nebraska’s Unicameral and classical federal assemblies): benches sit permanently by NUTS 1 region rather than left-to-right ideological blocs, and political parties receive zero institutional control over floor speaking time, committee assignments, or chamber budgets.</p>
+      <div class="cards-3">
+        <div class="info-card">
+          <h3>Zero Party Whips on the Floor</h3>
+          <p>Speaking time and committee seats belong to the 92 NUTS 1 regions, not party headquarters. Representatives remain free to vote with their region’s real economic and geographic needs.</p>
+        </div>
+        <div class="info-card gold">
+          <h3>Voluntary Cross-Border Issue Caucuses</h3>
+          <p>Benches form flexible, issue-specific caucuses—such as <b>North Sea Ports</b>, <b>Alpine Rail Transit</b>, <b>Danube Basin</b>, <b>Arctic &amp; EFTA</b>, <b>Classical Heritage</b>, and <b>Fiscal Restraint</b>—that assemble and dissolve bill by bill.</p>
+        </div>
+        <div class="info-card crimson">
+          <h3>Constitutional Option Space</h3>
+          <p>Member regions remain free to run non-partisan regional elections or allow local electoral labels at home, while the federal chamber itself stays strictly territorial and above partisan gridlock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>DANUBIA FEDERAL CAPITAL PROJECT</b> · 48.0067° N, 17.1605° E · 16 × 16 km (256 km², 64 km perimeter, 64 civic boundary stones) · Official Eurostat NUTS 2024 &amp; UK ITL 1<br>
+  <a href="/danubia/">Danubia Presentation</a> · <a href="/danubia/Danubia-Parliament-Complete.pdf" target="_blank" rel="noopener">Complete Parliament PDF</a> · <a href="/nordia/">Nordia Northern Capital</a> · <a href="/">joshfreeman.org</a>
+</footer>
+
+<script>
+const DATA = {"main_chamber": {"eu_benches": 92, "federal_seat": {"code": "DN0", "name": "Danubia Federal Capital District", "country": "Sui Generis Federal Territory (AT / SK / HU Tri-Border)", "coords": "48.0067° N, 17.1605° E", "dimensions": "16 × 16 km (256 km², 64 km perimeter, 64 civic boundary stones)", "role": "Presiding Civic Chair, Federal Registry, Constitutional Guardian & Non-Voting Tie-Breaking Protocol Facilitator"}, "total_main_seats": 93, "member_states": 27, "countries": [{"code": "SE", "name": "Sweden", "zone": "Northern & Baltic", "bench_count": 3, "benches": ["SE1", "SE2", "SE3"]}, {"code": "FI", "name": "Finland", "zone": "Northern & Baltic", "bench_count": 2, "benches": ["FI1", "FI2"]}, {"code": "DK", "name": "Denmark", "zone": "Northern & Baltic", "bench_count": 1, "benches": ["DK0"]}, {"code": "EE", "name": "Estonia", "zone": "Northern & Baltic", "bench_count": 1, "benches": ["EE0"]}, {"code": "LV", "name": "Latvia", "zone": "Northern & Baltic", "bench_count": 1, "benches": ["LV0"]}, {"code": "LT", "name": "Lithuania", "zone": "Northern & Baltic", "bench_count": 1, "benches": ["LT0"]}, {"code": "IE", "name": "Ireland", "zone": "Western & Atlantic", "bench_count": 1, "benches": ["IE0"]}, {"code": "NL", "name": "Netherlands", "zone": "Western & Atlantic", "bench_count": 4, "benches": ["NL1", "NL2", "NL3", "NL4"]}, {"code": "BE", "name": "Belgium", "zone": "Western & Atlantic", "bench_count": 3, "benches": ["BE1", "BE2", "BE3"]}, {"code": "LU", "name": "Luxembourg", "zone": "Western & Atlantic", "bench_count": 1, "benches": ["LU0"]}, {"code": "FR", "name": "France", "zone": "Western & Atlantic", "bench_count": 14, "benches": ["FR1", "FRB", "FRC", "FRD", "FRE", "FRF", "FRG", "FRH", "FRI", "FRJ", "FRK", "FRL", "FRM", "FRY"]}, {"code": "DE", "name": "Germany", "zone": "Central & Danube Core", "bench_count": 16, "benches": ["DE1", "DE2", "DE3", "DE4", "DE5", "DE6", "DE7", "DE8", "DE9", "DEA", "DEB", "DEC", "DED", "DEE", "DEF", "DEG"]}, {"code": "AT", "name": "Austria", "zone": "Central & Danube Core", "bench_count": 3, "benches": ["AT1", "AT2", "AT3"]}, {"code": "CZ", "name": "Czechia", "zone": "Central & Danube Core", "bench_count": 1, "benches": ["CZ0"]}, {"code": "SK", "name": "Slovakia", "zone": "Central & Danube Core", "bench_count": 1, "benches": ["SK0"]}, {"code": "HU", "name": "Hungary", "zone": "Central & Danube Core", "bench_count": 3, "benches": ["HU1", "HU2", "HU3"]}, {"code": "SI", "name": "Slovenia", "zone": "Central & Danube Core", "bench_count": 1, "benches": ["SI0"]}, {"code": "PL", "name": "Poland", "zone": "Central-East & Carpathian", "bench_count": 7, "benches": ["PL2", "PL4", "PL5", "PL6", "PL7", "PL8", "PL9"]}, {"code": "RO", "name": "Romania", "zone": "Central-East & Carpathian", "bench_count": 4, "benches": ["RO1", "RO2", "RO3", "RO4"]}, {"code": "BG", "name": "Bulgaria", "zone": "Central-East & Carpathian", "bench_count": 2, "benches": ["BG3", "BG4"]}, {"code": "HR", "name": "Croatia", "zone": "Central-East & Carpathian", "bench_count": 1, "benches": ["HR0"]}, {"code": "PT", "name": "Portugal", "zone": "Southern & Mediterranean", "bench_count": 3, "benches": ["PT1", "PT2", "PT3"]}, {"code": "ES", "name": "Spain", "zone": "Southern & Mediterranean", "bench_count": 7, "benches": ["ES1", "ES2", "ES3", "ES4", "ES5", "ES6", "ES7"]}, {"code": "IT", "name": "Italy", "zone": "Southern & Mediterranean", "bench_count": 5, "benches": ["ITC", "ITF", "ITG", "ITH", "ITI"]}, {"code": "EL", "name": "Greece", "zone": "Southern & Mediterranean", "bench_count": 4, "benches": ["EL3", "EL4", "EL5", "EL6"]}, {"code": "MT", "name": "Malta", "zone": "Southern & Mediterranean", "bench_count": 1, "benches": ["MT0"]}, {"code": "CY", "name": "Cyprus", "zone": "Southern & Mediterranean", "bench_count": 1, "benches": ["CY0"]}], "benches": [{"code": "SE1", "country_code": "SE", "country": "Sweden", "zone": "Northern & Baltic", "official_name": "Östra Sverige", "english_name": "East Sweden", "cities": "Stockholm, Uppsala, Linköping, Örebro", "special": "", "nuts2_count": 2, "nuts2": [{"code": "SE11", "name": "Stockholm"}, {"code": "SE12", "name": "Östra Mellansverige"}]}, {"code": "SE2", "country_code": "SE", "country": "Sweden", "zone": "Northern & Baltic", "official_name": "Södra Sverige", "english_name": "South Sweden", "cities": "Gothenburg, Malmö, Lund, Höör, Svinesund", "special": "Nordia Northern Capital Anchor", "nuts2_count": 3, "nuts2": [{"code": "SE21", "name": "Småland med öarna"}, {"code": "SE22", "name": "Sydsverige"}, {"code": "SE23", "name": "Västsverige"}]}, {"code": "SE3", "country_code": "SE", "country": "Sweden", "zone": "Northern & Baltic", "official_name": "Norra Sverige", "english_name": "North Sweden", "cities": "Karlstad, Umeå, Luleå, Sundsvall", "special": "", "nuts2_count": 3, "nuts2": [{"code": "SE31", "name": "Norra Mellansverige"}, {"code": "SE32", "name": "Mellersta Norrland"}, {"code": "SE33", "name": "Övre Norrland"}]}, {"code": "FI1", "country_code": "FI", "country": "Finland", "zone": "Northern & Baltic", "official_name": "Manner-Suomi", "english_name": "Mainland Finland", "cities": "Helsinki, Tampere, Turku, Oulu", "special": "", "nuts2_count": 4, "nuts2": [{"code": "FI19", "name": "Länsi-Suomi"}, {"code": "FI1B", "name": "Helsinki-Uusimaa"}, {"code": "FI1C", "name": "Etelä-Suomi"}, {"code": "FI1D", "name": "Pohjois- ja Itä-Suomi"}]}, {"code": "FI2", "country_code": "FI", "country": "Finland", "zone": "Northern & Baltic", "official_name": "Åland", "english_name": "Åland Islands", "cities": "Mariehamn", "special": "Autonomous EU Region", "nuts2_count": 1, "nuts2": [{"code": "FI20", "name": "Åland"}]}, {"code": "DK0", "country_code": "DK", "country": "Denmark", "zone": "Northern & Baltic", "official_name": "Danmark", "english_name": "Denmark", "cities": "Copenhagen, Aarhus, Odense, Aalborg", "special": "", "nuts2_count": 5, "nuts2": [{"code": "DK01", "name": "Hovedstaden"}, {"code": "DK02", "name": "Sjælland"}, {"code": "DK03", "name": "Syddanmark"}, {"code": "DK04", "name": "Midtjylland"}, {"code": "DK05", "name": "Nordjylland"}]}, {"code": "EE0", "country_code": "EE", "country": "Estonia", "zone": "Northern & Baltic", "official_name": "Eesti", "english_name": "Estonia", "cities": "Tallinn, Tartu, Narva", "special": "", "nuts2_count": 1, "nuts2": [{"code": "EE00", "name": "Eesti"}]}, {"code": "LV0", "country_code": "LV", "country": "Latvia", "zone": "Northern & Baltic", "official_name": "Latvija", "english_name": "Latvia", "cities": "Riga, Daugavpils, Liepāja", "special": "", "nuts2_count": 1, "nuts2": [{"code": "LV00", "name": "Latvija"}]}, {"code": "LT0", "country_code": "LT", "country": "Lithuania", "zone": "Northern & Baltic", "official_name": "Lietuva", "english_name": "Lithuania", "cities": "Vilnius, Kaunas, Klaipėda", "special": "", "nuts2_count": 2, "nuts2": [{"code": "LT01", "name": "Sostinės regionas"}, {"code": "LT02", "name": "Vidurio ir vakarų Lietuvos regionas"}]}, {"code": "IE0", "country_code": "IE", "country": "Ireland", "zone": "Western & Atlantic", "official_name": "Ireland", "english_name": "Ireland", "cities": "Dublin, Cork, Galway, Limerick", "special": "", "nuts2_count": 3, "nuts2": [{"code": "IE04", "name": "Northern and Western"}, {"code": "IE05", "name": "Southern"}, {"code": "IE06", "name": "Eastern and Midland"}]}, {"code": "NL1", "country_code": "NL", "country": "Netherlands", "zone": "Western & Atlantic", "official_name": "Noord-Nederland", "english_name": "North Netherlands", "cities": "Groningen, Leeuwarden, Assen", "special": "", "nuts2_count": 3, "nuts2": [{"code": "NL11", "name": "Groningen"}, {"code": "NL12", "name": "Friesland (NL)"}, {"code": "NL13", "name": "Drenthe"}]}, {"code": "NL2", "country_code": "NL", "country": "Netherlands", "zone": "Western & Atlantic", "official_name": "Oost-Nederland", "english_name": "East Netherlands", "cities": "Arnhem, Nijmegen, Enschede, Zwolle", "special": "", "nuts2_count": 3, "nuts2": [{"code": "NL21", "name": "Overijssel"}, {"code": "NL22", "name": "Gelderland"}, {"code": "NL23", "name": "Flevoland"}]}, {"code": "NL3", "country_code": "NL", "country": "Netherlands", "zone": "Western & Atlantic", "official_name": "West-Nederland", "english_name": "West Netherlands", "cities": "Amsterdam, Utrecht, Rotterdam, The Hague, Zoetermeer", "special": "NL3 Western / Day Capital Oval Host", "nuts2_count": 4, "nuts2": [{"code": "NL32", "name": "Noord-Holland"}, {"code": "NL34", "name": "Zeeland"}, {"code": "NL35", "name": "Utrecht"}, {"code": "NL36", "name": "Zuid-Holland"}]}, {"code": "NL4", "country_code": "NL", "country": "Netherlands", "zone": "Western & Atlantic", "official_name": "Zuid-Nederland", "english_name": "South Netherlands", "cities": "Eindhoven, Tilburg, Maastricht, Breda", "special": "", "nuts2_count": 2, "nuts2": [{"code": "NL41", "name": "Noord-Brabant"}, {"code": "NL42", "name": "Limburg (NL)"}]}, {"code": "BE1", "country_code": "BE", "country": "Belgium", "zone": "Western & Atlantic", "official_name": "Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest", "english_name": "Brussels-Capital Region", "cities": "Brussels", "special": "", "nuts2_count": 1, "nuts2": [{"code": "BE10", "name": "Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest"}]}, {"code": "BE2", "country_code": "BE", "country": "Belgium", "zone": "Western & Atlantic", "official_name": "Vlaams Gewest", "english_name": "Flanders", "cities": "Antwerp, Ghent, Bruges, Leuven", "special": "", "nuts2_count": 5, "nuts2": [{"code": "BE21", "name": "Prov. Antwerpen"}, {"code": "BE22", "name": "Prov. Limburg (BE)"}, {"code": "BE23", "name": "Prov. Oost-Vlaanderen"}, {"code": "BE24", "name": "Prov. Vlaams-Brabant"}, {"code": "BE25", "name": "Prov. West-Vlaanderen"}]}, {"code": "BE3", "country_code": "BE", "country": "Belgium", "zone": "Western & Atlantic", "official_name": "Région wallonne", "english_name": "Wallonia", "cities": "Liège, Charleroi, Namur, Mons", "special": "", "nuts2_count": 5, "nuts2": [{"code": "BE31", "name": "Prov. Brabant wallon"}, {"code": "BE32", "name": "Prov. Hainaut"}, {"code": "BE33", "name": "Prov. Liège"}, {"code": "BE34", "name": "Prov. Luxembourg (BE)"}, {"code": "BE35", "name": "Prov. Namur"}]}, {"code": "LU0", "country_code": "LU", "country": "Luxembourg", "zone": "Western & Atlantic", "official_name": "Luxembourg", "english_name": "Luxembourg", "cities": "Luxembourg City, Esch-sur-Alzette", "special": "", "nuts2_count": 1, "nuts2": [{"code": "LU00", "name": "Luxembourg"}]}, {"code": "FR1", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Ile-de-France", "english_name": "Île-de-France", "cities": "Paris, Versailles, Saint-Denis", "special": "", "nuts2_count": 1, "nuts2": [{"code": "FR10", "name": "Ile-de-France"}]}, {"code": "FRB", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Centre — Val de Loire", "english_name": "Centre-Val de Loire", "cities": "Orléans, Tours, Bourges", "special": "", "nuts2_count": 1, "nuts2": [{"code": "FRB0", "name": "Centre — Val de Loire"}]}, {"code": "FRC", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Bourgogne-Franche-Comté", "english_name": "Bourgogne-Franche-Comté", "cities": "Dijon, Besançon, Belfort", "special": "", "nuts2_count": 2, "nuts2": [{"code": "FRC1", "name": "Bourgogne"}, {"code": "FRC2", "name": "Franche-Comté"}]}, {"code": "FRD", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Normandie", "english_name": "Normandy", "cities": "Rouen, Caen, Le Havre", "special": "", "nuts2_count": 2, "nuts2": [{"code": "FRD1", "name": "Basse-Normandie"}, {"code": "FRD2", "name": "Haute-Normandie"}]}, {"code": "FRE", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Hauts-de-France", "english_name": "Hauts-de-France", "cities": "Lille, Amiens, Calais, Dunkirk", "special": "", "nuts2_count": 2, "nuts2": [{"code": "FRE1", "name": "Nord-Pas de Calais"}, {"code": "FRE2", "name": "Picardie"}]}, {"code": "FRF", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Grand Est", "english_name": "Grand Est", "cities": "Strasbourg, Metz, Nancy, Reims", "special": "", "nuts2_count": 3, "nuts2": [{"code": "FRF1", "name": "Alsace"}, {"code": "FRF2", "name": "Champagne-Ardenne"}, {"code": "FRF3", "name": "Lorraine"}]}, {"code": "FRG", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Pays de la Loire", "english_name": "Pays de la Loire", "cities": "Nantes, Angers, Le Mans", "special": "", "nuts2_count": 1, "nuts2": [{"code": "FRG0", "name": "Pays de la Loire"}]}, {"code": "FRH", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Bretagne", "english_name": "Brittany", "cities": "Rennes, Brest, Quimper", "special": "", "nuts2_count": 1, "nuts2": [{"code": "FRH0", "name": "Bretagne"}]}, {"code": "FRI", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Nouvelle-Aquitaine", "english_name": "Nouvelle-Aquitaine", "cities": "Bordeaux, Limoges, Poitiers, Bayonne", "special": "", "nuts2_count": 3, "nuts2": [{"code": "FRI1", "name": "Aquitaine"}, {"code": "FRI2", "name": "Limousin"}, {"code": "FRI3", "name": "Poitou-Charentes"}]}, {"code": "FRJ", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Occitanie", "english_name": "Occitanie", "cities": "Toulouse, Montpellier, Nîmes", "special": "", "nuts2_count": 2, "nuts2": [{"code": "FRJ1", "name": "Languedoc-Roussillon"}, {"code": "FRJ2", "name": "Midi-Pyrénées"}]}, {"code": "FRK", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Auvergne-Rhône-Alpes", "english_name": "Auvergne-Rhône-Alpes", "cities": "Lyon, Grenoble, Clermont-Ferrand", "special": "", "nuts2_count": 2, "nuts2": [{"code": "FRK1", "name": "Auvergne"}, {"code": "FRK2", "name": "Rhône-Alpes"}]}, {"code": "FRL", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Provence-Alpes-Côte d’Azur", "english_name": "Provence-Alpes-Côte d'Azur", "cities": "Marseille, Nice, Toulon, Avignon", "special": "", "nuts2_count": 1, "nuts2": [{"code": "FRL0", "name": "Provence-Alpes-Côte d’Azur"}]}, {"code": "FRM", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "Corse", "english_name": "Corsica", "cities": "Ajaccio, Bastia", "special": "", "nuts2_count": 1, "nuts2": [{"code": "FRM0", "name": "Corse"}]}, {"code": "FRY", "country_code": "FR", "country": "France", "zone": "Western & Atlantic", "official_name": "RUP FR — Régions Ultrapériphériques Françaises", "english_name": "French Outermost Regions (RUP)", "cities": "Pointe-à-Pitre, Fort-de-France, Cayenne, Saint-Denis, Mamoudzou", "special": "EU Outermost Region", "nuts2_count": 5, "nuts2": [{"code": "FRY1", "name": "Guadeloupe"}, {"code": "FRY2", "name": "Martinique"}, {"code": "FRY3", "name": "Guyane"}, {"code": "FRY4", "name": "La Réunion"}, {"code": "FRY5", "name": "Mayotte"}]}, {"code": "DE1", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Baden-Württemberg", "english_name": "Baden-Württemberg", "cities": "Stuttgart, Karlsruhe, Mannheim, Freiburg", "special": "", "nuts2_count": 4, "nuts2": [{"code": "DE11", "name": "Stuttgart"}, {"code": "DE12", "name": "Karlsruhe"}, {"code": "DE13", "name": "Freiburg"}, {"code": "DE14", "name": "Tübingen"}]}, {"code": "DE2", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Bayern", "english_name": "Bavaria", "cities": "Munich, Nuremberg, Augsburg, Regensburg", "special": "", "nuts2_count": 7, "nuts2": [{"code": "DE21", "name": "Oberbayern"}, {"code": "DE22", "name": "Niederbayern"}, {"code": "DE23", "name": "Oberpfalz"}, {"code": "DE24", "name": "Oberfranken"}, {"code": "DE25", "name": "Mittelfranken"}, {"code": "DE26", "name": "Unterfranken"}, {"code": "DE27", "name": "Schwaben"}]}, {"code": "DE3", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Berlin", "english_name": "Berlin", "cities": "Berlin", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DE30", "name": "Berlin"}]}, {"code": "DE4", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Brandenburg", "english_name": "Brandenburg", "cities": "Potsdam, Cottbus, Frankfurt (Oder)", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DE40", "name": "Brandenburg"}]}, {"code": "DE5", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Bremen", "english_name": "Bremen", "cities": "Bremen, Bremerhaven", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DE50", "name": "Bremen"}]}, {"code": "DE6", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Hamburg", "english_name": "Hamburg", "cities": "Hamburg", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DE60", "name": "Hamburg"}]}, {"code": "DE7", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Hessen", "english_name": "Hesse", "cities": "Frankfurt am Main, Wiesbaden, Kassel", "special": "", "nuts2_count": 3, "nuts2": [{"code": "DE71", "name": "Darmstadt"}, {"code": "DE72", "name": "Gießen"}, {"code": "DE73", "name": "Kassel"}]}, {"code": "DE8", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Mecklenburg-Vorpommern", "english_name": "Mecklenburg-Western Pomerania", "cities": "Rostock, Schwerin, Greifswald", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DE80", "name": "Mecklenburg-Vorpommern"}]}, {"code": "DE9", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Niedersachsen", "english_name": "Lower Saxony", "cities": "Hanover, Braunschweig, Oldenburg, Osnabrück", "special": "", "nuts2_count": 4, "nuts2": [{"code": "DE91", "name": "Braunschweig"}, {"code": "DE92", "name": "Hannover"}, {"code": "DE93", "name": "Lüneburg"}, {"code": "DE94", "name": "Weser-Ems"}]}, {"code": "DEA", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Nordrhein-Westfalen", "english_name": "North Rhine-Westphalia", "cities": "Cologne, Düsseldorf, Dortmund, Arnsberg, Essen", "special": "", "nuts2_count": 5, "nuts2": [{"code": "DEA1", "name": "Düsseldorf"}, {"code": "DEA2", "name": "Köln"}, {"code": "DEA3", "name": "Münster"}, {"code": "DEA4", "name": "Detmold"}, {"code": "DEA5", "name": "Arnsberg"}]}, {"code": "DEB", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Rheinland-Pfalz", "english_name": "Rhineland-Palatinate", "cities": "Mainz, Ludwigshafen, Koblenz, Trier", "special": "", "nuts2_count": 3, "nuts2": [{"code": "DEB1", "name": "Koblenz"}, {"code": "DEB2", "name": "Trier"}, {"code": "DEB3", "name": "Rheinhessen-Pfalz"}]}, {"code": "DEC", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Saarland", "english_name": "Saarland", "cities": "Saarbrücken, Neunkirchen", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DEC0", "name": "Saarland"}]}, {"code": "DED", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Sachsen", "english_name": "Saxony", "cities": "Dresden, Leipzig, Chemnitz", "special": "", "nuts2_count": 3, "nuts2": [{"code": "DED2", "name": "Dresden"}, {"code": "DED4", "name": "Chemnitz"}, {"code": "DED5", "name": "Leipzig"}]}, {"code": "DEE", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Sachsen-Anhalt", "english_name": "Saxony-Anhalt", "cities": "Magdeburg, Halle (Saale), Dessau", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DEE0", "name": "Sachsen-Anhalt"}]}, {"code": "DEF", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Schleswig-Holstein", "english_name": "Schleswig-Holstein", "cities": "Kiel, Lübeck, Flensburg", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DEF0", "name": "Schleswig-Holstein"}]}, {"code": "DEG", "country_code": "DE", "country": "Germany", "zone": "Central & Danube Core", "official_name": "Thüringen", "english_name": "Thuringia", "cities": "Erfurt, Jena, Weimar, Gera", "special": "", "nuts2_count": 1, "nuts2": [{"code": "DEG0", "name": "Thüringen"}]}, {"code": "AT1", "country_code": "AT", "country": "Austria", "zone": "Central & Danube Core", "official_name": "Ostösterreich", "english_name": "East Austria", "cities": "Vienna, Eisenstadt, St. Pölten", "special": "Danubia Tri-Border Host (West)", "nuts2_count": 3, "nuts2": [{"code": "AT11", "name": "Burgenland"}, {"code": "AT12", "name": "Niederösterreich"}, {"code": "AT13", "name": "Wien"}]}, {"code": "AT2", "country_code": "AT", "country": "Austria", "zone": "Central & Danube Core", "official_name": "Südösterreich", "english_name": "South Austria", "cities": "Graz, Klagenfurt, Villach", "special": "", "nuts2_count": 2, "nuts2": [{"code": "AT21", "name": "Kärnten"}, {"code": "AT22", "name": "Steiermark"}]}, {"code": "AT3", "country_code": "AT", "country": "Austria", "zone": "Central & Danube Core", "official_name": "Westösterreich", "english_name": "West Austria", "cities": "Linz, Salzburg, Innsbruck, Bregenz", "special": "", "nuts2_count": 4, "nuts2": [{"code": "AT31", "name": "Oberösterreich"}, {"code": "AT32", "name": "Salzburg"}, {"code": "AT33", "name": "Tirol"}, {"code": "AT34", "name": "Vorarlberg"}]}, {"code": "CZ0", "country_code": "CZ", "country": "Czechia", "zone": "Central & Danube Core", "official_name": "Česko", "english_name": "Czechia", "cities": "Prague, Brno, Ostrava, Plzeň", "special": "", "nuts2_count": 8, "nuts2": [{"code": "CZ01", "name": "Praha"}, {"code": "CZ02", "name": "Střední Čechy"}, {"code": "CZ03", "name": "Jihozápad"}, {"code": "CZ04", "name": "Severozápad"}, {"code": "CZ05", "name": "Severovýchod"}, {"code": "CZ06", "name": "Jihovýchod"}, {"code": "CZ07", "name": "Střední Morava"}, {"code": "CZ08", "name": "Moravskoslezsko"}]}, {"code": "SK0", "country_code": "SK", "country": "Slovakia", "zone": "Central & Danube Core", "official_name": "Slovensko", "english_name": "Slovakia", "cities": "Bratislava, Košice, Prešov, Žilina", "special": "Danubia Tri-Border Host (North)", "nuts2_count": 4, "nuts2": [{"code": "SK01", "name": "Bratislavský kraj"}, {"code": "SK02", "name": "Západné Slovensko"}, {"code": "SK03", "name": "Stredné Slovensko"}, {"code": "SK04", "name": "Východné Slovensko"}]}, {"code": "HU1", "country_code": "HU", "country": "Hungary", "zone": "Central & Danube Core", "official_name": "Közép-Magyarország", "english_name": "Central Hungary", "cities": "Budapest, Érd", "special": "", "nuts2_count": 2, "nuts2": [{"code": "HU11", "name": "Budapest"}, {"code": "HU12", "name": "Pest"}]}, {"code": "HU2", "country_code": "HU", "country": "Hungary", "zone": "Central & Danube Core", "official_name": "Dunántúl", "english_name": "Transdanubia", "cities": "Győr, Székesfehérvár, Pécs, Szombathely", "special": "Danubia Tri-Border Host (South)", "nuts2_count": 3, "nuts2": [{"code": "HU21", "name": "Közép-Dunántúl"}, {"code": "HU22", "name": "Nyugat-Dunántúl"}, {"code": "HU23", "name": "Dél-Dunántúl"}]}, {"code": "HU3", "country_code": "HU", "country": "Hungary", "zone": "Central & Danube Core", "official_name": "Alföld és Észak", "english_name": "Great Plain & North", "cities": "Debrecen, Szeged, Miskolc", "special": "", "nuts2_count": 3, "nuts2": [{"code": "HU31", "name": "Észak-Magyarország"}, {"code": "HU32", "name": "Észak-Alföld"}, {"code": "HU33", "name": "Dél-Alföld"}]}, {"code": "SI0", "country_code": "SI", "country": "Slovenia", "zone": "Central & Danube Core", "official_name": "Slovenija", "english_name": "Slovenia", "cities": "Ljubljana, Maribor, Koper", "special": "", "nuts2_count": 2, "nuts2": [{"code": "SI03", "name": "Vzhodna Slovenija"}, {"code": "SI04", "name": "Zahodna Slovenija"}]}, {"code": "PL2", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion południowy", "english_name": "Southern Macroregion", "cities": "Kraków, Katowice", "special": "", "nuts2_count": 2, "nuts2": [{"code": "PL21", "name": "Małopolskie"}, {"code": "PL22", "name": "Śląskie"}]}, {"code": "PL4", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion północno-zachodni", "english_name": "North-Western Macroregion", "cities": "Poznań, Szczecin, Zielona Góra", "special": "", "nuts2_count": 3, "nuts2": [{"code": "PL41", "name": "Wielkopolskie"}, {"code": "PL42", "name": "Zachodniopomorskie"}, {"code": "PL43", "name": "Lubuskie"}]}, {"code": "PL5", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion południowo-zachodni", "english_name": "South-Western Macroregion", "cities": "Wrocław, Opole", "special": "", "nuts2_count": 2, "nuts2": [{"code": "PL51", "name": "Dolnośląskie"}, {"code": "PL52", "name": "Opolskie"}]}, {"code": "PL6", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion północny", "english_name": "Northern Macroregion", "cities": "Gdańsk, Bydgoszcz, Toruń, Olsztyn", "special": "", "nuts2_count": 3, "nuts2": [{"code": "PL61", "name": "Kujawsko-pomorskie"}, {"code": "PL62", "name": "Warmińsko-mazurskie"}, {"code": "PL63", "name": "Pomorskie"}]}, {"code": "PL7", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion centralny", "english_name": "Central Macroregion", "cities": "Łódź, Kielce", "special": "", "nuts2_count": 2, "nuts2": [{"code": "PL71", "name": "Łódzkie"}, {"code": "PL72", "name": "Świętokrzyskie"}]}, {"code": "PL8", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion wschodni", "english_name": "Eastern Macroregion", "cities": "Lublin, Rzeszów, Białystok", "special": "", "nuts2_count": 3, "nuts2": [{"code": "PL81", "name": "Lubelskie"}, {"code": "PL82", "name": "Podkarpackie"}, {"code": "PL84", "name": "Podlaskie"}]}, {"code": "PL9", "country_code": "PL", "country": "Poland", "zone": "Central-East & Carpathian", "official_name": "Makroregion województwo mazowieckie", "english_name": "Masovian Voivodeship", "cities": "Warsaw, Radom, Płock", "special": "", "nuts2_count": 2, "nuts2": [{"code": "PL91", "name": "Warszawski stołeczny"}, {"code": "PL92", "name": "Mazowiecki regionalny"}]}, {"code": "RO1", "country_code": "RO", "country": "Romania", "zone": "Central-East & Carpathian", "official_name": "Macroregiunea Unu", "english_name": "Macroregion One", "cities": "Cluj-Napoca, Brașov, Oradea, Sibiu", "special": "", "nuts2_count": 2, "nuts2": [{"code": "RO11", "name": "Nord-Vest"}, {"code": "RO12", "name": "Centru"}]}, {"code": "RO2", "country_code": "RO", "country": "Romania", "zone": "Central-East & Carpathian", "official_name": "Macroregiunea Doi", "english_name": "Macroregion Two", "cities": "Iași, Constanța, Galați, Bacău", "special": "", "nuts2_count": 2, "nuts2": [{"code": "RO21", "name": "Nord-Est"}, {"code": "RO22", "name": "Sud-Est"}]}, {"code": "RO3", "country_code": "RO", "country": "Romania", "zone": "Central-East & Carpathian", "official_name": "Macroregiunea Trei", "english_name": "Macroregion Three", "cities": "Bucharest, Ploiești, Pitești", "special": "", "nuts2_count": 2, "nuts2": [{"code": "RO31", "name": "Sud-Muntenia"}, {"code": "RO32", "name": "Bucureşti-Ilfov"}]}, {"code": "RO4", "country_code": "RO", "country": "Romania", "zone": "Central-East & Carpathian", "official_name": "Macroregiunea Patru", "english_name": "Macroregion Four", "cities": "Timișoara, Craiova, Arad", "special": "", "nuts2_count": 2, "nuts2": [{"code": "RO41", "name": "Sud-Vest Oltenia"}, {"code": "RO42", "name": "Vest"}]}, {"code": "BG3", "country_code": "BG", "country": "Bulgaria", "zone": "Central-East & Carpathian", "official_name": "Северна и Югоизточна България", "english_name": "North & South-East Bulgaria", "cities": "Varna, Burgas, Ruse, Pleven", "special": "", "nuts2_count": 4, "nuts2": [{"code": "BG31", "name": "Северозападен"}, {"code": "BG32", "name": "Северен централен"}, {"code": "BG33", "name": "Североизточен"}, {"code": "BG34", "name": "Югоизточен"}]}, {"code": "BG4", "country_code": "BG", "country": "Bulgaria", "zone": "Central-East & Carpathian", "official_name": "Югозападна и Южна централна България", "english_name": "South-West & South-Central Bulgaria", "cities": "Sofia, Plovdiv, Blagoevgrad", "special": "", "nuts2_count": 2, "nuts2": [{"code": "BG41", "name": "Югозападен"}, {"code": "BG42", "name": "Южен централен"}]}, {"code": "HR0", "country_code": "HR", "country": "Croatia", "zone": "Central-East & Carpathian", "official_name": "Hrvatska", "english_name": "Croatia", "cities": "Zagreb, Split, Rijeka, Osijek", "special": "", "nuts2_count": 4, "nuts2": [{"code": "HR02", "name": "Panonska Hrvatska"}, {"code": "HR03", "name": "Jadranska Hrvatska"}, {"code": "HR05", "name": "Grad Zagreb"}, {"code": "HR06", "name": "Sjeverna Hrvatska"}]}, {"code": "PT1", "country_code": "PT", "country": "Portugal", "zone": "Southern & Mediterranean", "official_name": "Continente", "english_name": "Mainland Portugal", "cities": "Lisbon, Porto, Coimbra, Faro", "special": "", "nuts2_count": 7, "nuts2": [{"code": "PT11", "name": "Norte"}, {"code": "PT15", "name": "Algarve"}, {"code": "PT19", "name": "Centro (PT)"}, {"code": "PT1A", "name": "Grande Lisboa"}, {"code": "PT1B", "name": "Península de Setúbal"}, {"code": "PT1C", "name": "Alentejo"}, {"code": "PT1D", "name": "Oeste e Vale do Tejo"}]}, {"code": "PT2", "country_code": "PT", "country": "Portugal", "zone": "Southern & Mediterranean", "official_name": "Região Autónoma dos Açores", "english_name": "Azores", "cities": "Ponta Delgada", "special": "EU Outermost Region", "nuts2_count": 1, "nuts2": [{"code": "PT20", "name": "Região Autónoma dos Açores"}]}, {"code": "PT3", "country_code": "PT", "country": "Portugal", "zone": "Southern & Mediterranean", "official_name": "Região Autónoma da Madeira", "english_name": "Madeira", "cities": "Funchal", "special": "EU Outermost Region", "nuts2_count": 1, "nuts2": [{"code": "PT30", "name": "Região Autónoma da Madeira"}]}, {"code": "ES1", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Noroeste", "english_name": "North-West Spain", "cities": "A Coruña, Vigo, Oviedo, Santander", "special": "", "nuts2_count": 3, "nuts2": [{"code": "ES11", "name": "Galicia"}, {"code": "ES12", "name": "Principado de Asturias"}, {"code": "ES13", "name": "Cantabria"}]}, {"code": "ES2", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Noreste", "english_name": "North-East Spain", "cities": "Bilbao, Zaragoza, Pamplona, Logroño", "special": "", "nuts2_count": 4, "nuts2": [{"code": "ES21", "name": "País Vasco"}, {"code": "ES22", "name": "Comunidad Foral de Navarra"}, {"code": "ES23", "name": "La Rioja"}, {"code": "ES24", "name": "Aragón"}]}, {"code": "ES3", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Comunidad de Madrid", "english_name": "Community of Madrid", "cities": "Madrid", "special": "", "nuts2_count": 1, "nuts2": [{"code": "ES30", "name": "Comunidad de Madrid"}]}, {"code": "ES4", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Centro (ES)", "english_name": "Central Spain", "cities": "Valladolid, Toledo, Salamanca, Badajoz", "special": "", "nuts2_count": 3, "nuts2": [{"code": "ES41", "name": "Castilla y León"}, {"code": "ES42", "name": "Castilla-La Mancha"}, {"code": "ES43", "name": "Extremadura"}]}, {"code": "ES5", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Este", "english_name": "East Spain", "cities": "Barcelona, Valencia, Palma de Mallorca, Alicante", "special": "", "nuts2_count": 3, "nuts2": [{"code": "ES51", "name": "Cataluña"}, {"code": "ES52", "name": "Comunitat Valenciana"}, {"code": "ES53", "name": "Illes Balears"}]}, {"code": "ES6", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Sur", "english_name": "South Spain", "cities": "Seville, Málaga, Murcia, Granada, Ceuta, Melilla", "special": "", "nuts2_count": 4, "nuts2": [{"code": "ES61", "name": "Andalucía"}, {"code": "ES62", "name": "Región de Murcia"}, {"code": "ES63", "name": "Ciudad de Ceuta"}, {"code": "ES64", "name": "Ciudad de Melilla"}]}, {"code": "ES7", "country_code": "ES", "country": "Spain", "zone": "Southern & Mediterranean", "official_name": "Canarias", "english_name": "Canary Islands", "cities": "Las Palmas, Santa Cruz de Tenerife", "special": "EU Outermost Region", "nuts2_count": 1, "nuts2": [{"code": "ES70", "name": "Canarias"}]}, {"code": "ITC", "country_code": "IT", "country": "Italy", "zone": "Southern & Mediterranean", "official_name": "Nord-Ovest", "english_name": "North-West Italy", "cities": "Milan, Turin, Genoa", "special": "", "nuts2_count": 4, "nuts2": [{"code": "ITC1", "name": "Piemonte"}, {"code": "ITC2", "name": "Valle d’Aosta/Vallée d’Aoste"}, {"code": "ITC3", "name": "Liguria"}, {"code": "ITC4", "name": "Lombardia"}]}, {"code": "ITF", "country_code": "IT", "country": "Italy", "zone": "Southern & Mediterranean", "official_name": "Sud", "english_name": "South Italy", "cities": "Naples, Bari, Reggio Calabria, Pescara", "special": "", "nuts2_count": 6, "nuts2": [{"code": "ITF1", "name": "Abruzzo"}, {"code": "ITF2", "name": "Molise"}, {"code": "ITF3", "name": "Campania"}, {"code": "ITF4", "name": "Puglia"}, {"code": "ITF5", "name": "Basilicata"}, {"code": "ITF6", "name": "Calabria"}]}, {"code": "ITG", "country_code": "IT", "country": "Italy", "zone": "Southern & Mediterranean", "official_name": "Isole", "english_name": "Insular Italy", "cities": "Palermo, Catania, Cagliari", "special": "", "nuts2_count": 2, "nuts2": [{"code": "ITG1", "name": "Sicilia"}, {"code": "ITG2", "name": "Sardegna"}]}, {"code": "ITH", "country_code": "IT", "country": "Italy", "zone": "Southern & Mediterranean", "official_name": "Nord-Est", "english_name": "North-East Italy", "cities": "Venice, Bologna, Verona, Trieste, Bolzano", "special": "", "nuts2_count": 5, "nuts2": [{"code": "ITH1", "name": "Provincia Autonoma di Bolzano/Bozen"}, {"code": "ITH2", "name": "Provincia Autonoma di Trento"}, {"code": "ITH3", "name": "Veneto"}, {"code": "ITH4", "name": "Friuli-Venezia Giulia"}, {"code": "ITH5", "name": "Emilia-Romagna"}]}, {"code": "ITI", "country_code": "IT", "country": "Italy", "zone": "Southern & Mediterranean", "official_name": "Centro (IT)", "english_name": "Central Italy", "cities": "Rome, Florence, Perugia, Ancona", "special": "", "nuts2_count": 4, "nuts2": [{"code": "ITI1", "name": "Toscana"}, {"code": "ITI2", "name": "Umbria"}, {"code": "ITI3", "name": "Marche"}, {"code": "ITI4", "name": "Lazio"}]}, {"code": "EL3", "country_code": "EL", "country": "Greece", "zone": "Southern & Mediterranean", "official_name": "Αττική", "english_name": "Attica", "cities": "Athens, Piraeus", "special": "", "nuts2_count": 1, "nuts2": [{"code": "EL30", "name": "Aττική"}]}, {"code": "EL4", "country_code": "EL", "country": "Greece", "zone": "Southern & Mediterranean", "official_name": "Νησιά Αιγαίου, Κρήτη", "english_name": "Aegean Islands & Crete", "cities": "Heraklion, Rhodes, Chania, Syros", "special": "", "nuts2_count": 3, "nuts2": [{"code": "EL41", "name": "Βόρειο Αιγαίο"}, {"code": "EL42", "name": "Νότιο Αιγαίο"}, {"code": "EL43", "name": "Κρήτη"}]}, {"code": "EL5", "country_code": "EL", "country": "Greece", "zone": "Southern & Mediterranean", "official_name": "Βόρεια Ελλάδα", "english_name": "Northern Greece", "cities": "Thessaloniki, Kavala, Ioannina", "special": "", "nuts2_count": 4, "nuts2": [{"code": "EL51", "name": "Aνατολική Μακεδονία, Θράκη"}, {"code": "EL52", "name": "Κεντρική Μακεδονία"}, {"code": "EL53", "name": "Δυτική Μακεδονία"}, {"code": "EL54", "name": "Ήπειρος"}]}, {"code": "EL6", "country_code": "EL", "country": "Greece", "zone": "Southern & Mediterranean", "official_name": "Κεντρική Ελλάδα", "english_name": "Central Greece", "cities": "Patras, Larissa, Volos, Kalamata", "special": "", "nuts2_count": 5, "nuts2": [{"code": "EL61", "name": "Θεσσαλία"}, {"code": "EL62", "name": "Ιόνια Νησιά"}, {"code": "EL63", "name": "Δυτική Ελλάδα"}, {"code": "EL64", "name": "Στερεά Ελλάδα"}, {"code": "EL65", "name": "Πελοπόννησος"}]}, {"code": "MT0", "country_code": "MT", "country": "Malta", "zone": "Southern & Mediterranean", "official_name": "Malta", "english_name": "Malta", "cities": "Valletta, Birkirkara, Victoria", "special": "", "nuts2_count": 1, "nuts2": [{"code": "MT00", "name": "Malta"}]}, {"code": "CY0", "country_code": "CY", "country": "Cyprus", "zone": "Southern & Mediterranean", "official_name": "Κύπρος", "english_name": "Cyprus", "cities": "Nicosia, Limassol, Larnaca", "special": "", "nuts2_count": 1, "nuts2": [{"code": "CY00", "name": "Κύπρος"}]}]}, "observer_chambers": [{"id": "obs-1", "num": "I", "title": "EFTA / EEA & Arctic-Alpine Parliament", "short": "EFTA & Arctic-Alpine", "color": "#1E5B7A", "summary": "Sovereign European Free Trade Association states integrated into Europe’s Single Market, Schengen Area, and Arctic/Alpine corridors, plus Norway’s Arctic and Antarctic dependencies.", "treaty_scope": "EEA Single Market, Schengen Free Movement, Alpine Rail Transit, North Sea & Arctic Maritime Corridors, Nordia Northern Session Co-Hosting.", "groups": [{"heading": "EFTA Sovereign States (4) & Dependencies", "items": [{"code": "NO0", "name": "Norway (Norge)", "detail": "EFTA/EEA & Schengen · Oslo, Bergen, Stavanger (NO0A Vestlandet), Trondheim · Co-anchor of Nordia (Svinesund)"}, {"code": "NO0B", "name": "Svalbard & Jan Mayen", "detail": "Norwegian Arctic archipelago & Jan Mayen (Svalbard Treaty framework, Arctic corridor)"}, {"code": "BV / AQ-NO", "name": "Bouvet Island & Antarctic Dependencies", "detail": "Bouvet Island (South Atlantic), Peter I Island & Queen Maud Land (Antarctic Treaty System)"}, {"code": "CH0", "name": "Switzerland (Schweiz / Suisse / Svizzera)", "detail": "EFTA & Schengen · Bern, Zurich, Geneva, Basel · Bilateral Single Market & Alpine transit treaties"}, {"code": "IS0", "name": "Iceland (Ísland)", "detail": "EFTA/EEA & Schengen · Reykjavík · North Atlantic aviation, fisheries & Arctic research"}, {"code": "LI0", "name": "Liechtenstein", "detail": "EFTA/EEA & Schengen · Vaduz · Alpine customs & financial passporting"}]}]}, {"id": "obs-2", "num": "II", "title": "United Kingdom, Crown Dependencies & British Overseas Territories", "short": "UK (12 ITL 1) & Realms", "color": "#7A2034", "summary": "Post-Brexit Britain represented via all 12 official ITL 1 regions (replacing pre-Brexit UK NUTS 1 codes), alongside the 3 self-governing Crown Dependencies and 13 British Overseas Territories.", "treaty_scope": "EU–UK Trade & Cooperation Agreement (TCA), Channel Tunnel & North Sea Energy, Financial Services Equivalence, Aviation, Gibraltar Border Protocol, Atlantic/Maritime Security.", "groups": [{"heading": "United Kingdom — All 12 ITL 1 Regions (formerly UK NUTS 1)", "items": [{"code": "TLC", "name": "North East (England)", "detail": "Newcastle upon Tyne, Durham, Sunderland (formerly UKC)"}, {"code": "TLD", "name": "North West (England)", "detail": "Manchester, Liverpool, Preston (formerly UKD)"}, {"code": "TLE", "name": "Yorkshire and the Humber", "detail": "Leeds, Sheffield, York, Hull (formerly UKE)"}, {"code": "TLF", "name": "East Midlands", "detail": "Nottingham, Leicester, Derby (formerly UKF)"}, {"code": "TLG", "name": "West Midlands", "detail": "Birmingham, Coventry, Wolverhampton (formerly UKG)"}, {"code": "TLH", "name": "East of England", "detail": "Essex (TLH3), Cambridge, Norwich, Ipswich (formerly UKH)"}, {"code": "TLI", "name": "London", "detail": "Greater London (Inner & Outer London; formerly UKI)"}, {"code": "TLJ", "name": "South East (England)", "detail": "Oxford, Brighton, Southampton, Reading, Kent (formerly UKJ)"}, {"code": "TLK", "name": "South West (England)", "detail": "Bristol, Exeter, Plymouth, Bath (formerly UKK)"}, {"code": "TLL", "name": "Wales (Cymru)", "detail": "Cardiff, Swansea, Newport (formerly UKL)"}, {"code": "TLM", "name": "Scotland", "detail": "Edinburgh, Glasgow, Aberdeen, Inverness (formerly UKM)"}, {"code": "TLN", "name": "Northern Ireland", "detail": "Belfast, Derry/Londonderry · Windsor Framework Dual-Market Seat (formerly UKN)"}]}, {"heading": "Crown Dependencies (3)", "items": [{"code": "JE", "name": "Bailiwick of Jersey", "detail": "Saint Helier · Channel Islands self-governing Crown Dependency"}, {"code": "GG", "name": "Bailiwick of Guernsey", "detail": "Saint Peter Port (incl. Alderney & Sark) · Channel Islands Crown Dependency"}, {"code": "IM", "name": "Isle of Man", "detail": "Douglas · Irish Sea Crown Dependency (Tynwald)"}]}, {"heading": "British Overseas Territories (13)", "items": [{"code": "GI", "name": "Gibraltar", "detail": "Iberian Peninsula · Strait of Gibraltar Schengen/border corridor"}, {"code": "BM", "name": "Bermuda", "detail": "North Atlantic · Reinsurance & maritime registry"}, {"code": "FK", "name": "Falkland Islands", "detail": "South Atlantic · Stanley"}, {"code": "KY", "name": "Cayman Islands", "detail": "Caribbean · George Town"}, {"code": "VG", "name": "British Virgin Islands", "detail": "Caribbean · Road Town"}, {"code": "TC", "name": "Turks and Caicos Islands", "detail": "Atlantic / Caribbean · Cockburn Town"}, {"code": "AI", "name": "Anguilla", "detail": "Eastern Caribbean · The Valley"}, {"code": "MS", "name": "Montserrat", "detail": "Eastern Caribbean · Brades"}, {"code": "SH", "name": "Saint Helena, Ascension & Tristan da Cunha", "detail": "South Atlantic · Jamestown"}, {"code": "PN", "name": "Pitcairn Islands", "detail": "South Pacific · Adamstown"}, {"code": "IO", "name": "British Indian Ocean Territory", "detail": "Indian Ocean · Chagos Archipelago"}, {"code": "GS", "name": "South Georgia & South Sandwich Islands", "detail": "Sub-Antarctic South Atlantic · King Edward Point"}, {"code": "SBAs", "name": "Akrotiri and Dhekelia", "detail": "Cyprus Sovereign Base Areas · Eastern Mediterranean"}]}]}, {"id": "obs-3", "num": "III", "title": "European Microstates & Sovereign Principalities", "short": "Microstates (4)", "color": "#8C6A1B", "summary": "Europe’s four sovereign microstates, deeply woven into the Eurozone, customs unions, and neighborhood association agreements.", "treaty_scope": "Euro Monetary Agreements, EU Association & Customs Protocols, Cultural Heritage, Cross-Border Services.", "groups": [{"heading": "Sovereign Microstates (4)", "items": [{"code": "AD", "name": "Andorra", "detail": "Andorra la Vella · Pyrenean co-principality; Eurozone monetary agreement & EU Association"}, {"code": "MC", "name": "Monaco", "detail": "Monaco-Ville · Mediterranean principality; EU customs territory via France & Eurozone"}, {"code": "SM", "name": "San Marino", "detail": "City of San Marino · World’s oldest surviving republic; Eurozone & EU Association"}, {"code": "VA", "name": "Vatican City (Holy See)", "detail": "Vatican City · Sovereign ecclesiastical state; Eurozone monetary & diplomatic observer"}]}]}, {"id": "obs-4", "num": "IV", "title": "EU Candidates, Western Balkans & Eastern Europe", "short": "Candidates & East (13)", "color": "#2B5B4A", "summary": "Candidate countries, Western Balkan neighbors, Eastern Partnership states, Turkey’s 12 Eurostat candidate NUTS 1 regions, and a reserved democratic seat for Belarus — all on an automatic upgrade track to full Main Chamber benches upon EU accession.", "treaty_scope": "Accession Chapters, Stabilization & Association Agreements, Danube–Black Sea Navigation, Energy Community, Customs Union, European Political Community.", "groups": [{"heading": "Western Balkans (6 States · Eurostat Candidate Codes)", "items": [{"code": "AL0", "name": "Albania (Shqipëria)", "detail": "EU Candidate · Tirana · Single Eurostat NUTS 1 statistical unit"}, {"code": "BA0", "name": "Bosnia and Herzegovina", "detail": "EU Candidate · Sarajevo · Single Eurostat candidate unit"}, {"code": "XK0", "name": "Kosovo", "detail": "Potential Candidate · Pristina · Stabilization & Association Agreement"}, {"code": "ME0", "name": "Montenegro (Crna Gora)", "detail": "EU Candidate · Podgorica · Euro-using Adriatic candidate"}, {"code": "MK0", "name": "North Macedonia", "detail": "EU Candidate · Skopje · Single Eurostat NUTS 1 unit"}, {"code": "RS1 / RS2", "name": "Serbia (Srbija — North & South)", "detail": "EU Candidate · Belgrade, Novi Sad (RS1) & Niš, Kragujevac (RS2) · Danube riparian state"}]}, {"heading": "Eastern Europe, South Caucasus & Democratic Reserve (6 States)", "items": [{"code": "UA", "name": "Ukraine", "detail": "EU Candidate · Kyiv, Lviv, Odesa, Kharkiv · Danube Delta & Black Sea grain/energy corridor"}, {"code": "MD", "name": "Moldova", "detail": "EU Candidate · Chișinău · Danube–Prut riparian candidate"}, {"code": "GE", "name": "Georgia", "detail": "EU Candidate · Tbilisi · Black Sea–Caucasus transit corridor"}, {"code": "AM", "name": "Armenia", "detail": "Eastern Partnership · Yerevan · Comprehensive & Enhanced Partnership Agreement"}, {"code": "AZ", "name": "Azerbaijan", "detail": "Eastern Partnership · Baku · Southern Gas Corridor & Caspian–Black Sea link"}, {"code": "BY*", "name": "Belarus (Democratic / Vacant Seat)", "detail": "Reserved Vacant Chair · Held open for freely elected democratic representatives of Belarus"}]}, {"heading": "Turkey — 12 Eurostat Candidate NUTS 1 Regions (TR1–TRC)", "items": [{"code": "TR1–TR4", "name": "Marmara & Aegean (4 benches)", "detail": "TR1 İstanbul · TR2 Batı Marmara · TR3 Ege (İzmir) · TR4 Doğu Marmara (Bursa)"}, {"code": "TR5–TR8", "name": "Anatolia & West Black Sea (4 benches)", "detail": "TR5 Batı Anadolu (Ankara) · TR6 Akdeniz (Antalya) · TR7 Orta Anadolu · TR8 Batı Karadeniz"}, {"code": "TR9–TRC", "name": "East Black Sea & Eastern Anatolia (4 benches)", "detail": "TR9 Doğu Karadeniz · TRA Kuzeydoğu Anadolu · TRB Ortadoğu Anadolu · TRC Güneydoğu Anadolu"}]}]}, {"id": "obs-5", "num": "V", "title": "European Overseas Countries & Territories (OCTs) & Autonomous Realms", "short": "European OCTs & Realms", "color": "#3A4A7A", "summary": "Non-EU territories linked constitutionally to Denmark, the Netherlands, and France (OCTs under TFEU Annex II), explicitly distinguished from EU Outermost Regions (FRY, ES7, PT2, PT3) which already vote inside the 92 EU-27 Main Chamber benches.", "treaty_scope": "Overseas Association Decision, Arctic & North Atlantic Fisheries, Pacific/Caribbean Trade & Climate Resilience, Space & Deep-Sea Research.", "groups": [{"heading": "Danish Realm — Non-EU Autonomous Countries (2)", "items": [{"code": "GL", "name": "Greenland (Kalaallit Nunaat)", "detail": "Nuuk · Autonomous country within the Kingdom of Denmark; left EEC in 1985; EU OCT & Arctic strategic anchor"}, {"code": "FO", "name": "Faroe Islands (Føroyar)", "detail": "Tórshavn · Autonomous North Atlantic country within the Kingdom of Denmark; non-EU bilateral fisheries/trade"}]}, {"heading": "Kingdom of the Netherlands — Dutch Caribbean (6)", "items": [{"code": "AW", "name": "Aruba", "detail": "Oranjestad · Constituent country of the Kingdom of the Netherlands (EU OCT)"}, {"code": "CW", "name": "Curaçao", "detail": "Willemstad · Constituent country of the Kingdom of the Netherlands (EU OCT)"}, {"code": "SX", "name": "Sint Maarten", "detail": "Philipsburg · Constituent country of the Kingdom of the Netherlands (EU OCT)"}, {"code": "BQ", "name": "Caribbean Netherlands (BES Islands)", "detail": "Bonaire (Kralendijk), Sint Eustatius (Oranjestad), Saba (The Bottom) · Special municipalities (EU OCTs)"}]}, {"heading": "French Republic — Non-EU Overseas Countries & Territories (6)", "items": [{"code": "PF", "name": "French Polynesia", "detail": "Papeete · South Pacific Overseas Collectivity (OCT)"}, {"code": "NC", "name": "New Caledonia", "detail": "Nouméa · Sui generis Pacific Collectivity (OCT)"}, {"code": "WF", "name": "Wallis and Futuna", "detail": "Mata-Utu · South Pacific Overseas Collectivity (OCT)"}, {"code": "BL", "name": "Saint-Barthélemy", "detail": "Gustavia · Caribbean Overseas Collectivity (OCT since 2012)"}, {"code": "PM", "name": "Saint-Pierre-et-Miquelon", "detail": "Saint-Pierre · North Atlantic Collectivity near Newfoundland (OCT)"}, {"code": "TF", "name": "French Southern & Antarctic Lands (TAAF)", "detail": "Kerguelen, Crozet, Saint-Paul & Amsterdam, Scattered Islands, Adélie Land (OCT)"}]}, {"heading": "Constitutional Clarification — Already Inside the 92 EU-27 Main Chamber", "items": [{"code": "FRY / ES7 / PT2 / PT3", "name": "EU Outermost Regions (Already Full Voting Benches)", "detail": "FRY (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte), ES7 (Canary Islands), PT2 (Azores), PT3 (Madeira) ALREADY sit as full voting seats in the 92 EU-27 Main Chamber — NOT in the Observer Wing."}, {"code": "FI2 / EL5*", "name": "Special European Autonomous Territories Inside EU-27", "detail": "Åland Islands already holds its own dedicated EU-27 NUTS 1 bench (FI2). Mount Athos (Autonomous Monastic State) sits under special constitutional status within Greece (EL5)."}]}]}]};
+
+const ZONE_COLORS = {
+  'Northern & Baltic': '#1E5B7A',
+  'Western & Atlantic': '#284B7A',
+  'Central & Danube Core': '#13294B',
+  'Central-East & Carpathian': '#2E634D',
+  'Southern & Mediterranean': '#8F2438',
+};
+
+const PRESETS = {
+  all: null,
+  trio: new Set(['AT1','SK0','HU2','SE2','NL3']),
+  single: new Set(DATA.main_chamber.countries.filter(function(c){return c.bench_count===1;}).map(function(c){return c.benches[0];})),
+  rup: new Set(['FRY','ES7','PT2','PT3']),
+  large: new Set(DATA.main_chamber.benches.filter(function(b){return ['DE','FR','ES','PL','IT'].indexOf(b.country_code)>=0;}).map(function(b){return b.code;})),
+  corridor: new Set(['NL3','DEA','DE3','BE2','SE2','SE3']),
+};
+
+const benches = DATA.main_chamber.benches;
+const svg = document.getElementById('hemicycleSvg');
+const cx = 410, cy = 415;
+const rowSpec = [{r:145,n:16},{r:205,n:21},{r:265,n:25},{r:325,n:30}];
+
+const allSlots = [];
+rowSpec.forEach(function(row, ri) {
+  var pad = 0.055;
+  for (var i = 0; i < row.n; i++) {
+    var t = i / (row.n - 1);
+    var angle = Math.PI - pad - t * (Math.PI - 2 * pad);
+    allSlots.push({
+      angle: angle, r: row.r, ri: ri,
+      x: cx + row.r * Math.cos(angle),
+      y: cy - row.r * Math.sin(angle)
+    });
+  }
+});
+allSlots.sort(function(a, b) { return (b.angle - a.angle) || (a.r - b.r); });
+
+var svgHtml = ''
+  + '<defs><radialGradient id="floorGrad" cx="50%" cy="88%" r="75%">'
+  + '<stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EFE8D8"/>'
+  + '</radialGradient></defs>'
+  + '<path d="M 45 415 A 365 365 0 0 1 775 415 L 775 450 L 45 450 Z" fill="url(#floorGrad)" stroke="#D4C9B3" stroke-width="1.5"/>'
+  + '<path d="M 110 415 A 300 300 0 0 1 710 415" fill="none" stroke="#DFD5C0" stroke-width="1" stroke-dasharray="4 4"/>'
+  + '<path d="M 170 415 A 240 240 0 0 1 650 415" fill="none" stroke="#DFD5C0" stroke-width="1" stroke-dasharray="4 4"/>'
+  + '<path d="M 230 415 A 180 180 0 0 1 590 415" fill="none" stroke="#DFD5C0" stroke-width="1" stroke-dasharray="4 4"/>'
+  + '<text x="410" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#13294B" letter-spacing="1.8">MAIN CHAMBER · 92 EU-27 NUTS 1 BENCHES + DN0 DANUBIA</text>';
+
+benches.forEach(function(b, idx) {
+  var s = allSlots[idx];
+  var fill = ZONE_COLORS[b.zone] || '#13294B';
+  var stroke = b.special ? '#C59B27' : '#FFFFFF';
+  var sw = b.special ? 2.4 : 1.2;
+  svgHtml += '<g class="seat" data-code="' + b.code + '" tabindex="0" role="button" aria-label="' + b.code + ' ' + b.english_name + ' (' + b.country + ')">'
+    + '<title>' + b.code + ' · ' + b.english_name + ' (' + b.country + ')</title>'
+    + '<circle cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="13.2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>'
+    + '<text x="' + s.x.toFixed(1) + '" y="' + (s.y + 3.3).toFixed(1) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.3" font-weight="700" fill="#FFFFFF" pointer-events="none">' + b.code + '</text>'
+    + '</g>';
+});
+
+svgHtml += '<g class="seat" data-code="DN0" tabindex="0" role="button" aria-label="DN0 Danubia Federal Capital District Dais">'
+  + '<title>DN0 · Danubia Federal Capital District (Presiding Dais)</title>'
+  + '<polygon points="410,362 454,406 410,450 366,406" fill="#C59B27" stroke="#0B1A32" stroke-width="2.5"/>'
+  + '<polygon points="410,371 445,406 410,441 375,406" fill="#13294B" stroke="#E5C97B" stroke-width="1.3"/>'
+  + '<text x="410" y="403" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#E5C97B">DN0</text>'
+  + '<text x="410" y="417" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.2" font-weight="700" fill="#FFFFFF">DANUBIA</text>'
+  + '</g>'
+  + '<text x="410" y="467" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#5A6678">Gold-rimmed seats mark Capital Trio Hosts &amp; EU Outermost / Autonomous Regions · Click any seat to inspect</text>';
+svg.innerHTML = svgHtml;
+
+var legEl = document.getElementById('zoneLegend');
+Object.keys(ZONE_COLORS).forEach(function(z) {
+  legEl.innerHTML += '<span class="leg-item"><span class="leg-dot" style="background:' + ZONE_COLORS[z] + '"></span>' + z + '</span>';
+});
+legEl.innerHTML += '<span class="leg-item"><span class="leg-dot" style="background:#C59B27;border:1px solid #0B1A32"></span>DN0 Federal Dais</span>';
+
+var detailEl = document.getElementById('detailPanel');
+function selectSeat(code) {
+  document.querySelectorAll('#hemicycleSvg .seat').forEach(function(el) {
+    el.classList.toggle('selected', el.dataset.code === code);
+  });
+  if (code === 'DN0') {
+    var f = DATA.main_chamber.federal_seat;
+    detailEl.innerHTML = '<span class="detail-badge dn0">DN0 · 93rd Federal Seat</span>'
+      + '<div class="detail-title">' + f.name + '</div>'
+      + '<div class="detail-meta">' + f.country + ' · ' + f.coords + '</div>'
+      + '<div class="special-banner">Permanent Classical Baroque Federal Seat · ' + f.dimensions + '</div>'
+      + '<div class="detail-row"><b>Constitutional Role:</b> ' + f.role + '.</div>'
+      + '<div class="detail-row"><b>Voting Status:</b> Neutral non-voting presiding chair for ordinary EU-27 votes so none of the three host nations (AT, SK, HU) gains an extra vote.</div>'
+      + '<div class="detail-row"><b>Capital Trio Alignment:</b> Danubia (16 × 16 km diamond) · Nordia (10 km circle, Svinesund) · NL3 Groene Hart Oval (8 × 5 km).</div>';
+    return;
+  }
+  var b = benches.find(function(x){ return x.code === code; });
+  if (!b) return;
+  var country = DATA.main_chamber.countries.find(function(c){ return c.code === b.country_code; });
+  var n2Html = b.nuts2.map(function(n){ return '<span class="n2-tag"><b>' + n.code + '</b> ' + n.name + '</span>'; }).join('');
+  var offSub = (b.official_name !== b.english_name) ? (b.official_name + ' · ') : '';
+  detailEl.innerHTML = '<span class="detail-badge">' + b.code + '</span>'
+    + '<div class="detail-title">' + b.english_name + '</div>'
+    + '<div class="detail-meta">' + offSub + b.country + ' (' + b.country_code + ') · ' + b.zone + '</div>'
+    + (b.special ? '<div class="special-banner">★ ' + b.special + '</div>' : '')
+    + '<div class="detail-row"><b>Major Cities &amp; Centers:</b> ' + b.cities + '</div>'
+    + '<div class="detail-row"><b>Double-Lock Weight:</b> 1 of 92 NUTS 1 regional benches, and 1 of ' + country.bench_count + ' bench' + (country.bench_count > 1 ? 'es' : '') + ' determining <b>' + b.country + '’s</b> Member State lock vote.</div>'
+    + '<div class="detail-row"><b>Eurostat NUTS 2 Sub-Regions (' + b.nuts2_count + '):</b><div class="n2-list">' + n2Html + '</div></div>';
+}
+
+svg.addEventListener('click', function(e) {
+  var g = e.target.closest('.seat');
+  if (g) selectSeat(g.dataset.code);
+});
+svg.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    var g = e.target.closest('.seat');
+    if (g) { e.preventDefault(); selectSeat(g.dataset.code); }
+  }
+});
+
+var searchInput = document.getElementById('seatSearch');
+var activePreset = 'all';
+
+function applyFilter() {
+  var q = searchInput.value.trim().toLowerCase();
+  var pSet = PRESETS[activePreset];
+  var firstMatch = null;
+  document.querySelectorAll('#hemicycleSvg .seat').forEach(function(el) {
+    var code = el.dataset.code;
+    if (code === 'DN0') {
+      var hit = !q || 'dn0 danubia federal capital bratislava vienna'.indexOf(q) >= 0;
+      el.classList.toggle('dim', !hit && !!q);
+      return;
+    }
+    var b = benches.find(function(x){ return x.code === code; });
+    var inPreset = !pSet || pSet.has(code);
+    var hay = (b.code + ' ' + b.official_name + ' ' + b.english_name + ' ' + b.country + ' ' + b.country_code + ' ' + b.cities + ' ' + b.nuts2.map(function(n){return n.code + ' ' + n.name;}).join(' ')).toLowerCase();
+    var inSearch = !q || hay.indexOf(q) >= 0;
+    var show = inPreset && inSearch;
+    el.classList.toggle('dim', !show);
+    if (show && !firstMatch) firstMatch = code;
+  });
+  if (q && firstMatch) selectSeat(firstMatch);
+}
+
+searchInput.addEventListener('input', applyFilter);
+document.querySelectorAll('[data-preset]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    activePreset = btn.dataset.preset;
+    document.querySelectorAll('[data-preset]').forEach(function(x){ x.classList.toggle('active', x === btn); });
+    applyFilter();
+  });
+});
+
+selectSeat('DN0');
+
+// Double-Lock Majority Vote Simulator
+var simMode = 'simple';
+var votes = {};
+benches.forEach(function(b){ votes[b.code] = 'yea'; });
+var simGrid = document.getElementById('simCountryGrid');
+
+function renderSim() {
+  var reqB = simMode === 'simple' ? 47 : 62;
+  var reqS = simMode === 'simple' ? 14 : 19;
+  var yeaBenches = 0;
+  var yeaStates = 0;
+  var html = '';
+
+  DATA.main_chamber.countries.forEach(function(c) {
+    var cy = 0, cn = 0;
+    c.benches.forEach(function(code) {
+      if (votes[code] === 'yea') { cy++; yeaBenches++; }
+      else if (votes[code] === 'nay') cn++;
+    });
+    var stateYea = cy > (c.bench_count / 2);
+    if (stateYea) yeaStates++;
+    var stateClass = stateYea ? 'yea' : (cn > c.bench_count / 2 ? 'nay' : 'tie');
+    var stateLabel = stateYea ? 'STATE YEA' : (cn > c.bench_count / 2 ? 'STATE NAY' : 'NO MAJ');
+
+    var pills = c.benches.map(function(code) {
+      var st = votes[code];
+      return '<button class="b-pill ' + st + '" data-bvote="' + code + '" title="Click to toggle ' + code + ' (' + st.toUpperCase() + ')">' + code + '</button>';
+    }).join('');
+
+    html += '<div class="c-card">'
+      + '<div class="c-head" data-cvote="' + c.code + '" title="Click to toggle all benches of ' + c.name + '">'
+      + '<span class="c-name">' + c.name + ' (' + c.bench_count + ')</span>'
+      + '<span class="c-state-pill ' + stateClass + '">' + stateLabel + '</span>'
+      + '</div><div class="b-pills">' + pills + '</div></div>';
+  });
+
+  simGrid.innerHTML = html;
+
+  var passB = yeaBenches >= reqB;
+  var passS = yeaStates >= reqS;
+  var passAll = passB && passS;
+
+  document.getElementById('benchCountLbl').textContent = yeaBenches + ' / 92 (need ' + reqB + ')';
+  document.getElementById('stateCountLbl').textContent = yeaStates + ' / 27 (need ' + reqS + ')';
+  var bf = document.getElementById('benchFill');
+  bf.style.width = (yeaBenches / 92 * 100).toFixed(1) + '%';
+  bf.className = 'bar-fill ' + (passB ? 'pass' : 'fail');
+  document.getElementById('benchMark').style.left = (reqB / 92 * 100).toFixed(1) + '%';
+
+  var sf = document.getElementById('stateFill');
+  sf.style.width = (yeaStates / 27 * 100).toFixed(1) + '%';
+  sf.className = 'bar-fill ' + (passS ? 'pass' : 'fail');
+  document.getElementById('stateMark').style.left = (reqS / 27 * 100).toFixed(1) + '%';
+
+  var vd = document.getElementById('simVerdict');
+  vd.className = 'verdict ' + (passAll ? 'pass' : 'fail');
+  vd.textContent = passAll ? 'ENACTED (DOUBLE LOCK)' : (!passB && !passS ? 'FAILS BOTH LOCKS' : (!passB ? 'FAILS BENCH LOCK' : 'FAILS STATE LOCK'));
+}
+
+simGrid.addEventListener('click', function(e) {
+  var bBtn = e.target.closest('[data-bvote]');
+  if (bBtn) {
+    var code = bBtn.dataset.bvote;
+    votes[code] = votes[code] === 'yea' ? 'nay' : (votes[code] === 'nay' ? 'abs' : 'yea');
+    renderSim();
+    return;
+  }
+  var cBtn = e.target.closest('[data-cvote]');
+  if (cBtn) {
+    var cc = cBtn.dataset.cvote;
+    var c = DATA.main_chamber.countries.find(function(x){ return x.code === cc; });
+    var allYea = c.benches.every(function(code){ return votes[code] === 'yea'; });
+    c.benches.forEach(function(code){ votes[code] = allYea ? 'nay' : 'yea'; });
+    renderSim();
+  }
+});
+
+document.getElementById('modeSimple').addEventListener('click', function() {
+  simMode = 'simple';
+  document.getElementById('modeSimple').classList.add('active');
+  document.getElementById('modeConst').classList.remove('active');
+  renderSim();
+});
+document.getElementById('modeConst').addEventListener('click', function() {
+  simMode = 'const';
+  document.getElementById('modeConst').classList.add('active');
+  document.getElementById('modeSimple').classList.remove('active');
+  renderSim();
+});
+document.getElementById('simAllYea').addEventListener('click', function() {
+  benches.forEach(function(b){ votes[b.code] = 'yea'; });
+  renderSim();
+});
+document.getElementById('simReset').addEventListener('click', function() {
+  benches.forEach(function(b){ votes[b.code] = 'abs'; });
+  renderSim();
+});
+document.getElementById('simSmallVsLarge').addEventListener('click', function() {
+  var large5 = new Set(['DE','FR','ES','PL','IT']);
+  benches.forEach(function(b){ votes[b.code] = large5.has(b.country_code) ? 'yea' : 'nay'; });
+  renderSim();
+});
+document.getElementById('simSmallOnly').addEventListener('click', function() {
+  var small16 = new Set(['CY','CZ','DK','EE','HR','IE','LT','LU','LV','MT','SI','SK','FI','BG','AT','BE']);
+  benches.forEach(function(b){ votes[b.code] = small16.has(b.country_code) ? 'yea' : 'nay'; });
+  renderSim();
+});
+
+renderSim();
+
+// Five Observer Parliaments SVG + Tabs
+var obsChambers = DATA.observer_chambers;
+var activeObs = obsChambers[0].id;
+
+function renderObserverSvg() {
+  var oSvg = document.getElementById('observerSvg');
+  var h = '<rect x="0" y="0" width="820" height="230" fill="#FAF7F0"/>'
+    + '<text x="410" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#13294B" letter-spacing="1.5">FIVE OBSERVER PARLIAMENTS · CONTINENTAL &amp; OVERSEAS GALLERY</text>'
+    + '<rect x="275" y="168" width="270" height="44" rx="10" fill="#13294B" stroke="#C59B27" stroke-width="2"/>'
+    + '<text x="410" y="187" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#E5C97B">MAIN CHAMBER (92 + 1)</text>'
+    + '<text x="410" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#DCE4F0">EU-27 NUTS 1 Benches · DN0 Danubia</text>';
+  var boxW = 148, gap = 12, startX = 16;
+  obsChambers.forEach(function(ch, idx) {
+    var x = startX + idx * (boxW + gap);
+    var y = 44;
+    var isAct = ch.id === activeObs;
+    var fill = isAct ? ch.color : '#FFFFFF';
+    var txtCol = isAct ? '#FFFFFF' : '#13294B';
+    var subCol = isAct ? '#E5C97B' : '#5A6678';
+    var sw = isAct ? 2.5 : 1.3;
+    var cxBox = x + boxW / 2;
+    h += '<line x1="' + cxBox + '" y1="138" x2="410" y2="168" stroke="' + (isAct ? '#C59B27' : '#D5CCB8') + '" stroke-width="' + (isAct ? 2.2 : 1.2) + '" stroke-dasharray="4 3"/>'
+      + '<g style="cursor:pointer" data-obs="' + ch.id + '">'
+      + '<rect x="' + x + '" y="' + y + '" width="' + boxW + '" height="94" rx="10" fill="' + fill + '" stroke="' + (isAct ? '#C59B27' : ch.color) + '" stroke-width="' + sw + '"/>'
+      + '<text x="' + cxBox + '" y="' + (y + 22) + '" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="' + subCol + '">CHAMBER ' + ch.num + '</text>'
+      + '<text x="' + cxBox + '" y="' + (y + 44) + '" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="' + txtCol + '">' + ch.short + '</text>'
+      + '<text x="' + cxBox + '" y="' + (y + 68) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" fill="' + subCol + '">Floor Speech · Treaty Vote</text>'
+      + '<text x="' + cxBox + '" y="' + (y + 81) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.8" fill="' + subCol + '">No EU-27 Domestic Tax Vote</text>'
+      + '</g>';
+  });
+  oSvg.innerHTML = h;
+}
+
+function renderObserverPanel() {
+  var tabsEl = document.getElementById('obsTabs');
+  tabsEl.innerHTML = obsChambers.map(function(ch) {
+    return '<button class="obs-tab ' + (ch.id === activeObs ? 'active' : '') + '" data-obs="' + ch.id + '">Chamber ' + ch.num + ' · ' + ch.short + '</button>';
+  }).join('');
+
+  var ch = obsChambers.find(function(x){ return x.id === activeObs; });
+  var groupsHtml = ch.groups.map(function(g) {
+    var itemsHtml = g.items.map(function(it) {
+      return '<div class="obs-item"><div><span class="ocode">' + it.code + '</span><span class="oname">' + it.name + '</span></div><div class="odet">' + it.detail + '</div></div>';
+    }).join('');
+    return '<div class="obs-group"><h4>' + g.heading + '</h4><div class="obs-items">' + itemsHtml + '</div></div>';
+  }).join('');
+
+  document.getElementById('obsPanel').innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'
+    + '<h3 style="font-family:var(--serif);color:var(--navy);font-size:1.3rem">Observer Chamber ' + ch.num + ' — ' + ch.title + '</h3>'
+    + '<span style="background:' + ch.color + ';color:#fff;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px">Non-EU European Wing</span></div>'
+    + '<p style="font-size:.9rem;color:#333E4F;margin-top:6px">' + ch.summary + '</p>'
+    + '<div class="obs-scope"><b>Joint Treaty &amp; Corridor Scope:</b> ' + ch.treaty_scope + '</div>'
+    + groupsHtml;
+  renderObserverSvg();
+}
+
+document.getElementById('obsTabs').addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-obs]');
+  if (btn) { activeObs = btn.dataset.obs; renderObserverPanel(); }
+});
+document.getElementById('observerSvg').addEventListener('click', function(e) {
+  var g = e.target.closest('[data-obs]');
+  if (g) { activeObs = g.dataset.obs; renderObserverPanel(); }
+});
+
+renderObserverPanel();
+</script>
+</body>
+</html>
