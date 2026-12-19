@@ -429,9 +429,67 @@ export async function buildNordia(waterMat) {
     group.add(tip);
     if (labelTxt) makeLabel(group, labelTxt, x, y + 7.4, z, 0.65);
   }
-  addBoundaryObelisk(-28, -76, 'NORDIC FEDERAL DISTRICT · STONE NE-0');
+  addBoundaryObelisk(-28, -76, 'NORDIC FEDERAL DISTRICT · EN / NO / SV');
   addBoundaryObelisk(28, -76, 'NORDISK FØDERALT DISTRIKT · EN / NO / SV');
-  addBoundaryObelisk(-24, 42, 'NORDISKA FEDERALA DISTRIKTET · SWEDEN BANK');
+  addBoundaryObelisk(-24, 42, 'NORDISKA FEDERALA DISTRIKTET · EN / NO / SV');
+
+  // 9b. CIRCULAR DISTRICT BOUNDARY — 10 km diameter (5 km radius) ring with 32 trilingual stones N-01..N-32
+  // Scene scale: 40 units = 1 km, so the 5 km radius circle is 200 units from the Svinesund center.
+  const RING_R = 200, STEP_DEG = 11.25, MIN_SEP_DEG = 1.4;
+  const ringDry = (deg) => {
+    const a = deg * Math.PI / 180;
+    return rawTerrainY(Math.sin(a) * RING_R, -Math.cos(a) * RING_R) >= 1.4;
+  };
+  const ringStones = [];
+  const placedDeg = [];
+  const sepOk = (d) => placedDeg.every((p) => Math.abs(((d - p + 540) % 360) - 180) >= MIN_SEP_DEG);
+  for (let k = 0; k < 32; k++) {
+    const b = k * STEP_DEG;
+    if (ringDry(b)) { ringStones.push({ k, deg: b, witness: false }); placedDeg.push(b); }
+    else ringStones.push({ k, deg: null, witness: true });
+  }
+  for (const s of ringStones) {
+    if (!s.witness) continue;
+    const b = s.k * STEP_DEG;
+    for (let i = 1; i < 4000; i++) {
+      const d = i * 0.05;
+      const c1 = (b - d + 360) % 360, c2 = (b + d) % 360;
+      if (ringDry(c1) && sepOk(c1)) { s.deg = c1; break; }
+      if (ringDry(c2) && sepOk(c2)) { s.deg = c2; break; }
+    }
+    if (s.deg === null) s.deg = b;
+    placedDeg.push(s.deg);
+  }
+  // Boundary ring: gold line on land, faint across the fjord water
+  const ringPts = [];
+  for (let i = 0; i <= 360; i++) {
+    const a = i * Math.PI / 180, x = Math.sin(a) * RING_R, z = -Math.cos(a) * RING_R;
+    ringPts.push(new THREE.Vector3(x, Math.max(rawTerrainY(x, z), 0) + 0.6, z));
+  }
+  const ringLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: 0xC59B27 }));
+  group.add(ringLine);
+  const ringBand = new THREE.Mesh(new THREE.RingGeometry(RING_R - 1.6, RING_R + 1.6, 256), new THREE.MeshBasicMaterial({ color: 0x13294B, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+  ringBand.rotation.x = -Math.PI / 2;
+  ringBand.position.y = 0.35;
+  group.add(ringBand);
+  let ringWitness = 0;
+  for (const s of ringStones) {
+    const a = s.deg * Math.PI / 180, x = Math.sin(a) * RING_R, z = -Math.cos(a) * RING_R;
+    const id = 'N-' + String(s.k + 1).padStart(2, '0');
+    const cardinal = s.k % 8 === 0;
+    let lbl = null;
+    if (cardinal || s.witness || s.k % 4 === 0) lbl = id + (s.witness ? ' · WITNESS' : '') + ' · EN / NO / SV';
+    if (s.witness) ringWitness++;
+    addBoundaryObelisk(x, z, lbl);
+    if (s.witness) {
+      const y = groundAt(x, z);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.35, 16), mCrimson);
+      band.position.set(x, y + 0.95, z);
+      group.add(band);
+    }
+  }
+  makeLabel(group, 'NORDIA · NORTHERN CAPITAL FOR DANUBIA · 10 KM CIRCULAR DISTRICT · 32 STONES', 0, 62, -150, 1.25);
+  group.userData.ringStones = ringStones.map((s) => ({ id: 'N-' + String(s.k + 1).padStart(2, '0'), deg: s.deg, witness: s.witness }));
 
   // 10. INSTANCED NORDIC PINE FORESTS FRAMING THE GRANITE CLIFFS
   const pineCoords = [];
