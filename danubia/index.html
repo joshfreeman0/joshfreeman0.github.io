@@ -216,6 +216,14 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
   .deck{position:static;display:block;padding:0}
   .slide{display:block!important;height:auto;max-height:none;box-shadow:none;page-break-after:always;border:0;margin:0;padding:28px}
 }
+
+/* Live Community & Voice + founder credit */
+.founder-credit{margin-top:22px;font-size:12px;letter-spacing:.06em;color:rgba(228,233,241,.7)}
+.founder-credit a{color:var(--gold-light);text-decoration:none;border-bottom:1px solid rgba(197,155,39,.45)}
+.founder-credit a:hover{color:#fff;border-bottom-color:var(--gold)}
+.community-block{margin:4px 0 14px;padding:12px 14px 2px;border:1px solid var(--line);border-radius:12px;background:rgba(197,155,39,.06)}
+.community-block .links-grid{margin-top:0;margin-bottom:12px}
+.community-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -247,7 +255,10 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
     <div class="hero-ctas">
       <button class="btn-gold" onclick="go(1)">Start Presentation →</button>
       <a class="btn-outline" href="/vr/?spot=danubia">Explore Danubia in 3D &amp; WebXR VR ↗</a>
+      <a class="btn-outline" href="https://danubia-voice.tesseractprogram.workers.dev/room/developing-danubia" target="_blank" rel="noopener">Join Live Voice Room ↗</a>
+      <a class="btn-outline" href="https://www.clubhouse.com/i/developing-danubia/4o7lnIAi" target="_blank" rel="noopener">Developing Danubia on Clubhouse ↗</a>
     </div>
+    <p class="founder-credit">Created by Josh Freeman · <a href="https://www.wampumworld.com/" target="_blank" rel="noopener">Wampum World</a></p>
   </section>
 
   <!-- SLIDE 2: THE PROBLEM -->
@@ -601,6 +612,19 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
     <div class="kicker">13 · Interactive Resources &amp; Full Package</div>
     <h2>Explore Danubia</h2>
     <p class="lead">Step inside the 3D master plan in WebXR VR, inspect every coordinate on the 7-layer GIS map, or read the full published essays and 12-page institutional charter.</p>
+    <div class="community-block">
+      <div class="community-label">Live Community &amp; Voice</div>
+      <div class="links-grid">
+        <a class="res-link" href="https://danubia-voice.tesseractprogram.workers.dev/room/developing-danubia" target="_blank" rel="noopener">
+          <div><div class="r-title">Join the Danubia Live Voice Room</div><div class="r-sub">Live audio discussion in the Developing Danubia Main Hall</div></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="res-link" href="https://www.clubhouse.com/i/developing-danubia/4o7lnIAi" target="_blank" rel="noopener">
+          <div><div class="r-title">Developing Danubia on Clubhouse</div><div class="r-sub">Join the Clubhouse house for live talks on world design and features</div></div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
     <div class="links-grid">
       <a class="res-link primary" href="https://joshfreeman.org/vr/?spot=danubia">
         <div><div class="r-title">Enter Danubia in 3D &amp; WebXR VR</div><div class="r-sub">Interactive 3D diamond, The Danube Bastion · Refined Riverfront Stonework &amp; Quest 3S VR</div></div>
