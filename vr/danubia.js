@@ -534,13 +534,54 @@ export async function buildDanubia(waterMat) {
   const mRail = new THREE.MeshLambertMaterial({ color: 0x2a3545 });       // High-speed Euro-Rail
   const mTram = new THREE.MeshLambertMaterial({ color: 0xc59b27 });       // Federal Tram Loop
   const mFloodwall = new THREE.MeshLambertMaterial({ color: 0x9e1b32 });  // Demountable Floodwall Levee
-  const mMarble = new THREE.MeshLambertMaterial({ color: 0xf5f2eb });     // Classical limestone/marble
+  // Classical Baroque & Neoclassical Palace Materials (ZERO modern steel-and-glass towers)
+  function createBaroqueFacadeMat(baseHex, trimHex, winHex) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
+    // Coursed Danube limestone ashlar lines
+    ctx.strokeStyle = 'rgba(120,108,88,0.22)'; ctx.lineWidth = 1.5;
+    for (let y = 16; y < 256; y += 16) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
+    // Classical pilasters & entablature cornice
+    ctx.fillStyle = trimHex;
+    ctx.fillRect(0, 0, 256, 18);
+    ctx.fillRect(0, 122, 256, 10);
+    ctx.fillRect(0, 240, 256, 16);
+    // Tall arched classical Baroque windows (2 stories x 4 bays)
+    for (let row = 0; row < 2; row++) {
+      const wy = row === 0 ? 30 : 146;
+      const wh = 76;
+      for (let col = 0; col < 4; col++) {
+        const wx = 16 + col * 60;
+        // Stone surround
+        ctx.fillStyle = trimHex;
+        ctx.fillRect(wx - 4, wy + 12, 36, wh - 10);
+        ctx.beginPath(); ctx.arc(wx + 14, wy + 14, 18, Math.PI, 0); ctx.fill();
+        // Arched window pane
+        ctx.fillStyle = winHex;
+        ctx.fillRect(wx, wy + 14, 28, wh - 14);
+        ctx.beginPath(); ctx.arc(wx + 14, wy + 14, 14, Math.PI, 0); ctx.fill();
+        // Mullions
+        ctx.strokeStyle = trimHex; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(wx + 14, wy + 2); ctx.lineTo(wx + 14, wy + wh); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(wx, wy + 40); ctx.lineTo(wx + 28, wy + 40); ctx.stroke();
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(0.08, 0.08);
+    return new THREE.MeshLambertMaterial({ map: tex, color: 0xffffff });
+  }
+  const mMarble = new THREE.MeshLambertMaterial({ color: 0xf4efe3 });     // Classical Danube limestone/marble
+  const mLimestoneBaroque = createBaroqueFacadeMat('#efe7d6', '#fbf8f0', '#2b3a4f'); // Arched-window Baroque ashlar
+  const mCreamPalace = createBaroqueFacadeMat('#e8dcc6', '#f7f1e3', '#303f52');      // Warm cream palace ashlar
+  const mSlateMansard = new THREE.MeshLambertMaterial({ color: 0x334155 }); // French slate mansard roofs
+  const mCopperDome = new THREE.MeshLambertMaterial({ color: 0x4b8577 });   // Patinated Baroque copper domes
   const mNavy = new THREE.MeshLambertMaterial({ color: 0x13294b });       // Federal Navy accents
-  const mGold = new THREE.MeshLambertMaterial({ color: 0xc59b27 });       // Antique Gold domes/caps
-  const mGlass = new THREE.MeshLambertMaterial({ color: 0x5c8ab5 });      // ECB & Euro-Rail glass
-  const mCrimson = new THREE.MeshLambertMaterial({ color: 0x9e1b32 });    // Opera / Civic highlights
-  const mSteel = new THREE.MeshLambertMaterial({ color: 0x475569 });      // Sector Locks L1/L2 & Pumps P1-P3
-  const mGranite = new THREE.MeshLambertMaterial({ color: 0x6b7280 });    // 40 Civic Granite Stones
+  const mGold = new THREE.MeshLambertMaterial({ color: 0xd4af37 });       // Antique Gold pediments & cupolas
+  const mCrimson = new THREE.MeshLambertMaterial({ color: 0x9e1b32 });    // Ceremonial banners / accents
+  const mSteel = new THREE.MeshLambertMaterial({ color: 0x475569 });      // Sector Locks L1/L2 & Pumps P1-P3 (hydraulic infra only)
+  const mGranite = new THREE.MeshLambertMaterial({ color: 0x6b7280 });    // 64 Civic Granite Stones
 
   // Surrounding Pannonian plain backdrop
   const outerPlane = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000), mOuter);
@@ -659,27 +700,190 @@ export async function buildDanubia(waterMat) {
     }
   }
 
-  // 6. Monumental Civic Buildings (extruded footprints + signature architectural domes/towers)
+  // 6. Monumental Classical Baroque & Neoclassical Civic Palaces (ZERO steel-and-glass towers)
+  function polyBounds(pts) {
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const [kx, ky] of pts) {
+      const x = toX(kx), z = toZ(ky);
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+    return { cx: (minX + maxX) / 2, cz: (minZ + maxZ) / 2, w: maxX - minX, d: maxZ - minZ };
+  }
+
+  function addMansardRoof(cx, cz, topY, w, d, roofH, mat) {
+    const r = Math.min(w, d) * 0.46;
+    const roof = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.72, r * 1.02, roofH, 4), mat);
+    roof.rotation.y = Math.PI / 4;
+    roof.scale.set(w / (r * 1.44), 1, d / (r * 1.44));
+    roof.position.set(cx, topY + roofH / 2, cz);
+    group.add(roof);
+    // Gilded baroque roof cresting cornice
+    const crest = new THREE.Mesh(new THREE.BoxGeometry(w * 0.62, 0.7, d * 0.62), mGold);
+    crest.position.set(cx, topY + roofH + 0.35, cz);
+    group.add(crest);
+  }
+
+  function addClassicalPortico(cx, cz, baseY, h, spanW, cols, dirZ) {
+    // Stepped limestone colonnade + gilded triangular pediment
+    const colR = Math.max(0.55, spanW / (cols * 6.5));
+    const colGeo = new THREE.CylinderGeometry(colR * 0.9, colR * 1.05, h * 0.86, 10);
+    for (let i = 0; i < cols; i++) {
+      const ox = -spanW / 2 + (cols > 1 ? (i / (cols - 1)) * spanW : 0);
+      const col = new THREE.Mesh(colGeo, mMarble);
+      col.position.set(cx + ox, baseY + h * 0.43, cz + dirZ);
+      group.add(col);
+    }
+    const entab = new THREE.Mesh(new THREE.BoxGeometry(spanW + 3.0, 2.2, 4.2), mMarble);
+    entab.position.set(cx, baseY + h * 0.92, cz + dirZ);
+    group.add(entab);
+    // Triangular pediment
+    const ped = new THREE.Mesh(new THREE.ConeGeometry(spanW * 0.56, 4.2, 3), mGold);
+    ped.rotation.y = Math.PI / 6;
+    ped.scale.set(1.0, 1.0, 0.25);
+    ped.position.set(cx, baseY + h + 1.8, cz + dirZ);
+    group.add(ped);
+  }
+
+  function addCopperDomePavilion(cx, cz, topY, radius, drumH) {
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.95, radius * 1.05, drumH, 20), mMarble);
+    drum.position.set(cx, topY + drumH / 2, cz);
+    group.add(drum);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.98, 0.45, 8, 24), mGold);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(cx, topY + drumH, cz);
+    group.add(ring);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.95, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), mCopperDome);
+    dome.position.set(cx, topY + drumH, cz);
+    group.add(dome);
+    const cupola = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.16, radius * 0.22, drumH * 0.65, 10), mGold);
+    cupola.position.set(cx, topY + drumH + radius * 0.95 + drumH * 0.28, cz);
+    group.add(cupola);
+  }
+
   for (const f of geo.buildings) {
     if (f.kind !== 'poly') continue;
     const n = f.name;
-    let h = 14, y = 6.0, mat = mMarble;
-    if (n.includes('Parliament — Central Rotunda')) { h = 24; y = 9.0; mat = mMarble; }
-    else if (n.includes('Parliament')) { h = 15; y = 9.0; mat = mMarble; }
-    else if (n.includes('Executive Palace')) { h = 16; y = 6.0; mat = mMarble; }
-    else if (n.includes('Supreme Court')) { h = 14; y = 6.0; mat = mMarble; }
-    else if (n.includes('Pentagon HQ')) { h = 18; y = 6.0; mat = new THREE.MeshLambertMaterial({ color: 0xd8d3c8 }); }
-    else if (n.includes('Pentagon Defense Perimeter Moat')) { group.add(flatPoly(f.pts, 6.16, waterMat)); continue; }
-    else if (n.includes('Helipad')) { group.add(flatPoly(f.pts, 6.25, mSteel)); continue; }
-    else if (n.includes('Euro-Rail Terminal')) { h = 18; y = 6.0; mat = mGlass; }
-    else if (n.includes('European Central Bank')) { h = 44; y = 6.0; mat = mGlass; }
-    else if (n.includes('Federal Mint')) { h = 15; y = 6.0; mat = mNavy; }
-    else if (n.includes('Diplomatic Rotunda')) { h = 14; y = 6.0; mat = mMarble; }
-    else if (n.includes('Embassy Pavilion')) { h = 11; y = 6.0; mat = new THREE.MeshLambertMaterial({ color: 0xe8e2d5 }); }
-    else if (n.includes('Royal Opera')) { h = 17; y = 6.0; mat = mCrimson; }
-    else if (n.includes('Library of Europe')) { h = 16; y = 6.0; mat = mGlass; }
-    else if (n.includes('Federal University')) { h = 13; y = 6.0; mat = new THREE.MeshLambertMaterial({ color: 0xe6dfd0 }); }
-    else if (n.includes('Obelisk')) { continue; } // custom obelisk below
+    if (n.includes('Pentagon Defense Perimeter Moat')) { group.add(flatPoly(f.pts, 6.16, waterMat)); continue; }
+    if (n.includes('Helipad')) { group.add(flatPoly(f.pts, 6.25, mSteel)); continue; }
+    if (n.includes('Obelisk')) { continue; } // custom obelisk below
+    if (n.includes('Forecourt')) { group.add(flatPoly(f.pts, 9.15, mMarble)); continue; }
+
+    const b = polyBounds(f.pts);
+    let h = 14, y = 6.0, mat = mLimestoneBaroque;
+
+    if (n.includes('Parliament — Central Rotunda')) {
+      h = 24; y = 9.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      // Colonnaded Capitol Drum + Patinated Copper Baroque Dome + Gilded Cupola
+      const drumR = 16.5;
+      const drum = new THREE.Mesh(new THREE.CylinderGeometry(drumR, drumR * 1.08, 14, 24), mMarble);
+      drum.position.set(b.cx, y + h + 7, b.cz); group.add(drum);
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.78, 12.5, 8), mMarble);
+        c.position.set(b.cx + Math.cos(a) * (drumR + 0.9), y + h + 6.5, b.cz + Math.sin(a) * (drumR + 0.9));
+        group.add(c);
+      }
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(drumR, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mCopperDome);
+      dome.position.set(b.cx, y + h + 14, b.cz); group.add(dome);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(drumR + 0.3, 0.7, 8, 28), mGold);
+      band.rotation.x = Math.PI / 2; band.position.set(b.cx, y + h + 14, b.cz); group.add(band);
+      const lantern = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.8, 10, 12), mGold);
+      lantern.position.set(b.cx, y + h + 14 + drumR + 4, b.cz); group.add(lantern);
+      continue;
+    } else if (n.includes('Parliament')) {
+      h = 15; y = 9.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.92, b.d * 0.88, 5.0, mSlateMansard);
+      continue;
+    } else if (n.includes('Executive Palace')) {
+      // Versailles-inspired Court of Honor + Ceremonial State Ballroom (White House State Ballroom tradition)
+      h = 16; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.94, b.d * 0.88, 5.8, mSlateMansard);
+      addCopperDomePavilion(b.cx, b.cz - b.d * 0.08, y + h + 5.2, 8.2, 5.5);
+      addClassicalPortico(b.cx, b.cz, y, h, Math.min(28, b.w * 0.5), 8, b.d * 0.5 + 2.2);
+      // East Wing Ceremonial State Ballroom pavilion with arched windows & gilded balustrade
+      const br = new THREE.Mesh(new THREE.BoxGeometry(22, 13.5, 16), mCreamPalace);
+      br.position.set(b.cx + b.w * 0.5 + 11, y + 6.75, b.cz);
+      group.add(br);
+      addMansardRoof(b.cx + b.w * 0.5 + 11, b.cz, y + 13.5, 22, 16, 4.2, mSlateMansard);
+      addClassicalPortico(b.cx + b.w * 0.5 + 11, b.cz, y, 13.5, 14, 6, 9.2);
+      continue;
+    } else if (n.includes('Supreme Court — Main')) {
+      h = 15; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.92, b.d * 0.88, 4.5, mSlateMansard);
+      addClassicalPortico(b.cx, b.cz, y, h, Math.min(26, b.w * 0.6), 8, -b.d * 0.5 - 2.2);
+      continue;
+    } else if (n.includes('Supreme Court')) {
+      h = 13; y = 6.0; mat = mCreamPalace;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.9, b.d * 0.9, 3.8, mSlateMansard);
+      continue;
+    } else if (n.includes('Pentagon HQ')) {
+      h = 17; y = 6.0; mat = mCreamPalace;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      const rim = ribbonLine([...f.pts, f.pts[0]], 3.2, y + h + 0.6, mGold);
+      group.add(rim);
+      continue;
+    } else if (n.includes('Euro-Rail Terminal')) {
+      // Beaux-Arts & Classical Baroque Limestone Rail Palace with vaulted copper-and-stone barrel roof (ZERO glass box)
+      h = 16; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      const vault = new THREE.Mesh(new THREE.CylinderGeometry(b.d * 0.44, b.d * 0.44, b.w * 0.92, 18, 1, false, 0, Math.PI), mCopperDome);
+      vault.rotation.z = Math.PI / 2;
+      vault.rotation.x = Math.PI / 2;
+      vault.position.set(b.cx, y + h, b.cz);
+      group.add(vault);
+      addClassicalPortico(b.cx, b.cz, y, h, 30, 8, b.d * 0.5 + 2.4);
+      continue;
+    } else if (n.includes('European Central Bank')) {
+      // ECB Twin Classical Baroque Palaces (NO modern glass towers — limestone + slate mansard + copper dome)
+      h = 22; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.92, b.d * 0.92, 5.5, mSlateMansard);
+      addCopperDomePavilion(b.cx, b.cz, y + h + 5.0, Math.min(b.w, b.d) * 0.34, 5.2);
+      addClassicalPortico(b.cx, b.cz, y, h, Math.min(18, b.w * 0.65), 6, -b.d * 0.5 - 2.0);
+      continue;
+    } else if (n.includes('Federal Mint')) {
+      h = 15; y = 6.0; mat = mCreamPalace;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.9, b.d * 0.9, 4.4, mSlateMansard);
+      addClassicalPortico(b.cx, b.cz, y, h, 16, 6, -b.d * 0.5 - 2.0);
+      continue;
+    } else if (n.includes('Diplomatic Rotunda')) {
+      h = 14; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addCopperDomePavilion(b.cx, b.cz, y + h, Math.min(b.w, b.d) * 0.4, 5.0);
+      continue;
+    } else if (n.includes('Embassy Pavilion')) {
+      h = 11.5; y = 6.0; mat = mCreamPalace;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.9, b.d * 0.9, 3.6, mSlateMansard);
+      continue;
+    } else if (n.includes('Royal Opera')) {
+      // Palais Garnier / Vienna Staatsoper Baroque Limestone & Copper-Domed Opera Palace
+      h = 17; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.88, b.d * 0.86, 4.8, mSlateMansard);
+      addCopperDomePavilion(b.cx, b.cz, y + h + 4.4, 9.5, 5.5);
+      addClassicalPortico(b.cx, b.cz, y, h, 24, 8, -b.d * 0.5 - 2.0);
+      continue;
+    } else if (n.includes('Library of Europe')) {
+      // Classical Limestone Circular Pantheon-style Knowledge Rotunda (ZERO glass box)
+      h = 16; y = 6.0; mat = mLimestoneBaroque;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addCopperDomePavilion(b.cx, b.cz, y + h, Math.min(b.w, b.d) * 0.42, 4.8);
+      continue;
+    } else if (n.includes('Federal University')) {
+      h = 13.5; y = 6.0; mat = mCreamPalace;
+      group.add(extrudePoly(f.pts, h, y, mat));
+      addMansardRoof(b.cx, b.cz, y + h, b.w * 0.92, b.d * 0.92, 4.2, mSlateMansard);
+      addCopperDomePavilion(b.cx, b.cz, y + h + 3.8, 7.0, 4.5);
+      continue;
+    }
 
     group.add(extrudePoly(f.pts, h, y, mat));
   }
@@ -698,26 +902,17 @@ export async function buildDanubia(waterMat) {
     makeLabel(group, 'Tri-Border Obelisk (48.0067° N, 17.1605° E)', 0, 78, 0, 1.05);
   }
 
-  // B. European Parliament Capitol Dome at km (2.85, 0.0)
-  {
-    const px = toX(2.85), pz = toZ(0.0);
-    const drum = new THREE.Mesh(new THREE.CylinderGeometry(16, 17.5, 14, 24), mMarble);
-    drum.position.set(px, 36, pz); group.add(drum);
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(16, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mNavy);
-    dome.position.set(px, 43, pz); group.add(dome);
-    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.8, 9, 12), mGold);
-    lantern.position.set(px, 61, pz); group.add(lantern);
-    makeLabel(group, 'European Parliament (Capitol Island)', px, 74, pz, 1.0);
-  }
+  // B. European Parliament Label
+  makeLabel(group, 'European Parliament (Capitol Island)', toX(2.85), 76, toZ(0.0), 1.0);
 
   // C. Labels for major federal landmarks
-  makeLabel(group, 'Executive Palace', toX(0), 34, toZ(1.58), 0.85);
-  makeLabel(group, 'European Supreme Court', toX(0), 32, toZ(-1.55), 0.85);
+  makeLabel(group, 'Executive Palace & State Ballroom', toX(0), 38, toZ(1.58), 0.85);
+  makeLabel(group, 'European Supreme Court', toX(0), 34, toZ(-1.55), 0.85);
   makeLabel(group, 'European Defense HQ (Pentagon)', toX(3.35), 36, toZ(2.25), 0.88);
-  makeLabel(group, 'Central Euro-Rail Terminal (12-Track)', toX(0), 38, toZ(3.7), 0.9);
-  makeLabel(group, 'Financial Quarter · ECB', toX(-2.97), 58, toZ(-1.45), 0.85);
-  makeLabel(group, 'Embassy Row · Diplomatic Rotunda', toX(-3.1), 32, toZ(1.65), 0.82);
-  makeLabel(group, 'Cultural Quarter · Opera · Library · University', toX(2.85), 32, toZ(-1.75), 0.82);
+  makeLabel(group, 'Central Euro-Rail Palace (12-Track)', toX(0), 40, toZ(3.7), 0.9);
+  makeLabel(group, 'Financial Quarter · ECB Twin Palaces', toX(-2.97), 50, toZ(-1.45), 0.85);
+  makeLabel(group, 'Embassy Row · Diplomatic Rotunda', toX(-3.1), 34, toZ(1.65), 0.82);
+  makeLabel(group, 'Cultural Quarter · Opera · Library · University', toX(2.85), 36, toZ(-1.75), 0.82);
   makeLabel(group, 'Danube Federal Harbor', toX(7.28), 26, toZ(1.38), 0.85, 'rgba(20,60,110,0.85)');
   makeLabel(group, 'Eastern Retention Wetlands (S1–S4)', toX(7.0), 24, toZ(-0.9), 0.8, 'rgba(30,90,60,0.85)');
   makeLabel(group, 'Donauinsel Flood-Relief Bypass', toX(4.8), 26, toZ(5.2), 0.82, 'rgba(20,60,110,0.85)');
@@ -757,6 +952,22 @@ export async function buildDanubia(waterMat) {
       im.setColorAt(i, col);
     });
     group.add(im);
+    // Classical European pitched mansard roofs on all Garden Ward perimeter blocks
+    const rGeo = new THREE.CylinderGeometry(0.45, 0.72, 1, 4);
+    rGeo.rotateY(Math.PI / 4);
+    rGeo.translate(0, 0.5, 0);
+    const imR = new THREE.InstancedMesh(rGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), blocks.length);
+    const roofPal = [0x334155, 0x3f4e63, 0x4b5c70, 0x7c4333, 0x3b495c];
+    blocks.forEach((b, i) => {
+      q.setFromAxisAngle(up, b[3]);
+      s.set(b[4] * 1.02, Math.max(2.2, b[5] * 0.34), b[4] * 0.74);
+      p.set(b[0], b[1] + b[5], b[2]);
+      m4.compose(p, q, s);
+      imR.setMatrixAt(i, m4);
+      col.setHex(roofPal[i % roofPal.length]);
+      imR.setColorAt(i, col);
+    });
+    group.add(imR);
   }
 
   // 9. Sixty-Four Strictly Civic Quadrilingual 1-km Granite Boundary Markers (16x16 km = 256 km², 64 km perimeter)
