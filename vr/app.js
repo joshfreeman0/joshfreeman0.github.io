@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
+import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
@@ -27,8 +28,8 @@ function heightAt(x, z) {
 }
 function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
 const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
-let activeWorld = 'fowling', danubia = null;
-const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : fpGroundAt(x, z);
+let activeWorld = 'fowling', danubia = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
+const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -340,17 +341,52 @@ danubia.group.visible = false;
 scene.add(danubia.group);
 Object.assign(views, danubia.views);
 
-// VR Portal inside Fowling Pond (near Summer Village spawn) to enter Danubia without leaving VR
+// VR Portals inside Fowling Pond (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
 const fpPortal = makeVrPortal(
   'danubia', 'Danubia', 'European Federal Capital',
   SV.V.x - 14, fpGroundAt(SV.V.x - 14, SV.V.z + 5), SV.V.z + 5,
   faceTo(SV.V.x - 14, SV.V.z + 5, SV.V.x - 6, SV.V.z + 9)
 );
-fpGroup.add(fpPortal.group);
+const fpPalacePortal = makeVrPortal(
+  'palaces', 'Palaces', '14 Palaces & Conservatory',
+  SV.V.x - 12, fpGroundAt(SV.V.x - 12, SV.V.z + 13), SV.V.z + 13,
+  faceTo(SV.V.x - 12, SV.V.z + 13, SV.V.x - 6, SV.V.z + 9)
+);
+fpGroup.add(fpPortal.group, fpPalacePortal.group);
 
-const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : ground;
-const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : [fpPortal.hitMesh];
-const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : xrSpots;
+// VR Portal inside Danubia (Grand Mall) to enter Palaces without leaving VR
+const danPalacePortal = makeVrPortal(
+  'palaces', 'Palaces', '14 Palaces & Conservatory',
+  22, danubia.groundAt(22, 18), 18,
+  faceTo(22, 18, 0, 26)
+);
+danubia.group.add(danPalacePortal.group);
+danubia.portals.push(danPalacePortal.hitMesh);
+
+async function ensurePalaces() {
+  if (palaces) return palaces;
+  if (!palacesLoading) {
+    status('Loading 14 Palaces & Botanical Conservatory…');
+    palacesLoading = buildPalacesShowcase().then((p) => {
+      palaces = p;
+      palaces.group.visible = (activeWorld === 'palaces');
+      scene.add(palaces.group);
+      Object.assign(views, palaces.views);
+      status('');
+      return palaces;
+    }).catch((err) => {
+      palacesLoading = null;
+      status('Failed to load Palaces showcase.');
+      console.error(err);
+      throw err;
+    });
+  }
+  return palacesLoading;
+}
+
+const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
+const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh];
+const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
 
 function showBanner(text) {
   const c = flyTag.userData.c, g = c.getContext('2d');
@@ -362,37 +398,108 @@ function showBanner(text) {
   flyTag.userData.t.needsUpdate = true; flyTagT = 2.6; flyTag.material.opacity = 1; flyTag.visible = true;
 }
 
-function switchWorld(name, opts = {}) {
-  if (name !== 'danubia' && name !== 'fowling') return;
+async function switchWorld(name, opts = {}) {
+  if (name !== 'danubia' && name !== 'fowling' && name !== 'palaces') return;
+  if (name === 'palaces') await ensurePalaces();
   activeWorld = name;
   fpGroup.visible = (name === 'fowling');
   danubia.group.visible = (name === 'danubia');
+  if (palaces) palaces.group.visible = (name === 'palaces');
   document.body.classList.toggle('world-danubia', name === 'danubia');
+  document.body.classList.toggle('world-palaces', name === 'palaces');
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
-  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia');
-  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : 'VR · Fowling Pond';
+  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyPal = $('info-palaces');
+  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
+  if (bodyPal) bodyPal.style.display = name === 'palaces' ? '' : 'none';
+
+  const targetPalaceSpot = (name === 'palaces') ? (resolvePalaceSpot(opts.spot) || currentPalaceSpot || 'blenheim-palace') : null;
+  if (targetPalaceSpot) {
+    currentPalaceSpot = targetPalaceSpot;
+    const sel = $('palace-select');
+    if (sel) sel.value = targetPalaceSpot;
+  }
+
   if (!opts.keepUrl) {
     try {
       const u = new URL(location.href);
-      if (name === 'danubia') u.searchParams.set('spot', 'danubia'); else u.searchParams.delete('spot');
+      if (name === 'danubia') u.searchParams.set('spot', 'danubia');
+      else if (name === 'palaces') u.searchParams.set('spot', targetPalaceSpot || 'blenheim-palace');
+      else u.searchParams.delete('spot');
       history.replaceState(null, '', u.pathname + u.search);
     } catch (e) {}
   }
+
   spotIdx = 0;
   if (renderer.xr.isPresenting) {
-    placeRig(activeXrSpots()[0]());
-    showBanner(name === 'danubia' ? 'DANUBIA CAPITAL' : 'FOWLING POND 1600');
+    const xrTarget = (name === 'palaces' && palaces && palaces.xrSpotById[targetPalaceSpot])
+      ? palaces.xrSpotById[targetPalaceSpot]()
+      : activeXrSpots()[0]();
+    placeRig(xrTarget);
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
   } else {
-    const v = views[name === 'danubia' ? 'd-overview' : 'overview'];
-    if (opts.instant) {
-      fly = null;
-      camera.position.set(...v.p); controls.target.set(...v.t); controls.update();
-    } else {
-      goTo(name === 'danubia' ? 'd-overview' : 'overview');
+    const viewKey = name === 'danubia' ? 'd-overview' : name === 'palaces' ? targetPalaceSpot : 'overview';
+    const v = views[viewKey];
+    if (v) {
+      if (opts.instant) {
+        fly = null;
+        camera.position.set(...v.p); controls.target.set(...v.t); controls.update();
+      } else {
+        goTo(viewKey);
+      }
     }
   }
+}
+
+async function goToPalace(spotId, opts = {}) {
+  const resolved = resolvePalaceSpot(spotId) || 'blenheim-palace';
+  if (activeWorld !== 'palaces') {
+    await switchWorld('palaces', { spot: resolved, instant: opts.instant, keepUrl: opts.keepUrl });
+    return;
+  }
+  currentPalaceSpot = resolved;
+  const sel = $('palace-select');
+  if (sel) sel.value = resolved;
+  if (!opts.keepUrl) {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('spot', resolved);
+      history.replaceState(null, '', u.pathname + u.search);
+    } catch (e) {}
+  }
+  const v = views[resolved];
+  if (renderer.xr.isPresenting && palaces && palaces.xrSpotById[resolved]) {
+    const xrT = palaces.xrSpotById[resolved]();
+    placeRig(xrT);
+    if (xrT.banner) showBanner(xrT.banner);
+  } else if (v) {
+    if (opts.instant) { fly = null; camera.position.set(...v.p); controls.target.set(...v.t); controls.update(); }
+    else goTo(resolved);
+  }
+}
+
+// Populate Palaces dropdown & wire prev/next/quick-jump controls
+{
+  const sel = $('palace-select');
+  if (sel) {
+    for (const sp of PALACE_SPOTS) {
+      const opt = document.createElement('option');
+      opt.value = sp.id;
+      opt.textContent = sp.label;
+      sel.appendChild(opt);
+    }
+    sel.addEventListener('change', () => goToPalace(sel.value));
+  }
+  const stepPalace = (dir) => {
+    const idx = Math.max(0, PALACE_SPOTS.findIndex(s => s.id === currentPalaceSpot));
+    const next = PALACE_SPOTS[(idx + dir + PALACE_SPOTS.length) % PALACE_SPOTS.length];
+    goToPalace(next.id);
+  };
+  const pPrev = $('palace-prev'), pNext = $('palace-next');
+  if (pPrev) pPrev.addEventListener('click', () => stepPalace(-1));
+  if (pNext) pNext.addEventListener('click', () => stepPalace(1));
+  document.querySelectorAll('[data-palace]').forEach(b => b.addEventListener('click', () => goToPalace(b.dataset.palace)));
 }
 
 let fly = null;
@@ -414,7 +521,7 @@ const xrSpots = [
   () => ({ x: FV.V.x + 5, z: FV.V.z - 6, face: [FV.shore.x, FV.shore.z] }),
 ];
 let spotIdx = 0;
-function placeRig(s) { if (!s) return; const y = s.y ?? groundAt(s.x, s.z); rig.position.set(s.x, y, s.z); rig.rotation.set(0, Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z)), 0); }
+function placeRig(s) { if (!s) return; const y = s.y ?? groundAt(s.x, s.z); rig.position.set(s.x, y, s.z); const yaw = (typeof s.yaw === 'number') ? s.yaw : Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z)); rig.rotation.set(0, yaw, 0); if (s.banner && renderer.xr.isPresenting) showBanner(s.banner); }
 const savedCam = { p: new THREE.Vector3(), t: new THREE.Vector3() };
 renderer.xr.addEventListener('sessionstart', () => { if (flyOn) { flyOn = false; resetFlyUi(); handBackToOrbit(); } landing = false; flyVel.set(0, 0, 0); savedCam.p.copy(camera.position); savedCam.t.copy(controls.target); controls.enabled = false; placeRig(activeXrSpots()[0]()); document.body.classList.add('in-xr'); });
 renderer.xr.addEventListener('sessionend', () => { if (flyOn) { flyOn = false; resetFlyUi(); } landing = false; flyVel.set(0, 0, 0); rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); camera.position.copy(savedCam.p); controls.target.copy(savedCam.t); controls.enabled = true; document.body.classList.remove('in-xr'); });
@@ -439,7 +546,7 @@ const xrWalk = (dt) => {
     if (b4 && !prev.b4) setNight(!night); if (b5 && !prev.b5) { const sp = activeXrSpots(); spotIdx = (spotIdx + 1) % sp.length; placeRig(sp[spotIdx]()); }
     btnPrev[key] = { b3, b4, b5 }; }
   flyStepVR(dt);
-  for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
+  for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const ph = ray.intersectObjects(activePortals())[0]; if (ph && ph.object.userData && ph.object.userData.targetWorld) { c.userData.portalHit = ph.object.userData.targetWorld; c.userData.hit = null; marker.position.copy(ph.point); marker.visible = true; continue; } c.userData.portalHit = null; const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
 };
 
 // ---------- flying ----------
@@ -528,7 +635,8 @@ renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
   if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / 1600); const e = k * k * (3 - 2 * k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (flyOn) { camera.lookAt(controls.target); syncAngles(); } if (k >= 1) fly = null; }
   if (flyTagT > 0) { flyTagT -= dt; flyTag.material.opacity = Math.max(0, Math.min(1, flyTagT / 0.6)); flyTag.visible = flyTagT > 0; }
-  if (!renderer.xr.isPresenting) { if (flyOn) flyStepDesktop(dt); else controls.update(); const g = groundAt(camera.position.x, camera.position.z) + 3; if (camera.position.y < g) camera.position.y = g; }
+  if (!renderer.xr.isPresenting) { if (flyOn) flyStepDesktop(dt); else controls.update(); const minH = activeWorld === 'palaces' ? 1.2 : 3; const g = groundAt(camera.position.x, camera.position.z) + minH; if (camera.position.y < g) camera.position.y = g; }
+  if (activeWorld === 'palaces' && palaces) palaces.tick(t);
   else xrWalk(dt);
   ripT.offset.set(t * 0.002, t * 0.0013);
   for (const S of smokeSets) { const a = S.pts.geometry.attributes.position; for (let i = 0; i < S.smoke.length; i++) { const p = S.smoke[i]; const k = (p.t + t * 0.06) % 1; a.setXYZ(i, p.x + Math.sin(t * 0.4 + p.s * 6) * k * 2.5 + k * 3, p.y + k * 14, p.z + Math.cos(t * 0.3 + p.s * 6) * k * 2); } a.needsUpdate = true; }
@@ -538,5 +646,7 @@ renderer.setAnimationLoop(() => {
 });
 if (innerWidth < 700) $('info').classList.add('hide');
 const initSpot = new URLSearchParams(location.search).get('spot');
+const initPalace = resolvePalaceSpot(initSpot);
 if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
-window.__fp = { goTo, setNight, setFly, switchWorld, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), ready: true };
+else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
+window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true };

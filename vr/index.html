@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VR · Josh Freeman</title>
-<meta name="description" content="Explore Fowling Pond (about 1600) and Danubia — the 16×16 km Danube Federal Capital master plan with its The Danube Bastion and 5-layer flood defense — in 3D or WebXR VR.">
+<meta name="description" content="Explore Fowling Pond (about 1600), Danubia — the 16×16 km Danube Federal Capital master plan — and 14 walkable classical palaces &amp; botanical conservatory in 3D or WebXR VR.">
 <link rel="canonical" href="https://joshfreeman.org/vr/">
 <meta name="theme-color" content="#13294B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VR · Josh Freeman">
 <meta property="og:title" content="VR · Walkable Architecture, Palaces &amp; Danubia">
-<meta property="og:description" content="Walk Fowling Pond about 1600 or explore Danubia — a purpose-built European federal capital on the Danube — seamlessly in 3D and WebXR VR.">
+<meta property="og:description" content="Walk 14 classical palaces, a vaulted botanical conservatory, Fowling Pond about 1600, and Danubia on the Danube seamlessly in 3D and WebXR VR.">
 <meta property="og:url" content="https://joshfreeman.org/vr/">
 <meta property="og:image" content="https://joshfreeman.org/vr/og-vr-v2.jpg">
 <meta property="og:image:secure_url" content="https://joshfreeman.org/vr/og-vr-v2.jpg">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="VR emblem with classical palace rotunda on golden VR grid">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VR · Walkable Architecture, Palaces &amp; Danubia">
-<meta name="twitter:description" content="Walk Fowling Pond about 1600 or explore Danubia on the Danube in 3D and WebXR VR.">
+<meta name="twitter:description" content="Walk 14 classical palaces, Fowling Pond about 1600, and Danubia on the Danube in 3D and WebXR VR.">
 <meta name="twitter:image" content="https://joshfreeman.org/vr/og-vr-v2.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -29,19 +29,23 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#d6dccf;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none}
 canvas{display:block}
-#hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none;z-index:4}
-#hud button,#hud a.hud-link{pointer-events:auto;border:0;border-radius:18px;padding:9px 13px;font-size:14px;font-weight:600;background:rgba(19,41,75,.86);color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;pointer-events:none;z-index:4}
+#hud button,#hud a.hud-link,#hud select{pointer-events:auto;border:0;border-radius:18px;padding:9px 13px;font-size:14px;font-weight:600;background:rgba(19,41,75,.86);color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+#hud select{border:1.5px solid rgba(197,155,39,.75);max-width:260px;font-family:inherit}
+#hud select option{background:#13294B;color:#fff}
 #hud button:active,#hud a.hud-link:active{background:#2f6f9c}
 #hud button.world-btn{background:rgba(19,41,75,.72);border:1.5px solid rgba(197,155,39,.55)}
 #hud button.world-btn.active{background:#C59B27;color:#13294B;border-color:#C59B27}
 #hud a.hud-link.slides-btn{background:#9E1B32;color:#fff}
-#hud button.fp-only{display:inline-flex}
-#hud button.danubia-only{display:none}
-body.world-danubia #hud button.fp-only{display:none}
-body.world-danubia #hud button.danubia-only{display:inline-flex}
+#hud .fp-only{display:inline-flex}
+#hud .danubia-only,#hud .palaces-only{display:none}
+body.world-danubia #hud .fp-only,body.world-danubia #hud .palaces-only{display:none}
+body.world-danubia #hud .danubia-only{display:inline-flex}
+body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only{display:none}
+body.world-palaces #hud .palaces-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;max-height:calc(100vh - 110px);overflow-y:auto;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
-#info.hide #info-fp,#info.hide #info-danubia{display:none}
+#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-palaces{display:none}
 #info ul{margin:6px 0;padding-left:18px}
 #info a{color:#13294B;font-weight:600}
 #info-toggle{position:absolute;top:8px;right:10px;border:0;background:none;font-size:16px;cursor:pointer}
@@ -59,7 +63,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 #flyr button.on{background:#e07a2c}#ffast{font-size:13px!important}
 #flyhint{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,63,.9);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;max-width:80%;text-align:center;z-index:6}
 #flyhint.show{display:block}
-@media (max-width:600px){#info{max-width:calc(100% - 40px);font-size:12px}#hud button,#hud a.hud-link{padding:7px 10px;font-size:12px}}
+@media (max-width:600px){#info{max-width:calc(100% - 40px);font-size:12px}#hud button,#hud a.hud-link,#hud select{padding:7px 10px;font-size:12px}#hud select{max-width:190px}}
 </style>
 </head>
 <body>
@@ -68,14 +72,19 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <div id="info-fp">
 <p>Pine Swamp, Raynham / Taunton MA, as it may have looked about 1600: the pond open again, no landfills, no roads and no bridges. Ground shape is USGS 3DEP elevation (heights ×2) with every landfill, gravel pit, fill pad, highway, road bed and rail bed rebuilt as natural ground.</p>
 <ul><li>Summer village on the east shore (later remembered as King Philip's camp)</li><li>Spring fishing camp on the Taunton River, with a fish weir</li><li>Fowling camp on the north shore</li><li>Footpaths toward Nemasket, Titicut and Cohannet</li><li>Rivers and brooks: Taunton River, Mill River, Forge River, Pine Swamp Brook, Dam Lot Brook, and the great pond to the west</li><li>Old-growth pine, oak, chestnut and cedar swamp</li></ul>
-<p><b>In VR:</b> Look for the glowing <b>Danubia VR Portal</b> near the Summer Village — point and pull the trigger to switch directly to Danubia without leaving VR. B/Y cycles spots, A/X toggles day/night, thumbstick click flies.</p>
+<p><b>In VR:</b> Look for the glowing <b>Danubia</b> and <b>Palaces</b> VR Portals near the Summer Village — point and pull the trigger to switch worlds without leaving VR. B/Y cycles spots, A/X toggles day/night, thumbstick click flies.</p>
 <p style="color:#6a5a40">The shoreline, villages and paths are respectful estimates, not a survey or excavation. <a href="2026/">See the 2026 world</a> · <a href="/danubia/">Danubia Presentation ↗</a></p>
 </div>
 <div id="info-danubia" style="display:none">
 <p><b>Danubia</b> (<code>48.0067° N, 17.1605° E</code>) — a purpose-built <b>16×16 km (256 km²)</b> European Federal Capital at the Austria–Slovakia–Hungary Danube tri-border.</p>
 <ul><li><b>The Danube Bastion:</b> Monumental Central European coursed Danube limestone and warm granite ashlar riverfront bastion with battered masonry walls, vaulted arched watergate, stone loggia, carved balustrades, wide river steps, bronze lanterns, and linden-lined promenade terraces.</li><li><b>5-Layer Flood Defense:</b> Real OSM Danube / Old Danube / Mosoni-Duna channels, <i>Donauinsel</i> bypass, Locks L1 &amp; L2, +6 m Civic Plinth, Eastern Wetlands S1–S4, Pumps P1–P3</li><li><b>Parliamentary Triangle &amp; Civic Core:</b> Tri-Border Obelisk, European Parliament on Capitol Island, Executive Palace, Supreme Court, 5-sided Defense HQ, 12-track Euro-Rail Terminal, ECB, Embassy Row, Cultural Quarter, Four Garden Wards, and 64 quadrilingual 1-km civic granite boundary stones (EN / DE / SK / HU)</li></ul>
-<p><b>In VR:</b> Point at the glowing <b>Fowling Pond VR Portal</b> on the Grand Mall or The Danube Bastion and pull trigger to switch back inside the same WebXR session. B/Y cycles Danubia landmarks.</p>
+<p><b>In VR:</b> Point at the glowing <b>Fowling Pond</b> or <b>Palaces</b> VR Portals on the Grand Mall and pull trigger to switch worlds inside the same WebXR session. B/Y cycles Danubia landmarks.</p>
 <p><a href="/danubia/">Open Full Interactive Danubia Presentation ↗</a></p>
+</div>
+<div id="info-palaces" style="display:none">
+<p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
+<ul><li><b>Grand Palaces:</b> Blenheim Palace, Château de Bordeaux, Orangerie Palace, Royal Courtyard Palace, Royal State Palace</li><li><b>Historic Estates &amp; Landmarks:</b> Biltmore Estate, Windsor Court Estate, Imperial Hotel Tokyo (FLW), Arts &amp; Industries Building, Thornfield Hall</li><li><b>Classical Villas &amp; Rotundas:</b> Octagonal-Rotunda Palace, Grand Apse &amp; Rotunda Estate, Sater Courtyard Villa, Double-Stair Atrium Villa, Botanical Glass Conservatory</li></ul>
+<p><b>In VR:</b> Press <b>B / Y</b> to cycle through all 14 palaces and the Botanical Conservatory without leaving WebXR, or point at the glowing VR Portals in Blenheim Great Court to jump directly to <b>Danubia</b> or <b>Fowling Pond</b>.</p>
 </div>
 </div>
 <div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Up">▲</button><button id="fdown" aria-label="Down">▼</button><button id="ffast">Fast</button></div></div>
@@ -84,6 +93,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <div id="hud">
 <button class="world-btn active" data-world="fowling">Fowling Pond</button>
 <button class="world-btn" data-world="danubia">Danubia</button>
+<button class="world-btn" data-world="palaces">Palaces</button>
 <a class="hud-link slides-btn" href="/danubia/">Danubia Slides ↗</a>
 <button class="fp-only" data-view="overview">Overview</button>
 <button class="fp-only" data-view="village">Summer village</button>
@@ -96,9 +106,17 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="danubia-only" data-view="d-parl">Parliament</button>
 <button class="danubia-only" data-view="d-flood">Flood Defense</button>
 <button class="danubia-only" data-view="d-rail">Euro-Rail</button>
+<button class="palaces-only" id="palace-prev" aria-label="Previous palace">◀</button>
+<select class="palaces-only" id="palace-select" aria-label="Choose a palace or interior"></select>
+<button class="palaces-only" id="palace-next" aria-label="Next palace">▶</button>
+<button class="palaces-only" data-palace="blenheim-palace">Blenheim</button>
+<button class="palaces-only" data-palace="chateau-bordeaux">Bordeaux</button>
+<button class="palaces-only" data-palace="biltmore-estate">Biltmore</button>
+<button class="palaces-only" data-palace="imperial-hotel">Imperial</button>
+<button class="palaces-only" data-palace="bank-conservatory">Conservatory</button>
 <button id="night">Night</button>
 <button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=vr4"></script>
+<script type="module" src="app.js?v=vr5"></script>
 </body>
 </html>
