@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NORDIA — Nordic Federal Capital at Svinesund / Iddefjord</title>
+<meta name="description" content="Interactive presentation of Nordia (59.0975° N, 11.2706° E): a 16×16 km Classical Baroque Nordic Federal Capital straddling Norway and Sweden at Svinesund / Iddefjord, with 64 trilingual civic boundary stones, Twin Royal Bridges, and 3D WebXR VR.">
+<link rel="canonical" href="https://joshfreeman.org/nordia/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NORDIA — Nordic Federal Capital at Svinesund / Iddefjord">
+<meta property="og:description" content="16×16 km border diamond straddling Norway and Sweden at 59.0975° N, 11.2706° E · Classical Baroque Palaces, 64 Trilingual Stones, One-Page Summary PDF & 3D VR.">
+<meta property="og:url" content="https://joshfreeman.org/nordia/">
+<meta property="og:image" content="https://joshfreeman.org/nordia/nordia-map.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1A32;
+  --navy-soft:#1E3A63;
+  --gold:#C59B27;
+  --gold-light:#E5C97B;
+  --crimson:#9E1B32;
+  --white:#FFFFFF;
+  --ivory:#FAF8F3;
+  --ink:#1B2533;
+  --muted:#4E5D70;
+  --line:#DDD6C7;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:30;
+  background:rgba(11,26,50,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(197,155,39,.35);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
+.brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.chapters{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{
+  background:transparent;border:1px solid transparent;color:rgba(255,255,255,.72);
+  font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.chapters button:hover{color:#fff;border-color:rgba(197,155,39,.45)}
+.chapters button.active{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-btn{
+  background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.top-btn:hover{background:rgba(255,255,255,.16);border-color:var(--gold)}
+.top-btn.vr-cta{background:var(--crimson);border-color:var(--crimson)}
+.top-btn.vr-cta:hover{background:#b8223d}
+
+.deck{
+  position:fixed;top:54px;bottom:56px;left:0;right:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,2vw,24px);
+}
+.slide{
+  display:none;width:100%;max-width:1240px;height:100%;max-height:760px;
+  background:var(--ivory);border-radius:14px;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.48);border:1px solid rgba(197,155,39,.35);
+  position:relative;padding:clamp(22px,3.2vw,44px) clamp(22px,3.8vw,52px);
+}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:fadeIn .26s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.slide.hero{
+  background:radial-gradient(circle at 82% 20%,rgba(197,155,39,.18),transparent 46%),
+             linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#18355E 100%);
+  color:#fff;border-color:rgba(197,155,39,.55);
+}
+.slide.hero .kicker{color:var(--gold-light)}
+.slide.hero h1{color:#fff;font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.14em;line-height:1.02;margin:10px 0 14px}
+.slide.hero .subtitle{color:#E4E9F1;font-family:var(--serif);font-size:clamp(1.1rem,2.1vw,1.5rem);font-weight:400;max-width:46rem;line-height:1.42}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(197,155,39,.45);
+  color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;
+  background:var(--gold);color:var(--navy-deep);font-weight:700;font-size:14px;text-decoration:none;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-crimson{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;
+  background:var(--crimson);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:none;cursor:pointer;
+}
+.btn-crimson:hover{background:#b8223d}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;
+  background:rgba(255,255,255,.09);color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.28);cursor:pointer;
+}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(255,255,255,.15)}
+
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);margin-bottom:6px}
+h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--navy);line-height:1.15;margin-bottom:12px}
+.lead{font-size:clamp(0.95rem,1.35vw,1.08rem);color:var(--muted);line-height:1.55;max-width:62rem;margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.map-split{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:10px;padding:15px 16px;box-shadow:0 3px 12px rgba(19,41,75,.05);
+}
+.card.navy{border-top-color:var(--navy)}
+.card.crimson{border-top-color:var(--crimson)}
+.card h3{font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin-bottom:6px}
+.card p,.card li{font-size:0.89rem;color:var(--muted);line-height:1.48}
+.card ul{padding-left:16px;margin-top:6px}
+.card li{margin-bottom:4px}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:4px solid var(--navy)}
+.stat .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.stat .val{font-family:var(--serif);font-size:1.38rem;font-weight:700;color:var(--navy);margin-top:2px}
+.stat .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+.map-frame{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 6px 24px rgba(19,41,75,.1)}
+.map-frame img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;border-radius:6px}
+
+.quote-box{
+  background:var(--navy);color:#fff;border-left:4px solid var(--gold);border-radius:10px;
+  padding:15px 18px;margin-top:14px;font-family:var(--serif);font-size:0.98rem;line-height:1.5;
+}
+.quote-box small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);margin-bottom:4px}
+
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:0.86rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 11px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.tbl td{padding:8px 11px;border-top:1px solid var(--line);color:var(--ink)}
+.tbl tr:nth-child(even) td{background:#FAF8F3}
+
+.res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:10px;padding:13px 16px;text-decoration:none;color:var(--ink);transition:all .15s;
+}
+.res-link:hover{border-color:var(--navy);transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,41,75,.09)}
+.r-title{font-weight:700;color:var(--navy);font-size:0.95rem}
+.r-sub{font-size:0.82rem;color:var(--muted);margin-top:2px}
+.arrow{font-size:1.2rem;color:var(--crimson);font-weight:700}
+
+.bottombar{
+  position:fixed;bottom:0;left:0;right:0;height:56px;z-index:30;
+  background:rgba(11,26,50,.96);border-top:1px solid rgba(197,155,39,.3);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:16px;color:#fff;
+}
+.progress-track{flex:1;height:5px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;max-width:520px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:9%;transition:width .2s}
+.nav-controls{display:flex;align-items:center;gap:8px}
+.nav-btn{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.nav-btn:hover{border-color:var(--gold);background:rgba(255,255,255,.18)}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.counter{font-size:13px;font-weight:600;color:var(--gold-light);min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+
+@media (max-width:860px){
+  .grid-2,.grid-3,.grid-4,.map-split,.stat-row,.res-grid{grid-template-columns:1fr}
+  .chapters{display:none}
+  .slide.active{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#s1" onclick="goSlide(0);return false"><span class="diamond"></span>NORDIA</a>
+  <nav class="chapters" id="chapters" aria-label="Slide navigation"></nav>
+  <div class="top-actions">
+    <a class="top-btn" href="Nordia-One-Page-Summary.pdf" target="_blank" rel="noopener">One-Page Summary PDF ↓</a>
+    <a class="top-btn vr-cta" href="/vr/?spot=nordia">Walk in VR ↗</a>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: HERO -->
+  <section class="slide hero active" data-title="Vision">
+    <div class="kicker">Nordic Federal Capital · Norway–Sweden Border</div>
+    <h1>NORDIA</h1>
+    <p class="subtitle">A purpose-built 16 × 16 km Classical Baroque Federal Capital straddling the Norway–Sweden border at Svinesund / Iddefjord — granite cliffs, deep-water sea fjord, Twin Royal Bridges, and timeless Nordic Neoclassical palaces.</p>
+    <div class="hero-meta">
+      <span class="pill">59.0975° N, 11.2706° E</span>
+      <span class="pill">16 × 16 km · 256 km²</span>
+      <span class="pill">64 Trilingual Stones (EN / NO / SV)</span>
+      <span class="pill">Østfold · Västra Götaland</span>
+      <span class="pill">Classical Baroque Code</span>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="Nordia-One-Page-Summary.pdf" target="_blank" rel="noopener">Download One-Page Summary PDF ↓</a>
+      <a class="btn-crimson" href="/vr/?spot=nordia">Walk Nordia in 3D / WebXR ↗</a>
+      <button class="btn-ghost" onclick="goSlide(2)">View Real-Terrain Map →</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: WHY SVINESUND / IDDEFJORD -->
+  <section class="slide" data-title="Site">
+    <div class="kicker">Strategic Geography · Oslo–Gothenburg Corridor</div>
+    <h2>Why Svinesund / Iddefjord</h2>
+    <p class="lead">Positioned halfway down the Oslo–Gothenburg coastal corridor where the Norway–Sweden international border meets the Skagerrak sea fjord, Svinesund offers deep-water maritime access, monumental granite topography, and four centuries of shared Nordic heritage.</p>
+    <div class="grid-3">
+      <div class="card navy">
+        <h3>Deep-Water Fjord &amp; Cliffs</h3>
+        <p>The dramatic Svinesund narrows connect Singlefjord and the Skagerrak to the sheltered Iddefjord, framing natural granite bluffs and pine-forested headlands ideal for terraced Baroque palaces.</p>
+      </div>
+      <div class="card">
+        <h3>Fredriksten Fortress Heritage</h3>
+        <p>Halden's 17th-century Fredriksten star fortress rises directly on the eastern bluff overlooking Iddefjord, anchoring the federal district in authentic Nordic masonry and military-architectural history.</p>
+      </div>
+      <div class="card crimson">
+        <h3>Shared Nordic Crossroads</h3>
+        <p>Straddling Østfold (Norway) and Västra Götaland (Sweden) beside Halden and Strömstad, Nordia sits directly on the E6 and coastal rail spine linking Oslo, Gothenburg, Stockholm, and Copenhagen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: REAL-TERRAIN GEODESIC MAP -->
+  <section class="slide" data-title="Map">
+    <div class="kicker">Real-Terrain Cartography · Exact Geodesic Survey</div>
+    <h2>16 × 16 km Border Diamond</h2>
+    <div class="map-split">
+      <div class="map-frame">
+        <img src="nordia-map.png" alt="Real-terrain geodesic map of Nordia 16×16 km Nordic Federal Capital at Svinesund / Iddefjord">
+      </div>
+      <div>
+        <div class="card navy" style="margin-bottom:12px">
+          <h3>Metric Geodesic Geometry</h3>
+          <ul>
+            <li><b>Center:</b> Svinesund Narrows (<code>59.0975° N, 11.2706° E</code>)</li>
+            <li><b>Dimensions:</b> 16.000 × 16.000 km rotated 45° diamond</li>
+            <li><b>Area &amp; Perimeter:</b> 256.0 km² · 64.0 km great-circle loop</li>
+            <li><b>Half-Diagonal:</b> 11.314 km from center to each cardinal vertex</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cardinal Geodesic Vertices</h3>
+          <ul>
+            <li><b>North (NE-0):</b> 59.199247° N, 11.270600° E</li>
+            <li><b>East (SE-0):</b> 59.097349° N, 11.468712° E</li>
+            <li><b>South (SW-0):</b> 58.995753° N, 11.270600° E</li>
+            <li><b>West (NW-0):</b> 59.097349° N, 11.072488° E (Singlefjord; witness on dry shore)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: 64 CIVIC TRILINGUAL BOUNDARY STONES -->
+  <section class="slide" data-title="64 Stones">
+    <div class="kicker">Geodesic Perimeter Survey · 1 km Intervals</div>
+    <h2>64 Civic Trilingual Boundary Stones</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="lbl">Total Monuments</div><div class="val">64 Stones</div><div class="sub">1 km great-circle spacing</div></div>
+      <div class="stat"><div class="lbl">Max Off-Line Error</div><div class="val">0.0498 m</div><div class="sub">Strictly on geodesic (&lt; 0.1 m)</div></div>
+      <div class="stat"><div class="lbl">Dry-Shore Witnesses</div><div class="val">19 Stones</div><div class="sub">Shifted along edge to dry land</div></div>
+      <div class="stat"><div class="lbl">Min Water Setback</div><div class="val">55.3 m</div><div class="sub">Every stone inland on solid ground</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Strictly Civic Trilingual Inscription</h3>
+        <p>Carved in local Bohus and Iddefjord grey-rose granite obelisks with bronze plaques carrying zero sectarian emblems — strictly civic federal inscriptions in three languages:</p>
+        <div class="quote-box" style="margin-top:10px">
+          <small>Standard Granite Obelisk Face</small>
+          NORDIC FEDERAL DISTRICT<br>
+          NORDISK FØDERALT DISTRIKT<br>
+          NORDISKA FEDERALA DISTRIKTET
+        </div>
+      </div>
+      <div class="card crimson">
+        <h3>Zero-Drift Witness Monument Protocol</h3>
+        <p>Where a nominal 1-km station falls inside Singlefjord, Iddefjord, or an inland lake, the stone is relocated <b>strictly along the exact great-circle geodesic edge</b> (<code>slerp_latlon</code>) to the nearest dry-land point at least 55 m inland.</p>
+        <ul>
+          <li>45 stones stand at exact nominal 1-km dry-land stations</li>
+          <li>19 witness monuments stand on dry shore (including West Corner NW-0)</li>
+          <li>Verified against live OpenStreetMap coastline &amp; inland water polygons</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: CLASSICAL BAROQUE & NORDIC PALACE ARCHITECTURE -->
+  <section class="slide" data-title="Architecture">
+    <div class="kicker">Architectural Charter · Timeless Stone &amp; Copper</div>
+    <h2>Classical Baroque &amp; Nordic Palace Code</h2>
+    <p class="lead">Nordia mandates a permanent Classical Baroque and Nordic Neoclassical architectural standard drawn from Château de Versailles, Stockholm Royal Palace, Drottningholm, and the classical White House ballroom — with <b>zero modern steel-and-glass towers</b>.</p>
+    <div class="grid-3">
+      <div class="card navy">
+        <h3>Materials of the North</h3>
+        <p>Rusticated Bohus &amp; Iddefjord granite plinths, warm pale Gotland limestone facades, carved Ionic and Corinthian colonnades, bronze lanterns, and patinated verdigris copper roofs and domes.</p>
+      </div>
+      <div class="card">
+        <h3>Royal &amp; Civic Lineage</h3>
+        <p>Formal symmetrical cour d'honneur forecourts, rusticated arcades, classical pediments, ceremonial state ballrooms, and axial parterre gardens descending directly to the fjord waters.</p>
+      </div>
+      <div class="card crimson">
+        <h3>Strict Urban Height &amp; Silhouette</h3>
+        <p>All civic and residential blocks remain below the Parliament cupola and Fredriksten bluff line — human-scaled 4–6 story stone facades, pitched copper or slate roofs, and preserved pine horizons.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: TWIN ROYAL BRIDGES & FJORD TERRACES -->
+  <section class="slide" data-title="Bridges">
+    <div class="kicker">The Border Crossing · Ceremonial Water Axis</div>
+    <h2>Twin Royal Bridges &amp; Fjord Terraces</h2>
+    <p class="lead">At the heart of Nordia, the Svinesund narrows become the most dramatic civic waterway in Northern Europe: twin monumental stone-arch bridges uniting the Norwegian and Swedish bluffs above terraced limestone quays.</p>
+    <div class="grid-2">
+      <div class="card navy">
+        <h3>Twin Classical Stone-Arch Bridges</h3>
+        <ul>
+          <li><b>West Ceremonial Bridge:</b> Grand granite and limestone multi-arch processional viaduct with carved balustrades, gilded lamp standards, and central Norway–Sweden border triumphal piers.</li>
+          <li><b>East Transit &amp; Rail Viaduct:</b> Matching classical masonry arch span carrying high-speed Nordic rail and civic avenues cleanly across the narrows without visual clutter.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Formal Fjord Terraces &amp; Quays</h3>
+        <ul>
+          <li><b>North Bank (Østfold):</b> Three descending limestone parterres, reflecting basins, and grand granite water-stairs stepping down from the Nordic Parliament Palace to the royal landing.</li>
+          <li><b>South Bank (Västra Götaland):</b> Pine-framed riverside promenades, classical boathouses, maritime quay arcades, and amphitheater steps facing the sunlit northern bluff.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: NORDIC UNION INSTITUTIONS -->
+  <section class="slide" data-title="Institutions">
+    <div class="kicker">Federal Civic Core · Shared Sovereignty</div>
+    <h2>Nordic Union Institutions</h2>
+    <p class="lead">Four monumental classical complexes anchor the federal district across both banks of Svinesund, balancing Norwegian, Swedish, Danish, Finnish, and Icelandic representation.</p>
+    <div class="grid-4">
+      <div class="card navy">
+        <h3>Nordic Parliament Palace</h3>
+        <p>Crowning the North Fjord Bluff: a Versailles-and-Drottningholm-inspired Baroque palace with copper dome, twin legislative wings, and a grand classical state hall.</p>
+      </div>
+      <div class="card">
+        <h3>Nordic High Court</h3>
+        <p>Occupying the serene South Bank Esplanade: a temple-fronted pale limestone courthouse with hexastyle colonnade, law library rotunda, and quiet courtyard cloisters.</p>
+      </div>
+      <div class="card crimson">
+        <h3>Royal Maritime Admiralty</h3>
+        <p>Guard of the Singlefjord entrance: a granite naval and merchant-marine palace with signal cupola, hydrographic archive, and deep-water ceremonial harbor.</p>
+      </div>
+      <div class="card navy">
+        <h3>Conservatory &amp; Opera</h3>
+        <p>Overlooking Iddefjord toward Fredriksten: a classical limestone opera house, philharmonic hall, and Nordic academy of architecture and fine arts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: FOUR FJORD & FOREST WARDS -->
+  <section class="slide" data-title="Wards">
+    <div class="kicker">Urban Structure · 256 km² Balanced Reserve</div>
+    <h2>Four Fjord &amp; Forest Wards</h2>
+    <table class="tbl">
+      <thead>
+        <tr><th>Ward</th><th>Jurisdiction / Bank</th><th>Character &amp; Anchor</th><th>Landscape Reserve</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>North Bluff Ward</b></td><td>Norway (Østfold)</td><td>Nordic Parliament Palace, Diplomatic Row, Ceremonial Parterres</td><td>Coastal pine ridge &amp; granite overlooks</td></tr>
+        <tr><td><b>East Fortress Ward</b></td><td>Norway / Iddefjord</td><td>Fredriksten Heritage Axis, Conservatory &amp; Opera, Academic Quarter</td><td>Iddefjord cliffs &amp; historic quarry parks</td></tr>
+        <tr><td><b>South Garden Ward</b></td><td>Sweden (Västra Götaland)</td><td>Nordic High Court, Classical Townhouse Squares, Botanical Orangerie</td><td>Bohuslän meadows &amp; birch groves</td></tr>
+        <tr><td><b>West Maritime Ward</b></td><td>Singlefjord / Skagerrak</td><td>Royal Maritime Admiralty, Deep-Water Ferry Terminal, Lighthouse Point</td><td>Archipelago granite islets &amp; sea cliffs</td></tr>
+      </tbody>
+    </table>
+    <div class="quote-box">
+      <small>Conservation Rule</small>
+      Over 60% of the 256 km² diamond remains permanent Nordic pine forest, granite coastline, and formal parkland — keeping the capital compact, walkable, and framed by nature.
+    </div>
+  </section>
+
+  <!-- SLIDE 9: RAIL & MARITIME CONNECTIVITY -->
+  <section class="slide" data-title="Transit">
+    <div class="kicker">Nordic Corridor · Sea &amp; High-Speed Rail</div>
+    <h2>Rail &amp; Maritime Connectivity</h2>
+    <div class="grid-3">
+      <div class="card navy">
+        <h3>Oslo — 1.5 Hours</h3>
+        <p>Direct high-speed rail north along the Østfold line into Oslo Sentralstasjon, linking Nordia seamlessly to Norway's capital and Gardermoen international air hub.</p>
+      </div>
+      <div class="card">
+        <h3>Gothenburg — 2.0 Hours</h3>
+        <p>Express south coastal rail through Bohuslän into Gothenburg, continuing onward to Malmö, the Øresund Bridge, Copenhagen, and continental Europe.</p>
+      </div>
+      <div class="card crimson">
+        <h3>Skagerrak Maritime Gate</h3>
+        <p>Ice-free deep-water harbor on Singlefjord supporting passenger ferries, coastal liners, and electric fjord ferries connecting Halden, Strömstad, and the Hvaler archipelago.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Nordia Central Rail Palace</h3>
+      <p>Designed as a vaulted Beaux-Arts and Nordic limestone headhouse with patinated copper train-shed arches — arriving delegates step directly onto the Grand Fjord Avenue rather than a highway interchange.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: WALKABLE VR PREVIEW -->
+  <section class="slide" data-title="3D VR">
+    <div class="kicker">Interactive WebXR · Walk the Fjord Capital</div>
+    <h2>Explore Nordia in 3D &amp; VR</h2>
+    <p class="lead">Step directly onto the Svinesund cliffs in WebXR or desktop 3D — walk the Nordic Parliament Palace colonnade, descend the formal terraced gardens, cross the Twin Royal Bridges, and look east toward the Fredriksten-inspired star-fortress bluff.</p>
+    <div class="grid-2">
+      <div class="card navy">
+        <h3>Built into the Walkable 3D Scene</h3>
+        <ul>
+          <li>Deep-water Svinesund fjord, granite cliffs, and Nordic pine groves</li>
+          <li>Classical Baroque copper-roofed Nordic Parliament Palace &amp; colonnade</li>
+          <li>Formal balustraded terraced gardens descending to the fjord quays</li>
+          <li>Twin classical stone-arch Royal Bridges spanning the border narrows</li>
+          <li>Fredriksten-inspired star-fortress bluff &amp; trilingual boundary obelisks</li>
+        </ul>
+      </div>
+      <div class="card crimson" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <h3>Seamless In-VR World Portals</h3>
+          <p>All VR clicks and glowing world portals keep you inside your active WebXR session — travel directly between Nordia, Danubia, Palaces Showcase, and Fowling Pond without exiting VR.</p>
+        </div>
+        <div style="margin-top:16px">
+          <a class="btn-crimson" href="/vr/?spot=nordia" style="width:100%;justify-content:center">Launch Nordia 3D / VR Now ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: RESOURCES -->
+  <section class="slide" data-title="Resources">
+    <div class="kicker">Downloads &amp; Sister Capitals</div>
+    <h2>Nordia Resources &amp; Links</h2>
+    <div class="res-grid">
+      <a class="res-link" href="Nordia-One-Page-Summary.pdf" target="_blank" rel="noopener">
+        <div><div class="r-title">Nordia One-Page Summary (PDF)</div><div class="r-sub">Print-ready A4 landscape executive brief with real-terrain map &amp; specs</div></div>
+        <span class="arrow">↓</span>
+      </a>
+      <a class="res-link" href="/vr/?spot=nordia">
+        <div><div class="r-title">Nordia Walkable 3D / WebXR World</div><div class="r-sub">Nordic Parliament Palace, Twin Royal Bridges, Fjord Terraces &amp; Star Fortress</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="nordia-map.png" target="_blank" rel="noopener">
+        <div><div class="r-title">Real-Terrain Geodesic Map (300 DPI PNG)</div><div class="r-sub">16 × 16 km border diamond, OSM coastline, border &amp; 64 civic stones</div></div>
+        <span class="arrow">↓</span>
+      </a>
+      <a class="res-link" href="/danubia/">
+        <div><div class="r-title">Sister Project: Danubia — European Federal Capital</div><div class="r-sub">16 × 16 km Classical Baroque capital on the Austria–Slovakia–Hungary Danube tri-border</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/vr/">
+        <div><div class="r-title">All 3D &amp; VR Worlds</div><div class="r-sub">Nordia, Danubia, 14 Classical Palaces &amp; Conservatory, and Fowling Pond (1600)</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/">
+        <div><div class="r-title">joshfreeman.org Home</div><div class="r-sub">Return to main portfolio &amp; projects directory</div></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottombar">
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn">← Prev</button>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </div>
+  <div class="counter" id="counter">1 / 11</div>
+</footer>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const chapEl = document.getElementById('chapters');
+const progEl = document.getElementById('progress');
+const cntEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+let cur = 0;
+
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.textContent = (i + 1) + '. ' + (s.dataset.title || ('Slide ' + (i + 1)));
+  b.onclick = () => goSlide(i);
+  chapEl.appendChild(b);
+});
+const chapBtns = Array.from(chapEl.querySelectorAll('button'));
+
+function goSlide(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  chapBtns.forEach((b, k) => b.classList.toggle('active', k === cur));
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  cntEl.textContent = (cur + 1) + ' / ' + slides.length;
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  history.replaceState(null, '', '#s' + (cur + 1));
+}
+prevBtn.onclick = () => goSlide(cur - 1);
+nextBtn.onclick = () => goSlide(cur + 1);
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goSlide(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goSlide(cur - 1); }
+});
+const hashM = location.hash.match(/^#s(\d+)$/);
+if (hashM) goSlide(parseInt(hashM[1], 10) - 1);
+else goSlide(0);
+</script>
+</body>
+</html>

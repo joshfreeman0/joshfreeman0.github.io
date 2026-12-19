@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
+import { buildNordia } from './nordia.js?v=nordia1';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
@@ -28,8 +29,8 @@ function heightAt(x, z) {
 }
 function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
 const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
-let activeWorld = 'fowling', danubia = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
-const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
+let activeWorld = 'fowling', danubia = null, nordia = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
+const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -340,6 +341,10 @@ danubia = await buildDanubia(waterMat);
 danubia.group.visible = false;
 scene.add(danubia.group);
 Object.assign(views, danubia.views);
+nordia = await buildNordia(waterMat);
+nordia.group.visible = false;
+scene.add(nordia.group);
+Object.assign(views, nordia.views);
 
 // VR Portals inside Fowling Pond (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
 const fpPortal = makeVrPortal(
@@ -362,6 +367,11 @@ const danPalacePortal = makeVrPortal(
 );
 danubia.group.add(danPalacePortal.group);
 danubia.portals.push(danPalacePortal.hitMesh);
+const danNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', -22, danubia.groundAt(-22, 18), 18, faceTo(-22, 18, 0, 26));
+danubia.group.add(danNordiaPortal.group);
+danubia.portals.push(danNordiaPortal.hitMesh);
+const fpNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', SV.V.x - 16, fpGroundAt(SV.V.x - 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 16, SV.V.z - 3, SV.V.x, SV.V.z));
+fpGroup.add(fpNordiaPortal.group);
 
 async function ensurePalaces() {
   if (palaces) return palaces;
@@ -384,9 +394,9 @@ async function ensurePalaces() {
   return palacesLoading;
 }
 
-const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
-const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh];
-const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
+const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
+const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh];
+const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
 
 function showBanner(text) {
   const c = flyTag.userData.c, g = c.getContext('2d');
@@ -399,19 +409,22 @@ function showBanner(text) {
 }
 
 async function switchWorld(name, opts = {}) {
-  if (name !== 'danubia' && name !== 'fowling' && name !== 'palaces') return;
+  if (name !== 'danubia' && name !== 'nordia' && name !== 'fowling' && name !== 'palaces') return;
   if (name === 'palaces') await ensurePalaces();
   activeWorld = name;
   fpGroup.visible = (name === 'fowling');
   danubia.group.visible = (name === 'danubia');
+  if (nordia) nordia.group.visible = (name === 'nordia');
   if (palaces) palaces.group.visible = (name === 'palaces');
   document.body.classList.toggle('world-danubia', name === 'danubia');
+  document.body.classList.toggle('world-nordia', name === 'nordia');
   document.body.classList.toggle('world-palaces', name === 'palaces');
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
-  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyPal = $('info-palaces');
-  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
+  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodyPal = $('info-palaces');
+  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
+  if (bodyNor) bodyNor.style.display = name === 'nordia' ? '' : 'none';
   if (bodyPal) bodyPal.style.display = name === 'palaces' ? '' : 'none';
 
   const targetPalaceSpot = (name === 'palaces') ? (resolvePalaceSpot(opts.spot) || currentPalaceSpot || 'blenheim-palace') : null;
@@ -425,6 +438,7 @@ async function switchWorld(name, opts = {}) {
     try {
       const u = new URL(location.href);
       if (name === 'danubia') u.searchParams.set('spot', 'danubia');
+      else if (name === 'nordia') u.searchParams.set('spot', 'nordia');
       else if (name === 'palaces') u.searchParams.set('spot', targetPalaceSpot || 'blenheim-palace');
       else u.searchParams.delete('spot');
       history.replaceState(null, '', u.pathname + u.search);
@@ -437,9 +451,9 @@ async function switchWorld(name, opts = {}) {
       ? palaces.xrSpotById[targetPalaceSpot]()
       : activeXrSpots()[0]();
     placeRig(xrTarget);
-    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
   } else {
-    const viewKey = name === 'danubia' ? 'd-overview' : name === 'palaces' ? targetPalaceSpot : 'overview';
+    const viewKey = name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'palaces' ? targetPalaceSpot : 'overview';
     const v = views[viewKey];
     if (v) {
       if (opts.instant) {
@@ -648,5 +662,6 @@ if (innerWidth < 700) $('info').classList.add('hide');
 const initSpot = new URLSearchParams(location.search).get('spot');
 const initPalace = resolvePalaceSpot(initSpot);
 if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
+else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
 window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true };

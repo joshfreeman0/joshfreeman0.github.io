@@ -1,0 +1,493 @@
+import * as THREE from 'three';
+import { makeVrPortal } from './danubia.js?v=danubia3';
+
+function makeLabel(group, text, x, y, z, size = 1, bg = 'rgba(19,41,75,0.88)', fg = '#ffffff') {
+  const c = document.createElement('canvas');
+  const g = c.getContext('2d');
+  const fs = 42;
+  g.font = 'bold ' + fs + 'px Georgia, serif';
+  const w = Math.ceil(g.measureText(text).width + 44);
+  c.width = w; c.height = fs + 28;
+  g.font = 'bold ' + fs + 'px Georgia, serif';
+  g.fillStyle = bg;
+  g.beginPath(); g.roundRect(2, 2, w - 4, c.height - 4, 14); g.fill();
+  g.strokeStyle = '#C59B27'; g.lineWidth = 4; g.stroke();
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, w / 2, c.height / 2 + 1);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
+  sp.scale.set((w / 46) * size * 2.2, (c.height / 46) * size * 2.2, 1);
+  sp.position.set(x, y, z);
+  group.add(sp);
+  return sp;
+}
+
+function faceTo(x, z, tx, tz) {
+  return Math.atan2(-(tx - x), -(tz - z));
+}
+
+export async function buildNordia(waterMat) {
+  const group = new THREE.Group();
+  const groundMeshes = [];
+  const portals = [];
+
+  // Shared Classical Nordic Baroque Materials (ZERO modern steel-and-glass)
+  const mGranite = new THREE.MeshStandardMaterial({ color: 0x7b7874, roughness: 0.88, metalness: 0.05 });
+  const mGraniteDark = new THREE.MeshStandardMaterial({ color: 0x57585b, roughness: 0.9, metalness: 0.06 });
+  const mLimestone = new THREE.MeshStandardMaterial({ color: 0xede6d6, roughness: 0.72, metalness: 0.04 });
+  const mCreamPalace = new THREE.MeshStandardMaterial({ color: 0xf4eee0, roughness: 0.68, metalness: 0.04 });
+  const mCopper = new THREE.MeshStandardMaterial({ color: 0x4f8a78, roughness: 0.48, metalness: 0.32 });
+  const mSlate = new THREE.MeshStandardMaterial({ color: 0x2c3645, roughness: 0.7, metalness: 0.14 });
+  const mGold = new THREE.MeshStandardMaterial({ color: 0xd4ad3c, roughness: 0.32, metalness: 0.78 });
+  const mCrimson = new THREE.MeshStandardMaterial({ color: 0x9e1b32, roughness: 0.55, metalness: 0.1 });
+  const mLawn = new THREE.MeshStandardMaterial({ color: 0x3b6b3e, roughness: 0.92 });
+  const mForest = new THREE.MeshStandardMaterial({ color: 0x2c4a34, roughness: 0.95 });
+  const mPaving = new THREE.MeshStandardMaterial({ color: 0xd7cfc0, roughness: 0.82 });
+  const mWindow = new THREE.MeshStandardMaterial({ color: 0xffe4a8, emissive: 0xffc66d, emissiveIntensity: 0.35, roughness: 0.3 });
+  const mWaterPool = new THREE.MeshStandardMaterial({ color: 0x2b6a8a, roughness: 0.18, metalness: 0.25 });
+
+  // Terrain height function for Svinesund / Iddefjord (centered at 0,0)
+  // Fjord channel runs E-W around z in [-20, +20], widening to Singlefjord on the west (x < -55) and bending SE into Iddefjord (x > 65)
+  function fjordCenterZ(x) {
+    if (x > 55) return (x - 55) * 0.55;
+    if (x < -60) return (x + 60) * -0.15;
+    return Math.sin(x * 0.025) * 3.5;
+  }
+  function fjordHalfW(x) {
+    if (x < -65) return 24 + (-65 - x) * 0.32;
+    if (x > 75) return 20 + (x - 75) * 0.12;
+    return 18 + Math.abs(x) * 0.04;
+  }
+
+  function rawTerrainY(x, z) {
+    // Check Twin Royal Bridges walkable decks first (x around -16 or +16, z in [-26, 26])
+    if (Math.abs(z) <= 26 && (Math.abs(x + 16) <= 4.6 || Math.abs(x - 16) <= 4.6)) {
+      const arch = Math.cos((z / 26) * (Math.PI * 0.5)) * 1.4;
+      return 9.2 + arch;
+    }
+    // Check Formal Terraced Gardens on North Bluff (x in [-24, 24], z in [-76, -20])
+    if (Math.abs(x) <= 26 && z >= -76 && z <= -19) {
+      if (z <= -58) return 14.0;
+      if (z <= -42) return 9.4;
+      if (z <= -28) return 4.8;
+      return 1.5;
+    }
+    // North Bluff Parliament Esplanade (Norway / Ostfold)
+    if (Math.abs(x) <= 68 && z >= -145 && z <= -74) return 14.0;
+    // South Bluff High Court Esplanade (Sweden / Vastra Gotaland)
+    if (Math.abs(x) <= 62 && z >= 25 && z <= 118) {
+      if (z < 36) return 1.5 + ((z - 25) / 11) * 10.5;
+      return 12.0;
+    }
+    // East Fredriksten Star Fortress Bluff
+    const dFort = Math.hypot(x - 135, z + 42);
+    if (dFort < 34) return 22.0;
+    if (dFort < 52) return 12.0 + ((52 - dFort) / 18) * 10.0;
+
+    // West Maritime Admiralty Quay
+    if (x >= -135 && x <= -78 && z >= 18 && z <= 58) return 4.0;
+
+    // Natural fjord cliffs & rolling Nordic pine hills
+    const cz = fjordCenterZ(x);
+    const hw = fjordHalfW(x);
+    const dist = Math.abs(z - cz);
+    if (dist < hw - 2) return -4.5;
+    const t = Math.min(1, (dist - (hw - 2)) / 24);
+    const cliff = -4.5 + t * t * (3 - 2 * t) * 18.5;
+    const hills = Math.sin(x * 0.022) * Math.cos(z * 0.024) * 4.5 + Math.sin(x * 0.055 + z * 0.04) * 1.8;
+    return Math.max(-4.5, cliff + Math.max(0, t - 0.15) * hills);
+  }
+
+  function groundAt(x, z) {
+    return Math.max(0.2, rawTerrainY(x, z));
+  }
+
+  // 1. Sculpted Terrain Mesh (480 × 480 units)
+  const SIZE = 520, SEG = 128;
+  const tGeo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+  tGeo.rotateX(-Math.PI / 2);
+  const pos = tGeo.attributes.position;
+  const col = new Float32Array(pos.count * 3);
+  const cRock = new THREE.Color(0x6e706e);
+  const cGrass = new THREE.Color(0x3f633e);
+  const cForest = new THREE.Color(0x2a4530);
+  const cSand = new THREE.Color(0xb8af9c);
+  const cTmp = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i), vz = pos.getZ(i);
+    // Keep bridge slots out of terrain mesh so water flows cleanly beneath the arches
+    const cz = fjordCenterZ(vx), hw = fjordHalfW(vx);
+    let vy = rawTerrainY(vx, vz);
+    if (Math.abs(vz) <= 25 && (Math.abs(vx + 16) <= 5.5 || Math.abs(vx - 16) <= 5.5) && Math.abs(vz - cz) < hw) {
+      vy = -4.5;
+    }
+    pos.setY(i, vy);
+    if (vy < 0.6) cTmp.copy(cSand);
+    else if (vy < 5.5) cTmp.copy(cRock).lerp(cGrass, (vy - 0.6) / 5);
+    else if (vy < 14.5) cTmp.copy(cGrass).lerp(cForest, (vy - 5.5) / 9);
+    else cTmp.copy(cForest).lerp(cRock, Math.min(0.45, (vy - 14.5) / 14));
+    col[i * 3] = cTmp.r; col[i * 3 + 1] = cTmp.g; col[i * 3 + 2] = cTmp.b;
+  }
+  tGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  tGeo.computeVertexNormals();
+  const terrainMesh = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }));
+  terrainMesh.receiveShadow = true;
+  group.add(terrainMesh);
+  groundMeshes.push(terrainMesh);
+
+  // 2. Deep-Water Svinesund / Iddefjord / Singlefjord Surface
+  const fjordWater = new THREE.Mesh(new THREE.PlaneGeometry(560, 560), waterMat);
+  fjordWater.rotation.x = -Math.PI / 2;
+  fjordWater.position.y = 0.0;
+  group.add(fjordWater);
+
+  // Helper: Add a Classical Baroque Building Wing / Pavilion with Columns & Copper Roof
+  function addColumnRow(x0, z0, x1, z1, yBase, h, count, r = 0.55) {
+    const cGeo = new THREE.CylinderGeometry(r * 0.88, r, h, 10);
+    const capGeo = new THREE.BoxGeometry(r * 2.6, 0.55, r * 2.6);
+    for (let i = 0; i < count; i++) {
+      const f = count === 1 ? 0.5 : i / (count - 1);
+      const cx = x0 + (x1 - x0) * f, cz = z0 + (z1 - z0) * f;
+      const colM = new THREE.Mesh(cGeo, mCreamPalace);
+      colM.position.set(cx, yBase + h / 2, cz);
+      group.add(colM);
+      const cap = new THREE.Mesh(capGeo, mLimestone);
+      cap.position.set(cx, yBase + h + 0.25, cz);
+      group.add(cap);
+    }
+  }
+
+  function addCopperDome(cx, cy, cz, radius, height) {
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.94, radius, height * 0.48, 20), mLimestone);
+    drum.position.set(cx, cy + height * 0.24, cz);
+    group.add(drum);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.94, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), mCopper);
+    dome.scale.set(1, height / (radius * 1.15), 1);
+    dome.position.set(cx, cy + height * 0.46, cz);
+    group.add(dome);
+    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.2, radius * 0.24, height * 0.32, 12), mCreamPalace);
+    lantern.position.set(cx, cy + height * 1.24, cz);
+    group.add(lantern);
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(radius * 0.22, height * 0.38, 12), mGold);
+    spire.position.set(cx, cy + height * 1.56, cz);
+    group.add(spire);
+  }
+
+  function addMansard(cx, cy, cz, w, d, h, mat = mCopper) {
+    const geo = new THREE.CylinderGeometry(0.72, 1.0, h, 4);
+    geo.rotateY(Math.PI / 4);
+    const m = new THREE.Mesh(geo, mat);
+    m.scale.set(w / Math.SQRT2, 1, d / Math.SQRT2);
+    m.position.set(cx, cy + h / 2, cz);
+    group.add(m);
+  }
+
+  function addWindows(cx, yBase, cz, w, d, rows, cols, faceZ = true) {
+    const wGeo = new THREE.BoxGeometry(faceZ ? 1.5 : 0.2, 2.6, faceZ ? 0.2 : 1.5);
+    for (let r = 0; r < rows; r++) {
+      const wy = yBase + 3.2 + r * 4.2;
+      for (let c = 0; c < cols; c++) {
+        const f = cols === 1 ? 0 : (c / (cols - 1) - 0.5);
+        const wm = new THREE.Mesh(wGeo, mWindow);
+        if (faceZ) wm.position.set(cx + f * (w - 4), wy, cz + d / 2 + 0.08);
+        else wm.position.set(cx + w / 2 + 0.08, wy, cz + f * (d - 4));
+        group.add(wm);
+      }
+    }
+  }
+
+  // 3. NORDIC PARLIAMENT PALACE (North Bluff — Norway / Ostfold, y = 14)
+  const pY = 14.0, pZ = -104;
+  // Grand paved Cour d'Honneur plaza
+  const plazaN = new THREE.Mesh(new THREE.BoxGeometry(118, 0.8, 66), mPaving);
+  plazaN.position.set(0, pY - 0.35, pZ + 10);
+  group.add(plazaN);
+  groundMeshes.push(plazaN);
+
+  // Rusticated granite plinth
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(76, 3.2, 24), mGranite);
+  plinth.position.set(0, pY + 1.6, pZ);
+  group.add(plinth);
+  // Central Corps-de-Logis
+  const corps = new THREE.Mesh(new THREE.BoxGeometry(72, 14.5, 21), mCreamPalace);
+  corps.position.set(0, pY + 3.2 + 7.25, pZ);
+  group.add(corps);
+  addMansard(0, pY + 17.7, pZ, 73, 22, 4.6, mCopper);
+  addCopperDome(0, pY + 21.8, pZ, 9.2, 12.5);
+  addWindows(0, pY + 3.2, pZ, 64, 21, 3, 13, true);
+
+  // Grand Octastyle Corinthian Portico facing South toward Svinesund Fjord
+  const portPlinth = new THREE.Mesh(new THREE.BoxGeometry(24, 3.2, 7.5), mGranite);
+  portPlinth.position.set(0, pY + 1.6, pZ + 13.5);
+  group.add(portPlinth);
+  addColumnRow(-10.5, pZ + 16.2, 10.5, pZ + 16.2, pY + 3.2, 12.5, 8, 0.62);
+  const entab = new THREE.Mesh(new THREE.BoxGeometry(24.5, 2.2, 7.8), mLimestone);
+  entab.position.set(0, pY + 16.8, pZ + 13.5);
+  group.add(entab);
+  // Classical triangular pediment
+  const pedGeo = new THREE.ConeGeometry(13.8, 4.2, 3);
+  pedGeo.rotateY(Math.PI / 6);
+  const ped = new THREE.Mesh(pedGeo, mLimestone);
+  ped.scale.set(1.05, 1, 0.25);
+  ped.position.set(0, pY + 19.6, pZ + 16.0);
+  group.add(ped);
+  // Gold frieze accent
+  const frieze = new THREE.Mesh(new THREE.BoxGeometry(23.6, 0.45, 0.4), mGold);
+  frieze.position.set(0, pY + 16.4, pZ + 17.45);
+  group.add(frieze);
+
+  // Symmetrical East & West Palace Courtyard Wings (Drottningholm / Versailles framing)
+  for (const sx of [-1, 1]) {
+    const wx = sx * 42;
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(16, 12.5, 36), mLimestone);
+    wing.position.set(wx, pY + 6.25, pZ + 18);
+    group.add(wing);
+    addMansard(wx, pY + 12.5, pZ + 18, 17, 37, 3.8, mCopper);
+    // End pavilion copper domes
+    addCopperDome(wx, pY + 16.0, pZ + 33, 4.2, 5.2);
+    // Inner colonnade along courtyard
+    addColumnRow(wx - sx * 8.6, pZ + 5, wx - sx * 8.6, pZ + 31, pY + 0.5, 8.8, 7, 0.42);
+  }
+  makeLabel(group, 'NORDIC PARLIAMENT PALACE', 0, pY + 41, pZ, 1.35);
+
+  // 4. FORMAL TERRACED GARDENS DESCENDING TO SVINESUND FJORD (z = -74 .. -20)
+  const terraces = [
+    { z: -66, d: 16, w: 56, y: 14.0 },
+    { z: -50, d: 16, w: 52, y: 9.4 },
+    { z: -35, d: 14, w: 48, y: 4.8 },
+    { z: -23, d: 10, w: 68, y: 1.5 }, // Fjord Royal Quay
+  ];
+  for (const t of terraces) {
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.y + 3, t.d), mLimestone);
+    slab.position.set(0, (t.y - 3) / 2, t.z);
+    group.add(slab);
+    const topDeck = new THREE.Mesh(new THREE.BoxGeometry(t.w - 0.6, 0.35, t.d - 0.6), mPaving);
+    topDeck.position.set(0, t.y + 0.05, t.z);
+    group.add(topDeck);
+    groundMeshes.push(topDeck);
+    // Balustrade along south edge
+    for (const sx of [-1, 1]) {
+      const bal = new THREE.Mesh(new THREE.BoxGeometry(t.w * 0.36, 1.15, 0.55), mCreamPalace);
+      bal.position.set(sx * (t.w * 0.30), t.y + 0.65, t.z + t.d / 2 - 0.45);
+      group.add(bal);
+    }
+    // Formal emerald parterre lawns & reflecting basin on upper terraces
+    if (t.y > 2) {
+      for (const sx of [-1, 1]) {
+        const lawn = new THREE.Mesh(new THREE.BoxGeometry(t.w * 0.28, 0.22, t.d * 0.62), mLawn);
+        lawn.position.set(sx * (t.w * 0.28), t.y + 0.26, t.z);
+        group.add(lawn);
+      }
+      const pool = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.25, t.d * 0.55), mWaterPool);
+      pool.position.set(0, t.y + 0.24, t.z);
+      group.add(pool);
+    }
+  }
+  // Grand descending stone ramps/stairs between terraces
+  const stairRuns = [
+    { z0: -58, y0: 14.0, z1: -50, y1: 9.4 },
+    { z0: -42, y0: 9.4, z1: -35, y1: 4.8 },
+    { z0: -28, y0: 4.8, z1: -22, y1: 1.5 },
+  ];
+  for (const sr of stairRuns) {
+    const steps = 8;
+    for (let s = 0; s < steps; s++) {
+      const f = s / steps;
+      const st = new THREE.Mesh(new THREE.BoxGeometry(10, 0.65, 1.1), mLimestone);
+      st.position.set(0, sr.y0 + (sr.y1 - sr.y0) * f, sr.z0 + (sr.z1 - sr.z0) * f);
+      group.add(st);
+    }
+  }
+
+  // 5. TWIN CLASSICAL STONE-ARCH ROYAL BRIDGES ACROSS SVINESUND (x = -16 and x = +16)
+  for (const bx of [-16, 16]) {
+    // Walkable bridge deck spanning Norway (z=-26) to Sweden (z=+26)
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(8.4, 1.1, 54), mPaving);
+    deck.position.set(bx, 9.6, 0);
+    group.add(deck);
+    groundMeshes.push(deck);
+    // Stone parapets + gilded bronze lamps
+    for (const sx of [-1, 1]) {
+      const para = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.35, 54), mLimestone);
+      para.position.set(bx + sx * 3.9, 10.75, 0);
+      group.add(para);
+      for (let lz = -20; lz <= 20; lz += 10) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 3.2, 8), mGraniteDark);
+        post.position.set(bx + sx * 3.9, 12.8, lz);
+        group.add(post);
+        const globe = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 8), mWindow);
+        globe.position.set(bx + sx * 3.9, 14.5, lz);
+        group.add(globe);
+      }
+    }
+    // 4 Monumental granite arch piers standing in the Svinesund fjord
+    for (const pz of [-18, -6, 6, 18]) {
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(9.0, 14.5, 3.2), mGranite);
+      pier.position.set(bx, 2.2, pz);
+      group.add(pier);
+    }
+    // Classical stone arch spandrels between piers
+    for (const az of [-12, 0, 12]) {
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(5.6, 1.15, 8, 16, Math.PI), mLimestone);
+      arch.rotation.y = Math.PI / 2;
+      arch.position.set(bx - 3.2, 4.2, az);
+      group.add(arch);
+      const archR = arch.clone();
+      archR.position.x = bx + 3.2;
+      group.add(archR);
+    }
+    // Central Norway–Sweden Border Triumphal Obelisk Piers (z = 0)
+    for (const sx of [-1, 1]) {
+      const ob = new THREE.Mesh(new THREE.BoxGeometry(1.4, 6.2, 1.4), mGranite);
+      ob.position.set(bx + sx * 4.1, 13.0, 0);
+      group.add(ob);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(1.0, 1.6, 4), mGold);
+      cap.rotation.y = Math.PI / 4;
+      cap.position.set(bx + sx * 4.1, 16.9, 0);
+      group.add(cap);
+    }
+  }
+  makeLabel(group, 'TWIN ROYAL BRIDGES · NORWAY / SWEDEN', 0, 21, 0, 1.15);
+
+  // 6. SOUTH BANK: NORDIC HIGH COURT PALACE (Sweden / Vastra Gotaland, z = +76, y = 12)
+  const cY = 12.0, cZ = 78;
+  const plazaS = new THREE.Mesh(new THREE.BoxGeometry(98, 0.8, 56), mPaving);
+  plazaS.position.set(0, cY - 0.35, cZ - 6);
+  group.add(plazaS);
+  groundMeshes.push(plazaS);
+  const courtMain = new THREE.Mesh(new THREE.BoxGeometry(52, 12.5, 22), mCreamPalace);
+  courtMain.position.set(0, cY + 6.25, cZ);
+  group.add(courtMain);
+  addMansard(0, cY + 12.5, cZ, 53, 23, 3.6, mCopper);
+  addCopperDome(0, cY + 15.8, cZ, 6.8, 8.8);
+  addColumnRow(-12, cZ - 12.6, 12, cZ - 12.6, cY + 0.4, 11.2, 6, 0.56);
+  const cEnt = new THREE.Mesh(new THREE.BoxGeometry(27, 2.0, 4.2), mLimestone);
+  cEnt.position.set(0, cY + 12.4, cZ - 12.2);
+  group.add(cEnt);
+  makeLabel(group, 'NORDIC HIGH COURT (SWEDEN BANK)', 0, cY + 30, cZ, 1.15);
+
+  // 7. EAST BLUFF: FREDRIKSTEN-INSPIRED STAR FORTRESS (x = +135, z = -42, y = 22)
+  const fX = 135, fZ = -42, fY = 22.0;
+  const starPts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    const rad = i % 2 === 0 ? 31 : 17;
+    starPts.push(new THREE.Vector2(Math.cos(a) * rad, Math.sin(a) * rad));
+  }
+  const starShape = new THREE.Shape(starPts);
+  const fortGeo = new THREE.ExtrudeGeometry(starShape, { depth: 7.5, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.8, bevelSegments: 2 });
+  fortGeo.rotateX(-Math.PI / 2);
+  const fortWall = new THREE.Mesh(fortGeo, mGranite);
+  fortWall.position.set(fX, fY - 1.5, fZ);
+  group.add(fortWall);
+  groundMeshes.push(fortWall);
+  // Central Citadel Keep & Copper Spire
+  const keep = new THREE.Mesh(new THREE.BoxGeometry(16, 10, 12), mLimestone);
+  keep.position.set(fX, fY + 11.0, fZ);
+  group.add(keep);
+  addMansard(fX, fY + 16.0, fZ, 17, 13, 3.2, mSlate);
+  const clockT = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 9, 8), mCreamPalace);
+  clockT.position.set(fX, fY + 21, fZ);
+  group.add(clockT);
+  const clockCap = new THREE.Mesh(new THREE.ConeGeometry(2.9, 5.2, 8), mCopper);
+  clockCap.position.set(fX, fY + 28, fZ);
+  group.add(clockCap);
+  makeLabel(group, 'FREDRIKSTEN STAR-FORTRESS BLUFF', fX, fY + 36, fZ, 1.15, 'rgba(158,27,50,0.9)');
+
+  // 8. WEST MARITIME ADMIRALTY & LIGHTHOUSE (x = -106, z = +36, y = 4)
+  const aX = -106, aZ = 36, aY = 4.0;
+  const adm = new THREE.Mesh(new THREE.BoxGeometry(28, 9.5, 16), mLimestone);
+  adm.position.set(aX, aY + 4.75, aZ);
+  group.add(adm);
+  addMansard(aX, aY + 9.5, aZ, 29, 17, 3.0, mCopper);
+  // Classical Granite Lighthouse
+  const lh = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.7, 19, 14), mCreamPalace);
+  lh.position.set(aX - 18, aY + 9.5, aZ - 10);
+  group.add(lh);
+  const lhBeacon = new THREE.Mesh(new THREE.SphereGeometry(1.25, 12, 10), mWindow);
+  lhBeacon.position.set(aX - 18, aY + 20.0, aZ - 10);
+  group.add(lhBeacon);
+  const lhCap = new THREE.Mesh(new THREE.ConeGeometry(1.9, 2.6, 12), mCrimson);
+  lhCap.position.set(aX - 18, aY + 22.0, aZ - 10);
+  group.add(lhCap);
+  makeLabel(group, 'ROYAL MARITIME ADMIRALTY · SINGLEFJORD', aX, aY + 24, aZ, 1.05);
+
+  // 9. CIVIC TRILINGUAL BOUNDARY STONE OBELISKS (walkable close-up monuments)
+  function addBoundaryObelisk(x, z, labelTxt) {
+    const y = groundAt(x, z);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.9, 2.6), mGraniteDark);
+    base.position.set(x, y + 0.45, z);
+    group.add(base);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.72, 4.4, 4), mGranite);
+    shaft.rotation.y = Math.PI / 4;
+    shaft.position.set(x, y + 3.1, z);
+    group.add(shaft);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.9, 4), mGold);
+    tip.rotation.y = Math.PI / 4;
+    tip.position.set(x, y + 5.75, z);
+    group.add(tip);
+    if (labelTxt) makeLabel(group, labelTxt, x, y + 7.4, z, 0.65);
+  }
+  addBoundaryObelisk(-28, -76, 'NORDIC FEDERAL DISTRICT · STONE NE-0');
+  addBoundaryObelisk(28, -76, 'NORDISK FØDERALT DISTRIKT · EN / NO / SV');
+  addBoundaryObelisk(-24, 42, 'NORDISKA FEDERALA DISTRIKTET · SWEDEN BANK');
+
+  // 10. INSTANCED NORDIC PINE FORESTS FRAMING THE GRANITE CLIFFS
+  const pineCoords = [];
+  let seed = 1337;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < 650; i++) {
+    const px = (rnd() - 0.5) * 440;
+    const pz = (rnd() - 0.5) * 440;
+    // Keep plazas, palaces, bridges, terraces, fortress clear
+    if (Math.abs(px) < 68 && pz > -148 && pz < 116) continue;
+    if (Math.hypot(px - fX, pz - fZ) < 40) continue;
+    if (px > -136 && px < -76 && pz > 14 && pz < 62) continue;
+    const py = rawTerrainY(px, pz);
+    if (py < 2.2) continue;
+    pineCoords.push([px, py, pz, 0.75 + rnd() * 0.75]);
+  }
+  const trunkGeo = new THREE.CylinderGeometry(0.28, 0.42, 3.2, 6);
+  const foliageGeo = new THREE.ConeGeometry(2.3, 8.8, 7);
+  const trunkInst = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ color: 0x4b3523, roughness: 0.95 }), pineCoords.length);
+  const folInst = new THREE.InstancedMesh(foliageGeo, mForest, pineCoords.length);
+  const dummy = new THREE.Object3D();
+  pineCoords.forEach(([px, py, pz, sc], i) => {
+    dummy.position.set(px, py + 1.5 * sc, pz);
+    dummy.scale.set(sc, sc, sc);
+    dummy.updateMatrix();
+    trunkInst.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(px, py + 6.4 * sc, pz);
+    dummy.updateMatrix();
+    folInst.setMatrixAt(i, dummy.matrix);
+  });
+  group.add(trunkInst, folInst);
+
+  // 11. IN-VR WORLD PORTALS (All clicks keep user inside VR)
+  const pDan = makeVrPortal('danubia', 'Danubia', 'European Federal Capital', -34, pY, -66, faceTo(-34, -66, 0, -66));
+  const pPal = makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', 34, pY, -66, faceTo(34, -66, 0, -66));
+  const pFp = makeVrPortal('fowling', 'Fowling Pond', 'Raynham 1600 VR', 0, 1.5, -21, faceTo(0, -21, 0, -35));
+  group.add(pDan.group, pPal.group, pFp.group);
+  portals.push(pDan.hitMesh, pPal.hitMesh, pFp.hitMesh);
+
+  // Camera Views & Walkable WebXR Spots
+  const views = {
+    'n-overview':   { p: [-115, 78, 92], t: [0, 10, -45] },
+    'n-parliament': { p: [0, pY + 7.5, -62], t: [0, pY + 12, -104] },
+    'n-bridges':    { p: [-16, 13.5, 22], t: [0, 12, -88] },
+    'n-terraces':   { p: [0, 17.5, -60], t: [0, 6, 10] },
+    'n-fortress':   { p: [104, 34, -8], t: [135, 26, -42] },
+    'n-court':      { p: [0, cY + 6.5, 42], t: [0, cY + 10, 78] },
+  };
+
+  const xrSpots = [
+    () => ({ x: 0, z: -64, y: pY, face: [0, -104], banner: 'NORDIA · PARLIAMENT PALACE' }),
+    () => ({ x: -16, z: 18, y: 10.2, face: [0, -90], banner: 'TWIN ROYAL BRIDGES · SVINESUND' }),
+    () => ({ x: 0, z: -48, y: 9.4, face: [0, 0], banner: 'FJORD TERRACES · NORWAY BANK' }),
+    () => ({ x: 0, z: 46, y: cY, face: [0, 78], banner: 'NORDIC HIGH COURT · SWEDEN BANK' }),
+    () => ({ x: fX - 18, z: fZ + 18, y: fY, face: [0, -60], banner: 'FREDRIKSTEN STAR-FORTRESS BLUFF' }),
+  ];
+
+  return { group, groundMeshes, portals, xrSpots, views, groundAt };
+}
