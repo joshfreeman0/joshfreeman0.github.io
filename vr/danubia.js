@@ -1017,6 +1017,11 @@ export async function buildDanubia(waterMat) {
       }
     }
 
+    // Witness monuments: stones whose 1 km station falls in the Danube / Hrušov Reservoir (or within ~30 m of the shore)
+    // are set on dry shore along the boundary line, ~55 m inland from the water's edge (see danube-v2/markers_64.json).
+    const WITNESS_SHORE = { '1:1': [10.2368, -1.0769], '1:7': [6.2204, -5.0933], '3:14': [-1.4984, 9.8153], '3:15': [-0.7460, 10.5677] };
+    stonePositions.forEach((sp) => { const w = WITNESS_SHORE[sp[3] + ':' + sp[4]]; if (w) { sp[0] = w[0]; sp[1] = w[1]; } });
+
     const sGeo = new THREE.BoxGeometry(5.2, 15.5, 5.2);
     sGeo.translate(0, 7.75, 0);
     const imStones = new THREE.InstancedMesh(sGeo, stoneMats, stonePositions.length);
