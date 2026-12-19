@@ -441,11 +441,7 @@ whGroup.add(box(52.8, 1.35, 0.65, MAT.whiteTrim, 0, 19.1, 13.1));
 whGroup.add(box(0.65, 1.35, 26.4, MAT.whiteTrim, -26.1, 19.1, 0));
 whGroup.add(box(0.65, 1.35, 26.4, MAT.whiteTrim, 26.1, 19.1, 0));
 // Low hipped slate roof + 4 limestone chimneys
-const whRoof = new THREE.Mesh(new THREE.ConeGeometry(18.5, 2.6, 4), MAT.slateRoof);
-whRoof.rotation.y = Math.PI / 4;
-whRoof.scale.set(1.85, 1, 0.92);
-whRoof.position.set(0, 19.6, 0);
-whGroup.add(whRoof);
+whGroup.add(box(51.2, 0.65, 25.2, MAT.slateRoof, 0, 18.8, 0));
 for (const [cx, cz] of [[-16, -6], [16, -6], [-16, 6], [16, 6]]) {
   whGroup.add(box(2.1, 4.4, 1.4, MAT.whiteHouse, cx, 20.8, cz));
 }
