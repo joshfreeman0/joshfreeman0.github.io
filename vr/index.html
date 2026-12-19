@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Josh Freeman VR · Fowling Pond (1600) &amp; Danubia Federal Capital</title>
+<title>VR · Josh Freeman</title>
 <meta name="description" content="Explore Fowling Pond (about 1600) and Danubia — the 16×16 km Danube Federal Capital master plan with its The Danube Bastion and 5-layer flood defense — in 3D or WebXR VR.">
 <link rel="canonical" href="https://joshfreeman.org/vr/">
 <meta name="theme-color" content="#13294B">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Josh Freeman">
-<meta property="og:title" content="Fowling Pond (1600) &amp; Danubia Federal Capital VR">
+<meta property="og:site_name" content="VR · Josh Freeman">
+<meta property="og:title" content="VR · Walkable Architecture, Palaces &amp; Danubia">
 <meta property="og:description" content="Walk Fowling Pond about 1600 or explore Danubia — a purpose-built European federal capital on the Danube — seamlessly in 3D and WebXR VR.">
 <meta property="og:url" content="https://joshfreeman.org/vr/">
-<meta property="og:image" content="https://joshfreeman.org/vr/og.jpg">
+<meta property="og:image" content="https://joshfreeman.org/vr/og-vr-v2.jpg">
+<meta property="og:image:secure_url" content="https://joshfreeman.org/vr/og-vr-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="3D VR view">
+<meta property="og:image:alt" content="VR emblem with classical palace rotunda on golden VR grid">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fowling Pond (1600) &amp; Danubia Federal Capital VR">
+<meta name="twitter:title" content="VR · Walkable Architecture, Palaces &amp; Danubia">
 <meta name="twitter:description" content="Walk Fowling Pond about 1600 or explore Danubia on the Danube in 3D and WebXR VR.">
-<meta name="twitter:image" content="https://joshfreeman.org/vr/og.jpg">
+<meta name="twitter:image" content="https://joshfreeman.org/vr/og-vr-v2.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,7 +40,7 @@ canvas{display:block}
 body.world-danubia #hud button.fp-only{display:none}
 body.world-danubia #hud button.danubia-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;max-height:calc(100vh - 110px);overflow-y:auto;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
-#info h1{font-size:17px;margin:0 0 6px;padding-right:24px;color:#13294B}
+#info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
 #info.hide #info-fp,#info.hide #info-danubia{display:none}
 #info ul{margin:6px 0;padding-left:18px}
 #info a{color:#13294B;font-weight:600}
@@ -62,7 +64,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 </head>
 <body>
 <div id="info"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
-<h1 id="info-title">Fowling Pond VR, about 1600</h1>
+<div id="info-head"><img id="info-logo" src="logo.jpg" alt="VR logo"><h1 id="info-title">VR</h1></div>
 <div id="info-fp">
 <p>Pine Swamp, Raynham / Taunton MA, as it may have looked about 1600: the pond open again, no landfills, no roads and no bridges. Ground shape is USGS 3DEP elevation (heights ×2) with every landfill, gravel pit, fill pad, highway, road bed and rail bed rebuilt as natural ground.</p>
 <ul><li>Summer village on the east shore (later remembered as King Philip's camp)</li><li>Spring fishing camp on the Taunton River, with a fish weir</li><li>Fowling camp on the north shore</li><li>Footpaths toward Nemasket, Titicut and Cohannet</li><li>Rivers and brooks: Taunton River, Mill River, Forge River, Pine Swamp Brook, Dam Lot Brook, and the great pond to the west</li><li>Old-growth pine, oak, chestnut and cedar swamp</li></ul>
