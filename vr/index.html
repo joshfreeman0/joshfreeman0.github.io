@@ -45,9 +45,10 @@ body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only{display:n
 body.world-palaces #hud .palaces-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;max-height:calc(100vh - 110px);overflow-y:auto;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
-#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-palaces{display:none}
+#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-palaces,#info.hide #info-more{display:none}
 #info ul{margin:6px 0;padding-left:18px}
 #info a{color:#13294B;font-weight:600}
+#info-more{margin-top:10px;padding-top:6px;border-top:1px solid rgba(197,155,39,.55)}#info-more h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9E7A16;margin:8px 0 2px}#info-more ul{margin:2px 0 4px;padding-left:18px}#info-credit{margin:8px 0 0;font-size:11.5px;color:#6a5a40}
 #info-toggle{position:absolute;top:8px;right:10px;border:0;background:none;font-size:16px;cursor:pointer}
 #status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;color:#13294B;background:rgba(255,255,255,.88);padding:10px 16px;border-radius:10px;z-index:5}
 #status:empty{display:none}
@@ -85,6 +86,15 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
 <ul><li><b>Grand Palaces:</b> Blenheim Palace, Château de Bordeaux, Orangerie Palace, Royal Courtyard Palace, Royal State Palace</li><li><b>Historic Estates &amp; Landmarks:</b> Biltmore Estate, Windsor Court Estate, Imperial Hotel Tokyo (FLW), Arts &amp; Industries Building, Thornfield Hall</li><li><b>Classical Villas &amp; Rotundas:</b> Octagonal-Rotunda Palace, Grand Apse &amp; Rotunda Estate, Sater Courtyard Villa, Double-Stair Atrium Villa, Botanical Glass Conservatory</li></ul>
 <p><b>In VR:</b> Press <b>B / Y</b> to cycle through all 14 palaces and the Botanical Conservatory without leaving WebXR, or point at the glowing VR Portals in Blenheim Great Court to jump directly to <b>Danubia</b> or <b>Fowling Pond</b>.</p>
+</div>
+<div id="info-more">
+<h2>Danubia &amp; Live Voice</h2>
+<ul><li><a href="https://danubia-voice.tesseractprogram.workers.dev/" target="_blank" rel="noopener">Live Drop-In Voice Rooms — Danubia Voice ↗</a></li><li><a href="https://www.clubhouse.com/i/developing-danubia/4o7lnIAi" target="_blank" rel="noopener">Developing Danubia on Clubhouse ↗</a></li></ul>
+<h2>Earth · Civic &amp; Craft</h2>
+<ul><li><a href="https://fowlingpond.com/" target="_blank" rel="noopener">Fowling Pond ↗</a></li><li><a href="https://wampumworld-vr.tesseractprogram.workers.dev/" target="_blank" rel="noopener">Wampum World VR Gallery ↗</a></li></ul>
+<h2>Off-World · Clubs &amp; Lounges</h2>
+<ul><li><a href="https://redplanetlounge.pages.dev/" target="_blank" rel="noopener">Red Planet Lounge ↗</a></li><li><a href="https://joshfreeman-music.pages.dev/" target="_blank" rel="noopener">Josh Freeman Music ↗</a></li></ul>
+<p id="info-credit">Created by <a href="https://www.wampumworld.com/" target="_blank" rel="noopener">Josh Freeman · Wampum World</a></p>
 </div>
 </div>
 <div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Up">▲</button><button id="fdown" aria-label="Down">▼</button><button id="ffast">Fast</button></div></div>
