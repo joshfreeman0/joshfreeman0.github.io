@@ -92,6 +92,9 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><b>In VR:</b> Point at the glowing <b>Danubia</b>, <b>Palaces</b>, or <b>Fowling Pond</b> VR Portals to switch worlds inside the same WebXR session. B/Y cycles Nordia landmarks.</p>
 <p><a href="/nordia/">Open Full Interactive Nordia Presentation ↗</a> · <a href="/danubia/">Danubia ↗</a> · <a href="/nordia/Nordia-One-Page-Summary.pdf" target="_blank" rel="noopener">One-Page Summary PDF ↗</a></p>
 </div>
+<div id="info-albion" style="display:none">
+<p><strong>Albion</strong> — UK Federal Capital at High Cross / Roman Venonis (52.4956° N, 1.3206° W), where Watling Street crosses the Fosse Way. Cleared-footprint Classical Baroque capital with the restored 1712 Four-Doric-Column High Cross Monument, excavated Venonis Roman ruins, Great Federal Rotunda &amp; UK Parliament (12 ITL 1 regions + Crown Dependencies + BOTs), Four-Nation Gardens, and 12 km Golden Octagon with 32 civic stones (A-01–A-32).</p>
+</div>
 <div id="info-palaces" style="display:none">
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
 <ul><li><b>Grand Palaces:</b> Blenheim Palace, Château de Bordeaux, Orangerie Palace, Royal Courtyard Palace, Royal State Palace</li><li><b>Historic Estates &amp; Landmarks:</b> Biltmore Estate, Windsor Court Estate, Imperial Hotel Tokyo (FLW), Arts &amp; Industries Building, Thornfield Hall</li><li><b>Classical Villas &amp; Rotundas:</b> Octagonal-Rotunda Palace, Grand Apse &amp; Rotunda Estate, Sater Courtyard Villa, Double-Stair Atrium Villa, Botanical Glass Conservatory</li></ul>
@@ -116,9 +119,11 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-btn active" data-world="fowling">Fowling Pond</button>
 <button class="world-btn" data-world="danubia">Danubia</button>
 <button class="world-btn" data-world="nordia">Nordia</button>
+<button class="world-btn" data-world="albion">Albion</button>
 <button class="world-btn" data-world="palaces">Palaces</button>
 <a class="hud-link slides-btn danubia-only" href="/danubia/">Danubia Slides ↗</a>
 <a class="hud-link slides-btn nordia-only" href="/nordia/">Nordia Slides ↗</a>
+<a class="hud-link slides-btn albion-only" href="/albion/">Albion Slides ↗</a>
 <button class="fp-only" data-view="overview">Overview</button>
 <button class="fp-only" data-view="village">Summer village</button>
 <button class="fp-only" data-view="landing">Canoe landing</button>
@@ -137,6 +142,12 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="nordia-only" data-view="n-fortress">Star Fortress</button>
 <button class="nordia-only" data-view="n-court">High Court</button>
 <button class="nordia-only" data-view="n-ring">Boundary Ring</button>
+<button class="albion-only" data-view="a-overview">Octagon</button>
+<button class="albion-only" data-view="a-highcross">High Cross 1712</button>
+<button class="albion-only" data-view="a-parliament">Parliament</button>
+<button class="albion-only" data-view="a-avenues">Roman Crossroads</button>
+<button class="albion-only" data-view="a-gardens">Gardens</button>
+<button class="albion-only" data-view="a-ring">32 Stones Ring</button>
 <button class="palaces-only" id="palace-prev" aria-label="Previous palace">◀</button>
 <select class="palaces-only" id="palace-select" aria-label="Choose a palace or interior"></select>
 <button class="palaces-only" id="palace-next" aria-label="Next palace">▶</button>
@@ -148,7 +159,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button id="night">Night</button>
 <button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=vr8"></script>
+<script type="module" src="app.js?v=vr9"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

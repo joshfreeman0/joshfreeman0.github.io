@@ -382,5 +382,39 @@
     <Placemark><name>A-31 — Boundary Stone A-31 (North side, 2/4)</name><description>Boundary Stone A-31 (North side, 2/4)&#10;52.5495194, -1.3206000&#10;Perimeter station 37279.2 m&#10;Inscription:&#10;Jurisdiction of the Federal Capital of Albion&#10;Awdurdodaeth Prifddinas Ffederal Albion&#10;Ùghdarras Prìomh-bhaile Feadarail Albion&#10;Dlínse Phríomhchathair Chónaidhme Albion</description><styleUrl>#stonePin</styleUrl><Point><coordinates>-1.3206000,52.5495194,0</coordinates></Point></Placemark>
     <Placemark><name>A-32 — Boundary Stone A-32 (North side, 3/4)</name><description>Boundary Stone A-32 (North side, 3/4)&#10;52.5495180, -1.3022811&#10;Perimeter station 38521.9 m&#10;Inscription:&#10;Jurisdiction of the Federal Capital of Albion&#10;Awdurdodaeth Prifddinas Ffederal Albion&#10;Ùghdarras Prìomh-bhaile Feadarail Albion&#10;Dlínse Phríomhchathair Chónaidhme Albion</description><styleUrl>#stonePin</styleUrl><Point><coordinates>-1.3022811,52.5495180,0</coordinates></Point></Placemark>
   </Folder>
-</Document>
+    <Style id="venonisRuins">
+      <IconStyle>
+        <color>ff321b9e</color>
+        <scale>1.25</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/shapes/ranger_station.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Folder>
+      <name>Roman Venonis Ruins &amp; Historic Sites</name>
+      <Placemark>
+        <name>V-01 · High Cross Monument Plinth (1712)</name>
+        <styleUrl>#venonisRuins</styleUrl>
+        <description><![CDATA[<b>High Cross Monument Plinth (1712)</b><br/><b>OS Grid:</b> SP 4733 8873 · <b>WGS84:</b> 52.494433° N, 1.304305° W<br/><br/>Grade II listed stone plinth at the exact crossroads of Roman Watling Street (A5) and the Fosse Way (Bumblebee Lane, Sharnford, Leicestershire/Warwickshire border). Erected in 1712 by the Earl of Denbigh with four classical Doric columns supporting an orb and cross and Latin inscriptions marking the centre of Roman Britain. Struck by lightning in 1791; restored in the Albion Master Plan as the focal monument of the Venonis Archaeological Sanctuary.]]></description>
+        <Point><coordinates>-1.304305,52.494433,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>V-02 · Venonis Roman Settlement Core (SM 1003566)</name>
+        <styleUrl>#venonisRuins</styleUrl>
+        <description><![CDATA[<b>Venonis Roman Settlement Core (SM 1003566)</b><br/><b>OS Grid:</b> SP 4747 8859 · <b>WGS84:</b> 52.493163° N, 1.302263° W<br/><br/>Historic England Scheduled Monument 1003566: Romano-British roadside settlement of Venonis (Venonae in the late-2nd-century Antonine Itinerary, where 3 of Roman Britain's 15 imperial routes — Iter II, VI, and VIII — converged). Extends ~455 m SE and ~60 m NW of the High Cross intersection. Occupied continuously from the Flavian period (AD 69–96) to the House of Valentinian (AD 364–378), with timber buildings, hearths, gravel yards, and enclosures.]]></description>
+        <Point><coordinates>-1.302263,52.493163,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>V-03 · Venonis AD 44–47 Roman Fort (Wigston Parva)</name>
+        <styleUrl>#venonisRuins</styleUrl>
+        <description><![CDATA[<b>Venonis AD 44–47 Roman Fort (Wigston Parva)</b><br/><b>OS Grid:</b> SP 4640 8940 · <b>WGS84:</b> 52.500536° N, 1.317909° W<br/><br/>Early Roman turf-and-timber auxiliary fort (~2 acres / 0.81 ha) astride Watling Street ~1.15 km NW of High Cross at Wigston Parva. Built during the initial AD 44–47 Fosse Way frontier phase and discovered from the air by Prof. J. K. St Joseph in the late 1960s. Excavations revealed a 3.1 m turf-revetted rampart, V-shaped ditch, timber NW/SE gateways, barrack blocks, and a cobbled intervallum street; historians note Roman forces may have rallied nearby before the Battle of Watling Street against Boudica.]]></description>
+        <Point><coordinates>-1.317909,52.500536,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>V-04 · Venonis Roman Villa Site</name>
+        <styleUrl>#venonisRuins</styleUrl>
+        <description><![CDATA[<b>Venonis Roman Villa Site</b><br/><b>OS Grid:</b> SP 4778 8873 · <b>WGS84:</b> 52.494394° N, 1.297678° W<br/><br/>Romano-British villa complex located ~450 m due east of the High Cross Watling Street × Fosse Way junction, associated with the prosperous 2nd–4th century civic and agricultural life of Venonis on the ancient Corieltauvi–Dobunni Iron Age tribal frontier and later Anglo-Saxon / Viking Danelaw border.]]></description>
+        <Point><coordinates>-1.297678,52.494394,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+  </Document>
 </kml>

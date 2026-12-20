@@ -192,6 +192,23 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
 .reg div b{color:var(--crimson);font-family:var(--serif);margin-right:4px}
 .reg div.alb{border-left-color:var(--gold);background:#FFF9EA}
 @media (max-width:860px){.quartet,.insc,.reg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:65vw}
+.top-actions::-webkit-scrollbar{display:none}
+.arch-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(19,41,75,.09)}
+.arch-card img{display:block;width:100%;height:auto;object-fit:cover}
+.arch-cap{padding:9px 12px;font-size:.82rem;color:var(--muted);background:#FAF8F3;border-top:1px solid var(--line);line-height:1.45}
+.arch-cap b{color:var(--navy)}
+.ruin-badge{display:inline-block;background:var(--crimson);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.06em;margin-right:4px}
+@media (max-width:860px){
+  .topbar{padding:0 10px;gap:8px}
+  .brand{font-size:13.5px;letter-spacing:.09em}
+  .top-btn{padding:5px 8px;font-size:11px}
+}
+@media (max-width:560px){
+  .top-actions{max-width:68vw;gap:5px}
+  .top-btn{padding:5px 7px;font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -200,9 +217,9 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
   <a class="brand" href="#s1" onclick="goSlide(0);return false"><span class="diamond"></span>ALBION</a>
   <nav class="chapters" id="chapters" aria-label="Slide navigation"></nav>
   <div class="top-actions">
-    <a class="top-btn" href="/danubia/parliament/">Danubia Parliament ↗</a>
-    <a class="top-btn" href="Albion-One-Page-Summary.pdf" target="_blank" rel="noopener">One-Page Summary PDF ↓</a>
-    <a class="top-btn vr-cta" href="albion-map.png" target="_blank" rel="noopener">Map PNG ↗</a>
+    <a class="top-btn vr-cta" href="https://joshfreeman.org/vr/?spot=albion">Enter Albion in VR</a>
+    <a class="top-btn" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Google Map ↗</a>
+    <a class="top-btn" href="Albion-One-Page-Summary.pdf" target="_blank" rel="noopener">1-Page PDF</a>
   </div>
 </header>
 
@@ -223,14 +240,50 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
     </div>
     <div class="hero-ctas">
       <a class="btn-primary" href="Albion-One-Page-Summary.pdf" target="_blank" rel="noopener">Download One-Page Summary PDF ↓</a>
-      <button class="btn-crimson" onclick="goSlide(2)">View Real-Terrain Map →</button>
-      <button class="btn-ghost" onclick="goSlide(5)">UK Federal Parliament →</button>
-      <a class="btn-ghost" href="/danubia/">Danubia — European Federal Capital ↗</a>
+      <a class="btn-crimson" href="https://joshfreeman.org/vr/?spot=albion">Enter Albion in VR →</a>
+      <button class="btn-ghost" onclick="goSlide(1)">Roman Venonis History →</button>
+      <button class="btn-ghost" onclick="goSlide(3)">Map &amp; Roman Ruins →</button>
+      <a class="btn-ghost" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Google My Maps ↗</a>
     </div>
   </section>
 
   <!-- SLIDE 2: WHY HIGH CROSS -->
-  <section class="slide" data-title="Why High Cross">
+  
+<section class="slide" data-title="Roman Venonis">
+  <div class="slide-inner">
+    <div class="kicker">Archaeology &amp; Three-Era Frontier · Historic England SM 1003566</div>
+    <h2>Roman Venonis &amp; the 1712 High Cross Monument</h2>
+    <p class="lead">Albion rises on one of the most layered crossroads in British history — <b>Venonis</b> (<i>Venonae</i>), where Watling Street met the Fosse Way across three distinct frontier eras.</p>
+    <div class="grid-2" style="margin-top:12px;align-items:start">
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <h3>Three Frontiers, One Crossroads</h3>
+          <ul>
+            <li><b>Iron Age Tribal Border:</b> Frontier between the <b>Corieltauvi</b> (East Midlands) and <b>Dobunni</b> (West Midlands) tribes on England's main watershed.</li>
+            <li><b>AD 44–47 Roman Frontier Fort (Wigston Parva):</b> 2-acre turf-and-timber fort (~1.15 km NW along Watling Street) discovered from the air by J. K. St Joseph — 3.1 m turf rampart, V-shaped ditch, timber gateways, cobbled intervallum street; likely rallying zone before the Battle of Watling Street against Boudica.</li>
+            <li><b>Antonine Itinerary Hub:</b> <b>3 of Roman Britain's 15 imperial routes</b> (Iter II, VI &amp; VIII) converged at Venonis — occupied continuously from Flavian times (AD 69–96) to the House of Valentinian (AD 364–378), with a Roman villa 450 m east.</li>
+            <li><b>Viking Danelaw &amp; 1712 Monument:</b> Watling Street later divided Anglo-Saxon England from the <b>Viking Danelaw</b>. In <b>1712</b>, the Earl of Denbigh raised a stone monument with <b>four Doric columns</b>, orb, cross, and Latin inscriptions marking the centre of Roman Britain; lightning struck it in 1791, leaving the Grade II listed stone plinth standing today.</li>
+          </ul>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Heritage Site</th><th>OS Grid · WGS84</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ruin-badge">V-01</span></td><td><b>1712 High Cross Monument Plinth</b> (Bumblebee Ln)</td><td>SP 4733 8873 · 52.4944° N, 1.3043° W</td></tr>
+            <tr><td><span class="ruin-badge">V-02</span></td><td><b>Venonis Settlement Core</b> (SM 1003566, 455 m SE)</td><td>SP 4747 8859 · 52.4932° N, 1.3023° W</td></tr>
+            <tr><td><span class="ruin-badge">V-03</span></td><td><b>AD 44–47 Roman Fort</b> (Wigston Parva, NW)</td><td>SP 4640 8940 · 52.5005° N, 1.3179° W</td></tr>
+            <tr><td><span class="ruin-badge">V-04</span></td><td><b>Venonis Roman Villa Site</b> (450 m E of junction)</td><td>SP 4778 8873 · 52.4944° N, 1.2977° W</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="arch-card">
+        <img src="img/venonis-roman-ruins-park.png" alt="Preserved Roman Venonis archaeological park framed by Classical Baroque pavilions">
+        <div class="arch-cap"><b>Venonis Archaeological Sanctuary:</b> Low excavated Roman wall foundations and cobbled Watling Street × Fosse Way crossroads paving, preserved inside Albion's green central precinct and framed by Portland stone Baroque pavilions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Why High Cross">
     <div class="kicker">Strategic Geography · The Roman Crossroads of Britain</div>
     <h2>Why High Cross / Venonis</h2>
     <p class="lead">High Cross stands where the two great Roman roads of Britain cross: <b>Watling Street</b> (the A5), running from the Kent coast through London and St Albans to Wroxeter and Chester, and the <b>Fosse Way</b>, running from Exeter through Cirencester to Leicester and Lincoln. The Roman station of <b>Venonis</b> (Venonae) grew up at this junction, on the county boundary between Leicestershire and Warwickshire.</p>
@@ -274,7 +327,7 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
           <h3>Survey Note</h3>
           <p>The design centre (52.4956° N, 1.3206° W) lies about 1.1 km west of the present A5 × Fosse Way crossroads at the High Cross hamlet, on the Warwickshire side of the county boundary, about 370 m from the boundary line. Geometry is computed on WGS84 geodesics.</p>
         </div>
-        <p style="margin-top:12px"><a class="btn-primary" href="albion-map.png" target="_blank" rel="noopener">Open Full-Resolution Map PNG ↗</a></p>
+        <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn-primary" href="albion-map.png" target="_blank" rel="noopener">Open Full-Res Map PNG ↗</a><a class="btn-crimson" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Open Google My Maps ↗</a><a class="btn-ghost" style="color:var(--navy);border-color:var(--navy)" href="venonis-roman-ruins.kml" download>Roman Ruins KML ↓</a></p>
       </div>
     </div>
   </section>
@@ -319,30 +372,57 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
   </section>
 
   <!-- SLIDE 5: MASTER PLAN -->
-  <section class="slide" data-title="Master Plan">
-    <div class="kicker">British Classical Baroque &amp; Palladian · Wren, Vanbrugh &amp; Grand Axial Planning</div>
-    <h2>Master Plan along Watling Street &amp; the Fosse Way</h2>
-    <p class="lead">Albion follows the British Classical Baroque of Sir Christopher Wren and Sir John Vanbrugh, and the Palladian tradition, laid out with the grand axial planning that runs from Versailles to Washington. Two great green avenues follow the Roman roads through the centre, and Portland stone colonnades line the ceremonial routes.</p>
-    <div class="grid-3">
-      <div class="card navy">
-        <h3>The Great Domed Rotunda</h3>
-        <p>A Portland stone rotunda with a great lead-covered dome stands at the exact centre, 52.4956° N, 1.3206° W, where the Watling Street and Fosse Way axes cross. It is the civic heart of Albion, with a circular hall of the four nations and radiating colonnaded porticoes.</p>
+  <section class="slide" data-title="Cleared-Footprint City">
+  <div class="slide-inner">
+    <div class="kicker">Full Cleared-Footprint Capital Buildout · Zero Modern Glass Towers</div>
+    <h2>Albion: Cleared-Footprint Classical Baroque Capital City</h2>
+    <p class="lead">Obstructing modern structures inside the central federal precinct are cleared completely to create a unified Wren &amp; Vanbrugh Portland stone capital around the preserved Roman Venonis crossroads.</p>
+    <div class="grid-2" style="margin-top:12px;align-items:start">
+      <div class="arch-card">
+        <img src="img/albion-aerial-baroque.png" alt="Aerial rendering of Albion 12 km Classical Baroque octagonal capital city">
+        <div class="arch-cap"><b>12 km Regular Octagon Master Plan:</b> Formal radiating Versailles-style green avenues along Watling Street and the Fosse Way, octagonal grand ring boulevard, classical stone ministries, and rolling English Midlands parkland.</div>
       </div>
       <div class="card">
-        <h3>Watling Street Avenue (NW–SE, bearing 134°)</h3>
-        <p>The principal ceremonial axis: a broad tree-lined avenue running south-east toward London and north-west toward Wroxeter, carrying state processions between the Rotunda, the Federal Parliament and the national memorial gardens.</p>
-      </div>
-      <div class="card crimson">
-        <h3>Fosse Way Avenue (SW–NE, bearing 27°)</h3>
-        <p>The second grand avenue, running south-west toward Cirencester and Bath and north-east toward Leicester and Lincoln, lined with Palladian ministries, courts, museums and libraries around formal squares.</p>
+        <h3>Cleared-Footprint Urban Code</h3>
+        <ul>
+          <li><b>Full Precinct Clearance:</b> All obstructing modern buildings, warehouses, and ad-hoc commercial strips within the central federal core are removed to restore unbroken axial sightlines from the Great Rotunda to the 12 km octagonal perimeter.</li>
+          <li><b>Protected Archaeological Core:</b> The four Roman Venonis sites (<code>V-01</code>–<code>V-04</code>) remain untouched beneath open manicured lawns and stone-paved sanctuary plazas.</li>
+          <li><b>Classical Baroque &amp; Palladian Mandate:</b> Warm Portland stone, Bath limestone, Welsh slate, lead domes, and rusticated colonnades inspired by Sir Christopher Wren and Sir John Vanbrugh. <b>Zero steel-and-glass skyscrapers.</b></li>
+          <li><b>Four-Nation Gardens &amp; Octagonal Ring:</b> Ceremonial gardens for England, Wales, Scotland, and Northern Ireland ringed by the 39.77 km perimeter boulevard and 32 inscribed civic boundary stones (<code>A-01</code>–<code>A-32</code>).</li>
+        </ul>
       </div>
     </div>
-    <div class="grid-3" style="margin-top:14px">
-      <div class="card"><h3>Materials &amp; Skyline</h3><p>Portland stone, Clipsham and Ketton limestone, brick with stone dressings, slate and lead roofs, copper domes. <b>Zero modern steel-and-glass towers.</b></p></div>
-      <div class="card"><h3>Octagon Gates</h3><p>Eight classical gates where the boundary meets the main roads, each paired with the corner stone of its side and opening onto parkland ring avenues.</p></div>
-      <div class="card"><h3>Green Setting</h3><p>Avenues, canalside walks, formal parterres and a green boundary belt preserve the Midlands countryside of fields, villages and waterways around the octagon.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="High Cross &amp; VR">
+  <div class="slide-inner">
+    <div class="kicker">Restored 1712 Monument · Walkable WebXR Capital</div>
+    <h2>The Restored High Cross Monument &amp; Great Federal Rotunda</h2>
+    <p class="lead">At the heart of the cleared precinct, the 1712 Four-Doric-Column Monument stands restored inside the Venonis Sanctuary directly before the domed UK Federal Parliament.</p>
+    <div class="grid-2" style="margin-top:12px;align-items:start">
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h3>Walk Albion Live in 3D &amp; Meta Quest VR</h3>
+          <ul>
+            <li><b>Watling Street &amp; Fosse Way Grand Avenues:</b> Full-scale ceremonial stone boulevards intersecting at the Venonis Sanctuary.</li>
+            <li><b>Restored 1712 High Cross Monument:</b> Four classical Doric columns on a stepped plinth crowned by the carved orb and cross, flanked by excavated Roman ruin walls.</li>
+            <li><b>Great Federal Rotunda &amp; UK Parliament:</b> Domed Portland stone capitol with pedimented portico, colonnaded wings, crimson/navy/gold banners, and Classical Baroque Ministries.</li>
+            <li><b>Glowing 12 km Octagonal Boundary Ring:</b> All 32 civic stones visible on the skyline, with in-VR portals linking directly to Danubia, Nordia, Palaces, and Fowling Pond.</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn-crimson" href="https://joshfreeman.org/vr/?spot=albion">Enter Albion in VR →</a>
+          <a class="btn-primary" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Explore Google My Maps ↗</a>
+        </div>
+      </div>
+      <div class="arch-card">
+        <img src="img/albion-high-cross-rotunda.png" alt="Restored 1712 High Cross Four-Doric-Column Monument in front of Albion Great Federal Rotunda">
+        <div class="arch-cap"><b>High Cross Plaza &amp; Parliament:</b> Restored 1712 four-column Doric monument with orb and cross in front of the domed UK Federal Parliament adorned with crimson, navy, and gold civic banners.</div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- SLIDE 6: PARLIAMENT -->
   <section class="slide" data-title="Parliament">
@@ -395,6 +475,10 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
     <div class="kicker">Downloads &amp; Sister Capitals</div>
     <h2>Albion Resources &amp; Links</h2>
     <div class="res-grid">
+      <a class="res-link" href="https://joshfreeman.org/vr/?spot=albion"><div><div class="r-title">Enter Albion in VR (WebXR &amp; 3D)</div><div class="r-sub">Walk the cleared-footprint Classical Baroque capital, 1712 Monument &amp; Roman Venonis ruins</div></div><span class="arrow">→</span></a>
+      <a class="res-link" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener"><div><div class="r-title">Albion on Google My Maps</div><div class="r-sub">Interactive 12 km octagon, Roman roads, and 32 four-nation boundary stones</div></div><span class="arrow">↗</span></a>
+      <a class="res-link" href="venonis-roman-ruins.kml" download><div><div class="r-title">Roman Venonis Ruins KML (V-01 – V-04)</div><div class="r-sub">4 verified Roman &amp; 1712 High Cross heritage placemarks ready for Google My Maps</div></div><span class="arrow">↓</span></a>
+
       <a class="res-link" href="Albion-One-Page-Summary.pdf" target="_blank" rel="noopener"><div><div class="r-title">Albion One-Page Summary (PDF)</div><div class="r-sub">Print-ready A4 landscape executive brief with map, key stats, 12 ITL 1 regions and 32-stone octagon</div></div><span class="arrow">↓</span></a>
       <a class="res-link" href="albion-map.png" target="_blank" rel="noopener"><div><div class="r-title">Real-Terrain Geodesic Map (PNG)</div><div class="r-sub">12 km octagon, Roman roads, county boundaries and 32 civic stones</div></div><span class="arrow">↓</span></a>
       <a class="res-link" href="albion-32-markers.kml" download><div><div class="r-title">32 Boundary Stones &amp; Octagon (KML)</div><div class="r-sub">WGS84 octagon boundary, centre pin, Roman road axes and stones A-01 – A-32 for Google Earth / My Maps</div></div><span class="arrow">↓</span></a>
