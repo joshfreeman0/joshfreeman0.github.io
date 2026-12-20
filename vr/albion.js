@@ -2779,7 +2779,7 @@ export async function buildAlbion(waterMat) {
   {
     const stA = 236 * Math.PI / 180, stC = [Math.sin(stA) * 372, -Math.cos(stA) * 372], stD = [Math.sin(stA), -Math.cos(stA)];
     const px = stC[0] - stD[0] * 118, pz = stC[1] - stD[1] * 118;
-    const pNl3 = makeVrPortal('tristate', 'Tristate / NL3', 'Groene Hart Oval · Express HSR', px, groundAt(px, pz) + 0.1, pz, faceTo(px, pz, stC[0] - stD[0] * 80, stC[1] - stD[1] * 80));
+    const pNl3 = makeVrPortal('tristate', 'Rhenania', 'Direct North Sea Express (~420 km)', px, groundAt(px, pz) + 0.1, pz, faceTo(px, pz, stC[0] - stD[0] * 80, stC[1] - stD[1] * 80));
     group.add(pNl3.group);
     portals.push(pNl3.hitMesh);
   }
