@@ -198,12 +198,12 @@ export async function buildNL3() {
   const mGold = new THREE.MeshStandardMaterial({ color: 0xd4ad3c, roughness: 0.28, metalness: 0.82 });
   const mCrimson = new THREE.MeshStandardMaterial({ color: 0x9e1b32, roughness: 0.55, metalness: 0.08 });
   const mMahogany = new THREE.MeshStandardMaterial({ color: 0x4b281a, roughness: 0.52, metalness: 0.06 });
-  const mPaving = new THREE.MeshStandardMaterial({ color: 0xd8d0be, roughness: 0.84, metalness: 0.02 });
-  const mAsphalt = new THREE.MeshStandardMaterial({ color: 0x4d5359, roughness: 0.88, metalness: 0.04 });
-  const mHwyRoad = new THREE.MeshStandardMaterial({ color: 0x3f454c, roughness: 0.9, metalness: 0.05 });
-  const mLawn = new THREE.MeshStandardMaterial({ color: 0x3c6b36, roughness: 0.93 });
-  const mParterre = new THREE.MeshStandardMaterial({ color: 0x4a7b3f, roughness: 0.92 });
-  const mWater = new THREE.MeshStandardMaterial({ color: 0x265e7a, roughness: 0.14, metalness: 0.32 });
+  const mPaving = new THREE.MeshStandardMaterial({ color: 0xd8d0be, roughness: 0.84, metalness: 0.02, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const mAsphalt = new THREE.MeshStandardMaterial({ color: 0x4d5359, roughness: 0.88, metalness: 0.04, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const mHwyRoad = new THREE.MeshStandardMaterial({ color: 0x3f454c, roughness: 0.9, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const mLawn = new THREE.MeshStandardMaterial({ color: 0x3c6b36, roughness: 0.93, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+  const mParterre = new THREE.MeshStandardMaterial({ color: 0x4a7b3f, roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const mWater = new THREE.MeshStandardMaterial({ color: 0x265e7a, roughness: 0.14, metalness: 0.32, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const mWindow = new THREE.MeshStandardMaterial({ color: 0x2b3e52, emissive: 0xffd28a, emissiveIntensity: 0.22, roughness: 0.18, metalness: 0.45 });
   const mGlass = new THREE.MeshStandardMaterial({ color: 0xa4becb, roughness: 0.15, metalness: 0.35, transparent: true, opacity: 0.36, side: THREE.DoubleSide });
   const mTrunk = new THREE.MeshStandardMaterial({ color: 0x543b2a, roughness: 0.92 });
@@ -236,7 +236,7 @@ export async function buildNL3() {
   // ==========================================================================
   const outerGround = new THREE.Mesh(new THREE.PlaneGeometry(34000, 28000), new THREE.MeshStandardMaterial({ color: 0x436339, roughness: 0.96 }));
   outerGround.rotation.x = -Math.PI / 2;
-  outerGround.position.y = -0.35;
+  outerGround.position.y = -3.5;
   group.add(outerGround);
 
   const satMat = satTex
@@ -256,10 +256,11 @@ export async function buildNL3() {
     const x = Math.sin(a) * RX * 0.985, y = Math.cos(a) * RZ * 0.985;
     if (i === 0) ovalShape.moveTo(x, y); else ovalShape.lineTo(x, y);
   }
-  const ovalParkMat = new THREE.MeshStandardMaterial({ color: 0x456f3a, roughness: 0.94, transparent: true, opacity: 0.32 });
+  const ovalParkMat = new THREE.MeshStandardMaterial({ color: 0x456f3a, roughness: 0.94, transparent: true, opacity: 0.28, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const ovalPark = new THREE.Mesh(new THREE.ShapeGeometry(ovalShape), ovalParkMat);
   ovalPark.rotation.x = -Math.PI / 2;
-  ovalPark.position.y = 0.04;
+  ovalPark.position.y = 0.18;
+  ovalPark.renderOrder = 1;
   group.add(ovalPark);
 
   // ==========================================================================
@@ -267,9 +268,9 @@ export async function buildNL3() {
   // ==========================================================================
   const ovalPts = [];
   for (let i = 0; i <= 144; i++) ovalPts.push(ovalPt((i / 144) * 360, 1.0));
-  group.add(makeRibbon(ovalPts, 28, 0.65, mPaving));
-  group.add(makeRibbon(ovalPts, 7.5, 0.78, mGold));
-  group.add(makeRibbon(ovalPts, 3.0, 0.88, mCrimson));
+  group.add(makeRibbon(ovalPts, 28, 1.35, mPaving));
+  group.add(makeRibbon(ovalPts, 7.5, 1.55, mGold));
+  group.add(makeRibbon(ovalPts, 3.0, 1.72, mCrimson));
 
   // 24 Classical Obelisk Boundary Stones W-01..W-24
   for (let i = 0; i < 24; i++) {
@@ -296,15 +297,15 @@ export async function buildNL3() {
   // ==========================================================================
   const hwyPts = [];
   for (let i = 0; i <= 144; i++) hwyPts.push(ovalPt((i / 144) * 360, 1.0, RX_HWY, RZ_HWY));
-  group.add(makeRibbon(hwyPts, 30, 0.65, mHwyRoad));
-  group.add(makeRibbon(hwyPts, 7.0, 0.78, mLawn));
+  group.add(makeRibbon(hwyPts, 30, 0.95, mHwyRoad));
+  group.add(makeRibbon(hwyPts, 7.0, 1.18, mLawn));
   // Outer orbital cardinal interchanges (outside the oval, zero highway inside!)
   for (const deg of [0, 90, 180, 270]) {
     const [ix, iz] = ovalPt(deg, 1.0, RX_HWY, RZ_HWY);
     const ring = new THREE.Mesh(new THREE.RingGeometry(48, 72, 32), mHwyRoad);
-    ring.rotation.x = -Math.PI / 2; ring.position.set(ix, 0.3, iz); group.add(ring);
+    ring.rotation.x = -Math.PI / 2; ring.position.set(ix, 0.65, iz); group.add(ring);
     const centerLawn = new THREE.Mesh(new THREE.CircleGeometry(47, 32), mLawn);
-    centerLawn.rotation.x = -Math.PI / 2; centerLawn.position.set(ix, 0.32, iz); group.add(centerLawn);
+    centerLawn.rotation.x = -Math.PI / 2; centerLawn.position.set(ix, 0.82, iz); group.add(centerLawn);
   }
   makeLabel(group, 'OUTER ORBITAL MOTORWAY (OUTSIDE 8×5 KM OVAL)', 0, 38, -RZ_HWY, 1.25, 'rgba(38,48,60,0.88)', '#e2e8f0');
 
@@ -316,20 +317,20 @@ export async function buildNL3() {
     const z = 135 + Math.sin(x / 1100) * 95 + Math.cos(x / 2300) * 35;
     canalPts.push([x, z]);
   }
-  group.add(makeRibbon(canalPts, 48, 0.45, mLimestone)); // dressed limestone quays
+  group.add(makeRibbon(canalPts, 48, 0.42, mLimestone)); // dressed limestone quays
   group.add(makeRibbon(canalPts, 38, 0.58, mWater));     // Oude Rijn Grand Canal water
 
   // Symmetrical Cross-Canals (East & West garden canals flanking the Palace)
   for (const sx of [-1, 1]) {
     const ccPts = [[sx * 680, -1480], [sx * 680, -520], [sx * 680, 120], [sx * 680, 1180]];
-    group.add(makeRibbon(ccPts, 24, 0.15, mLimestone));
-    group.add(makeRibbon(ccPts, 17, 0.19, mWater));
+    group.add(makeRibbon(ccPts, 24, 0.28, mLimestone));
+    group.add(makeRibbon(ccPts, 17, 0.40, mWater));
   }
 
   // Grand Reflecting Basin (south of the Palace of Rhenania toward the Oude Rijn)
   addBox(group, 86, 0.5, 330, 0, 0.25, -75, mLimestone);
   const basin = new THREE.Mesh(new THREE.PlaneGeometry(72, 316), mWater);
-  basin.rotation.x = -Math.PI / 2; basin.position.set(0, 0.52, -75); group.add(basin);
+  basin.rotation.x = -Math.PI / 2; basin.position.set(0, 0.68, -75); group.add(basin);
 
   // 6 Natural Polder Ponds in the parkland quadrants
   const ponds = [
@@ -340,7 +341,7 @@ export async function buildNL3() {
   for (const [px, pz, rx, rz] of ponds) {
     const pGeo = new THREE.CircleGeometry(1, 32);
     const pMesh = new THREE.Mesh(pGeo, mWater);
-    pMesh.rotation.x = -Math.PI / 2; pMesh.scale.set(rx, rz, 1); pMesh.position.set(px, 0.16, pz);
+    pMesh.rotation.x = -Math.PI / 2; pMesh.scale.set(rx, rz, 1); pMesh.position.set(px, 0.26, pz);
     group.add(pMesh);
   }
 
@@ -349,12 +350,14 @@ export async function buildNL3() {
   // ==========================================================================
   const treeCoords = [];
 
+  let blvdIdx = 0;
   function addParkBoulevard(x0, z0, x1, z1, width = 66, medianW = 18) {
+    const yOff = (blvdIdx++) * 0.045;
     const pts = [[x0, z0], [x1, z1]];
-    group.add(makeRibbon(pts, width / 2 + 5, 0.62, mPaving));   // pedestrian promenades
-    group.add(makeRibbon(pts, width / 2, 0.70, mAsphalt));      // twin carriageways
-    group.add(makeRibbon(pts, medianW / 2, 0.80, mLawn));       // central landscaped green median
-    group.add(makeRibbon(pts, 1.6, 0.88, mPaving));             // median gravel footpath
+    group.add(makeRibbon(pts, width / 2 + 5, 0.72 + yOff, mPaving));   // pedestrian promenades
+    group.add(makeRibbon(pts, width / 2, 0.84 + yOff, mAsphalt));      // twin carriageways
+    group.add(makeRibbon(pts, medianW / 2, 0.96 + yOff, mLawn));       // central landscaped green median
+    group.add(makeRibbon(pts, 1.6, 1.06 + yOff, mPaving));             // median gravel footpath
 
     // Double rows of boulevard trees along sidewalks and green median
     const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
@@ -387,9 +390,9 @@ export async function buildNL3() {
   // Curving Inner Elliptical Dutch Garden Parkway (0.50 × oval)
   const innerParkPts = [];
   for (let i = 0; i <= 120; i++) innerParkPts.push(ovalPt((i / 120) * 360, 0.50));
-  group.add(makeRibbon(innerParkPts, 24, 0.62, mPaving));
-  group.add(makeRibbon(innerParkPts, 19, 0.70, mAsphalt));
-  group.add(makeRibbon(innerParkPts, 6.5, 0.80, mLawn));
+  group.add(makeRibbon(innerParkPts, 24, 1.12, mPaving));
+  group.add(makeRibbon(innerParkPts, 19, 1.24, mAsphalt));
+  group.add(makeRibbon(innerParkPts, 6.5, 1.36, mLawn));
   for (let i = 0; i < 96; i++) {
     const [px, pz] = ovalPt(i * 3.75, 0.50);
     const canalZ = 135 + Math.sin(px / 1100) * 95 + Math.cos(px / 2300) * 35;
@@ -400,11 +403,11 @@ export async function buildNL3() {
   // Classical Fountain Rond-Points at key boulevard intersections
   function addFountainRondPoint(x, z, r = 56) {
     const g = new THREE.Group();
-    g.position.set(x, 0.26, z);
+    g.position.set(x, 1.42, z);
     const plaza = new THREE.Mesh(new THREE.CircleGeometry(r, 36), mPaving);
     plaza.rotation.x = -Math.PI / 2; g.add(plaza);
     const lawn = new THREE.Mesh(new THREE.CircleGeometry(r * 0.66, 32), mParterre);
-    lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.04; g.add(lawn);
+    lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.14; g.add(lawn);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 0.34, 1.3, 10, 32), mLimestone);
     rim.rotation.x = Math.PI / 2; rim.position.y = 1.0; g.add(rim);
     const pool = new THREE.Mesh(new THREE.CircleGeometry(r * 0.33, 32), mWater);
@@ -469,7 +472,7 @@ export async function buildNL3() {
 
     // Grand Limestone Forecourt Plaza
     const plaza = new THREE.Mesh(new THREE.CircleGeometry(155, 48), mPaving);
-    plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.25; pal.add(plaza);
+    plaza.rotation.x = -Math.PI / 2; plaza.position.y = 1.40; pal.add(plaza);
 
     // Elevated Palace Plinth (y = 0..1.6)
     addBox(pal, 236, 1.6, 76, 0, 0.8, 0, mLimestone);

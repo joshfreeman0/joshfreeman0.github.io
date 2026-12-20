@@ -44,6 +44,16 @@ body.world-tristate #hud .fp-only,body.world-tristate #hud .danubia-only,body.wo
 body.world-tristate #hud .tristate-only{display:inline-flex}
 body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world-danubia #hud .albion-only,body.world-danubia #hud .palaces-only{display:none}
 body.world-danubia #hud .danubia-only{display:inline-flex}
+#hud .world-only{display:none}
+body.world-world #hud .fp-only,body.world-world #hud .danubia-only,body.world-world #hud .nordia-only,body.world-world #hud .albion-only,body.world-world #hud .palaces-only,body.world-world #hud .tristate-only{display:none}
+body.world-world #hud .world-only{display:inline-flex}
+body.world-danubia #hud .world-only,body.world-nordia #hud .world-only,body.world-albion #hud .world-only,body.world-tristate #hud .world-only,body.world-palaces #hud .world-only{display:none}
+#zoom-ctrl{position:fixed;right:10px;top:calc(54px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:5;align-items:flex-end}
+#zoom-ctrl button{width:40px;height:40px;border:1.5px solid rgba(197,155,39,.75);border-radius:12px;background:rgba(19,41,75,.88);color:#fff;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+#zoom-ctrl button:active{background:#C59B27;color:#13294B}
+#alt-badge{background:rgba(19,41,75,.86);border:1px solid rgba(197,155,39,.55);color:#f4e3a8;font-size:11px;font-weight:600;padding:4px 8px;border-radius:10px;white-space:nowrap;pointer-events:none}
+#dc-jump-btn{display:none;background:#9E1B32!important;border:1.5px solid #C59B27!important;color:#fff!important}
+@media (max-width:600px){#hud{padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:4px}#hud button,#hud a.hud-link,#hud select{padding:7px 10px;font-size:12.5px}#zoom-ctrl{right:8px;top:calc(48px + env(safe-area-inset-top))}#zoom-ctrl button{width:36px;height:36px;font-size:18px}}
 body.world-nordia #hud .fp-only,body.world-nordia #hud .danubia-only,body.world-nordia #hud .albion-only,body.world-nordia #hud .palaces-only{display:none}
 body.world-nordia #hud .nordia-only{display:inline-flex}
 body.world-albion #hud .fp-only,body.world-albion #hud .danubia-only,body.world-albion #hud .nordia-only,body.world-albion #hud .palaces-only{display:none}
@@ -53,6 +63,7 @@ body.world-palaces #hud .palaces-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;box-sizing:border-box;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
 #info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-nordia,#info.hide #info-albion,#info.hide #info-tristate,#info.hide #info-palaces,#info.hide #info-more{display:none}
+#info.hide #info-world{display:none!important}
 #info ul{margin:6px 0;padding-left:18px}
 #info a{color:#13294B;font-weight:600}
 #info-more{margin-top:10px;padding-top:6px;border-top:1px solid rgba(197,155,39,.55)}#info-more h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9E7A16;margin:8px 0 2px}#info-more ul{margin:2px 0 4px;padding-left:18px}#info-credit{margin:8px 0 0;font-size:11.5px;color:#6a5a40}#info-space{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 4px}#info-space a{display:inline-block;padding:3px 9px;border-radius:12px;border:1.5px solid rgba(197,155,39,.6);background:rgba(19,41,75,.06);font-size:12px;line-height:1.3;text-decoration:none}
@@ -101,7 +112,8 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><strong>Albion</strong> — pure white Portland-stone &amp; marble Beaux-Arts UK Federal Capital, with the <strong>Venonis Citadel</strong> (historic Roman crossroads) at its heart at High Cross / Roman Venonis (<code>52.4956° N, 1.3206° W</code>) on real Midlands satellite imagery &amp; elevation. Beaux-Arts &amp; Classical Baroque octagonal citadel with walkable Capitol interiors (Grand Rotunda, Parliament Hemicycle, Imperial Marble Staircase), 16 domed ring palaces (walkable Hall of Mirrors, Supreme Court, Grand Treasury), eight wide tree-lined Park Boulevards with green medians running from the Venonis Citadel out to all 32 boundary stones, sweeping curved parkways, a Grand Reflecting Canal, a meandering river and ponds, white-stone villas and crescents, the Albion Central Rail Terminus with four high-speed lines, and the outer Orbital Motorway Ring, all 32 Albion boundary stones (<code>A-01</code>–<code>A-32</code>), and all 4 Roman Venonis ruins (<code>V-01</code>–<code>V-04</code>).</p>
 <p><b>Fly Seamless:</b> Click <b>✈ Fly to Fowling Pond</b> (or enter the glowing VR Portal on Capitol Plaza) to fly directly between Albion and Fowling Pond inside the same VR world.</p>
 </div>
-<div id="info-tristate" style="display:none"><p><b>Rhenania (NL3 Groene Hart Oval)</b> — Classical Baroque Tristate City Capital &amp; Western Day Capital on the Oude Rijn (8 × 5 km oval, 24 boundary stones W-01 – W-24) built over real Groene Hart satellite terrain. Features the walkable Grand Palace Rotunda, wide tree-lined Park Boulevards, Oude Rijn Grand Canal &amp; stone bridges, outer orbital motorway ring outside the oval, and the <b>Direct Rhenania ↔ Albion North Sea Express HSR (~420 km)</b>.</p></div>
+<div id="info-world" style="display:none"><p><b>Unified World Map</b> — All public 3D &amp; VR builds on one continuously zoomable satellite map: <b>Rhenania</b> (8×5 km oval, Netherlands), <b>Albion</b> (12 km Venonis Core, UK), <b>Nordia</b> (10 km circle, Norway–Sweden), <b>Danubia</b> (16×16 km diamond, Danube), <b>14 Palaces &amp; Conservatory</b>, <b>Fowling Pond</b> (Raynham, MA ~1600), and <b>Washington, D.C.</b> (10×10-mi Federal Diamond), linked by High-Speed Rail corridors. Pinch or scroll anywhere to zoom smoothly into any build, or tap a gold marker.</p></div>
+  <div id="info-tristate" style="display:none"><p><b>Rhenania (NL3 Groene Hart Oval)</b> — Classical Baroque Tristate City Capital &amp; Western Day Capital on the Oude Rijn (8 × 5 km oval, 24 boundary stones W-01 – W-24) built over real Groene Hart satellite terrain. Features the walkable Grand Palace Rotunda, wide tree-lined Park Boulevards, Oude Rijn Grand Canal &amp; stone bridges, outer orbital motorway ring outside the oval, and the <b>Direct Rhenania ↔ Albion North Sea Express HSR (~420 km)</b>.</p></div>
 <div id="info-palaces" style="display:none">
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
 <ul><li><b>Grand Palaces:</b> Blenheim Palace, Château de Bordeaux, Orangerie Palace, Royal Courtyard Palace, Royal State Palace</li><li><b>Historic Estates &amp; Landmarks:</b> Biltmore Estate, Windsor Court Estate, Imperial Hotel Tokyo (FLW), Arts &amp; Industries Building, Thornfield Hall</li><li><b>Classical Villas &amp; Rotundas:</b> Octagonal-Rotunda Palace, Grand Apse &amp; Rotunda Estate, Sater Courtyard Villa, Double-Stair Atrium Villa, Botanical Glass Conservatory</li></ul>
@@ -123,7 +135,8 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <div id="flyhint">Flying: drag to look, stick to move, ▲▼ to climb (desktop: WASD, Space up, Shift down, B boost, F to land)</div>
 <div id="status">Loading 3D VR World…</div>
 <div id="hud">
-<button class="world-btn active" data-world="fowling">Fowling Pond</button>
+<button class="world-btn" data-world="world">World Map</button>
+  <button class="world-btn active" data-world="fowling">Fowling Pond</button>
 <button class="world-btn" data-world="danubia">Danubia</button>
 <button class="world-btn" data-world="nordia">Nordia</button>
 <button class="world-btn" data-world="albion">Albion</button>
@@ -188,10 +201,19 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="palaces-only" data-palace="biltmore-estate">Biltmore</button>
 <button class="palaces-only" data-palace="imperial-hotel">Imperial</button>
 <button class="palaces-only" data-palace="bank-conservatory">Conservatory</button>
-<button id="night">Night</button>
+<button class="world-only" data-world-focus="all">All Builds</button>
+  <button class="world-only" data-world-focus="europe">Europe (4 Capitals)</button>
+  <button class="world-only" data-world-focus="americas">Americas</button>
+  <a id="dc-jump-btn" class="hud-link world-only" href="/dc-vr/">Open Washington, D.C. 3D/VR →</a>
+  <button id="night">Night</button>
 <button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=rhenania2"></script>
+<div id="zoom-ctrl" aria-label="Zoom controls">
+  <button id="zoom-in" type="button" title="Zoom in">+</button>
+  <button id="zoom-out" type="button" title="Zoom out">−</button>
+  <div id="alt-badge">VR</div>
+</div>
+<script type="module" src="app.js?v=world1"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');
