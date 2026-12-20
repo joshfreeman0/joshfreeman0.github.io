@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>Capital Quartet &amp; Tristate Network — Unified Map</title>
+<meta name="description" content="One unified map of the Capital Quartet: Danubia, Nordia, Albion (Venonis Core) and Rhenania (NL3 Groene Hart Oval · Tristate Capital), with the Tristate City Network and all high-speed rail corridors, including the Direct Rhenania ↔ Albion North Sea HSR.">
+<link rel="canonical" href="https://joshfreeman.org/map/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Capital Quartet &amp; Tristate Network — Unified Map">
+<meta property="og:description" content="Danubia, Nordia, Albion and Rhenania, the Tristate City Network and every high-speed rail corridor on one map.">
+<meta property="og:url" content="https://joshfreeman.org/map/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpath d='M32 8 L56 32 L32 56 L8 32 Z' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%239E1B32' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+:root{--navy:#13294B;--gold:#C59B27;--crimson:#9E1B32;--bg:#0a1730;--panel:rgba(19,41,75,.93);--line:rgba(197,155,39,.45);--text:#f4f1ea;--muted:#c9d2e0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+#map{position:absolute;inset:0;background:var(--bg)}
+.leaflet-container{background:var(--bg);font:inherit}
+.leaflet-control-attribution{background:rgba(10,23,48,.75)!important;color:#b8c3d6!important;font-size:10px}
+.leaflet-control-attribution a{color:#f5d77a!important}
+.leaflet-bar a{background:var(--navy)!important;color:#fff!important;border-color:var(--line)!important}
+.leaflet-control-layers{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--navy);color:var(--text);box-shadow:0 4px 18px rgba(0,0,0,.6);border:1px solid var(--gold)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45;max-height:50vh;overflow:auto}
+.leaflet-popup-content b{color:#f5d77a}
+.leaflet-popup-content a{color:#ffd977}
+.leaflet-popup-content table{font-size:12px}
+.pop-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pop-links a{display:inline-block;text-decoration:none;border:1px solid var(--gold);border-radius:7px;padding:4px 8px;font-weight:600;font-size:12px;background:rgba(197,155,39,.12)}
+.pop-links a.vr{background:linear-gradient(90deg,var(--crimson),var(--gold));border-color:#f5d77a;color:#fff}
+#hud{position:absolute;z-index:1000;top:max(10px,env(safe-area-inset-top));left:10px;width:min(370px,calc(100vw - 70px));background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.5);overflow:hidden}
+#hud header{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;user-select:none;border-bottom:2px solid var(--gold)}
+#hud h1{margin:0;font-size:15px;line-height:1.2;letter-spacing:.6px;flex:1;color:#fff}
+#hud h1 span{display:block;font-size:11px;font-weight:600;color:#f5d77a;letter-spacing:1.2px;margin-top:2px}
+#toggleBtn{background:#1d3a66;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+#panel{padding:0 12px 12px;max-height:calc(100dvh - 90px);overflow:auto;-webkit-overflow-scrolling:touch}
+#hud.collapsed #panel{display:none}
+.lead{font-size:12.5px;color:var(--muted);line-height:1.45;margin:10px 0 4px}
+h2{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#f5d77a;margin:12px 0 6px}
+.zooms{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{background:#1b3560;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:12.5px;cursor:pointer;text-align:center}
+.chip:hover,.chip.on{background:var(--crimson);border-color:#f5d77a}
+.chip.wide{grid-column:1 / -1}
+.layers{display:grid;grid-template-columns:1fr;gap:2px}
+.layers label{display:flex;align-items:center;gap:7px;font-size:13px;padding:4px 0;cursor:pointer}
+.layers input{accent-color:#C59B27;width:16px;height:16px}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.6)}
+.sw.ln{height:5px;border-radius:2px;border:0}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btn{display:block;text-align:center;text-decoration:none;background:#1b3560;color:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--crimson),var(--gold));border-color:#f5d77a}
+.btn.pending{opacity:.75;border-style:dashed;cursor:default}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45;margin:6px 0 0}
+.note a{color:#ffd977}
+footer.links{margin-top:10px;font-size:12px;color:var(--muted)}
+footer.links a{color:#f5d77a;margin-right:10px}
+#legend{position:absolute;z-index:900;right:10px;bottom:max(22px,env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11px;line-height:1.6;pointer-events:none}
+#legend i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#legend .dot{width:10px;height:10px;border-radius:50%}
+.cap-label{background:rgba(19,41,75,.88);border:1.5px solid var(--gold);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.5);color:#fff;font-weight:800;font-size:12px;letter-spacing:.6px;padding:2px 6px;white-space:nowrap;text-transform:uppercase}
+.cap-label:before{display:none}
+.hsr-label{background:rgba(19,41,75,.8);border:1px solid var(--gold);border-radius:5px;box-shadow:none;color:#ffe9a8;font-weight:700;font-size:11px;padding:1px 5px;white-space:nowrap}
+.hsr-label:before{display:none}
+.cap-pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--gold);border:3px solid var(--crimson);box-shadow:0 0 0 2px #fff,0 0 14px 4px rgba(197,155,39,.75);color:var(--navy);font-weight:900;font-size:15px}
+.stone-tip{background:rgba(19,41,75,.9);border:1px solid var(--gold);color:#fff;font-size:11px}
+@media (max-width:700px){#legend{display:none}#hud{width:calc(100vw - 66px)}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Unified map of the Capital Quartet and Tristate City Network"></div>
+
+<section id="hud" aria-label="Unified map information and controls">
+  <header id="hudHead">
+    <h1>CAPITAL QUARTET<span>DANUBIA · NORDIA · ALBION · RHENANIA — ONE UNIFIED MAP</span></h1>
+    <button id="toggleBtn" type="button" aria-expanded="true" aria-controls="panel">Hide ▴</button>
+  </header>
+  <div id="panel">
+    <p class="lead">All four capitals, the Tristate City Network and every high-speed rail corridor on a single map, including the Direct Rhenania ↔ Albion North Sea HSR.</p>
+
+    <h2>Zoom to</h2>
+    <div class="zooms" id="zooms">
+      <button class="chip wide on" type="button" data-zoom="europe">🌍 All Europe (Overview)</button>
+      <button class="chip" type="button" data-zoom="danubia">Danubia</button>
+      <button class="chip" type="button" data-zoom="nordia">Nordia</button>
+      <button class="chip" type="button" data-zoom="albion">Albion</button>
+      <button class="chip" type="button" data-zoom="rhenania">Rhenania</button>
+      <button class="chip" type="button" data-zoom="tristate">Tristate Network</button>
+      <button class="chip" type="button" data-zoom="northsea">Direct North Sea HSR</button>
+    </div>
+
+    <h2>Layers</h2>
+    <div class="layers" id="layers">
+      <label><input type="checkbox" data-layer="danubia" checked><span class="sw" style="background:#C59B27"></span>Danubia — 16 × 16 km diamond</label>
+      <label><input type="checkbox" data-layer="nordia" checked><span class="sw" style="background:#ffd166"></span>Nordia — 10 km circle</label>
+      <label><input type="checkbox" data-layer="albion" checked><span class="sw" style="background:#ffffff"></span>Albion — 12 km octagon</label>
+      <label><input type="checkbox" data-layer="rhenania" checked><span class="sw" style="background:#9E1B32"></span>Rhenania — 8 × 5 km oval</label>
+      <label><input type="checkbox" data-layer="stones" checked><span class="sw" style="background:#f5d77a;border-radius:50%"></span>Boundary stones &amp; landmarks</label>
+      <label><input type="checkbox" data-layer="tristate" checked><span class="sw" style="background:#34d399"></span>Tristate City Network</label>
+      <label><input type="checkbox" data-layer="northsea" checked><span class="sw ln" style="background:#C59B27"></span>Direct Rhenania ↔ Albion North Sea HSR</label>
+      <label><input type="checkbox" data-layer="channel" checked><span class="sw ln" style="background:#f5c670"></span>Southern Channel Tunnel HSR</label>
+      <label><input type="checkbox" data-layer="trunks" checked><span class="sw ln" style="background:#ffffff"></span>Capital Quartet trunk corridors</label>
+      <label><input type="checkbox" data-layer="labels" checked><span class="sw" style="background:#94a3b8"></span>Capital labels</label>
+    </div>
+
+    <h2>Google Maps &amp; Downloads</h2>
+    <div class="btns">
+      <!-- UNIFIED_GOOGLE_MY_MAP: replace the placeholder below with the unified Google My Maps link once imported -->
+      <a class="btn pending" id="unifiedMyMap" href="#" data-mymap-url="" aria-disabled="true">Unified Google My Map (coming soon)</a>
+      <a class="btn primary" id="kml" href="/map/capital-quartet.kml" download="capital-quartet.kml">Download unified KML (all capitals &amp; corridors)</a>
+      <a class="btn" href="/map/capital-quartet.geojson" download="capital-quartet.geojson">Download GeoJSON</a>
+    </div>
+    <p class="note">The unified KML has 7 layers and imports into Google My Maps as one map holding Danubia, Nordia, Albion, Rhenania, the Tristate network and all rail corridors.</p>
+
+    <footer class="links"><a href="/">joshfreeman.org</a><a href="/danubia/">Danubia</a><a href="/nordia/">Nordia</a><a href="/albion/">Albion</a><a href="/tristate/">Tristate</a><a href="/vr/">VR</a></footer>
+  </div>
+</section>
+
+<div id="legend">
+  <div><i class="dot" style="background:#C59B27;border:1.5px solid #9E1B32"></i>Capital center</div>
+  <div><i style="background:#C59B27;height:6px"></i>Direct North Sea HSR</div>
+  <div><i style="background:#f5c670"></i>Channel Tunnel HSR</div>
+  <div><i style="background:#ffffff"></i>Capital Quartet trunk corridors</div>
+  <div><i style="background:#22d3ee"></i>Tristate regional HSR</div>
+</div>
+
+<script>
+(function(){
+  var map = L.map('map', { zoomControl: true, worldCopyJump: false }).setView([54.0, 6.5], 5);
+  var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19 });
+  var street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 });
+  var darkBase = L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 16 }),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 })
+  ]);
+  sat.addTo(map);
+  L.control.layers({ 'Satellite': sat, 'Street': street, 'Dark map': darkBase }, null, { position: 'topright' }).addTo(map);
+
+  var CAPS = {
+    danubia:  { name: 'Danubia',  ll: [48.0067, 17.1605], page: '/danubia/',  vr: '/vr/?spot=danubia',  sub: '16 × 16 km diamond · 256 km² · 64 boundary stones', color: '#C59B27' },
+    nordia:   { name: 'Nordia',   ll: [59.0975, 11.2706], page: '/nordia/',   vr: '/vr/?spot=nordia',   sub: '10 km circle · Svinesund / Iddefjord · 32 boundary stones', color: '#ffd166' },
+    albion:   { name: 'Albion',   ll: [52.4956, -1.3206], page: '/albion/',   vr: '/vr/?spot=albion',   sub: '12 km octagon · Venonis Core · 32 boundary stones', color: '#ffffff' },
+    rhenania: { name: 'Rhenania', ll: [52.0850, 4.8000],  page: '/tristate/', vr: '/vr/?spot=rhenania', sub: '8 × 5 km Groene Hart oval · Tristate Capital · 24 boundary stones', color: '#ff6b7f' }
+  };
+  function capOf(n){
+    n = n || '';
+    if (/^Danubia — 16/.test(n) || /^Danubia — Capital/.test(n)) return 'danubia';
+    if (/^Nordia — 10/.test(n) || /^Nordia — Capital/.test(n)) return 'nordia';
+    if (/^Albion — 12/.test(n) || /^Albion — Capital/.test(n)) return 'albion';
+    if (/^Rhenania — 8/.test(n) || /^Rhenania \(NL3/.test(n)) return 'rhenania';
+    return null;
+  }
+  function links(k){
+    var c = CAPS[k];
+    return '<div class="pop-links"><a href="' + c.page + '">' + (k === 'rhenania' ? 'Tristate &amp; Rhenania page' : c.name + ' page') + ' ↗</a><a class="vr" href="' + c.vr + '">' + c.name + ' in VR ↗</a><a href="/map/capital-quartet.kml" download>Unified KML ↓</a></div>';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+
+  var groups = {};
+  ['danubia','nordia','albion','rhenania','stones','tristate','northsea','channel','trunks','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
+  var capBounds = {};
+  var allBounds = L.latLngBounds([]);
+  var northseaBounds = L.latLngBounds([]);
+  var tristateBounds = L.latLngBounds([]);
+
+  fetch('/map/capital-quartet.geojson').then(function(r){ if(!r.ok) throw new Error('geojson ' + r.status); return r.json(); }).then(function(fc){
+    fc.features.forEach(function(f){
+      var p = f.properties, n = p.name || '', L_ = p.layer, target = null, opts = null, isPoint = f.geometry && f.geometry.type === 'Point';
+      var cap = L_ === 1 ? capOf(n) : null;
+      if (L_ === 1) {
+        target = cap; 
+      } else if (L_ === 2) {
+        if (/^Direct Rhenania/.test(n) || /Portal \(North Sea HSR\)/.test(n)) target = 'northsea';
+        else if (/^Southern Continental/.test(n) || /St Pancras/.test(n)) target = 'channel';
+        else target = 'trunks';
+      } else if (L_ === 3) {
+        target = 'tristate';
+      } else {
+        target = 'stones';
+      }
+      if (!target) return;
+      var gj = L.geoJSON(f, {
+        style: function(){
+          if (L_ === 1 && cap) {
+            var col = { danubia:'#C59B27', nordia:'#ffd166', albion:'#ffffff', rhenania:'#e0314b' }[cap];
+            return { color: col, weight: 3, fillColor: col, fillOpacity: cap === 'albion' ? 0.18 : 0.22 };
+          }
+          if (L_ === 2) {
+            if (target === 'northsea') return { color: '#C59B27', weight: 6, opacity: 0.95 };
+            if (target === 'channel') return { color: '#f5c670', weight: 4, opacity: 0.9, dashArray: '10 6' };
+            return { color: /Danubia ↔ Nordia/.test(n) ? '#ffe0b0' : (/Rhenania ↔ Nordia/.test(n) ? '#cfe6ff' : '#ffffff'), weight: 3.5, opacity: 0.9 };
+          }
+          if (L_ === 3) {
+            if (/region/i.test(n)) return { color: '#34d399', weight: 1.5, fillColor: '#34d399', fillOpacity: 0.10 };
+            if (/Rhine|Maas|Scheldt/.test(n)) return { color: '#bae6fd', weight: 2.5, opacity: 0.85 };
+            return { color: '#22d3ee', weight: 2.5, opacity: 0.85 };
+          }
+          if (/High-Speed|Rail/.test(n)) return { color: '#f5d77a', weight: 3, opacity: 0.9 };
+          if (/Avenue|Boulevard|Ring Road/.test(n)) return { color: '#ffffff', weight: 1.5, opacity: 0.7 };
+          if (/Watling|Fosse/.test(n)) return { color: '#f5d77a', weight: 2, dashArray: '6 4', opacity: 0.9 };
+          return { color: '#ffffff', weight: 1.5, opacity: 0.7 };
+        },
+        pointToLayer: function(feat, ll){
+          if (L_ === 1 && cap) {
+            return L.marker(ll, { icon: L.divIcon({ className: 'cap-pin', html: '★', iconSize: [30, 30] }), zIndexOffset: 1000, title: CAPS[cap].name });
+          }
+          var fill = '#f5d77a', r = 4, stroke = '#13294B';
+          if (L_ === 2) { fill = target === 'northsea' ? '#C59B27' : '#ffffff'; r = 5; }
+          if (L_ === 3) {
+            fill = '#e6fffb'; r = 3.5;
+            if (/Schiphol|Airport/.test(n)) { fill = '#0ea5e9'; r = 4.5; }
+            if (/^(Rotterdam|Antwerp)$/.test(n)) { fill = '#f59e0b'; r = 5; }
+          }
+          if (L_ === 6 && /^V-0/.test(n)) { fill = '#ff8fa3'; r = 5; }
+          if (L_ === 4 && !/^Boundary Stone/.test(n)) { fill = '#ffffff'; r = 3.5; }
+          if (L_ === 5 && !/^N-\d\d/.test(n)) { fill = '#ffffff'; r = 4; }
+          return L.circleMarker(ll, { radius: r, color: stroke, weight: 1.2, fillColor: fill, fillOpacity: 0.95 });
+        },
+        onEachFeature: function(feat, layer){
+          var html;
+          if (L_ === 1 && cap) {
+            var c = CAPS[cap];
+            html = '<b>' + esc(n) + '</b><div>' + c.sub + '</div>' + links(cap);
+          } else {
+            html = '<b>' + esc(n) + '</b>' + (p.desc ? '<div style="margin-top:4px">' + p.desc + '</div>' : '');
+            var owner = { 4:'danubia', 5:'nordia', 6:'albion', 7:'rhenania' }[L_];
+            if (owner) html += links(owner);
+          }
+          layer.bindPopup(html, { maxWidth: 320 });
+          if (!(L_ === 1 && cap) && isPoint && /^(Boundary Stone|[ANSW]-\d\d)/.test(n)) layer.bindTooltip(esc(n.replace(/^Boundary Stone /, '')), { className: 'stone-tip', direction: 'top' });
+        }
+      });
+      gj.addTo(groups[target]);
+      var b = gj.getBounds();
+      if (b.isValid()) {
+        allBounds.extend(b);
+        if (target === 'northsea') northseaBounds.extend(b);
+        if (L_ === 3 || target === 'rhenania') tristateBounds.extend(b);
+        if (L_ === 1 && cap && !isPoint) capBounds[cap] = b;
+      }
+    });
+
+    Object.keys(CAPS).forEach(function(k){
+      var c = CAPS[k];
+      L.marker(c.ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: '<div class="cap-label" data-cap="' + k + '" style="position:absolute;transform:translate(-50%,-100%);margin-top:-20px">' + c.name + '</div>', iconSize: [0, 0], iconAnchor: [0, 0] }), zIndexOffset: 900 }).addTo(groups.labels);
+    });
+    window.__unifiedReady = true;
+    fitEurope();
+  }).catch(function(e){ window.__unifiedError = String(e); console.error(e); });
+
+  function fitEurope(){ if (allBounds.isValid()) map.fitBounds(allBounds, { padding: [30, 30] }); }
+  var mobile = function(){ return window.innerWidth <= 700; };
+  function pad(){ return mobile() ? { paddingTopLeft: [20, 120], paddingBottomRight: [20, 20] } : { paddingTopLeft: [400, 40], paddingBottomRight: [40, 40] }; }
+
+  document.getElementById('zooms').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-zoom]'); if (!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#zooms .chip'), function(x){ x.classList.toggle('on', x === b); });
+    var z = b.getAttribute('data-zoom'), o = pad();
+    if (mobile()) document.getElementById('hud').classList.add('collapsed');
+    if (z === 'europe') { fitEurope(); }
+    else if (capBounds[z]) { map.fitBounds(capBounds[z], o); }
+    else if (z === 'tristate' && tristateBounds.isValid()) { map.fitBounds(tristateBounds, o); }
+    else if (z === 'northsea' && northseaBounds.isValid()) { map.fitBounds(northseaBounds, o); }
+  });
+
+  document.getElementById('layers').addEventListener('change', function(ev){
+    var cb = ev.target; if (!cb.matches('input[data-layer]')) return;
+    var g = groups[cb.getAttribute('data-layer')];
+    if (cb.checked) g.addTo(map); else map.removeLayer(g);
+  });
+
+  var hud = document.getElementById('hud'), tb = document.getElementById('toggleBtn');
+  if (mobile()) hud.classList.add('collapsed');
+  function sync(){ var c = hud.classList.contains('collapsed'); tb.textContent = c ? 'Info ▾' : 'Hide ▴'; tb.setAttribute('aria-expanded', String(!c)); }
+  document.getElementById('hudHead').addEventListener('click', function(){ hud.classList.toggle('collapsed'); sync(); });
+  sync();
+
+  var mm = document.getElementById('unifiedMyMap');
+  var url = mm.getAttribute('data-mymap-url');
+  if (url) { mm.href = url; mm.target = '_blank'; mm.rel = 'noopener'; mm.classList.remove('pending'); mm.removeAttribute('aria-disabled'); mm.textContent = 'Open the Unified Google My Map ↗'; }
+  else { mm.addEventListener('click', function(e){ e.preventDefault(); }); }
+})();
+</script>
+</body>
+</html>
