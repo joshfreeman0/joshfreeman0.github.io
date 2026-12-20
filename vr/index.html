@@ -38,16 +38,18 @@ canvas{display:block}
 #hud button.world-btn.active{background:#C59B27;color:#13294B;border-color:#C59B27}
 #hud a.hud-link.slides-btn{background:#9E1B32;color:#fff}
 #hud .fp-only{display:inline-flex}
-#hud .danubia-only,#hud .nordia-only,#hud .palaces-only{display:none}
-body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world-danubia #hud .palaces-only{display:none}
+#hud .danubia-only,#hud .nordia-only,#hud .albion-only,#hud .palaces-only{display:none}
+body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world-danubia #hud .albion-only,body.world-danubia #hud .palaces-only{display:none}
 body.world-danubia #hud .danubia-only{display:inline-flex}
-body.world-nordia #hud .fp-only,body.world-nordia #hud .danubia-only,body.world-nordia #hud .palaces-only{display:none}
+body.world-nordia #hud .fp-only,body.world-nordia #hud .danubia-only,body.world-nordia #hud .albion-only,body.world-nordia #hud .palaces-only{display:none}
 body.world-nordia #hud .nordia-only{display:inline-flex}
-body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only,body.world-palaces #hud .nordia-only{display:none}
+body.world-albion #hud .fp-only,body.world-albion #hud .danubia-only,body.world-albion #hud .nordia-only,body.world-albion #hud .palaces-only{display:none}
+body.world-albion #hud .albion-only{display:inline-flex}
+body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only,body.world-palaces #hud .nordia-only,body.world-palaces #hud .albion-only{display:none}
 body.world-palaces #hud .palaces-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;box-sizing:border-box;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
-#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-palaces,#info.hide #info-more{display:none}
+#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-nordia,#info.hide #info-albion,#info.hide #info-palaces,#info.hide #info-more{display:none}
 #info ul{margin:6px 0;padding-left:18px}
 #info a{color:#13294B;font-weight:600}
 #info-more{margin-top:10px;padding-top:6px;border-top:1px solid rgba(197,155,39,.55)}#info-more h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9E7A16;margin:8px 0 2px}#info-more ul{margin:2px 0 4px;padding-left:18px}#info-credit{margin:8px 0 0;font-size:11.5px;color:#6a5a40}#info-space{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 4px}#info-space a{display:inline-block;padding:3px 9px;border-radius:12px;border:1.5px solid rgba(197,155,39,.6);background:rgba(19,41,75,.06);font-size:12px;line-height:1.3;text-decoration:none}
@@ -93,7 +95,8 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><a href="/nordia/">Open Full Interactive Nordia Presentation ↗</a> · <a href="/danubia/">Danubia ↗</a> · <a href="/nordia/Nordia-One-Page-Summary.pdf" target="_blank" rel="noopener">One-Page Summary PDF ↗</a></p>
 </div>
 <div id="info-albion" style="display:none">
-<p><strong>Albion</strong> — UK Federal Capital at High Cross / Roman Venonis (52.4956° N, 1.3206° W), where Watling Street crosses the Fosse Way. Cleared-footprint Classical Baroque capital with the restored 1712 Four-Doric-Column High Cross Monument, excavated Venonis Roman ruins, Great Federal Rotunda &amp; UK Parliament (12 ITL 1 regions + Crown Dependencies + BOTs), Four-Nation Gardens, and 12 km Golden Octagon with 32 civic stones (A-01–A-32).</p>
+<p><strong>Albion</strong> — UK Federal Capital at High Cross / Roman Venonis (<code>52.4956° N, 1.3206° W</code>) on real Midlands satellite imagery &amp; elevation. Beaux-Arts &amp; Classical Baroque octagonal citadel with walkable Capitol interiors (Grand Rotunda, Parliament Hemicycle, Imperial Marble Staircase), 16 domed ring palaces (walkable Hall of Mirrors, Supreme Court, Grand Treasury), all 32 boundary stones (<code>A-01</code>–<code>A-32</code>), and all 4 Roman Venonis ruins (<code>V-01</code>–<code>V-04</code>).</p>
+<p><b>Fly Seamless:</b> Click <b>✈ Fly to Fowling Pond</b> (or enter the glowing VR Portal on Capitol Plaza) to fly directly between Albion and Fowling Pond inside the same VR world.</p>
 </div>
 <div id="info-palaces" style="display:none">
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
@@ -129,6 +132,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="fp-only" data-view="landing">Canoe landing</button>
 <button class="fp-only" data-view="river">River camp</button>
 <button class="fp-only" data-view="fowling">Fowling camp</button>
+<button class="fp-only world-btn" data-fly-world="albion">✈ Fly to Albion</button>
 <button class="danubia-only" data-view="d-overview">Diamond</button>
 <button class="danubia-only" data-view="d-mall">Grand Mall</button>
 <button class="danubia-only" data-view="d-bastion">The Danube Bastion</button>
@@ -143,11 +147,15 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="nordia-only" data-view="n-court">High Court</button>
 <button class="nordia-only" data-view="n-ring">Boundary Ring</button>
 <button class="albion-only" data-view="a-overview">Octagon</button>
+<button class="albion-only" data-view="a-plaza">Capitol Plaza</button>
+<button class="albion-only" data-view="a-rotunda">Capitol Rotunda</button>
+<button class="albion-only" data-view="a-parliament">Parliament Hall</button>
+<button class="albion-only" data-view="a-staircase">Grand Staircase</button>
+<button class="albion-only" data-view="a-mirrors">Hall of Mirrors</button>
+<button class="albion-only" data-view="a-court">Supreme Court</button>
 <button class="albion-only" data-view="a-highcross">High Cross 1712</button>
-<button class="albion-only" data-view="a-parliament">Parliament</button>
-<button class="albion-only" data-view="a-avenues">Roman Crossroads</button>
-<button class="albion-only" data-view="a-gardens">Gardens</button>
 <button class="albion-only" data-view="a-ring">32 Stones Ring</button>
+<button class="albion-only world-btn" data-fly-world="fowling">✈ Fly to Fowling Pond</button>
 <button class="palaces-only" id="palace-prev" aria-label="Previous palace">◀</button>
 <select class="palaces-only" id="palace-select" aria-label="Choose a palace or interior"></select>
 <button class="palaces-only" id="palace-next" aria-label="Next palace">▶</button>
@@ -159,7 +167,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button id="night">Night</button>
 <button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=vr9"></script>
+<script type="module" src="app.js?v=vr10"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

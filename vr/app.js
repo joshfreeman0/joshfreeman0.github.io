@@ -3,7 +3,7 @@ import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
 import { buildNordia } from './nordia.js?v=nordia3';
-import { buildAlbion } from './albion.js?v=albion1';
+import { buildAlbion } from './albion.js?v=albion2';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
@@ -323,7 +323,7 @@ function setNight(v) {
 
 // ---------- desktop / phone controls ----------
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 8; controls.maxDistance = 9000;
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.82; controls.minDistance = 8; controls.maxDistance = 9000;
 controls.screenSpacePanning = false;
 const views = {
   southfill: { p: [-1289, groundAt(-1029, 463) + 220, 723], t: [-1029, groundAt(-1029, 463), 463] },
@@ -535,6 +535,24 @@ function goTo(name) { const v = views[name]; if (!v) return; fly = { t0: perform
 camera.position.set(...views.overview.p); controls.target.set(...views.overview.t);
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.view)));
 document.querySelectorAll('[data-world]').forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.world)));
+let worldFlight = null;
+async function flyBetweenWorlds(targetWorld) {
+  if (targetWorld === activeWorld) return;
+  if (renderer.xr.isPresenting) {
+    showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK CAPITAL' : 'FLYING TO FOWLING POND 1600');
+    await switchWorld(targetWorld);
+    return;
+  }
+  const destViewKey = targetWorld === 'albion' ? 'a-overview' : targetWorld === 'danubia' ? 'd-overview' : targetWorld === 'nordia' ? 'n-overview' : 'overview';
+  const startP = camera.position.clone();
+  const startT = controls.target.clone();
+  const climbP = startP.clone().add(new THREE.Vector3(0, 680, -320));
+  const climbT = startT.clone().add(new THREE.Vector3(0, 140, -240));
+  fly = null;
+  status(targetWorld === 'albion' ? 'Flying to Albion · High Cross…' : 'Flying to Fowling Pond 1600…');
+  worldFlight = { phase: 'climb', t0: performance.now(), dur: 1100, targetWorld, destViewKey, p0: startP, q0: startT, p1: climbP, q1: climbT };
+}
+document.querySelectorAll('[data-fly-world]').forEach(b => b.addEventListener('click', () => flyBetweenWorlds(b.dataset.flyWorld)));
 $('night').addEventListener('click', () => setNight(!night));
 $('info-toggle').addEventListener('click', () => $('info').classList.toggle('hide'));
 const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
@@ -661,9 +679,29 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
-  if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / 1600); const e = k * k * (3 - 2 * k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (flyOn) { camera.lookAt(controls.target); syncAngles(); } if (k >= 1) fly = null; }
+  if (worldFlight) {
+    const wf = worldFlight;
+    const k = Math.min(1, (performance.now() - wf.t0) / wf.dur);
+    const e = k * k * (3 - 2 * k);
+    camera.position.lerpVectors(wf.p0, wf.p1, e);
+    controls.target.lerpVectors(wf.q0, wf.q1, e);
+    if (k >= 1) {
+      if (wf.phase === 'climb') {
+        switchWorld(wf.targetWorld, { instant: true });
+        const dv = views[wf.destViewKey] || views.overview;
+        const p1 = new THREE.Vector3(...dv.p), q1 = new THREE.Vector3(...dv.t);
+        const hiP = p1.clone().add(new THREE.Vector3(0, 620, 260));
+        const hiQ = q1.clone().add(new THREE.Vector3(0, 80, 0));
+        camera.position.copy(hiP); controls.target.copy(hiQ);
+        worldFlight = { phase: 'descend', t0: performance.now(), dur: 1400, targetWorld: wf.targetWorld, destViewKey: wf.destViewKey, p0: hiP, q0: hiQ, p1, q1 };
+      } else {
+        worldFlight = null;
+        status('');
+      }
+    }
+  } else if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / 1600); const e = k * k * (3 - 2 * k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (flyOn) { camera.lookAt(controls.target); syncAngles(); } if (k >= 1) fly = null; }
   if (flyTagT > 0) { flyTagT -= dt; flyTag.material.opacity = Math.max(0, Math.min(1, flyTagT / 0.6)); flyTag.visible = flyTagT > 0; }
-  if (!renderer.xr.isPresenting) { if (flyOn) flyStepDesktop(dt); else controls.update(); const minH = activeWorld === 'palaces' ? 1.2 : 3; const g = groundAt(camera.position.x, camera.position.z) + minH; if (camera.position.y < g) camera.position.y = g; }
+  if (!renderer.xr.isPresenting) { if (flyOn) flyStepDesktop(dt); else controls.update(); const minH = (activeWorld === 'palaces' || activeWorld === 'albion') ? 1.2 : 3; const g = groundAt(camera.position.x, camera.position.z) + minH; if (camera.position.y < g) camera.position.y = g; }
   if (activeWorld === 'palaces' && palaces) palaces.tick(t);
   else xrWalk(dt);
   ripT.offset.set(t * 0.002, t * 0.0013);
@@ -679,4 +717,4 @@ if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: t
 else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: true }); status(''); }
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
-window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true };
+window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true };
