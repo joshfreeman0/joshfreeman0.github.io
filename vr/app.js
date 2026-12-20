@@ -716,8 +716,10 @@ renderer.setAnimationLoop(() => {
   if (flyTagT > 0) { flyTagT -= dt; flyTag.material.opacity = Math.max(0, Math.min(1, flyTagT / 0.6)); flyTag.visible = flyTagT > 0; }
   if (!renderer.xr.isPresenting) { if (flyOn) flyStepDesktop(dt); else controls.update(); const minH = (activeWorld === 'palaces' || activeWorld === 'albion' || activeWorld === 'tristate') ? 1.2 : 3; const g = groundAt(camera.position.x, camera.position.z) + minH; if (camera.position.y < g) camera.position.y = g; }
   if (activeWorld === 'palaces' && palaces) palaces.tick(t);
-  else if (activeWorld === 'tristate' && nl3 && nl3.tick) nl3.tick(t);
-  else xrWalk(dt);
+  else {
+    if (activeWorld === 'tristate' && nl3 && nl3.tick) nl3.tick(t); // Rhenania train/windmill animation must not replace XR controller locomotion
+    xrWalk(dt);
+  }
   ripT.offset.set(t * 0.002, t * 0.0013);
   for (const S of smokeSets) { const a = S.pts.geometry.attributes.position; for (let i = 0; i < S.smoke.length; i++) { const p = S.smoke[i]; const k = (p.t + t * 0.06) % 1; a.setXYZ(i, p.x + Math.sin(t * 0.4 + p.s * 6) * k * 2.5 + k * 3, p.y + k * 14, p.z + Math.cos(t * 0.3 + p.s * 6) * k * 2); } a.needsUpdate = true; }
   for (const f of fires) { const s = 0.85 + Math.sin(t * 13 + f.position.x) * 0.1 + Math.random() * 0.08; f.scale.set(1, s, 1); }
