@@ -459,9 +459,9 @@ export async function buildAlbion(waterMat) {
   // SHARED REALISTIC PBR MATERIALS
   // ============================================================================
   const envMap = createGoldenEnvMap();
-  const rustPBR = makeLimestonePBR('#bfb49c', '#7c7361', true, 4, 2);
-  const ashlarPBR = makeLimestonePBR('#cec5b0', '#8d8472', false, 4, 3);
-  const trimPBR = makeLimestonePBR('#dad2c0', '#9f9684', false, 2, 2);
+  const rustPBR = makeLimestonePBR('#e3e0d8', '#b3afa5', true, 4, 2);   // pure white Portland limestone (rusticated base)
+  const ashlarPBR = makeLimestonePBR('#eceae4', '#bcb8ae', false, 4, 3); // pure white Portland limestone ashlar
+  const trimPBR = makeLimestonePBR('#f1efe9', '#c6c2b8', false, 2, 2);   // white Portland trim / cornices
 
   const mRusticated = new THREE.MeshStandardMaterial({ ...rustPBR, roughness: 0.82, metalness: 0.04, envMap, envMapIntensity: 0.35 });
   const mAshlar = new THREE.MeshStandardMaterial({ ...ashlarPBR, roughness: 0.74, metalness: 0.04, envMap, envMapIntensity: 0.42 });
@@ -475,8 +475,8 @@ export async function buildAlbion(waterMat) {
   const mDome = new THREE.MeshStandardMaterial({ map: makeRibbedDomeTex(), roughness: 0.48, metalness: 0.32, envMap, envMapIntensity: 0.85 });
   const mGold = new THREE.MeshStandardMaterial({ color: 0xc59b27, roughness: 0.22, metalness: 0.86, envMap, envMapIntensity: 1.35 });
   const mBronze = new THREE.MeshStandardMaterial({ color: 0x4a3d28, roughness: 0.36, metalness: 0.75, envMap, envMapIntensity: 0.95 });
-  const mCarrara = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#ece8df', '#8f8b82', 0.22, false), roughness: 0.24, metalness: 0.06, envMap, envMapIntensity: 0.75 });
-  const mCarraraFluted = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#ece8df', '#8f8b82', 0.18, true), roughness: 0.26, metalness: 0.06, envMap, envMapIntensity: 0.72 });
+  const mCarrara = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#f1f0ec', '#a3a09a', 0.20, false), roughness: 0.24, metalness: 0.06, envMap, envMapIntensity: 0.75 });
+  const mCarraraFluted = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#f1f0ec', '#a3a09a', 0.16, true), roughness: 0.26, metalness: 0.06, envMap, envMapIntensity: 0.72 });
   const mRosso = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#5a1e23', '#e2d4c8', 0.28, true), roughness: 0.22, metalness: 0.08, envMap, envMapIntensity: 0.82 });
   const mVerde = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#264236', '#b8cbbd', 0.24, false), roughness: 0.24, metalness: 0.08, envMap, envMapIntensity: 0.78 });
   const mRotundaFloor = new THREE.MeshStandardMaterial({ map: makeRotundaFloorTex(), roughness: 0.16, metalness: 0.12, envMap, envMapIntensity: 1.05 });
@@ -991,11 +991,11 @@ export async function buildAlbion(waterMat) {
       } else if (w === 7 && side === 1) {
         buildWalkablePalace('court', px, pz, faceCenter);
         courtPos = { x: px, z: pz, rot: faceCenter };
-        makeLabel(group, 'Supreme Court of Venonis', px, 35.5, pz, 0.85);
+        makeLabel(group, 'Supreme Court of Albion', px, 35.5, pz, 0.85);
       } else if (w === 3 && side === -1) {
         buildWalkablePalace('treasury', px, pz, faceCenter);
         treasuryPos = { x: px, z: pz, rot: faceCenter };
-        makeLabel(group, 'Grand Treasury of Venonis', px, 35.5, pz, 0.85);
+        makeLabel(group, 'Grand Treasury of Albion', px, 35.5, pz, 0.85);
       } else {
         buildExteriorRingPalace(px, pz, faceCenter);
       }
@@ -1380,7 +1380,7 @@ export async function buildAlbion(waterMat) {
     dummy.position.set(st.x, sy + 9.8, st.z);
     dummy.updateMatrix();
     capInst.setMatrixAt(idx, dummy.matrix);
-    const shortId = ((st.name.match(/A-\d+/) || [st.name])[0]).replace(/^A-/, 'VN-');
+    const shortId = (st.name.match(/A-\d+/) || [st.name])[0]; // A-01..A-32 Albion Civic Boundary Stones
     // Show crisp floating labels on corner stones and every 2nd stone for readability
     if (idx % 2 === 0) {
       makeLabel(group, shortId, st.x, sy + 14.5, st.z, 1.45, 'rgba(19,41,75,0.9)', '#f5d77a');
@@ -1395,10 +1395,13 @@ export async function buildAlbion(waterMat) {
     group.add(obInst, capInst, baseInst, octLine);
   }
 
+  // Venonis Citadel sign — the historic Roman crossroads & inner octagonal citadel at the heart of Albion
+  makeLabel(group, 'VENONIS CITADEL · HIGH CROSS', 0, 78, 0, 1.6, 'rgba(19,41,75,0.9)', '#f5d77a');
+
   // 6B. All 4 Roman Venonis Ruins & Historic Sites (V-01..V-04) at exact WGS84 coordinates!
   const venonisMap = {};
   for (const v of (geo.venonis || [])) {
-    const id = (v.name.match(/V-d+/) || ['V'])[0];
+    const id = (v.name.match(/V-\d+/) || ['V'])[0];
     const vy = rawTerrainY(v.x, v.z);
     venonisMap[id] = { x: v.x, y: vy, z: v.z, name: v.name };
     const vg = new THREE.Group();
@@ -1580,19 +1583,7 @@ export async function buildAlbion(waterMat) {
       circles.push({ x: Math.sin(a) * R_PROM, z: -Math.cos(a) * R_PROM, r: 30, kind: 'outer', idx: k });
     }
     // Grid rond-points: grand diagonal (c = ±880) x E–W/N–S grid crossings inside the zone
-    const extra = [];
-    for (const c of [880, -880]) {
-      for (const gx of [-660, -440, 440, 660]) {
-        extra.push([gx, gx - c]);      // on x - z = c
-        extra.push([gx, c - gx]);      // on x + z = c
-      }
-    }
-    for (const [x, z] of extra) {
-      const m = octMax(x, z);
-      if (m < CIT_KEEP + 60 || m > R_PROM - 60) continue;
-      if (circles.some(cc => Math.hypot(cc.x - x, cc.z - z) < 120)) continue;
-      circles.push({ x, z, r: 24, kind: 'grid' });
-    }
+    // (Grid rond-points removed: Albion outer district is royal parkland, not an urban grid)
 
 
     // Terrain-hugging road ribbon along a polyline, with 3 columns across (left, centre, right)
@@ -1668,8 +1659,9 @@ export async function buildAlbion(waterMat) {
       const r0 = primary ? WALL_INRADIUS - 4 : WALL_CIRCUM + 10;
       const x0 = Math.sin(a) * r0, z0 = -Math.cos(a) * r0;
       const x1 = Math.sin(a) * R, z1 = -Math.cos(a) * R;
-      addStraightRoad(x0, z0, x1, z1, primary ? 16 : 11, 'radial', pos.grand, pos.curb);
-      radialTargets.push({ deg, a, primary });
+      // 8 corner radials removed: only the 8 wide Park Boulevards radiate out (royal parkland)
+      radialTargets.push({ deg, a, primary, r0, R });
+      continue;
     }
 
     // ---- 2. Grand Outer Boundary Promenade (just inside the 12 km octagon, linking all 32 stones)
@@ -1706,35 +1698,14 @@ export async function buildAlbion(waterMat) {
       buildTerrainRoadRibbon(pc, 6, LIFT.prom - 0.02, pos.grand, null);
     }
 
-    // ---- 3. Mid-Ring Grand Boulevard (octagonal, Paris Grands Boulevards style)
-    const midPts = octagonPts(R_MID, 9);
-    buildTerrainRoadRibbon(midPts, 15, LIFT.mid, pos.grand, pos.curb, true);
-    roadLines.push({ pts: midPts.concat([midPts[0]]), src: midPts, width: 15, kind: 'mid', closed: true });
+    // ---- 3. Mid-Ring Circular Parkway (graceful circle linking the 8 primary rond-points)
+    const midPts = [];
+    for (let q = 0; q < 160; q++) { const a = q / 160 * Math.PI * 2; midPts.push([Math.sin(a) * R_MID, -Math.cos(a) * R_MID]); }
+    buildTerrainRoadRibbon(midPts, 11, LIFT.mid, pos.grand, pos.curb, true);
+    roadLines.push({ pts: midPts.concat([midPts[0]]), src: midPts, width: 11, kind: 'mid', closed: true });
 
-    // ---- 4A. Orthogonal grid avenues (N–S and E–W)
-    const GRID = 220;
-    const EXT = outerInR + 260;
-    for (let c = -6; c <= 6; c++) {
-      const v = c * GRID;
-      if (c === 0) continue; // the N–S / E–W radials already occupy the axes
-      addStraightRoad(v, -EXT, v, EXT, 8.5, 'grid', pos.grid, null);
-      addStraightRoad(-EXT, v, EXT, v, 8.5, 'grid', pos.grid, null);
-    }
-
-    // ---- 4B. Criss-cross diagonal grand boulevards (45°), including the diagonals through the
-    //         mid-ring rond-points (DC Pennsylvania/Massachusetts-style, Paris stars)
-    const diagOffsets = [0, 440, -440, 880, -880, 1320, -1320, R_MID * Math.SQRT2, -R_MID * Math.SQRT2, 1760, -1760];
-    const drawn = new Set();
-    for (const c of diagOffsets) {
-      const key = Math.round(c);
-      if (drawn.has(key)) continue;
-      drawn.add(key);
-      const grand = Math.abs(c) < 1 || Math.abs(Math.abs(c) - R_MID * Math.SQRT2) < 1 || Math.abs(c) === 880;
-      const w = grand ? 12 : 10;
-      // family x - z = c  and family x + z = c ; parametrize across the map
-      addStraightRoad(-EXT + c, -EXT, EXT + c, EXT, w, 'diag', pos.grand, grand ? pos.curb : null);
-      addStraightRoad(-EXT + c, EXT, EXT + c, -EXT, w, 'diag', pos.grand, grand ? pos.curb : null);
-    }
+    // ---- 4. Urban checkerboard grid & diagonal clutter REMOVED (Josh: "less like a grid", "not so urban").
+    //     Replaced in 6D by wide Park Boulevards, sweeping curved parkways & crescent arcs.
 
     const monuments = []; // filled below, built as small meshes
     function drapedDisc(cx, cz, rIn, rOut, lift, buf, segs = 40, rings = 3) {
@@ -1868,7 +1839,7 @@ export async function buildAlbion(waterMat) {
     }
     mkMesh(pos.grand, 0xb8b09c, 'venonis-grand-boulevards');
     mkMesh(pos.grid, 0xa59e8d, 'venonis-grid-avenues');
-    mkMesh(pos.curb, 0x7d7566, 'venonis-stone-curbs');
+    mkMesh(pos.curb, 0xd6d2c8, 'venonis-stone-curbs'); // white Portland stone kerbs
     mkMesh(lawnPos, 0x4a6136, 'venonis-rond-point-lawns', null);
 
     // ---- Roundabout centrepieces: tiered stone fountains (primary/outer) & classical obelisks (others)
@@ -1904,6 +1875,787 @@ export async function buildAlbion(waterMat) {
       }
       group.add(g);
     });
+
+
+    // ==========================================================================
+    // 6D. ALBION ROYAL PARKLAND — wide Park Boulevards with green medians, sweeping
+    //     curved parkways & crescent arcs, reflecting canal, meandering river, ponds,
+    //     white-stone villas & crescents, Albion Central Rail Terminus + 4 high-speed
+    //     lines with animated express trains, and the outer Orbital Motorway Ring.
+    // ==========================================================================
+    {
+      const D2R = Math.PI / 180;
+      const segDist = (px, pz, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1; let t = ((px - ax) * dx + (pz - az) * dz) / L2; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - (ax + dx * t), pz - (az + dz * t)); };
+      const buffers = { lawn: [], meadow: [], path: [], bank: [], ballast: [], steel: [], asphalt: [], median: [], white: [] };
+      const waterBodies = [];   // { pts:[[x,z]], y, closed }
+      const villaBodies = [], villaRoofs = [], villaChimneys = [], villaPorts = [], villaHedges = [];
+      const railLines = [];
+      const railObstacles = []; // bridges / station footprints to keep trees off
+      const hash = (n) => { const x = Math.sin(n * 127.1 + 17.3) * 43758.5453; return x - Math.floor(x); };
+
+      // ---- geometry helpers
+      function offsetPoly(pts, off, closed = false) {
+        const n = pts.length, out = [];
+        for (let i = 0; i < n; i++) {
+          const p = pts[i];
+          const a = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)];
+          const b = pts[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
+          let tx = b[0] - a[0], tz = b[1] - a[1]; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+          out.push([p[0] - tz * off, p[1] + tx * off]);
+        }
+        return out;
+      }
+      function resample(pts, step) {
+        const out = [pts[0]];
+        for (let i = 1; i < pts.length; i++) {
+          const a = out[out.length - 1], b = pts[i];
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          const m = Math.max(1, Math.ceil(L / step));
+          for (let k = 1; k <= m; k++) out.push([a[0] + (b[0] - a[0]) * k / m, a[1] + (b[1] - a[1]) * k / m]);
+        }
+        return out;
+      }
+      function cumLen(pts) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return c; }
+      function atDist(pts, cum, d) {
+        d = Math.max(0, Math.min(cum[cum.length - 1], d));
+        let i = 1; while (i < cum.length - 1 && cum[i] < d) i++;
+        const t = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
+        const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, z = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t;
+        let tx = pts[i][0] - pts[i - 1][0], tz = pts[i][1] - pts[i - 1][1]; const tl = Math.hypot(tx, tz) || 1;
+        return { x, z, tx: tx / tl, tz: tz / tl };
+      }
+      function ribbon(pts, w, lift, buf, closed = false, yFn = null) {
+        const n = pts.length, hw = w / 2, rows = [];
+        for (let i = 0; i < n; i++) {
+          const p = pts[i];
+          const a = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)];
+          const b = pts[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
+          let tx = b[0] - a[0], tz = b[1] - a[1]; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+          const nx = -tz, nz = tx;
+          const L = [p[0] - nx * hw, p[1] - nz * hw], R = [p[0] + nx * hw, p[1] + nz * hw];
+          const yl = yFn ? yFn(L[0], L[1]) : renderedTerrainY(L[0], L[1]) + lift;
+          const yr = yFn ? yFn(R[0], R[1]) : renderedTerrainY(R[0], R[1]) + lift;
+          rows.push([[L[0], yl, L[1]], [R[0], yr, R[1]]]);
+        }
+        const segs = closed ? n : n - 1;
+        for (let i = 0; i < segs; i++) { const r0 = rows[i], r1 = rows[(i + 1) % n]; quad(buf, r0[0], r0[1], r1[1], r1[0]); }
+      }
+      function drapePoly(cx, cz, radii, lift, buf, segs = 48) {
+        // radii: (angle) => radius ; filled disc/ellipse draped on terrain
+        for (let s = 0; s < segs; s++) {
+          const a0 = s / segs * Math.PI * 2, a1 = (s + 1) / segs * Math.PI * 2;
+          const V = (a, f) => { const r = radii(a) * f; const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; return [x, renderedTerrainY(x, z) + lift, z]; };
+          tri(buf, V(a0, 0), V(a1, 1), V(a0, 1));
+        }
+      }
+      const bez = (p0, p1, p2, p3, n = 28) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; };
+      const polar = (deg, r) => [Math.sin(deg * D2R) * r, -Math.cos(deg * D2R) * r];
+
+      // ---- registry of everything placed (for collision-free planting)
+      const blockers = []; // { pts, w } polylines
+      const zones = [];    // { x, z, r }
+      function distToPoly(x, z, pts) { let best = Infinity; for (let i = 0; i < pts.length - 1; i++) best = Math.min(best, segDist(x, z, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])); return best; }
+      function blocked(x, z, pad = 0) {
+        for (const b of blockers) if (distToPoly(x, z, b.pts) < b.w / 2 + pad) return true;
+        for (const c of zones) if (Math.hypot(x - c.x, z - c.z) < c.r + pad) return true;
+        for (const rl of roadLines) { const pts = rl.closed ? rl.pts : rl.pts; if (distToPoly(x, z, pts) < rl.width / 2 + pad) return true; }
+        for (const c of circles) if (Math.hypot(x - c.x, z - c.z) < c.r + pad) return true;
+        if (ruins.some(([rx, rz]) => Math.hypot(x - rx, z - rz) < 26 + pad)) return true;
+        return false;
+      }
+      for (const c of circles) zones.push({ x: c.x, z: c.z, r: c.r + 4 });
+
+      // ======================================================================
+      // A. EIGHT WIDE PARK BOULEVARDS (Avenue Foch / Commonwealth Avenue style)
+      // ======================================================================
+      const MED_W = 16, CARR_W = 11, PB_HALF = MED_W / 2 + CARR_W; // 8 + 11 = 19 half-width
+      const parkBoulevards = [];
+      for (const rt of radialTargets) {
+        if (!rt.primary) continue;
+        const a = rt.a;
+        const P = (r) => [Math.sin(a) * r, -Math.cos(a) * r];
+        const pts = resample([P(rt.r0), P(rt.R)], 9);
+        parkBoulevards.push({ a, deg: rt.deg, r0: rt.r0, R: rt.R, pts });
+        // central landscaped median
+        ribbon(pts, MED_W, 0.50, buffers.lawn);
+        // twin carriageways
+        for (const side of [-1, 1]) {
+          const c = offsetPoly(pts, side * (MED_W / 2 + CARR_W / 2));
+          ribbon(c, CARR_W, 0.42, pos.grand);
+          roadLines.push({ pts: c, width: CARR_W, kind: 'park-blvd' });
+          // pedestrian promenade outside the carriageway
+          const walk = offsetPoly(pts, side * (PB_HALF + 3.2));
+          ribbon(walk, 4.0, 0.40, buffers.path);
+        }
+        blockers.push({ pts, w: (PB_HALF + 5.5) * 2 });
+      }
+
+      // ======================================================================
+      // B. SWEEPING CURVED PARKWAYS & CRESCENT ARCS linking the rond-points
+      // ======================================================================
+      const parkways = [];
+      const prim = circles.filter(c => c.kind === 'primary').sort((p, q) => p.idx - q.idx);
+      const seco = circles.filter(c => c.kind === 'secondary').sort((p, q) => p.idx - q.idx);
+      const outr = circles.filter(c => c.kind === 'outer').sort((p, q) => p.idx - q.idx);
+      const angOf = (c) => Math.atan2(c.x, -c.z);
+      // B1. Outer crescent arcs between neighbouring outer rond-points, bulging outward
+      for (let k = 0; k < outr.length; k++) {
+        const A = outr[k], B = outr[(k + 1) % outr.length];
+        const a0 = angOf(A), a1 = angOf(A) + 45 * D2R;
+        const pts = [];
+        for (let q = 0; q <= 36; q++) {
+          const t = q / 36, a = a0 + (a1 - a0) * t;
+          const r = R_PROM + 78 * Math.sin(Math.PI * t);
+          pts.push([Math.sin(a) * r, -Math.cos(a) * r]);
+        }
+        parkways.push({ pts, w: 8 });
+      }
+      // B2. Inner sweeping curves from each primary rond-point to the two neighbouring secondary ones, bowing inward
+      for (let k = 0; k < prim.length; k++) {
+        const P = prim[k];
+        for (const S of [seco[(k + seco.length - 1) % seco.length], seco[k]]) {
+          const p0 = [P.x, P.z], p3 = [S.x, S.z];
+          const mx = (p0[0] + p3[0]) / 2, mz = (p0[1] + p3[1]) / 2;
+          const mr = Math.hypot(mx, mz);
+          const pull = 0.80; // bow inward toward the citadel
+          const c1 = [p0[0] + (mx * pull - p0[0]) * 0.9 + (mx - p0[0]) * 0.1, p0[1] + (mz * pull - p0[1]) * 0.9 + (mz - p0[1]) * 0.1];
+          const c2 = [p3[0] + (mx * pull - p3[0]) * 0.9 + (mx - p3[0]) * 0.1, p3[1] + (mz * pull - p3[1]) * 0.9 + (mz - p3[1]) * 0.1];
+          parkways.push({ pts: bez(p0, c1, c2, p3, 30), w: 8 });
+        }
+      }
+      // B3. Long graceful S-curves from the citadel gates' sides out to the outer crescents (park drives)
+      for (let k = 0; k < 8; k++) {
+        const deg = k * 45 + 22.5;
+        const p0 = polar(deg - 9, R_WALL_OUT + 30), p3 = polar(deg + 9, R_PROM - 40);
+        const c1 = polar(deg + 14, R_WALL_OUT + 260), c2 = polar(deg - 14, R_PROM - 330);
+        parkways.push({ pts: bez(p0, c1, c2, p3, 44), w: 7, drive: true });
+      }
+      for (const pw of parkways) {
+        const pts = resample(pw.pts, 8);
+        pw.pts = pts;
+        ribbon(pts, pw.w, 0.36, buffers.path);
+        blockers.push({ pts, w: pw.w + 3 });
+      }
+
+      // ======================================================================
+      // C. WATERWAYS — Versailles Grand Reflecting Canal, meandering river, ponds
+      // ======================================================================
+      // C1. Grand Reflecting Canal running west from the citadel gardens (bearing 270°)
+      const canalA = 202.5 * D2R;   // SSW sector between the S and SW Park Boulevards
+      const canalDir = [Math.sin(canalA), -Math.cos(canalA)];
+      const canalN = [-canalDir[1], canalDir[0]];
+      const CANAL_W = 44;
+      const canalPts = resample([[canalDir[0] * 300, canalDir[1] * 300], [canalDir[0] * 1180, canalDir[1] * 1180]], 10);
+      const canalLevel = Math.min(...canalPts.map(([x, z]) => renderedTerrainY(x, z))) - 0.9;
+      // stone embankments
+      for (const side of [-1, 1]) ribbon(offsetPoly(canalPts, side * (CANAL_W / 2 + 2.2)), 4.4, 0.55, buffers.bank);
+      ribbon(canalPts, CANAL_W, 1.3, buffers.water = []);
+      waterBodies.push({ kind: 'canal', pts: canalPts, w: CANAL_W, y: canalLevel });
+      // rounded canal heads
+      for (const [hx, hz] of [canalPts[0], canalPts[canalPts.length - 1]]) zones.push({ x: hx, z: hz, r: CANAL_W / 2 + 6 });
+      blockers.push({ pts: canalPts, w: CANAL_W + 10 });
+      // terminal basins (semi-circular heads) — simple discs
+      for (const [hx, hz] of [canalPts[0], canalPts[canalPts.length - 1]]) {
+        drapePoly(hx, hz, () => CANAL_W / 2 + 4, 0.55, buffers.bank, 40);
+      }
+
+      // C2. Natural meandering English river winding through the outer parkland
+      const riverCtrl = [polar(8, 2070), polar(24, 1700), polar(38, 1370), polar(58, 1230), polar(80, 1330), polar(104, 1250), polar(126, 1340), polar(150, 1300), polar(172, 1430), polar(196, 1720), polar(206, 2070)];
+      let riverPts = [];
+      for (let i = 0; i < riverCtrl.length - 1; i++) {
+        const p0 = riverCtrl[Math.max(0, i - 1)], p1 = riverCtrl[i], p2 = riverCtrl[i + 1], p3 = riverCtrl[Math.min(riverCtrl.length - 1, i + 2)];
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        riverPts = riverPts.concat(bez(p1, c1, c2, p2, 14).slice(i ? 1 : 0));
+      }
+      riverPts = resample(riverPts, 9);
+      const RIVER_W = 30;
+      ribbon(riverPts, RIVER_W + 9, 0.30, buffers.bank);
+      waterBodies.push({ kind: 'river', pts: riverPts, w: RIVER_W });
+      blockers.push({ pts: riverPts, w: RIVER_W + 14 });
+      const riverCum = cumLen(riverPts);
+
+      // C3. Scenic parkland ponds / lakes
+      const pondSpots = [[205, 560, 78, 52, 0.4], [150, 1240, 105, 66, 1.1], [118, 720, 70, 48, 0.2], [318, 1180, 92, 60, 0.8], [236, 1330, 66, 46, 1.6], [350, 640, 60, 42, 0.9], [20, 1000, 80, 54, 0.3], [70, 1150, 72, 48, 1.2], [290, 1000, 76, 50, 0.6], [190, 820, 64, 44, 0.9], [340, 1250, 70, 46, 0.1], [255, 1100, 70, 48, 1.4], [100, 560, 60, 40, 0.5], [30, 1300, 70, 46, 0.7]];
+      const ponds = [];
+      for (const [deg, r, rx, rz, rot] of pondSpots) {
+        const [cx, cz] = polar(deg, r);
+        if (blocked(cx, cz, Math.max(rx, rz) * 0.45)) continue;
+        if (ponds.length >= 6) break;
+        ponds.push({ cx, cz, rx, rz, rot });
+        zones.push({ x: cx, z: cz, r: Math.max(rx, rz) + 8 });
+      }
+
+      // ======================================================================
+      // D. BRIDGES — white Portland-stone arched bridges where roads cross water
+      // ======================================================================
+      const bridges = [];
+      function waterSegments() {
+        const segs = [];
+        for (let i = 0; i < canalPts.length - 1; i++) segs.push([canalPts[i], canalPts[i + 1], CANAL_W, 'canal']);
+        for (let i = 0; i < riverPts.length - 1; i++) segs.push([riverPts[i], riverPts[i + 1], RIVER_W, 'river']);
+        return segs;
+      }
+      const wsegs = waterSegments();
+      function segInt(a, b, c, d) {
+        const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]];
+        const den = r[0] * s[1] - r[1] * s[0]; if (Math.abs(den) < 1e-9) return null;
+        const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+        if (t < 0 || t > 1 || u < 0 || u > 1) return null;
+        return { x: a[0] + r[0] * t, z: a[1] + r[1] * t, tx: r[0], tz: r[1] };
+      }
+      function findCrossings(pts, closed = false) {
+        const out = [];
+        const n = pts.length;
+        for (let i = 0; i < (closed ? n : n - 1); i++) {
+          const a = pts[i], b = pts[(i + 1) % n];
+          for (const [c, d, w, kind] of wsegs) {
+            const hit = segInt(a, b, c, d);
+            if (hit) {
+              const tl = Math.hypot(hit.tx, hit.tz) || 1;
+              if (!out.some(o => Math.hypot(o.x - hit.x, o.z - hit.z) < 40)) out.push({ x: hit.x, z: hit.z, tx: hit.tx / tl, tz: hit.tz / tl, w, kind });
+            }
+          }
+        }
+        return out;
+      }
+      const mBridge = mAshlar;
+      function stoneArchBridge(cr, roadW, deckLift = 2.6) {
+        const g = new THREE.Group();
+        const base = renderedTerrainY(cr.x, cr.z);
+        const span = cr.w + 26;
+        g.position.set(cr.x, base, cr.z);
+        g.rotation.y = Math.atan2(cr.tx, cr.tz);
+        const dw = roadW + 3.5;
+        // deck
+        addBox(g, dw, 1.2, span, 0, deckLift, 0, mBridge);
+        // parapets
+        for (const sx of [-1, 1]) addBox(g, 0.9, 1.5, span, sx * (dw / 2 - 0.45), deckLift + 1.3, 0, mTrim);
+        // arch ring & piers on both faces
+        for (const sz of [-1, 1]) {
+          const arch = new THREE.Mesh(new THREE.TorusGeometry(cr.w * 0.36, 1.1, 8, 24, Math.PI), mTrim);
+          arch.position.set(0, deckLift - 0.6 - cr.w * 0.30, sz * (span / 2 - 0.6));
+          g.add(arch);
+        }
+        for (const sz of [-1, 1]) for (const sx of [-1, 1]) addBox(g, dw, deckLift + 2.5, 5.5, 0, (deckLift - 2.5) / 2 + 0.2, sz * (span / 2 - 2.75), mRusticated).position.x = 0;
+        // approach ramps
+        for (const sz of [-1, 1]) {
+          const ramp = new THREE.Mesh(new THREE.BoxGeometry(dw, 0.9, 26), mBridge);
+          ramp.position.set(0, deckLift / 2, sz * (span / 2 + 12));
+          ramp.rotation.x = sz * Math.atan2(deckLift, 26) * -1;
+          g.add(ramp);
+        }
+        group.add(g);
+        bridges.push(cr);
+        zones.push({ x: cr.x, z: cr.z, r: span / 2 + 10 });
+      }
+      // Park boulevards & parkways crossing the canal
+      for (const pb of parkBoulevards) for (const cr of findCrossings(pb.pts)) stoneArchBridge(cr, PB_HALF * 2);
+      for (const pw of parkways) for (const cr of findCrossings(pw.pts)) stoneArchBridge(cr, pw.w + 1);
+      for (const rl of roadLines) if (rl.kind === 'radial' || rl.kind === 'prom' || rl.kind === 'mid') for (const cr of findCrossings(rl.pts, rl.closed)) stoneArchBridge(cr, rl.width + 1);
+
+      // ======================================================================
+      // E. RAIL — Albion Central Rail Terminus + 4 high-speed corridors
+      // ======================================================================
+      const stC = polar(236, 372);
+      const stAng = 236 * D2R;           // long axis points radially outward (SW)
+      const stDir = [Math.sin(stAng), -Math.cos(stAng)];
+      const stSide = [-stDir[1], stDir[0]];
+      const stationY = renderedTerrainY(stC[0], stC[1]);
+      {
+        const g = new THREE.Group();
+        g.position.set(stC[0], stationY, stC[1]);
+        g.rotation.y = Math.atan2(stDir[0], stDir[1]);
+        // local: +z = outward along stDir
+        // platforms & tracks inside the shed
+        addBox(g, 78, 1.0, 150, 0, 0.5, 10, mPlaza);
+        // vaulted glass-and-iron train shed (half cylinder)
+        const glass = new THREE.MeshStandardMaterial({ color: 0x9fb6c4, roughness: 0.18, metalness: 0.35, transparent: true, opacity: 0.42, side: THREE.DoubleSide, envMap, envMapIntensity: 1.0 });
+        const vault = new THREE.Mesh(new THREE.CylinderGeometry(36, 36, 150, 32, 1, true, 0, Math.PI), glass);
+        vault.rotation.z = Math.PI / 2; vault.rotation.y = Math.PI / 2;
+        vault.position.set(0, 9.5, 10);
+        g.add(vault);
+        for (let k = 0; k <= 10; k++) {
+          const rib = new THREE.Mesh(new THREE.TorusGeometry(36.4, 0.55, 6, 28, Math.PI), mBronze);
+          rib.rotation.y = 0; // arch spans the shed width
+          rib.position.set(0, 9.5, 10 - 75 + k * 15);
+          g.add(rib);
+        }
+        for (const sx of [-1, 1]) addBox(g, 3.0, 9.5, 150, sx * 37.5, 4.75, 10, mAshlar);
+        // Grand triumphal front facade (city side, -z) with portico & clock
+        addBox(g, 92, 24, 7, 0, 12, -68, mAshlar);
+        addBox(g, 94, 2.2, 9, 0, 24.6, -68, mTrim);
+        addPediment(g, 40, 9, 3, 0, 25.6, -71.5, 0);
+        for (const cx of [-15, -9, 9, 15]) { addCol(stC[0] + stSide[0] * cx - stDir[0] * 74, stationY, stC[1] + stSide[1] * cx - stDir[1] * 74, 1.1, 17, 'stone'); }
+        addBox(g, 34, 3.2, 8, 0, 1.6, -75, mTrim);
+        const clock = new THREE.Mesh(new THREE.CircleGeometry(4.2, 28), new THREE.MeshStandardMaterial({ color: 0xf6f1e2, roughness: 0.4 }));
+        clock.position.set(0, 22.5, -71.6); clock.rotation.y = Math.PI; g.add(clock);
+        const clockRing = new THREE.Mesh(new THREE.TorusGeometry(4.5, 0.45, 8, 28), mGold);
+        clockRing.position.set(0, 22.5, -71.7); g.add(clockRing);
+        for (const sx of [-1, 1]) { // corner pavilion towers with domes
+          addBox(g, 14, 31, 14, sx * 45, 15.5, -68, mAshlar);
+          const dm = new THREE.Mesh(new THREE.SphereGeometry(6.2, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mDome);
+          dm.position.set(sx * 45, 31, -68); g.add(dm);
+          const fn = new THREE.Mesh(new THREE.ConeGeometry(0.5, 3.2, 8), mGold);
+          fn.position.set(sx * 45, 37.5, -68); g.add(fn);
+        }
+        // arched openings on the front
+        for (const ax of [-30, -22, 0, 22, 30]) {
+          const dr = new THREE.Mesh(new THREE.BoxGeometry(6, 11, 0.6), mWindowWallSingle);
+          dr.position.set(ax, 5.6, -71.6); g.add(dr);
+        }
+        group.add(g);
+        makeLabel(group, 'ALBION CENTRAL RAIL TERMINUS', stC[0], stationY + 50, stC[1], 1.25, 'rgba(19,41,75,0.9)', '#f5d77a');
+        zones.push({ x: stC[0], z: stC[1], r: 95 });
+      }
+      // Parked express train standing at the terminus platform (visible through the glass shed)
+      {
+        const pt = new THREE.Group();
+        const cars = 4, carL = 17, gap = 1.2;
+        const pb = new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.35, metalness: 0.25 });
+        const ps = new THREE.MeshStandardMaterial({ color: 0x13294B, roughness: 0.4, metalness: 0.2 });
+        const pn = new THREE.MeshStandardMaterial({ color: 0x9E1B32, roughness: 0.35, metalness: 0.2 });
+        for (let k = 0; k < cars; k++) {
+          const zc = 150 - k * (carL + gap);
+          const body = new THREE.Mesh(new THREE.BoxGeometry(3.0, 3.6, carL), pb); body.position.set(0, 2.6, zc); pt.add(body);
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.06, 0.7, carL * 0.98), ps); stripe.position.set(0, 2.3, zc); pt.add(stripe);
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.4, carL * 0.96), mTrim); roof.position.set(0, 4.5, zc); pt.add(roof);
+          if (k === cars - 1) { const nose = new THREE.Mesh(new THREE.ConeGeometry(1.6, 6, 12), pn); nose.rotation.x = -Math.PI / 2; nose.position.set(0, 2.5, zc - carL / 2 - 3); pt.add(nose); }
+        }
+        pt.position.set(stC[0], stationY, stC[1]);
+        pt.rotation.y = Math.atan2(stDir[0], stDir[1]);
+        pt.name = 'albion-terminus-express';
+        group.add(pt);
+      }
+      // Station approach: white-stone forecourt toward the citadel
+      {
+        const fc = [stC[0] - stDir[0] * 100, stC[1] - stDir[1] * 100];
+        drapePoly(fc[0], fc[1], () => 34, 0.3, buffers.path, 36);
+      }
+      // Four corridors: bearings & destinations
+      const corridors = [
+        { deg: 135, name: 'LONDON', label: '→ LONDON' },
+        { deg: 315, name: 'NW', label: '→ BIRMINGHAM · MANCHESTER · LIVERPOOL · GLASGOW' },
+        { deg: 45,  name: 'NE', label: '→ LEICESTER · LEEDS · YORK · EDINBURGH' },
+        { deg: 225, name: 'SW', label: '→ BRISTOL · CARDIFF · BATH' }
+      ];
+      const throat = [stC[0] + stDir[0] * 92, stC[1] + stDir[1] * 92];
+      const railEnd = (deg) => { const a = deg * D2R; const dx = Math.sin(a), dz = -Math.cos(a); const t = Math.min(2030 / Math.abs(dx || 1e-6), 2030 / Math.abs(dz || 1e-6)); return [dx * t, dz * t]; };
+      corridors.forEach((co, ci) => {
+        const end = railEnd(co.deg);
+        let pts;
+        if (co.deg === 225) {
+          pts = bez(throat, [throat[0] + stDir[0] * 300, throat[1] + stDir[1] * 300], [end[0] - stDir[0] * 500, end[1] - stDir[1] * 500], end, 40);
+        } else {
+          // sweep around the outside of the citadel, staying beyond r ~ 420
+          const mids = [];
+          const a0 = 236, a1 = co.deg + (co.deg < 236 ? 360 : 0);
+          // choose direction of sweep: go the shorter way around the citadel outside
+          let dA = co.deg - 236; if (dA > 180) dA -= 360; if (dA < -180) dA += 360;
+          const sweepR = 470;
+          const steps = 5;
+          const arc = [throat];
+          for (let q = 1; q <= steps; q++) { const t = q / steps; arc.push(polar(236 + dA * t * 0.82, 470 + 60 * t)); }
+          arc.push(polar(co.deg, 1150));
+          arc.push(end);
+          // smooth via Catmull-Rom
+          pts = [];
+          for (let i = 0; i < arc.length - 1; i++) {
+            const p0 = arc[Math.max(0, i - 1)], p1 = arc[i], p2 = arc[i + 1], p3 = arc[Math.min(arc.length - 1, i + 2)];
+            const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+            const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+            pts = pts.concat(bez(p1, c1, c2, p2, 16).slice(i ? 1 : 0));
+          }
+        }
+        pts = resample(pts, 8);
+        co.pts = pts;
+        const cum = cumLen(pts);
+        co.cum = cum;
+        // gentle vertical profile: smoothed terrain, lifted on embankment; raised where crossing water
+        const ys = pts.map(([x, z]) => renderedTerrainY(x, z));
+        for (let pass = 0; pass < 6; pass++) for (let i = 1; i < ys.length - 1; i++) ys[i] = (ys[i - 1] + 2 * ys[i] + ys[i + 1]) / 4;
+        const cross = findCrossings(pts);
+        co.cross = cross;
+        const prof = ys.map((y, i) => {
+          let yy = y + 1.3;
+          for (const cr of cross) { const d = Math.hypot(pts[i][0] - cr.x, pts[i][1] - cr.z); if (d < 90) yy = Math.max(yy, renderedTerrainY(cr.x, cr.z) + 7.5 * (1 - Math.max(0, d - 40) / 50)); }
+          return yy;
+        });
+        co.prof = prof;
+        const yAt = (x, z) => { // nearest sample profile
+          let best = 0, bd = Infinity; for (let i = 0; i < pts.length; i++) { const d = (pts[i][0] - x) ** 2 + (pts[i][1] - z) ** 2; if (d < bd) { bd = d; best = i; } } return prof[best];
+        };
+        co.yAt = yAt;
+        ribbon(pts, 11, 0, buffers.ballast, false, (x, z) => yAt(x, z) - 0.15);
+        for (const off of [-0.75, 0.75]) ribbon(offsetPoly(pts, off), 0.32, 0, buffers.steel, false, (x, z) => yAt(x, z) + 0.12);
+        blockers.push({ pts, w: 16 });
+        // catenary masts every ~48 units
+        const mastGeoParts = [];
+        for (let d = 20; d < cum[cum.length - 1] - 10; d += 48) {
+          const p = atDist(pts, cum, d);
+          const mx = p.x - p.tz * 5.2, mz = p.z + p.tx * 5.2;
+          mastGeoParts.push({ x: mx, z: mz, y: yAt(p.x, p.z), tx: p.tx, tz: p.tz });
+        }
+        co.masts = mastGeoParts;
+        // stone viaducts over water
+        for (const cr of cross) {
+          const p = co.pts; let bi = 0, bd = Infinity; for (let i = 0; i < p.length; i++) { const d = Math.hypot(p[i][0] - cr.x, p[i][1] - cr.z); if (d < bd) { bd = d; bi = i; } }
+          const q = atDist(p, cum, cum[bi]);
+          const deckY = yAt(cr.x, cr.z);
+          const n = 5, spacing = 22;
+          for (let k = -n; k <= n; k++) {
+            const px = cr.x + q.tx * k * spacing, pz = cr.z + q.tz * k * spacing;
+            const gy = renderedTerrainY(px, pz);
+            const h = deckY - 1.0 - gy;
+            if (h < 1.0) continue;
+            const pier = new THREE.Mesh(new THREE.BoxGeometry(3.2, h, 9.5), mAshlar);
+            pier.position.set(px, gy + h / 2, pz);
+            pier.rotation.y = Math.atan2(q.tx, q.tz);
+            group.add(pier);
+            if (Math.abs(k) < n) {
+              const arch = new THREE.Mesh(new THREE.TorusGeometry(spacing * 0.42, 1.0, 6, 18, Math.PI), mTrim);
+              arch.position.set(px + q.tx * spacing / 2, deckY - 1.2 - spacing * 0.40, pz + q.tz * spacing / 2);
+              arch.rotation.y = Math.atan2(q.tx, q.tz) + Math.PI / 2;
+              if (deckY - 1.2 - spacing * 0.40 > gy - 1) group.add(arch);
+            }
+          }
+          zones.push({ x: cr.x, z: cr.z, r: 60 });
+        }
+        // destination label near the outer end
+        const lp = atDist(pts, cum, cum[cum.length - 1] - 120);
+        makeLabel(group, 'HIGH-SPEED RAIL ' + co.label, lp.x, yAt(lp.x, lp.z) + 26, lp.z, 1.15, 'rgba(19,41,75,0.9)', '#f5d77a');
+        railLines.push(co);
+      });
+      // masts as instanced meshes
+      {
+        const all = railLines.flatMap(c => c.masts);
+        const mastGeo = new THREE.CylinderGeometry(0.22, 0.3, 8.2, 6);
+        const armGeo = new THREE.BoxGeometry(6.4, 0.25, 0.25);
+        const mSteel = new THREE.MeshStandardMaterial({ color: 0x6d7278, roughness: 0.5, metalness: 0.6 });
+        const mi = new THREE.InstancedMesh(mastGeo, mSteel, all.length);
+        const ai = new THREE.InstancedMesh(armGeo, mSteel, all.length);
+        all.forEach((m, i) => {
+          dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1);
+          dummy.position.set(m.x, m.y + 4.1, m.z); dummy.updateMatrix(); mi.setMatrixAt(i, dummy.matrix);
+          dummy.position.set(m.x + m.tz * 2.6, m.y + 7.6, m.z - m.tx * 2.6); dummy.rotation.set(0, Math.atan2(m.tz, -m.tx), 0); dummy.updateMatrix(); ai.setMatrixAt(i, dummy.matrix);
+        });
+        group.add(mi, ai);
+      }
+
+      // ======================================================================
+      // F. OUTER ORBITAL MOTORWAY RING (outside the 12 km octagon) + 4 interchanges
+      // ======================================================================
+      const ORB_R = 1870;
+      const orbPts = octagonPts(ORB_R, 12);
+      const orbY = (x, z, lift) => renderedTerrainY(x, z) + lift;
+      for (const side of [-1, 1]) ribbon(offsetPoly(orbPts, side * 11.5, true), 15, 0.42, buffers.asphalt, true);
+      ribbon(orbPts, 8, 0.50, buffers.median, true);
+      blockers.push({ pts: orbPts.concat([orbPts[0]]), w: 36 });
+      // guardrails (subtle steel rails on the outer edges)
+      const guardPos = [];
+      for (const side of [-1, 1]) {
+        const gp = offsetPoly(orbPts, side * 19.8, true);
+        for (let i = 0; i < gp.length; i++) {
+          const a = gp[i], b = gp[(i + 1) % gp.length];
+          const ya = renderedTerrainY(a[0], a[1]) + 1.25, yb = renderedTerrainY(b[0], b[1]) + 1.25;
+          guardPos.push({ a, b, ya, yb });
+        }
+      }
+      {
+        const gm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.45, 0.18), new THREE.MeshStandardMaterial({ color: 0xb9bdc1, roughness: 0.4, metalness: 0.7 }), guardPos.length);
+        guardPos.forEach((gp, i) => {
+          const L = Math.hypot(gp.b[0] - gp.a[0], gp.b[1] - gp.a[1]);
+          dummy.position.set((gp.a[0] + gp.b[0]) / 2, (gp.ya + gp.yb) / 2, (gp.a[1] + gp.b[1]) / 2);
+          dummy.rotation.set(0, Math.atan2(-(gp.b[1] - gp.a[1]), gp.b[0] - gp.a[0]), 0);
+          dummy.scale.set(L + 0.2, 1, 1); dummy.updateMatrix(); gm.setMatrixAt(i, dummy.matrix);
+        });
+        dummy.scale.set(1, 1, 1); dummy.rotation.set(0, 0, 0);
+        group.add(gm);
+      }
+      // 4 gateway interchanges (trumpet-style loops) feeding the national corridors
+      const gates = [
+        { deg: 45,  label: 'M1 / M69 GATEWAY' },
+        { deg: 135, label: 'M1 · LONDON GATEWAY' },
+        { deg: 225, label: 'M69 · FOSSE WAY GATEWAY' },
+        { deg: 315, label: 'M6 GATEWAY' }
+      ];
+      for (const gt of gates) {
+        const a = gt.deg * D2R;
+        const edge = octR(gt.deg, outerInR);
+        const inner = polar(gt.deg, edge + 4), outer = polar(gt.deg, 2065);
+        const link = resample([inner, outer], 8);
+        for (const side of [-1, 1]) ribbon(offsetPoly(link, side * 6.5), 9, 0.40, buffers.asphalt);
+        blockers.push({ pts: link, w: 24 });
+        const [ix, iz] = polar(gt.deg, ORB_R);
+        // loop ramp
+        const loopC = polar(gt.deg + 7.5, ORB_R + 50);
+        const loop = [];
+        for (let q = 0; q <= 40; q++) { const t = q / 40 * Math.PI * 2; loop.push([loopC[0] + Math.cos(t) * 44, loopC[1] + Math.sin(t) * 44]); }
+        ribbon(loop, 8, 0.44, buffers.asphalt, true);
+        zones.push({ x: loopC[0], z: loopC[1], r: 56 });
+        const loopC2 = polar(gt.deg - 7.5, ORB_R - 50);
+        const loop2 = [];
+        for (let q = 0; q <= 40; q++) { const t = q / 40 * Math.PI * 2; loop2.push([loopC2[0] + Math.cos(t) * 40, loopC2[1] + Math.sin(t) * 40]); }
+        ribbon(loop2, 8, 0.44, buffers.asphalt, true);
+        zones.push({ x: loopC2[0], z: loopC2[1], r: 52 });
+        zones.push({ x: ix, z: iz, r: 40 });
+        makeLabel(group, 'ALBION ORBITAL · ' + gt.label, ix, renderedTerrainY(ix, iz) + 30, iz, 1.1, 'rgba(19,41,75,0.9)', '#f5d77a');
+      }
+
+      // ======================================================================
+      // G. WHITE-STONE VILLAS, CRESCENTS & PARK PAVILIONS (instanced)
+      // ======================================================================
+      function villa(x, z, ry, w, d, h, kind = 'villa') {
+        const y = rawTerrainY(x, z);
+        villaBodies.push({ x, y, z, ry, w, d, h });
+        villaRoofs.push({ x, y: y + h, z, ry, w: w + 1.6, d: d + 1.6, h: kind === 'crescent' ? 3.2 : 3.8 });
+        villaChimneys.push({ x: x + Math.cos(ry) * w * 0.32, y: y + h + 2.6, z: z - Math.sin(ry) * w * 0.32, ry });
+        villaPorts.push({ x: x + Math.sin(ry) * (d / 2 + 1.6), y, z: z + Math.cos(ry) * (d / 2 + 1.6), ry });
+        zones.push({ x, z, r: Math.max(w, d) * 0.62 + 2 });
+      }
+      // G1. Villas set back along the Park Boulevards, facing the boulevard
+      parkBoulevards.forEach((pb, bi) => {
+        const cum = cumLen(pb.pts);
+        for (let d = 120; d < cum[cum.length - 1] - 70; d += 78) {
+          for (const side of [-1, 1]) {
+            if (hash(bi * 31 + d * 0.37 + side) < 0.22) continue;
+            const p = atDist(pb.pts, cum, d + side * 12);
+            const off = PB_HALF + 30;
+            const x = p.x - p.tz * side * off, z = p.z + p.tx * side * off;
+            if (octMax(x, z) > R_PROM - 60 || blocked(x, z, 14)) continue;
+            const ry = Math.atan2(-p.tz * side, p.tx * side) + Math.PI; // face toward the boulevard
+            villa(x, z, Math.atan2(p.x - x, p.z - z), 20, 15, 10.5);
+          }
+        }
+      });
+      // G2. Bath-style curved crescents facing landscaped lawns, in parkland sectors
+      let crescentCount = 0;
+      for (let k = 0; k < 8; k++) {
+        const deg = k * 45 + 22.5 + (k % 2 ? 6 : -6);
+        for (const rr of [640, 1290]) {
+          const [cx, cz] = polar(deg, rr);
+          const Rc = 92;
+          if (blocked(cx, cz, Rc * 0.5)) continue;
+          const face = Math.atan2(-cx, -cz); // crescent opens toward the citadel
+          let ok = true;
+          const houses = [];
+          for (let q = 0; q <= 10; q++) {
+            const t = (q / 10 - 0.5) * Math.PI * 0.95;
+            const a = face + Math.PI + t;
+            const x = cx + Math.sin(a) * Rc, z = cz + Math.cos(a) * Rc;
+            if (blocked(x, z, 11) || octMax(x, z) > R_PROM - 50) { ok = false; break; }
+            houses.push({ x, z, ry: Math.atan2(cx - x, cz - z) });
+          }
+          if (!ok) continue;
+          for (const h of houses) villa(h.x, h.z, h.ry, 15.5, 14, 11.5, 'crescent');
+          zones.push({ x: cx, z: cz, r: 30 });
+          crescentCount++;
+        }
+      }
+      // G3. Park pavilions beside ponds
+      for (const p of ponds) {
+        const a = hash(p.cx) * Math.PI * 2;
+        const x = p.cx + Math.cos(a) * (p.rx + 26), z = p.cz + Math.sin(a) * (p.rz + 26);
+        if (blocked(x, z, 10) || octMax(x, z) > ORB_R - 60) continue;
+        villa(x, z, Math.atan2(p.cx - x, p.cz - z), 14, 12, 8, 'pavilion');
+      }
+
+      // ======================================================================
+      // H. PARKLAND PLANTING — boulevard rows, groves, riverside willows
+      // ======================================================================
+      let planted = 0;
+      const plant = (x, z, s, tone) => { instTreePos.push({ x, y: rawTerrainY(x, z), z, s, tone }); planted++; };
+      // H1. Quadruple rows of mature oaks/elms along the Park Boulevards
+      parkBoulevards.forEach((pb) => {
+        const cum = cumLen(pb.pts);
+        for (let d = 30; d < cum[cum.length - 1] - 20; d += 22) {
+          const p = atDist(pb.pts, cum, d);
+          for (const off of [MED_W / 2 - 2.6, -(MED_W / 2 - 2.6), PB_HALF + 8.5, -(PB_HALF + 8.5)]) {
+            const x = p.x - p.tz * off, z = p.z + p.tx * off;
+            if (zones.some(c => Math.hypot(x - c.x, z - c.z) < c.r) || circles.some(c => Math.hypot(x - c.x, z - c.z) < c.r + 8)) continue;
+            if (bridges.some(b => Math.hypot(x - b.x, z - b.z) < 34)) continue;
+            plant(x, z, 1.35 + hash(d + off) * 0.3, Math.floor(hash(d * 3 + off) * 3));
+          }
+        }
+      });
+      // H2. Natural woodland groves & parkland clumps
+      let groveTries = 0, groves = 0;
+      while (groves < 70 && groveTries < 1400) {
+        groveTries++;
+        const a = hash(groveTries * 1.7) * Math.PI * 2, r = 330 + hash(groveTries * 2.9) * 1420;
+        const cx = Math.sin(a) * r, cz = -Math.cos(a) * r;
+        if (octMax(cx, cz) > ORB_R - 45 || blocked(cx, cz, 34)) continue;
+        groves++;
+        const n = 7 + Math.floor(hash(groveTries * 4.1) * 12);
+        for (let j = 0; j < n; j++) {
+          const x = cx + (hash(groveTries * 7 + j) - 0.5) * 70, z = cz + (hash(groveTries * 11 + j * 3) - 0.5) * 70;
+          if (blocked(x, z, 5) || octMax(x, z) > ORB_R - 30) continue;
+          plant(x, z, 1.1 + hash(j + groveTries) * 0.6, j % 3);
+        }
+      }
+      // H3. Willows / oaks along the river and canal banks
+      for (let d = 10; d < riverCum[riverCum.length - 1]; d += 26) {
+        const p = atDist(riverPts, riverCum, d);
+        for (const side of [-1, 1]) {
+          const off = side * (RIVER_W / 2 + 11 + hash(d + side) * 8);
+          const x = p.x - p.tz * off, z = p.z + p.tx * off;
+          if (bridges.some(b => Math.hypot(x - b.x, z - b.z) < 34) || blocked(x, z, 2)) continue;
+          plant(x, z, 1.0 + hash(d * 2 + side) * 0.35, (Math.floor(d / 26) + side) % 3 === 0 ? 1 : 2);
+        }
+      }
+      {
+        const cc = cumLen(canalPts);
+        for (let d = 14; d < cc[cc.length - 1] - 10; d += 30) {
+          const p = atDist(canalPts, cc, d);
+          for (const side of [-1, 1]) {
+            const off = side * (CANAL_W / 2 + 9);
+            const x = p.x - p.tz * off, z = p.z + p.tx * off;
+            if (bridges.some(b => Math.hypot(x - b.x, z - b.z) < 36)) continue;
+            plant(x, z, 1.05, Math.floor(d / 30) % 3);
+          }
+        }
+      }
+      // H4. Pond-side trees
+      ponds.forEach((p, pi) => {
+        for (let j = 0; j < 16; j++) {
+          const a = j / 16 * Math.PI * 2;
+          const rr = 1.18 + hash(pi * 9 + j) * 0.2;
+          const ex = Math.cos(a) * p.rx * rr, ez = Math.sin(a) * p.rz * rr;
+          const x = p.cx + ex * Math.cos(p.rot) - ez * Math.sin(p.rot), z = p.cz + ex * Math.sin(p.rot) + ez * Math.cos(p.rot);
+          if (blocked(x, z, 1)) continue;
+          plant(x, z, 1.0 + hash(j) * 0.3, j % 3);
+        }
+      });
+
+      // ======================================================================
+      // I. BUILD MESHES
+      // ======================================================================
+      const flat = (arr, color, name, rough = 0.9) => {
+        if (!arr.length) return null;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+        const uv = []; for (let i = 0; i < arr.length; i += 3) uv.push(arr[i] / 14, arr[i + 2] / 14);
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+        g.computeVertexNormals();
+        const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+        m.name = name; m.receiveShadow = true; group.add(m); return m;
+      };
+      // canal water (flat level)
+      flat(buffers.water, 0x3d6b7a, 'albion-grand-canal-water', 0.12);
+      // river: water surface slightly above local terrain
+      {
+        const rb = [];
+        ribbon(riverPts, RIVER_W, 1.3, rb);
+        const wm = mWater.clone ? mWater.clone() : mWater;
+        if (wm.polygonOffset !== undefined) { wm.polygonOffset = true; wm.polygonOffsetFactor = -3; wm.polygonOffsetUnits = -3; }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(rb, 3)); g.computeVertexNormals();
+        const mesh = new THREE.Mesh(g, wm); mesh.name = 'albion-meandering-river'; group.add(mesh);
+      }
+      // canal heads discs already bank; add water discs at heads
+      for (const [hx, hz] of [canalPts[0], canalPts[canalPts.length - 1]]) {
+        const disc = new THREE.Mesh(new THREE.CircleGeometry(CANAL_W / 2, 36), new THREE.MeshStandardMaterial({ color: 0x3d6b7a, roughness: 0.12, metalness: 0.2 }));
+        disc.rotation.x = -Math.PI / 2; disc.position.set(hx, renderedTerrainY(hx, hz) + 1.3, hz); group.add(disc);
+      }
+      // ponds
+      for (const p of ponds) {
+        const shape = new THREE.Shape();
+        const N = 56;
+        for (let s = 0; s <= N; s++) {
+          const a = s / N * Math.PI * 2;
+          const wob = 1 + 0.08 * Math.sin(3 * a + p.rot * 3) + 0.05 * Math.cos(5 * a);
+          const ex = Math.cos(a) * p.rx * wob, ez = Math.sin(a) * p.rz * wob;
+          const x = ex * Math.cos(p.rot) - ez * Math.sin(p.rot), z = ex * Math.sin(p.rot) + ez * Math.cos(p.rot);
+          if (s === 0) shape.moveTo(x, z); else shape.lineTo(x, z);
+        }
+        let lo = Infinity; for (let s = 0; s < 24; s++) { const a = s / 24 * Math.PI * 2; lo = Math.min(lo, renderedTerrainY(p.cx + Math.cos(a) * p.rx * 1.1, p.cz + Math.sin(a) * p.rz * 1.1)); }
+        const y = Math.min(renderedTerrainY(p.cx, p.cz), lo) + 0.35;
+        const bank = new THREE.ShapeGeometry(shape); bank.rotateX(-Math.PI / 2);
+        const bm = new THREE.Mesh(bank, new THREE.MeshStandardMaterial({ color: 0xd9d5cb, roughness: 0.85, side: THREE.DoubleSide }));
+        bm.scale.set(1.08, 1, 1.08); bm.position.set(p.cx, y - 0.08, p.cz); group.add(bm);
+        const wmsh = new THREE.Mesh(new THREE.ShapeGeometry(shape), mWater);
+        wmsh.rotation.x = -Math.PI / 2; wmsh.position.set(p.cx, y, p.cz); group.add(wmsh);
+      }
+      flat(buffers.lawn, 0x4f6b38, 'albion-boulevard-medians');
+      flat(buffers.path, 0xcfc7b4, 'albion-park-paths');
+      flat(buffers.bank, 0xdad6cc, 'albion-water-embankments');
+      flat(buffers.ballast, 0x6f6a62, 'albion-rail-ballast');
+      flat(buffers.steel, 0xb8bcc0, 'albion-rail-steel', 0.35);
+      flat(buffers.asphalt, 0x3d3f42, 'albion-orbital-motorway', 0.95);
+      flat(buffers.median, 0x4a6634, 'albion-orbital-green-median');
+
+      // villas instancing
+      if (villaBodies.length) {
+        const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mAshlar, villaBodies.length);
+        villaBodies.forEach((v, i) => { dummy.position.set(v.x, v.y + v.h / 2 - 0.3, v.z); dummy.rotation.set(0, v.ry, 0); dummy.scale.set(v.w, v.h, v.d); dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix); });
+        const roofGeo = new THREE.CylinderGeometry(0.0, 1.0, 1.0, 4, 1); roofGeo.rotateY(Math.PI / 4); roofGeo.scale(1, 1, 1);
+        const roof = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 4, 1), new THREE.MeshStandardMaterial({ color: 0x4d5560, roughness: 0.7, metalness: 0.1 }), villaRoofs.length);
+        villaRoofs.forEach((v, i) => { dummy.position.set(v.x, v.y + v.h / 2, v.z); dummy.rotation.set(0, v.ry + Math.PI / 4, 0); dummy.scale.set(Math.hypot(v.w, v.d) / 2 * 1.02, v.h, Math.hypot(v.w, v.d) / 2 * 1.02); dummy.updateMatrix(); roof.setMatrixAt(i, dummy.matrix); });
+        const chim = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 3.2, 1.3), mRusticated, villaChimneys.length);
+        villaChimneys.forEach((v, i) => { dummy.position.set(v.x, v.y, v.z); dummy.rotation.set(0, v.ry, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); chim.setMatrixAt(i, dummy.matrix); });
+        const port = new THREE.InstancedMesh(new THREE.BoxGeometry(5.2, 0.7, 3.0), mTrim, villaPorts.length);
+        villaPorts.forEach((v, i) => { dummy.position.set(v.x, v.y + 5.2, v.z); dummy.rotation.set(0, v.ry, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); port.setMatrixAt(i, dummy.matrix); });
+        dummy.scale.set(1, 1, 1); dummy.rotation.set(0, 0, 0);
+        group.add(body, roof, chim, port);
+        // portico columns
+        villaPorts.forEach((v) => { for (const s of [-1, 1]) { const cx = v.x + Math.cos(v.ry) * s * 2.0 + Math.sin(v.ry) * 1.1, cz = v.z - Math.sin(v.ry) * s * 2.0 + Math.cos(v.ry) * 1.1; addCol(cx, v.y, cz, 0.32, 5.0, 'stone'); } });
+      }
+
+      // ======================================================================
+      // J. ANIMATED EXPRESS TRAINS gliding along the 4 high-speed lines
+      // ======================================================================
+      const trains = [];
+      const mTrainBody = new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 0.35, metalness: 0.25 });
+      const mTrainStripe = new THREE.MeshStandardMaterial({ color: 0x13294B, roughness: 0.4, metalness: 0.2 });
+      const mTrainNose = new THREE.MeshStandardMaterial({ color: 0x9E1B32, roughness: 0.35, metalness: 0.2 });
+      railLines.forEach((co, ci) => {
+        const t = new THREE.Group();
+        const cars = 5, carL = 17, gap = 1.2;
+        for (let k = 0; k < cars; k++) {
+          const car = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.BoxGeometry(3.0, 3.6, carL), mTrainBody); body.position.y = 2.5; car.add(body);
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.06, 0.7, carL * 0.98), mTrainStripe); stripe.position.y = 2.2; car.add(stripe);
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.4, carL * 0.96), mTrim); roof.position.y = 4.4; car.add(roof);
+          if (k === 0 || k === cars - 1) { const nose = new THREE.Mesh(new THREE.ConeGeometry(1.6, 6, 12), mTrainNose); nose.rotation.x = (k === 0 ? 1 : -1) * Math.PI / 2; nose.position.set(0, 2.4, (k === 0 ? 1 : -1) * (carL / 2 + 3)); car.add(nose); }
+          car.userData.off = (k - (cars - 1) / 2) * (carL + gap);
+          t.add(car);
+        }
+        t.userData = { co, phase: ci * 0.23, speed: 95 + ci * 8 };
+        group.add(t);
+        trains.push(t);
+      });
+      const placeTrain = (t, time) => {
+        const co = t.userData.co;
+        const total = co.cum[co.cum.length - 1];
+        const span = total - 120;
+        let u = ((time * t.userData.speed / span) + t.userData.phase) % 2; if (u < 0) u += 2;
+        const back = u > 1; const f = back ? 2 - u : u;
+        const head = 60 + f * span;
+        t.children.forEach((car) => {
+          const d = head - (back ? -1 : 1) * car.userData.off;
+          const p = atDist(co.pts, co.cum, d);
+          car.position.set(p.x, co.yAt(p.x, p.z) + 0.1, p.z);
+          car.rotation.y = Math.atan2(p.tx, p.tz) + (back ? Math.PI : 0);
+        });
+      };
+      const t0 = performance.now();
+      trains.forEach(t => placeTrain(t, 0));
+      const tick = () => { const time = (performance.now() - t0) / 1000; trains.forEach(t => placeTrain(t, time)); };
+      group.userData.albionTick = tick; group.userData.trains = trains;
+      (function loop() { tick(); requestAnimationFrame(loop); })();
+
+      group.userData.waterZones = (x, z) => {
+        if (distToPoly(x, z, canalPts) < CANAL_W / 2 + 1) return true;
+        if (distToPoly(x, z, riverPts) < RIVER_W / 2 + 1) return true;
+        for (const [hx, hz] of [canalPts[0], canalPts[canalPts.length - 1]]) if (Math.hypot(x - hx, z - hz) < CANAL_W / 2 + 1) return true;
+        for (const p of ponds) {
+          const dx = x - p.cx, dz = z - p.cz;
+          const ex = dx * Math.cos(p.rot) + dz * Math.sin(p.rot), ez = -dx * Math.sin(p.rot) + dz * Math.cos(p.rot);
+          if ((ex / (p.rx * 1.1)) ** 2 + (ez / (p.rz * 1.1)) ** 2 < 1) return true;
+        }
+        return false;
+      };
+      group.userData.parkland = { parkBoulevards: parkBoulevards.length, parkways: parkways.length, ponds: ponds.length, bridges: bridges.length, villas: villaBodies.length, crescents: crescentCount, railLines: railLines.length, planted, groves };
+    }
 
     // Camera presets for the road network
     group.userData.roadNet = { outerInR, R_MID, R_PROM, circles: circles.length, trees: treeCount };
@@ -1943,6 +2695,14 @@ export async function buildAlbion(waterMat) {
       caps.setMatrixAt(idx, dummy.matrix);
     });
     group.add(shafts, bases, caps);
+  }
+
+  if (group.userData.waterZones) {
+    const wz = group.userData.waterZones;
+    for (let i = instTreePos.length - 1; i >= 0; i--) {
+      const t = instTreePos[i];
+      if (wz(t.x, t.z)) instTreePos.splice(i, 1);
+    }
   }
 
   // 7B. Natural Muted English Oak/Beech Trees (multi-puff organic canopies — ZERO cartoon cones!)
@@ -2047,17 +2807,20 @@ export async function buildAlbion(waterMat) {
     'a-ring':       { p: [0, 1380, 1950], t: [0, 0, 0] },
     'a-roads':      { p: [0, 2950, 1850], t: [0, 0, -60] },
     'a-grid':       { p: [330, 470, 1000], t: [-40, 10, -260] },
-    'a-rond':       { p: [62, 62, 1018], t: [-10, 22, 880] }
+    'a-rond':       { p: [62, 62, 1018], t: [-10, 22, 880] },
+    'a-parkland':   { p: [-250, 1950, 2750], t: [0, 0, -150] },
+    'a-boulevard':  { p: [70, 120, 1230], t: [-140, 24, 150] },
+    'a-station':    { p: [-120, 95, -30], t: [-320, 14, 215] }
   };
 
   const xrSpots = [
-    () => ({ x: 0, z: 68, y: 0.16, face: [0, 0], banner: 'VENONIS · GRAND CAPITOL PLAZA' }),
+    () => ({ x: 0, z: 68, y: 0.16, face: [0, 0], banner: 'ALBION · GRAND CAPITOL PLAZA · VENONIS CITADEL' }),
     () => ({ x: 0, z: 9, y: 2.64, face: [0, -10], banner: 'CAPITOL GRAND ROTUNDA · COFFERED DOME' }),
-    () => ({ x: 0, z: -21, y: 2.64, face: [0, -40], banner: 'VENONIS FEDERAL PARLIAMENT HEMICYCLE' }),
+    () => ({ x: 0, z: -21, y: 2.64, face: [0, -40], banner: 'ALBION FEDERAL PARLIAMENT HEMICYCLE' }),
     () => ({ x: 0, z: 38, y: 2.64, face: [0, 22], banner: 'IMPERIAL GRAND MARBLE STAIRCASE' }),
-    () => ({ x: mirrorsPos ? mirrorsPos.x : 78, z: mirrorsPos ? mirrorsPos.z : 182, y: 1.44, face: [0, 0], banner: 'DIPLOMATIC HALL OF MIRRORS · VENONIS' }),
-    () => ({ x: courtPos ? courtPos.x : -78, z: courtPos ? courtPos.z : 182, y: 1.44, face: [0, 0], banner: 'SUPREME COURT OF VENONIS' }),
-    () => ({ x: hc.x + 10, z: hc.z + 12, y: hc.y + 0.35, face: [hc.x, hc.z], banner: 'V-01 · 1712 HIGH CROSS & ROMAN VENONIS' })
+    () => ({ x: mirrorsPos ? mirrorsPos.x : 78, z: mirrorsPos ? mirrorsPos.z : 182, y: 1.44, face: [0, 0], banner: 'DIPLOMATIC HALL OF MIRRORS · ALBION' }),
+    () => ({ x: courtPos ? courtPos.x : -78, z: courtPos ? courtPos.z : 182, y: 1.44, face: [0, 0], banner: 'SUPREME COURT OF ALBION' }),
+    () => ({ x: hc.x + 10, z: hc.z + 12, y: hc.y + 0.35, face: [hc.x, hc.z], banner: 'VENONIS CITADEL · V-01 · 1712 HIGH CROSS & ROMAN VENONIS' })
   ];
 
   return { group, groundMeshes, portals, xrSpots, views, groundAt };

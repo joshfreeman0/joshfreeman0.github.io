@@ -3,7 +3,7 @@ import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
 import { buildNordia } from './nordia.js?v=nordia3';
-import { buildAlbion } from './albion.js?v=venonis2';
+import { buildAlbion } from './albion.js?v=albion4';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
@@ -377,10 +377,10 @@ danubia.group.add(danNordiaPortal.group);
 danubia.portals.push(danNordiaPortal.hitMesh);
 const fpNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital', SV.V.x - 16, fpGroundAt(SV.V.x - 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 16, SV.V.z - 3, SV.V.x, SV.V.z));
 fpGroup.add(fpNordiaPortal.group);
-const danAlbionPortal = makeVrPortal('albion', 'Venonis', 'UK Federal Capital', 0, danubia.groundAt(0, 28), 28, faceTo(0, 28, 0, 12));
+const danAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', 0, danubia.groundAt(0, 28), 28, faceTo(0, 28, 0, 12));
 danubia.group.add(danAlbionPortal.group);
 danubia.portals.push(danAlbionPortal.hitMesh);
-const fpAlbionPortal = makeVrPortal('albion', 'Venonis', 'UK Federal Capital', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x + 16, SV.V.z - 3, SV.V.x, SV.V.z));
+const fpAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x + 16, SV.V.z - 3, SV.V.x, SV.V.z));
 fpGroup.add(fpAlbionPortal.group);
 
 async function ensurePalaces() {
@@ -426,6 +426,7 @@ async function switchWorld(name, opts = {}) {
   danubia.group.visible = (name === 'danubia');
   if (nordia) nordia.group.visible = (name === 'nordia');
   if (albion) albion.group.visible = (name === 'albion');
+  if (scene.fog) { scene.fog.near = name === 'albion' ? 3200 : 700; scene.fog.far = name === 'albion' ? 22000 : 6000; } // Albion: clear Midlands air so the 12 km parkland reads from the air
   if (palaces) palaces.group.visible = (name === 'palaces');
   document.body.classList.toggle('world-danubia', name === 'danubia');
   document.body.classList.toggle('world-nordia', name === 'nordia');
@@ -433,7 +434,7 @@ async function switchWorld(name, opts = {}) {
   document.body.classList.toggle('world-palaces', name === 'palaces');
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
   const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodyAlb = $('info-albion'), bodyPal = $('info-palaces');
-  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'albion' ? 'VR · Venonis' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
+  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'albion' ? 'VR · Albion' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
   if (bodyNor) bodyNor.style.display = name === 'nordia' ? '' : 'none';
@@ -452,7 +453,7 @@ async function switchWorld(name, opts = {}) {
       const u = new URL(location.href);
       if (name === 'danubia') u.searchParams.set('spot', 'danubia');
       else if (name === 'nordia') u.searchParams.set('spot', 'nordia');
-    else if (name === 'albion') u.searchParams.set('spot', 'venonis');
+    else if (name === 'albion') u.searchParams.set('spot', 'albion');
       else if (name === 'palaces') u.searchParams.set('spot', targetPalaceSpot || 'blenheim-palace');
       else u.searchParams.delete('spot');
       history.replaceState(null, '', u.pathname + u.search);
@@ -465,7 +466,7 @@ async function switchWorld(name, opts = {}) {
       ? palaces.xrSpotById[targetPalaceSpot]()
       : activeXrSpots()[0]();
     placeRig(xrTarget);
-    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'albion' ? 'VENONIS · UK CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
   } else {
     const viewKey = name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : 'overview';
     const v = views[viewKey];
@@ -539,7 +540,7 @@ let worldFlight = null;
 async function flyBetweenWorlds(targetWorld) {
   if (targetWorld === activeWorld) return;
   if (renderer.xr.isPresenting) {
-    showBanner(targetWorld === 'albion' ? 'FLYING TO VENONIS · UK CAPITAL' : 'FLYING TO FOWLING POND 1600');
+    showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK FEDERAL CAPITAL' : 'FLYING TO FOWLING POND 1600');
     await switchWorld(targetWorld);
     return;
   }
@@ -549,7 +550,7 @@ async function flyBetweenWorlds(targetWorld) {
   const climbP = startP.clone().add(new THREE.Vector3(0, 680, -320));
   const climbT = startT.clone().add(new THREE.Vector3(0, 140, -240));
   fly = null;
-  status(targetWorld === 'albion' ? 'Flying to Venonis · High Cross…' : 'Flying to Fowling Pond 1600…');
+  status(targetWorld === 'albion' ? 'Flying to Albion · Venonis Citadel, High Cross…' : 'Flying to Fowling Pond 1600…');
   worldFlight = { phase: 'climb', t0: performance.now(), dur: 1100, targetWorld, destViewKey, p0: startP, q0: startT, p1: climbP, q1: climbT };
 }
 document.querySelectorAll('[data-fly-world]').forEach(b => b.addEventListener('click', () => flyBetweenWorlds(b.dataset.flyWorld)));
@@ -715,6 +716,7 @@ const initSpot = new URLSearchParams(location.search).get('spot');
 const initPalace = resolvePalaceSpot(initSpot);
 if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
-else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'venonis' }); status(''); }
+else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
+  status(''); }
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
-window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true };
+window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
