@@ -5,7 +5,7 @@ import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
 import { buildNordia } from './nordia.js?v=nordia3';
 import { buildAlbion } from './albion.js?v=rhenania1';
 import { buildNL3 } from './nl3.js?v=rhenania2';
-import { buildWorldMap } from './world-map.js?v=world1';
+import { buildWorldMap } from './world-map.js?v=world2';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
@@ -431,6 +431,24 @@ function showBanner(text) {
 }
 
 let handoffCooldownUntil = 0;
+const unitsPerKmFor = (name) => { const b = worldMap.getBuild(name === 'tristate' ? 'tristate' : name); return (b && b.unitsPerKm) || 1000; };
+
+// Zoom into a build from the World Map: keep the same altitude & viewing direction so the
+// transition is continuous (world km -> local build units).
+function enterBuildFromMap(build, distKm) {
+  handoffCooldownUntil = performance.now() + 700;
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (dir.y < 0.3) { dir.y = 0.6; dir.normalize(); }
+  switchWorld(build.id, { instant: true, fromWorldMap: true });
+  const upk = build.unitsPerKm || 1000;
+  const d = Math.max(0.3, Math.min(31, distKm)) * upk;
+  const t = controls.target.clone();
+  if (build.id === 'tristate') t.set(0, 0, 0);
+  fly = null;
+  controls.target.copy(t);
+  camera.position.copy(t).addScaledVector(dir, d);
+  controls.update();
+}
 
 function focusWorldRegion(region, opts = {}) {
   if (activeWorld !== 'world') {
@@ -546,7 +564,7 @@ async function switchWorld(name, opts = {}) {
     if (!opts.skipDefaultCamera) focusWorldRegion(opts.region || 'all', { instant: !!opts.instant });
   } else {
     const viewKey = opts.fromWorldMap
-      ? (name === 'tristate' ? 't-oval' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : 'overview')
+      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : 'overview')
       : (name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : 'overview');
     const v = views[viewKey];
     if (v) {
@@ -622,7 +640,7 @@ function zoomBy(factor) {
   worldFlight = null;
   const off = camera.position.clone().sub(controls.target);
   const minD = activeWorld === 'world' ? 4 : 8;
-  const maxD = activeWorld === 'world' ? 28000 : 16000;
+  const maxD = activeWorld === 'world' ? 28000 : Math.max(16000, 40 * unitsPerKmFor(activeWorld));
   const nextLen = Math.max(minD, Math.min(maxD, off.length() * factor));
   off.setLength(nextLen);
   camera.position.copy(controls.target).add(off);
@@ -843,7 +861,7 @@ renderer.setAnimationLoop(() => {
       worldMap.update(camera, controls.target);
     } else {
       controls.minDistance = 8;
-      controls.maxDistance = 16000;
+      controls.maxDistance = Math.max(16000, 40 * unitsPerKmFor(activeWorld));
       controls.maxPolarAngle = Math.PI * 0.82;
       const minH = (activeWorld === 'palaces' || activeWorld === 'albion' || activeWorld === 'tristate') ? 1.2 : 3;
       const g = groundAt(camera.position.x, camera.position.z) + minH;
@@ -886,18 +904,18 @@ renderer.setAnimationLoop(() => {
     // Seamless continuous zoom handoff: Local 3D <-> Unified World Map
     const nowMs = performance.now();
     if (!fly && !worldFlight && !flyOn && nowMs > handoffCooldownUntil) {
-      if (activeWorld !== 'world' && camDist > 11500) {
+      if (activeWorld !== 'world' && camDist / unitsPerKmFor(activeWorld) > 32) {
         const dir = camera.position.clone().sub(controls.target).normalize();
-        enterWorldMap({ focusBuild: activeWorld, distKm: 18, dir, instant: true });
+        enterWorldMap({ focusBuild: activeWorld, distKm: 33.5, dir, instant: true });
       } else if (activeWorld === 'world') {
         const nearInfo = worldMap.nearestBuild(controls.target.x, controls.target.z);
         const dcBtn = $('dc-jump-btn');
         if (dcBtn) {
           dcBtn.style.display = (nearInfo.build && nearInfo.build.id === 'dc' && nearInfo.distKm < 90 && camDist < 120) ? 'inline-flex' : 'none';
         }
-        if (camDist < 8.5 && nearInfo.build && nearInfo.distKm < 32 && !nearInfo.build.externalUrl) {
+        if (camDist < 25 && nearInfo.build && nearInfo.distKm < Math.max(6, camDist * 0.45) && !nearInfo.build.externalUrl) {
           handoffCooldownUntil = nowMs + 700;
-          switchWorld(nearInfo.build.id, { instant: true, fromWorldMap: true });
+          enterBuildFromMap(nearInfo.build, camDist);
         }
       }
     }
