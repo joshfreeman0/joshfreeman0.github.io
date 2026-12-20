@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Tristate City Network — A European Metropolis</name>
+  <description>Polycentric European metropolis spanning the Netherlands, Flanders (Belgium), North Rhine-Westphalia (Germany) and Lille (France). Population 30M+; GDP &gt;€1.5T (est.); mega-ports Rotterdam and Antwerp; HSR connections to Paris, London and Frankfurt; key industries High-Tech, Logistics, Energy, Agri-Food.</description>
+  <Style id="region"><LineStyle><color>ff80de4a</color><width>3</width></LineStyle><PolyStyle><color>554abf34</color></PolyStyle></Style>
+  <Style id="core"><IconStyle><color>ffeed322</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
+  <Style id="secondary"><IconStyle><color>fffbfdf0</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>
+  <Style id="port"><IconStyle><color>ff0b9ef5</color><scale>1.4</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/ferry.png</href></Icon></IconStyle></Style>
+  <Style id="airport"><IconStyle><color>ffe9a50e</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/airports.png</href></Icon></IconStyle></Style>
+  <Style id="hsr"><LineStyle><color>ffeed322</color><width>4</width></LineStyle></Style>
+  <Style id="gateway"><LineStyle><color>fff9e867</color><width>3</width></LineStyle></Style>
+  <Style id="water"><LineStyle><color>fffde6ba</color><width>3</width></LineStyle></Style>
+  <Folder><name>Tristate City Network region</name>
+    <Placemark><name>Tristate City Network region</name><styleUrl>#region</styleUrl><description>Netherlands, Flanders and Brussels (Belgium), Liège province, North Rhine-Westphalia (Germany) and Nord-Pas-de-Calais (Lille, France).</description>
+      <MultiGeometry>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>3.313,50.523,0 3.617,50.491,0 3.654,50.462,0 3.718,50.327,0 4.029,50.358,0 4.187,50.236,0 4.205,50.08,0 4.142,49.979,0 3.549,50.054,0 3.174,50.011,0 3.092,50.054,0 2.9,50.046,0 2.739,50.117,0 2.416,50.101,0 2.439,50.218,0 2.116,50.207,0 1.839,50.345,0 1.644,50.35,0 1.573,50.454,0 1.606,50.841,0 2.094,51,0 2.548,51.09,0 3.11,51.312,0 3.365,51.371,0 3.549,51.402,0 3.804,51.342,0 3.98,51.389,0 4.243,51.355,0 4.243,51.376,0 3.774,51.421,0 3.575,51.498,0 3.635,51.569,0 3.857,51.585,0 3.838,51.758,0 4.044,51.853,0 3.999,51.972,0 4.127,52.001,0 4.374,52.187,0 4.494,52.327,0 4.562,52.439,0 4.61,52.574,0 4.73,53.056,0 4.82,53.157,0 4.895,53.114,0 4.794,52.995,0 4.835,52.91,0 5.165,53.001,0 5.413,53.152,0 5.432,53.202,0 5.825,53.369,0 6.193,53.411,0 6.302,53.398,0 6.752,53.459,0 6.875,53.409,0 6.92,53.337,0 7.074,53.297,0 7.093,53.258,0 7.209,53.244,0 7.198,52.982,0 7.093,52.839,0 7.007,52.64,0 6.71,52.627,0 6.699,52.486,0 7.01,52.439,0 7.067,52.243,0 7.318,52.28,0 7.539,52.367,0 7.607,52.473,0 7.963,52.325,0 7.925,52.208,0 7.989,52.129,0 7.884,52.084,0 8.098,52.057,0 8.409,52.115,0 8.466,52.266,0 8.297,52.457,0 8.702,52.5,0 8.739,52.402,0 8.927,52.407,0 9.073,52.489,0 9.126,52.412,0 8.998,52.306,0 8.987,52.195,0 9.167,52.089,0 9.309,51.922,0 9.324,51.856,0 9.429,51.821,0 9.418,51.646,0 9.441,51.652,0 9.167,51.453,0 8.972,51.506,0 8.886,51.392,0 8.672,51.312,0 8.724,51.212,0 8.702,51.148,0 8.548,51.103,0 8.477,50.968,0 8.357,50.862,0 8.173,50.817,0 8.124,50.687,0 8.038,50.698,0 7.85,50.925,0 7.787,50.939,0 7.659,50.819,0 7.442,50.711,0 7.213,50.623,0 6.928,50.56,0 6.89,50.486,0 6.774,50.459,0 6.77,50.398,0 6.8,50.361,0 6.602,50.38,0 6.365,50.313,0 6.185,50.223,0 6.137,50.13,0 6.024,50.183,0 5.979,50.329,0 5.72,50.263,0 5.675,50.369,0 5.518,50.411,0 5.394,50.38,0 5.222,50.417,0 4.982,50.642,0 5.019,50.751,0 4.745,50.798,0 4.25,50.695,0 4.145,50.724,0 3.95,50.692,0 3.894,50.732,0 3.815,50.751,0 3.542,50.735,0 3.459,50.766,0 3.324,50.721,0 3.279,50.758,0 3.178,50.756,0 3.245,50.713,0 3.313,50.523,0</coordinates></LinearRing></outerBoundaryIs><innerBoundaryIs><LinearRing><coordinates>2.855,50.745,0 2.863,50.708,0 3.02,50.774,0 2.96,50.798,0 2.855,50.745,0</coordinates></LinearRing></innerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>5.225,53.425,0 5.259,53.395,0 5.308,53.411,0 5.319,53.382,0 5.293,53.369,0 5.259,53.39,0 5.233,53.334,0 5.165,53.326,0 5.143,53.366,0 5.158,53.395,0 5.225,53.425,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>5.634,53.403,0 5.563,53.451,0 5.657,53.499,0 5.728,53.44,0 5.634,53.403,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>6.62,53.491,0 6.545,53.531,0 6.617,53.565,0 6.68,53.536,0 6.62,53.491,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </MultiGeometry>
+    </Placemark>
+  </Folder>
+  <Folder><name>Core city nodes (11)</name>
+    <Placemark><name>Amsterdam</name><styleUrl>#core</styleUrl><description>Core city node — Core city node and northern gateway; finance, trade and Schiphol airport
+Netherlands · North Holland
+Industries: Finance, trade, logistics, tech
+Links: HSR to Rotterdam and Utrecht; Schiphol; North Sea Canal</description><Point><coordinates>4.9041,52.3676,0</coordinates></Point></Placemark>
+    <Placemark><name>The Hague</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; seat of the Dutch government and international courts
+Netherlands · South Holland
+Industries: Government, international law, services
+Links: Rail to Rotterdam and Amsterdam; Rotterdam/The Hague Airport nearby</description><Point><coordinates>4.3007,52.0705,0</coordinates></Point></Placemark>
+    <Placemark><name>Utrecht</name><styleUrl>#core</styleUrl><description>Core city node — Core city node and the central rail hub of the Netherlands
+Netherlands · Utrecht
+Industries: Services, life sciences, education
+Links: Rail to Amsterdam, Arnhem and Rotterdam</description><Point><coordinates>5.1214,52.0907,0</coordinates></Point></Placemark>
+    <Placemark><name>Eindhoven</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; Brainport high-tech region
+Netherlands · North Brabant
+Industries: High-tech, semiconductors, design
+Links: Rail to Tilburg, the Randstad and the Ruhr</description><Point><coordinates>5.4697,51.4416,0</coordinates></Point></Placemark>
+    <Placemark><name>Brussels</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; capital of Belgium and seat of EU institutions
+Belgium · Brussels-Capital
+Industries: EU institutions, government, services
+Links: HSR to Antwerp, Lille (Paris, London) and Liège–Aachen–Cologne</description><Point><coordinates>4.3517,50.8503,0</coordinates></Point></Placemark>
+    <Placemark><name>Lille</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; French gateway of the network
+France · Hauts-de-France
+Industries: Services, retail, logistics
+Links: HSR to Brussels, Paris and London</description><Point><coordinates>3.0573,50.6292,0</coordinates></Point></Placemark>
+    <Placemark><name>Düsseldorf</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; capital of North Rhine-Westphalia
+Germany · North Rhine-Westphalia
+Industries: Trade fairs, business services, fashion
+Links: HSR to Duisburg and Cologne; Düsseldorf Airport; Rhine</description><Point><coordinates>6.7735,51.2277,0</coordinates></Point></Placemark>
+    <Placemark><name>Cologne</name><styleUrl>#core</styleUrl><description>Core city node — Core city node and major rail junction on the Rhine
+Germany · North Rhine-Westphalia
+Industries: Media, insurance, trade fairs
+Links: HSR to Düsseldorf, Bonn (Frankfurt) and Aachen (Brussels); Rhine</description><Point><coordinates>6.9603,50.9375,0</coordinates></Point></Placemark>
+    <Placemark><name>Dortmund</name><styleUrl>#core</styleUrl><description>Core city node — Core city node at the eastern end of the Ruhr
+Germany · North Rhine-Westphalia (Ruhr)
+Industries: Logistics, tech, industry
+Links: Rail to Essen and Duisburg</description><Point><coordinates>7.4653,51.5136,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>Secondary network cities (13)</name>
+    <Placemark><name>Groningen</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in the northern Netherlands
+Netherlands · Groningen
+Industries: Energy, education, agri-food
+Links: Rail south toward the Randstad</description><Point><coordinates>6.5665,53.2194,0</coordinates></Point></Placemark>
+    <Placemark><name>Arnhem</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the route between Utrecht and the Ruhr
+Netherlands · Gelderland
+Industries: Energy, services
+Links: Rail Utrecht–Duisburg; Lower Rhine</description><Point><coordinates>5.8987,51.9851,0</coordinates></Point></Placemark>
+    <Placemark><name>Tilburg</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city between the Randstad and Eindhoven
+Netherlands · North Brabant
+Industries: Logistics, industry
+Links: Rail to Rotterdam, Breda and Eindhoven</description><Point><coordinates>5.0913,51.5555,0</coordinates></Point></Placemark>
+    <Placemark><name>Bruges</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in western Flanders
+Belgium · Flanders
+Industries: Tourism, port of Zeebrugge nearby
+Links: Rail to Ghent</description><Point><coordinates>3.2247,51.2093,0</coordinates></Point></Placemark>
+    <Placemark><name>Ghent</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city and port on the Scheldt
+Belgium · Flanders
+Industries: Port industry, biotech, agri-food
+Links: Rail to Bruges, Antwerp and Brussels; Scheldt</description><Point><coordinates>3.7174,51.0543,0</coordinates></Point></Placemark>
+    <Placemark><name>Maastricht</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the Maas near the Belgian and German borders
+Netherlands · Limburg
+Industries: Services, education, cross-border trade
+Links: Rail to Liège and Eindhoven; Maas</description><Point><coordinates>5.691,50.8514,0</coordinates></Point></Placemark>
+    <Placemark><name>Liège</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city and inland port on the Maas
+Belgium · Wallonia (Liège)
+Industries: Logistics, industry
+Links: HSR Brussels–Aachen–Cologne; Maas</description><Point><coordinates>5.5797,50.6326,0</coordinates></Point></Placemark>
+    <Placemark><name>Aachen</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the Belgian–Dutch border
+Germany · North Rhine-Westphalia
+Industries: Engineering, research
+Links: HSR Liège–Cologne</description><Point><coordinates>6.0839,50.7753,0</coordinates></Point></Placemark>
+    <Placemark><name>Bonn</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the Rhine, south of Cologne
+Germany · North Rhine-Westphalia
+Industries: UN agencies, government, services
+Links: HSR Cologne toward Frankfurt; Rhine</description><Point><coordinates>7.0982,50.7374,0</coordinates></Point></Placemark>
+    <Placemark><name>Duisburg</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city with the world's largest inland port
+Germany · North Rhine-Westphalia (Ruhr)
+Industries: Logistics, steel, inland shipping
+Links: Rail Arnhem–Düsseldorf and Duisburg–Essen–Dortmund; Rhine and Ruhr</description><Point><coordinates>6.7623,51.4344,0</coordinates></Point></Placemark>
+    <Placemark><name>Essen</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in the central Ruhr
+Germany · North Rhine-Westphalia (Ruhr)
+Industries: Energy, industry, services
+Links: Rail Duisburg–Dortmund</description><Point><coordinates>7.0116,51.4556,0</coordinates></Point></Placemark>
+    <Placemark><name>Wuppertal</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city between Düsseldorf and the Ruhr
+Germany · North Rhine-Westphalia
+Industries: Industry, engineering
+Links: Rail to Düsseldorf, Essen and Cologne</description><Point><coordinates>7.1508,51.2562,0</coordinates></Point></Placemark>
+    <Placemark><name>Münster</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in northern Westphalia
+Germany · North Rhine-Westphalia (Westphalia)
+Industries: Services, education, agri-food
+Links: Rail to the Ruhr</description><Point><coordinates>7.6261,51.9607,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>Mega-ports</name>
+    <Placemark><name>Rotterdam</name><styleUrl>#port</styleUrl><description>Core city node · Mega-port — Core city node and mega-port, Europe's largest seaport
+Netherlands · South Holland
+Industries: Logistics, energy, petrochemicals, shipping
+Links: Mega-port; HSR to Amsterdam and Antwerp; Rhine and Maas delta</description><Point><coordinates>4.4777,51.9244,0</coordinates></Point></Placemark>
+    <Placemark><name>Antwerp</name><styleUrl>#port</styleUrl><description>Core city node · Mega-port — Core city node and mega-port on the Scheldt
+Belgium · Flanders
+Industries: Logistics, petrochemicals, diamonds
+Links: Mega-port; HSR to Rotterdam and Brussels; Scheldt</description><Point><coordinates>4.4025,51.2194,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>Major airports</name>
+    <Placemark><name>Amsterdam Schiphol</name><styleUrl>#airport</styleUrl><description>Major airport · Netherlands
+Serves: Amsterdam and the Randstad; main international hub</description><Point><coordinates>4.7683,52.3105,0</coordinates></Point></Placemark>
+    <Placemark><name>Rotterdam/The Hague Airport</name><styleUrl>#airport</styleUrl><description>Major airport · Netherlands
+Serves: Rotterdam and The Hague</description><Point><coordinates>4.4372,51.9569,0</coordinates></Point></Placemark>
+    <Placemark><name>Düsseldorf Airport</name><styleUrl>#airport</styleUrl><description>Major airport · Germany
+Serves: Düsseldorf and the Rhine-Ruhr</description><Point><coordinates>6.7668,51.2895,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>High-speed rail corridors</name>
+    <Placemark><name>Amsterdam – Rotterdam – Antwerp – Brussels – Lille</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.9041,52.3676,0 4.4777,51.9244,0 4.4025,51.2194,0 4.3517,50.8503,0 3.0573,50.6292,0</coordinates></LineString></Placemark>
+    <Placemark><name>Amsterdam – Utrecht – Arnhem – Duisburg – Düsseldorf – Cologne – Bonn</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.9041,52.3676,0 5.1214,52.0907,0 5.8987,51.9851,0 6.7623,51.4344,0 6.7735,51.2277,0 6.9603,50.9375,0 7.0982,50.7374,0</coordinates></LineString></Placemark>
+    <Placemark><name>Brussels – Liège – Aachen – Cologne</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.3517,50.8503,0 5.5797,50.6326,0 6.0839,50.7753,0 6.9603,50.9375,0</coordinates></LineString></Placemark>
+    <Placemark><name>Duisburg – Essen – Dortmund</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>6.7623,51.4344,0 7.0116,51.4556,0 7.4653,51.5136,0</coordinates></LineString></Placemark>
+  </Folder>
+  <Folder><name>External HSR gateways (Paris, London, Frankfurt)</name>
+    <Placemark><name>Lille → London (Channel Tunnel)</name><styleUrl>#gateway</styleUrl><LineString><tessellate>1</tessellate><coordinates>3.0573,50.6292,0 2.75,50.72,0 2.45,50.8,0</coordinates></LineString></Placemark>
+    <Placemark><name>Lille → Paris</name><styleUrl>#gateway</styleUrl><LineString><tessellate>1</tessellate><coordinates>3.0573,50.6292,0 2.85,50.4,0 2.62,50.15,0</coordinates></LineString></Placemark>
+    <Placemark><name>Bonn → Frankfurt</name><styleUrl>#gateway</styleUrl><LineString><tessellate>1</tessellate><coordinates>7.0982,50.7374,0 7.15,50.55,0 7.22,50.36,0</coordinates></LineString></Placemark>
+  </Folder>
+  <Folder><name>Waterway routes (Rhine, Maas, Scheldt)</name>
+    <Placemark><name>Rhine</name><styleUrl>#water</styleUrl><LineString><tessellate>1</tessellate><coordinates>5.95,52.08,0 6.1,51.95,0 6.3,51.84,0 6.55,51.66,0 6.72,51.48,0 6.7623,51.4344,0 6.74,51.33,0 6.7735,51.2277,0 6.9,51.06,0 6.9603,50.9375,0 7.05,50.8,0 7.0982,50.7374,0 7.2,50.55,0 7.3,50.36,0</coordinates></LineString></Placemark>
+    <Placemark><name>Maas (Meuse)</name><styleUrl>#water</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.95,51.82,0 5.3,51.75,0 5.65,51.72,0 5.9,51.6,0 6.05,51.4,0 5.95,51.2,0 5.8,51,0 5.691,50.8514,0 5.66,50.74,0 5.5797,50.6326,0 5.62,50.48,0</coordinates></LineString></Placemark>
+    <Placemark><name>Scheldt</name><styleUrl>#water</styleUrl><LineString><tessellate>1</tessellate><coordinates>3.7174,51.05,0 3.9,51.12,0 4.1,51.17,0 4.4025,51.2194,0 4.29,51.3,0 4.2,51.4,0 3.95,51.43,0 3.65,51.4,0</coordinates></LineString></Placemark>
+  </Folder>
+</Document>
+</kml>
