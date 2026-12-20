@@ -45,9 +45,12 @@ body.world-tristate #hud .tristate-only{display:inline-flex}
 body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world-danubia #hud .albion-only,body.world-danubia #hud .palaces-only{display:none}
 body.world-danubia #hud .danubia-only{display:inline-flex}
 #hud .world-only{display:none}
+#hud #provinces-toggle.on{background:#C59B27;color:#13294B}
+body.world-roman #hud .fp-only,body.world-roman #hud .danubia-only,body.world-roman #hud .nordia-only,body.world-roman #hud .albion-only,body.world-roman #hud .palaces-only,body.world-roman #hud .tristate-only{display:none}
 body.world-world #hud .fp-only,body.world-world #hud .danubia-only,body.world-world #hud .nordia-only,body.world-world #hud .albion-only,body.world-world #hud .palaces-only,body.world-world #hud .tristate-only{display:none}
 body.world-world #hud .world-only{display:inline-flex}
 body.world-danubia #hud .world-only,body.world-nordia #hud .world-only,body.world-albion #hud .world-only,body.world-tristate #hud .world-only,body.world-palaces #hud .world-only{display:none}
+body:not(.world-world) #hud #dc-jump-btn{display:none!important}
 #zoom-ctrl{position:fixed;right:10px;top:calc(54px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:5;align-items:flex-end}
 #zoom-ctrl button{width:40px;height:40px;border:1.5px solid rgba(197,155,39,.75);border-radius:12px;background:rgba(19,41,75,.88);color:#fff;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
 #zoom-ctrl button:active{background:#C59B27;color:#13294B}
@@ -112,7 +115,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><strong>Albion</strong> — pure white Portland-stone &amp; marble Beaux-Arts UK Federal Capital, with the <strong>Venonis Citadel</strong> (historic Roman crossroads) at its heart at High Cross / Roman Venonis (<code>52.4956° N, 1.3206° W</code>) on real Midlands satellite imagery &amp; elevation. Beaux-Arts &amp; Classical Baroque octagonal citadel with walkable Capitol interiors (Grand Rotunda, Parliament Hemicycle, Imperial Marble Staircase), 16 domed ring palaces (walkable Hall of Mirrors, Supreme Court, Grand Treasury), eight wide tree-lined Park Boulevards with green medians running from the Venonis Citadel out to all 32 boundary stones, sweeping curved parkways, a Grand Reflecting Canal, a meandering river and ponds, white-stone villas and crescents, the Albion Central Rail Terminus with four high-speed lines, and the outer Orbital Motorway Ring, all 32 Albion boundary stones (<code>A-01</code>–<code>A-32</code>), and all 4 Roman Venonis ruins (<code>V-01</code>–<code>V-04</code>).</p>
 <p><b>Fly Seamless:</b> Click <b>✈ Fly to Fowling Pond</b> (or enter the glowing VR Portal on Capitol Plaza) to fly directly between Albion and Fowling Pond inside the same VR world.</p>
 </div>
-<div id="info-world" style="display:none"><p><b>Unified World Map</b> — All public 3D &amp; VR builds on one continuously zoomable satellite map: <b>Rhenania</b> (8×5 km oval, Netherlands), <b>Albion</b> (12 km Venonis Core, UK), <b>Nordia</b> (10 km circle, Norway–Sweden), <b>Danubia</b> (16×16 km diamond, Danube), <b>14 Palaces &amp; Conservatory</b>, <b>Fowling Pond</b> (Raynham, MA ~1600), and <b>Washington, D.C.</b> (10×10-mi Federal Diamond), linked by High-Speed Rail corridors. Pinch or scroll anywhere to zoom smoothly into any build, or tap a gold marker.</p></div>
+<div id="info-world" style="display:none"><p><b>Unified World Map</b> — All public 3D &amp; VR builds on one continuously zoomable satellite map: <b>Rhenania</b> (8×5 km oval, Netherlands), <b>Albion</b> (12 km Venonis Core, UK), <b>Nordia</b> (10 km circle, Norway–Sweden), <b>Danubia</b> (16×16 km diamond, Danube), <b>14 Palaces &amp; Conservatory</b>, <b>Fowling Pond</b> (Raynham, MA ~1600), <b>Washington, D.C.</b> (10×10-mi Federal Diamond), and the New Roman Empire cities <b>Rome</b>, <b>Carthage</b>, <b>Lugdunum</b> (Roman Lyon) and <b>Mogontiacum</b> (Roman Mainz), linked by High-Speed Rail corridors, with the New Roman Empire provinces and the historic Roman Limes (toggle <b>Provinces</b>). Pinch or scroll anywhere to zoom smoothly into any build, or tap a gold marker.</p></div>
   <div id="info-tristate" style="display:none"><p><b>Rhenania (NL3 Groene Hart Oval)</b> — Classical Baroque Tristate City Capital &amp; Western Day Capital on the Oude Rijn (8 × 5 km oval, 24 boundary stones W-01 – W-24) built over real Groene Hart satellite terrain. Features the walkable Grand Palace Rotunda, wide tree-lined Park Boulevards, Oude Rijn Grand Canal &amp; stone bridges, outer orbital motorway ring outside the oval, and the <b>Direct Rhenania ↔ Albion North Sea Express HSR (~420 km)</b>.</p></div>
 <div id="info-palaces" style="display:none">
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
@@ -142,6 +145,10 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-btn" data-world="albion">Albion</button>
 <button class="world-btn" data-world="tristate">Rhenania</button>
 <button class="world-btn" data-world="palaces">Palaces</button>
+<button class="world-btn" data-world="roma">Rome</button>
+<button class="world-btn" data-world="carthage">Carthage</button>
+<button class="world-btn" data-world="lugdunum">Lugdunum</button>
+<button class="world-btn" data-world="mogontiacum">Mogontiacum</button>
 <a class="hud-link slides-btn danubia-only" href="/danubia/">Danubia Slides ↗</a>
 <a class="hud-link slides-btn nordia-only" href="/nordia/">Nordia Slides ↗</a>
 <a class="hud-link slides-btn albion-only" href="/albion/">Albion Slides ↗</a>
@@ -204,6 +211,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-only" data-world-focus="all">All Builds</button>
   <button class="world-only" data-world-focus="europe">Europe (4 Capitals)</button>
   <button class="world-only" data-world-focus="americas">Americas</button>
+  <button class="world-only" id="provinces-toggle" aria-pressed="true">Provinces: On</button>
   <a id="dc-jump-btn" class="hud-link world-only" href="/dc-vr/">Open Washington, D.C. 3D/VR →</a>
   <button id="night">Night</button>
 <button id="flybtn">Fly</button>
@@ -213,7 +221,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
   <button id="zoom-out" type="button" title="Zoom out">−</button>
   <div id="alt-badge">VR</div>
 </div>
-<script type="module" src="app.js?v=world2"></script>
+<script type="module" src="app.js?v=world3"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

@@ -4,8 +4,12 @@ import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
 import { buildNordia } from './nordia.js?v=nordia3';
 import { buildAlbion } from './albion.js?v=rhenania1';
-import { buildNL3 } from './nl3.js?v=rhenania2';
-import { buildWorldMap } from './world-map.js?v=world2';
+import { buildNL3 } from './nl3.js?v=world3';
+import { buildWorldMap } from './world-map.js?v=world3';
+import { buildRoma } from './roma.js?v=world3';
+import { buildCarthage } from './carthage.js?v=world3';
+import { buildLugdunum } from './lugdunum.js?v=world3';
+import { buildMogontiacum } from './mogontiacum.js?v=world3';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
@@ -31,9 +35,21 @@ function heightAt(x, z) {
   return (a * (1 - fc) + b * fc) * (1 - fr) + (d * (1 - fc) + e * fc) * fr;
 }
 function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
+const ROMAN_WORLDS = {
+  roma:        { label: 'Rome',        title: 'VR · Rome',        banner: 'ROMA · IMPERIAL ROME' },
+  carthage:    { label: 'Carthage',    title: 'VR · Carthage',    banner: 'CARTHAGO · PUNIC–ROMAN CARTHAGE' },
+  lugdunum:    { label: 'Lugdunum',    title: 'VR · Lugdunum',    banner: 'LVGDVNVM · CAPITAL OF THE THREE GAULS' },
+  mogontiacum: { label: 'Mogontiacum', title: 'VR · Mogontiacum', banner: 'MOGONTIACVM · GERMANIA SUPERIOR' },
+};
+const isRomanWorld = (n) => Object.prototype.hasOwnProperty.call(ROMAN_WORLDS, n);
+const romanWorlds = () => ({ roma, carthage, lugdunum, mogontiacum });
+const romanOf = (n) => (isRomanWorld(n) ? romanWorlds()[n] : null);
+// Portal targets -> internal world ids ('rhenania' portals land in Rhenania / tristate).
+const WORLD_ALIASES = { rhenania: 'tristate', tristate: 'tristate', nl3: 'tristate', rome: 'roma', map: 'world' };
+const resolveWorldTarget = (t) => (t && WORLD_ALIASES[t]) || t;
 const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
-let activeWorld = 'fowling', danubia = null, nordia = null, albion = null, nl3 = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
-const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'tristate' && nl3) ? nl3.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
+let activeWorld = 'fowling', danubia = null, nordia = null, albion = null, nl3 = null, roma = null, carthage = null, lugdunum = null, mogontiacum = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
+const groundAt = (x, z) => (romanOf(activeWorld)) ? romanOf(activeWorld).groundAt(x, z) : (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'tristate' && nl3) ? nl3.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -359,6 +375,16 @@ nl3 = await buildNL3();
 nl3.group.visible = false;
 scene.add(nl3.group);
 Object.assign(views, nl3.views);
+// world3: Imperial Rome, Carthage, Lugdunum, Mogontiacum (lazy-safe: built up front like the other capitals)
+roma = await buildRoma();
+carthage = await buildCarthage();
+lugdunum = await buildLugdunum();
+mogontiacum = await buildMogontiacum();
+for (const [id, w] of Object.entries(romanWorlds())) {
+  w.group.visible = false;
+  scene.add(w.group);
+  for (const [k, v] of Object.entries(w.views || {})) views[id + ':' + k] = v;
+}
 
 // VR Portals inside Fowling Pond (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
 const fpPortal = makeVrPortal(
@@ -416,9 +442,9 @@ async function ensurePalaces() {
   return palacesLoading;
 }
 
-const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'tristate' && nl3) ? nl3.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
-const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh];
-const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'tristate' && nl3) ? nl3.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
+const activeGroundMeshes = () => (romanOf(activeWorld)) ? romanOf(activeWorld).groundMeshes : (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'tristate' && nl3) ? nl3.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
+const activePortals = () => (romanOf(activeWorld)) ? romanOf(activeWorld).portals : (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh];
+const activeXrSpots = () => (romanOf(activeWorld) && romanOf(activeWorld).xrSpots && romanOf(activeWorld).xrSpots.length) ? romanOf(activeWorld).xrSpots : (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'tristate' && nl3) ? nl3.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
 
 function showBanner(text) {
   const c = flyTag.userData.c, g = c.getContext('2d');
@@ -444,6 +470,7 @@ function enterBuildFromMap(build, distKm) {
   const d = Math.max(0.3, Math.min(31, distKm)) * upk;
   const t = controls.target.clone();
   if (build.id === 'tristate') t.set(0, 0, 0);
+  if (isRomanWorld(build.id)) { const ov = views[build.id + ':t-overview']; if (ov) t.set(ov.t[0], 0, ov.t[2]); }
   fly = null;
   controls.target.copy(t);
   camera.position.copy(t).addScaledVector(dir, d);
@@ -504,7 +531,9 @@ function enterWorldMap(opts = {}) {
 }
 
 async function switchWorld(name, opts = {}) {
-  if (name !== 'world' && name !== 'danubia' && name !== 'nordia' && name !== 'albion' && name !== 'tristate' && name !== 'fowling' && name !== 'palaces') return;
+  name = resolveWorldTarget(name);
+  if (name !== 'world' && name !== 'danubia' && name !== 'nordia' && name !== 'albion' && name !== 'tristate' && name !== 'fowling' && name !== 'palaces' && !isRomanWorld(name)) return;
+  if (isRomanWorld(name) && !romanOf(name)) return;
   if (name === 'palaces') await ensurePalaces();
   activeWorld = name;
   worldMap.group.visible = (name === 'world');
@@ -513,7 +542,9 @@ async function switchWorld(name, opts = {}) {
   if (nordia) nordia.group.visible = (name === 'nordia');
   if (albion) albion.group.visible = (name === 'albion');
   if (nl3) nl3.group.visible = (name === 'tristate');
-  if (scene.fog) { scene.fog.near = (name === 'albion' || name === 'tristate') ? 3200 : 700; scene.fog.far = (name === 'albion' || name === 'tristate') ? 22000 : 6000; } // Albion: clear Midlands air so the 12 km parkland reads from the air
+  for (const [id, w] of Object.entries(romanWorlds())) if (w) w.group.visible = (name === id);
+  const clearAir = (name === 'albion' || name === 'tristate' || isRomanWorld(name)); // clear long-range fog for Albion, Rhenania & the Roman cities
+  if (scene.fog) { scene.fog.near = clearAir ? 3200 : 700; scene.fog.far = clearAir ? 22000 : 6000; } // Albion: clear Midlands air so the 12 km parkland reads from the air
   if (palaces) palaces.group.visible = (name === 'palaces');
   document.body.classList.toggle('world-world', name === 'world');
   document.body.classList.toggle('world-danubia', name === 'danubia');
@@ -521,9 +552,11 @@ async function switchWorld(name, opts = {}) {
   document.body.classList.toggle('world-albion', name === 'albion');
   document.body.classList.toggle('world-tristate', name === 'tristate');
   document.body.classList.toggle('world-palaces', name === 'palaces');
+  document.body.classList.toggle('world-roman', isRomanWorld(name));
+  for (const id of Object.keys(ROMAN_WORLDS)) document.body.classList.toggle('world-' + id, name === id);
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
   const titleEl = $('info-title'), bodyWorld = $('info-world'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodyAlb = $('info-albion'), bodyNl3 = $('info-tristate'), bodyPal = $('info-palaces');
-  if (titleEl) titleEl.textContent = name === 'world' ? 'VR · Unified World Map' : name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · Rhenania' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
+  if (titleEl) titleEl.textContent = name === 'world' ? 'VR · Unified World Map' : name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · Rhenania' : name === 'palaces' ? 'VR · Palaces' : isRomanWorld(name) ? ROMAN_WORLDS[name].title : 'VR · Fowling Pond';
   if (bodyWorld) bodyWorld.style.display = name === 'world' ? '' : 'none';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
@@ -548,6 +581,7 @@ async function switchWorld(name, opts = {}) {
     else if (name === 'albion') u.searchParams.set('spot', 'albion');
     else if (name === 'tristate') u.searchParams.set('spot', 'rhenania');
       else if (name === 'palaces') u.searchParams.set('spot', targetPalaceSpot || 'blenheim-palace');
+      else if (isRomanWorld(name)) u.searchParams.set('spot', name);
       else u.searchParams.delete('spot');
       history.replaceState(null, '', u.pathname + u.search);
     } catch (e) {}
@@ -559,13 +593,13 @@ async function switchWorld(name, opts = {}) {
       ? palaces.xrSpotById[targetPalaceSpot]()
       : activeXrSpots()[0]();
     placeRig(xrTarget);
-    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'RHENANIA · TRISTATE CITY CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'RHENANIA · TRISTATE CITY CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : isRomanWorld(name) ? ROMAN_WORLDS[name].banner : 'FOWLING POND 1600'));
   } else if (name === 'world') {
     if (!opts.skipDefaultCamera) focusWorldRegion(opts.region || 'all', { instant: !!opts.instant });
   } else {
     const viewKey = opts.fromWorldMap
-      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : 'overview')
-      : (name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : 'overview');
+      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview')
+      : (name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview');
     const v = views[viewKey];
     if (v) {
       if (opts.instant) {
@@ -634,6 +668,12 @@ camera.position.set(...views.overview.p); controls.target.set(...views.overview.
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.view)));
 document.querySelectorAll('[data-world]').forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.world)));
 document.querySelectorAll('[data-world-focus]').forEach(b => b.addEventListener('click', () => focusWorldRegion(b.dataset.worldFocus)));
+{
+  const provBtn = $('provinces-toggle');
+  const syncProvBtn = () => { if (provBtn) { const on = worldMap.getProvincesVisible(); provBtn.classList.toggle('on', on); provBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); provBtn.textContent = on ? 'Provinces: On' : 'Provinces: Off'; } };
+  if (provBtn) provBtn.addEventListener('click', () => { worldMap.setProvincesVisible(!worldMap.getProvincesVisible()); syncProvBtn(); });
+  syncProvBtn();
+}
 
 function zoomBy(factor) {
   fly = null;
@@ -685,6 +725,8 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
 }
 let worldFlight = null;
 async function flyBetweenWorlds(targetWorld) {
+  targetWorld = resolveWorldTarget(targetWorld);
+  if (targetWorld === 'world') { if (activeWorld !== 'world') enterWorldMap({ instant: !renderer.xr.isPresenting ? false : true }); return; }
   if (targetWorld === activeWorld) return;
   if (renderer.xr.isPresenting) {
     showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK FEDERAL CAPITAL' : targetWorld === 'tristate' ? 'FLYING TO RHENANIA · TRISTATE CAPITAL' : targetWorld === 'danubia' ? 'FLYING TO DANUBIA' : targetWorld === 'nordia' ? 'FLYING TO NORDIA' : 'FLYING TO FOWLING POND 1600');
@@ -722,7 +764,7 @@ renderer.xr.addEventListener('sessionend', () => { if (flyOn) { flyOn = false; r
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.6, 24), new THREE.MeshBasicMaterial({ color: 0x66ccff })); marker.rotation.x = -Math.PI / 2; marker.visible = false; scene.add(marker);
 const ctrls = [0, 1].map(i => { const c = renderer.xr.getController(i); const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]); const ln = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0x99ddff })); ln.scale.z = 50; c.add(ln); rig.add(c);
   c.addEventListener('selectstart', () => c.userData.aim = true);
-  c.addEventListener('selectend', () => { c.userData.aim = false; if (c.userData.portalHit) { const tw = c.userData.portalHit; c.userData.portalHit = null; marker.visible = false; switchWorld(tw); return; } if (c.userData.hit) { const p = c.userData.hit; rig.position.set(p.x, p.y, p.z); } c.userData.hit = null; marker.visible = false; });
+  c.addEventListener('selectend', () => { c.userData.aim = false; if (c.userData.portalHit) { const tw = c.userData.portalHit; c.userData.portalHit = null; marker.visible = false; flyBetweenWorlds(tw); return; } if (c.userData.hit) { const p = c.userData.hit; rig.position.set(p.x, p.y, p.z); } c.userData.hit = null; marker.visible = false; });
   return c; });
 const tmpM = new THREE.Matrix4();
 let snapReady = true, btnPrev = {};
@@ -740,7 +782,7 @@ const xrWalk = (dt) => {
     if (b4 && !prev.b4) setNight(!night); if (b5 && !prev.b5) { const sp = activeXrSpots(); spotIdx = (spotIdx + 1) % sp.length; placeRig(sp[spotIdx]()); }
     btnPrev[key] = { b3, b4, b5 }; }
   flyStepVR(dt);
-  for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const ph = ray.intersectObjects(activePortals())[0]; if (ph && ph.object.userData && ph.object.userData.targetWorld) { c.userData.portalHit = ph.object.userData.targetWorld; c.userData.hit = null; marker.position.copy(ph.point); marker.visible = true; continue; } c.userData.portalHit = null; const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
+  for (const c of ctrls) { if (!c.userData.aim) continue; tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); ray.far = 3000; const ph = ray.intersectObjects(activePortals())[0]; const phTarget = ph && ph.object.userData ? (ph.object.userData.targetWorld || ph.object.userData.portalTarget) : null; if (phTarget) { c.userData.portalHit = resolveWorldTarget(phTarget); c.userData.hit = null; marker.position.copy(ph.point); marker.visible = true; continue; } c.userData.portalHit = null; const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { c.userData.hit = h.point.clone(); marker.position.copy(h.point).y += 0.1; marker.visible = true; } }
 };
 
 // ---------- flying ----------
@@ -863,7 +905,7 @@ renderer.setAnimationLoop(() => {
       controls.minDistance = 8;
       controls.maxDistance = Math.max(16000, 40 * unitsPerKmFor(activeWorld));
       controls.maxPolarAngle = Math.PI * 0.82;
-      const minH = (activeWorld === 'palaces' || activeWorld === 'albion' || activeWorld === 'tristate') ? 1.2 : 3;
+      const minH = (activeWorld === 'palaces' || activeWorld === 'albion' || activeWorld === 'tristate' || isRomanWorld(activeWorld)) ? 1.2 : 3;
       const g = groundAt(camera.position.x, camera.position.z) + minH;
       if (camera.position.y < g) camera.position.y = g;
     }
@@ -894,8 +936,9 @@ renderer.setAnimationLoop(() => {
         scene.fog.near = camera.far * 2;
         scene.fog.far = camera.far * 3;
       } else {
-        const baseNear = (activeWorld === 'albion' || activeWorld === 'tristate') ? 3200 : 1200;
-        const baseFar = (activeWorld === 'albion' || activeWorld === 'tristate') ? 24000 : 9000;
+        const clearAirFog = (activeWorld === 'albion' || activeWorld === 'tristate' || isRomanWorld(activeWorld));
+        const baseNear = clearAirFog ? 3200 : 1200;
+        const baseFar = clearAirFog ? 24000 : 9000;
         scene.fog.near = Math.max(baseNear, camDist * 1.4);
         scene.fog.far = Math.max(baseFar, camDist * 4.5);
       }
@@ -936,7 +979,8 @@ renderer.setAnimationLoop(() => {
   }
   if (activeWorld === 'palaces' && palaces) palaces.tick(t);
   else {
-    if (activeWorld === 'tristate' && nl3 && nl3.tick) nl3.tick(t); // Rhenania train/windmill animation must not replace XR controller locomotion
+    if (activeWorld === 'tristate' && nl3 && nl3.tick) nl3.tick(t);
+    if (isRomanWorld(activeWorld) && romanOf(activeWorld) && romanOf(activeWorld).tick) romanOf(activeWorld).tick(t); // Rhenania train/windmill animation must not replace XR controller locomotion
     xrWalk(dt);
   }
   ripT.offset.set(t * 0.002, t * 0.0013);
@@ -955,4 +999,5 @@ else if (initSpot === 'rhenania' || initSpot === 'tristate' || initSpot === 'nl3
 else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
   status(''); }
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
-window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
+else if (isRomanWorld(initSpot) || initSpot === 'rome') { await switchWorld(resolveWorldTarget(initSpot), { instant: true, keepUrl: initSpot !== 'rome' }); status(''); }
+window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };

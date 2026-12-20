@@ -795,6 +795,416 @@ export async function buildNL3() {
     makeLabel(group, 'Direct Rhenania ↔ Albion North Sea Express (~420 km · <1h 30m)', TX - 20, 38, TZ - 48, 0.88);
   }
 
+
+  // ==========================================================================
+  // 9b. CLASSICAL BAROQUE / HAUSSMANNIAN CITY FABRIC INSIDE THE 8 × 5 KM OVAL
+  // Two inner ring boulevards, 6 extra radial avenues (12 spokes in total),
+  // orthogonal grand cross-axes, fountain rond-points, formal parterre parks,
+  // tree-lined avenues and instanced limestone courtyard blocks with slate
+  // mansard roofs. Deterministic flat y-tiers (no two overlapping flat layers
+  // share a height) + polygonOffset keep mobile Safari / Quest 3S flicker-free.
+  //   local streets 0.56 · parterres 0.68 · new rings 1.47–1.74 ·
+  //   new avenues 1.80–1.90 · new rond-points 2.00–2.14 · block bases 0.22
+  // ==========================================================================
+  const gridStats = { blocks: 0, brickBlocks: 0, parterres: 0, rondPoints: 0, avenueTrees: 0, removedGroveTrees: 0, drawCalls: 0 };
+  const blockFootprints = [];   // [cx, cz, hw, hd] for tree filtering
+  const clearCircles = [];      // [x, z, r] new rond-points for tree filtering
+  {
+    const canalZAt = (x) => 135 + Math.sin(x / 1100) * 95 + Math.cos(x / 2300) * 35;
+    const inOvalK = (x, z, k) => (x / (RX * k)) ** 2 + (z / (RZ * k)) ** 2 <= 1;
+    const ovalK = (x, z) => Math.sqrt((x / RX) ** 2 + (z / RZ) ** 2);
+    // deterministic pseudo-random in [0,1)
+    const hrand = (n) => { const x = Math.sin(n * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
+
+    // ---- flat layer materials (polygonOffset on every flat ground layer) ----
+    const flat = (color, rough, f, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.02, polygonOffset: true, polygonOffsetFactor: f, polygonOffsetUnits: f, ...extra });
+    const mCityStreet = flat(0xbdb49f, 0.9, -2);     // local block streets (warm stone setts)
+    const mParterreBed = flat(0x35632f, 0.92, -2);
+    const mParterrePath = flat(0xe2d9c4, 0.88, -3);
+    const mRingPave = flat(0xd8d0be, 0.84, -2);
+    const mRingRoad = flat(0x4d5359, 0.88, -3);
+    const mRingLawn = flat(0x3c6b36, 0.93, -4);
+    const mAvePave = flat(0xdcd4c2, 0.84, -3);
+    const mAveRoad = flat(0x4a5057, 0.88, -4);
+    const mAveLawn = flat(0x3c6b36, 0.93, -5);
+    const mRpPave = flat(0xd8d0be, 0.84, -4);
+    const mRpLawn = flat(0x4a7b3f, 0.92, -5);
+    const mRpPool = flat(0x265e7a, 0.14, -6, { metalness: 0.32 });
+
+    // ---- geometry of the new street network ----
+    const RING_K = [0.30, 0.75];          // two new concentric inner ring boulevards (existing parkway is 0.50)
+    const RING_HW = 20;                   // ring half-width incl. promenades
+    const NEW_SPOKES = [30, 60, 150, 210, 300, 330]; // degrees clockwise from north; existing boulevards ≈ 0, 90, 130, 180, 229, 270
+    const SPOKE_HW = 27;
+    const CROSS_X = [-2560, -1480, 1480, 2560];   // north–south grand cross-axes
+    const CROSS_Z = [-1560, 1040];                // east–west grand cross-axes
+    const CROSS_HW = 25;
+    const GX0 = 120, GZ0 = -70, PITCH = 190, LANE = 24; // orthogonal block grid
+
+    function spokeEnd(deg, k) {
+      const a = deg * Math.PI / 180, dx = Math.sin(a), dz = -Math.cos(a);
+      const rx = RX * k, rz = RZ * k;
+      const A = (dx / rx) ** 2 + (dz / rz) ** 2;
+      const B = 2 * ((PAV_X * dx) / (rx * rx) + (PAV_Z * dz) / (rz * rz));
+      const C = (PAV_X / rx) ** 2 + (PAV_Z / rz) ** 2 - 1;
+      const t = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);
+      return [PAV_X + dx * t, PAV_Z + dz * t, t];
+    }
+    const spokes = NEW_SPOKES.map((deg) => { const [ex, ez, t] = spokeEnd(deg, 0.975); return { deg, x0: PAV_X, z0: PAV_Z, x1: ex, z1: ez, len: t }; });
+    // existing 6 park boulevards (for clearance tests)
+    const existingSegs = [[0, RZ - 30], [0, -RZ + 30], [RX - 30, -340], [-RX + 30, -340], [2600, 1850], [-2550, 1850]]
+      .map(([x1, z1]) => ({ x0: PAV_X, z0: PAV_Z, x1, z1 }));
+
+    function distSeg(px, pz, s) {
+      const dx = s.x1 - s.x0, dz = s.z1 - s.z0;
+      const t = Math.max(0, Math.min(1, ((px - s.x0) * dx + (pz - s.z0) * dz) / (dx * dx + dz * dz)));
+      return Math.hypot(px - (s.x0 + dx * t), pz - (s.z0 + dz * t));
+    }
+    // distance (m) from point to an ellipse ring of scale k, via gradient approximation
+    function distRing(x, z, k) {
+      const u = x / RX, v = z / RZ, r = Math.hypot(u, v);
+      if (r < 1e-6) return k * Math.min(RX, RZ);
+      return Math.abs(r - k) / Math.hypot(u / (RX * r), v / (RZ * r));
+    }
+    function crossZSpan(x) { const q = 1 - (x / (RX * 0.975)) ** 2; return q > 0 ? RZ * 0.975 * Math.sqrt(q) : 0; }
+    function crossXSpan(z) { const q = 1 - (z / (RZ * 0.975)) ** 2; return q > 0 ? RX * 0.975 * Math.sqrt(q) : 0; }
+
+    // ---- draw new ring boulevards (promenade · carriageway · green median) ----
+    RING_K.forEach((k, i) => {
+      const pts = [];
+      for (let j = 0; j <= 144; j++) pts.push(ovalPt((j / 144) * 360, k));
+      const yo = i * 0.01;
+      group.add(makeRibbon(pts, RING_HW, 1.47 + yo, mRingPave));
+      group.add(makeRibbon(pts, RING_HW - 5, 1.59 + yo, mRingRoad));
+      group.add(makeRibbon(pts, 4.5, 1.72 + yo, mRingLawn));
+    });
+
+    // ---- draw new radial avenues and grand cross-axes ----
+    function drawAvenue(pts, hw) {
+      group.add(makeRibbon(pts, hw + 5, 1.80, mAvePave));
+      group.add(makeRibbon(pts, hw, 1.85, mAveRoad));
+      group.add(makeRibbon(pts, 4.0, 1.90, mAveLawn));
+    }
+    for (const s of spokes) {
+      // start outside the Palace forecourt rond-point
+      const a = s.deg * Math.PI / 180, st = 175;
+      drawAvenue([[PAV_X + Math.sin(a) * st, PAV_Z - Math.cos(a) * st], [s.x1, s.z1]], SPOKE_HW);
+    }
+    for (const x of CROSS_X) { const zs = crossZSpan(x); if (zs > 0) drawAvenue([[x, -zs], [x, zs]], CROSS_HW); }
+    for (const z of CROSS_Z) { const xs = crossXSpan(z); if (xs > 0) drawAvenue([[-xs, z], [xs, z]], CROSS_HW); }
+
+    // ---- rond-points: intersections of new avenues with rings / cross-axes ----
+    const rondPts = [];
+    const addRP = (x, z, r) => {
+      if (!inOvalK(x, z, 0.95)) return;
+      if (Math.abs(z - canalZAt(x)) < 48 + r * 0.6) return;             // keep out of the Oude Rijn
+      for (const sx of [-1, 1]) if (Math.abs(x - sx * 680) < 24 + r * 0.5 && z > -1500 && z < 1200) return; // cross-canals
+      if (Math.hypot(x - PAV_X, z - PAV_Z) < 200) return;
+      if (Math.abs(x - (TX - 20)) < 190 + r && Math.abs(z - TZ) < 80 + r) return;
+      for (const [ex, ez] of [[0, 620], [0, -1250], [2000, -340], [-2000, -340], [-940, 480]]) if (Math.hypot(x - ex, z - ez) < 150) return;
+      for (const p of rondPts) if (Math.hypot(x - p[0], z - p[1]) < 170) return;
+      rondPts.push([x, z, r]);
+    };
+    for (const s of spokes) {
+      for (const k of [RING_K[0], 0.50, RING_K[1]]) {
+        const a = s.deg * Math.PI / 180, dx = Math.sin(a), dz = -Math.cos(a);
+        const rx = RX * k, rz = RZ * k;
+        const A = (dx / rx) ** 2 + (dz / rz) ** 2, B = 2 * ((PAV_X * dx) / rx ** 2 + (PAV_Z * dz) / rz ** 2), C = (PAV_X / rx) ** 2 + (PAV_Z / rz) ** 2 - 1;
+        const t = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);
+        addRP(PAV_X + dx * t, PAV_Z + dz * t, 50);
+      }
+    }
+    for (const x of CROSS_X) for (const z of CROSS_Z) addRP(x, z, 54);
+    // cross-axes × ring boulevards
+    for (const x of CROSS_X) for (const k of RING_K) { const q = k * k - (x / RX) ** 2; if (q > 0) { const zz = RZ * Math.sqrt(q); addRP(x, -zz, 46); addRP(x, zz, 46); } }
+    for (const z of CROSS_Z) for (const k of RING_K) { const q = k * k - (z / RZ) ** 2; if (q > 0) { const xx = RX * Math.sqrt(q); addRP(-xx, z, 46); addRP(xx, z, 46); } }
+
+    if (rondPts.length) {
+      const n = rondPts.length;
+      const mk = (geo, mat) => { const m = new THREE.InstancedMesh(geo, mat, n); m.receiveShadow = true; group.add(m); gridStats.drawCalls++; return m; };
+      const plinth = mk(new THREE.CylinderGeometry(1, 1, 1.9, 40), mRpPave);
+      const lawn = mk(new THREE.CircleGeometry(1, 36), mRpLawn);
+      const pool = mk(new THREE.CircleGeometry(1, 28), mRpPool);
+      const rim = mk(new THREE.TorusGeometry(1, 0.07, 6, 28), mLimestone);
+      const ped = mk(new THREE.CylinderGeometry(0.07, 0.1, 7.5, 12), mMarble);
+      const bowl = mk(new THREE.CylinderGeometry(0.17, 0.06, 2.2, 14), mMarble);
+      const fin = mk(new THREE.ConeGeometry(0.045, 5.0, 10), mGold);
+      const d = new THREE.Object3D();
+      rondPts.forEach(([x, z, r], i) => {
+        d.rotation.set(0, 0, 0);
+        d.position.set(x, 1.05, z); d.scale.set(r, 1, r); d.updateMatrix(); plinth.setMatrixAt(i, d.matrix);     // top 2.00
+        d.rotation.set(-Math.PI / 2, 0, 0);
+        d.position.set(x, 2.05, z); d.scale.set(r * 0.66, r * 0.66, 1); d.updateMatrix(); lawn.setMatrixAt(i, d.matrix);
+        d.position.set(x, 2.10, z); d.scale.set(r * 0.33, r * 0.33, 1); d.updateMatrix(); pool.setMatrixAt(i, d.matrix);
+        d.rotation.set(Math.PI / 2, 0, 0);
+        d.position.set(x, 2.14, z); d.scale.set(r * 0.34, r * 0.34, r * 0.34); d.updateMatrix(); rim.setMatrixAt(i, d.matrix);
+        d.rotation.set(0, 0, 0);
+        const rs = r / 40;
+        d.position.set(x, 2.1 + 3.75, z); d.scale.set(rs * 40, 1, rs * 40); d.updateMatrix(); ped.setMatrixAt(i, d.matrix);
+        d.position.set(x, 2.1 + 8.4, z); d.scale.set(rs * 40, 1, rs * 40); d.updateMatrix(); bowl.setMatrixAt(i, d.matrix);
+        d.position.set(x, 2.1 + 12.1, z); d.scale.set(rs * 40, 1, rs * 40); d.updateMatrix(); fin.setMatrixAt(i, d.matrix);
+        clearCircles.push([x, z, r + 8]);
+      });
+      gridStats.rondPoints = n;
+    }
+
+    // ---- clearance test for blocks / local streets / parterres ----
+    const ponds = [
+      [-1650, -980, 210, 130], [1720, -960, 230, 145],
+      [-1880, 1280, 200, 125], [1620, 1120, 240, 150],
+      [-2750, -320, 190, 115], [2780, 380, 220, 140],
+    ];
+    const villaPts = [[-420, -760], [420, -760], [-480, 620], [480, 620], [-1120, -980], [1120, -980], [-1480, 1180], [1480, 1180], [-2550, -980], [2550, -980]];
+    const millPts = [[2850, -1350], [-2950, -1250], [3100, 980], [-2800, 1450], [1450, -1950]];
+    function rectHits(cx, cz, hw, hd, test) {
+      // sample rect corners, edge midpoints and centre
+      for (const fx of [-1, -0.5, 0, 0.5, 1]) for (const fz of [-1, 0, 1]) if (test(cx + fx * hw, cz + fz * hd)) return true;
+      for (const fz of [-0.5, 0.5]) for (const fx of [-1, 1]) if (test(cx + fx * hw, cz + fz * hd)) return true;
+      return false;
+    }
+    const why = {};
+    const flag = (k) => { why[k] = (why[k] || 0) + 1; return true; };
+    function blockedPoint(x, z, m) {
+      if (!inOvalK(x, z, 0.955)) return flag('oval');
+      if (Math.abs(z - canalZAt(x)) < 118 + m) return flag('canal');
+      for (const sx of [-1, 1]) if (Math.abs(x - sx * 680) < 30 + m && z > -1500 - m && z < 1200 + m) return flag('xcanal');
+      if (Math.abs(x) < 50 + m && z > -250 - m && z < 100 + m) return flag('basin');
+      if (Math.hypot(x - PAV_X, z - PAV_Z) < 215 + m) return flag('palace');
+      if (Math.abs(z - TZ) < 34 + m) return flag('rail');
+      if (Math.abs(x - (TX - 20)) < 200 + m && Math.abs(z - TZ) < 95 + m) return flag('terminus');
+      for (const s of existingSegs) if (distSeg(x, z, s) < 46 + m) return flag('blvd');
+      if (distRing(x, z, 0.50) < 34 + m) return flag('parkway');
+      for (const k of RING_K) if (distRing(x, z, k) < RING_HW + 12 + m) return flag('ring');
+      for (const s of spokes) if (distSeg(x, z, s) < SPOKE_HW + 14 + m) return flag('spoke');
+      for (const cx of CROSS_X) if (Math.abs(x - cx) < CROSS_HW + 14 + m && Math.abs(z) < crossZSpan(cx) + 10) return flag('crossX');
+      for (const cz of CROSS_Z) if (Math.abs(z - cz) < CROSS_HW + 14 + m && Math.abs(x) < crossXSpan(cz) + 10) return flag('crossZ');
+      for (const [px, pz, rx, rz] of ponds) if (((x - px) / (rx + 22 + m)) ** 2 + ((z - pz) / (rz + 22 + m)) ** 2 < 1) return flag('pond');
+      for (const [vx, vz] of villaPts) if (Math.abs(x - vx) < 44 + m && Math.abs(z - vz) < 34 + m) return flag('villa');
+      for (const [mx, mz] of millPts) if (Math.hypot(x - mx, z - mz) < 34 + m) return flag('mill');
+      for (let i = 0; i < 24; i++) { const [sx, sz] = ovalPt(i * 15, 1.0); if (Math.hypot(x - sx, z - sz) < 22 + m) return flag('stone'); }
+      for (const [rx, rz, rr] of clearCircles) if (Math.hypot(x - rx, z - rz) < rr + m) return flag('rond');
+      return false;
+    }
+    const rectBlocked = (cx, cz, hw, hd, m = 0) => rectHits(cx, cz, hw, hd, (x, z) => blockedPoint(x, z, m));
+
+    // ---- orthogonal block grid cells ----
+    const cells = [];
+    const ni = Math.ceil(RX / PITCH) + 1, nj = Math.ceil(RZ / PITCH) + 1;
+    const half = (PITCH - LANE) / 2;
+    for (let i = -ni; i <= ni; i++) {
+      for (let j = -nj; j <= nj; j++) {
+        const cx = GX0 + i * PITCH, cz = GZ0 + j * PITCH;
+        if (!inOvalK(cx, cz, 1.02)) continue;
+        cells.push({ i, j, cx, cz, blocked: rectBlocked(cx, cz, half, half, 2) });
+      }
+    }
+    const cellAt = new Map(cells.map((c) => [c.i + ',' + c.j, c]));
+
+    // formal parterre parks: free cells in the parkland band between the 0.75 ring and the oval edge
+    const parterreCells = new Set();
+    for (const c of cells) {
+      if (c.blocked) continue;
+      const k = ovalK(c.cx, c.cz);
+      if (k < 0.79 || k > 0.93) continue;
+      const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => parterreCells.has((c.i + a) + ',' + (c.j + b)));
+      if (nb) continue;
+      if (hrand(c.i * 31 + c.j * 17) < 0.42) parterreCells.add(c.i + ',' + c.j);
+    }
+
+    // ---- local streets between blocks (only beside built cells) ----
+    {
+      const rects = [], streetSeen = new Set();
+      const built = (c) => c && !c.blocked && !parterreCells.has(c.i + ',' + c.j);
+      for (const c of cells) {
+        if (!built(c)) continue;
+        // street strips on the four sides of this block, split into short pieces and clipped
+        const e = PITCH / 2;
+        const strips = [
+          [c.cx, c.cz - e, PITCH, LANE], [c.cx, c.cz + e, PITCH, LANE],
+          [c.cx - e, c.cz, LANE, PITCH], [c.cx + e, c.cz, LANE, PITCH],
+        ];
+        for (const [sx, sz, sw, sd] of strips) {
+          const pieces = 4;
+          for (let p = 0; p < pieces; p++) {
+            const horiz = sw > sd;
+            const px = horiz ? sx - sw / 2 + (p + 0.5) * (sw / pieces) : sx;
+            const pz = horiz ? sz : sz - sd / 2 + (p + 0.5) * (sd / pieces);
+            const pw = horiz ? sw / pieces + 0.5 : sw, pd = horiz ? sd : sd / pieces + 0.5;
+            if (rectBlocked(px, pz, pw / 2, pd / 2, -6)) continue;
+            const key = Math.round(px) + ',' + Math.round(pz);
+            if (streetSeen.has(key)) continue;
+            streetSeen.add(key);
+            rects.push({ x: px, z: pz, w: pw, d: pd });
+          }
+        }
+      }
+      if (rects.length) {
+        const pos = [], idx = [];
+        for (const r of rects) {
+          const b = pos.length / 3, x0 = r.x - r.w / 2, x1 = r.x + r.w / 2, z0 = r.z - r.d / 2, z1 = r.z + r.d / 2;
+          pos.push(x0, 0.56, z0, x1, 0.56, z0, x1, 0.56, z1, x0, 0.56, z1);
+          idx.push(b, b + 2, b + 1, b, b + 3, b + 2);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.setIndex(idx); g.computeVertexNormals();
+        mCityStreet.side = THREE.DoubleSide;
+        const m = new THREE.Mesh(g, mCityStreet); m.receiveShadow = true; group.add(m);
+        gridStats.localStreetPieces = rects.length;
+      }
+    }
+
+    // ---- courtyard block geometry (unit footprint 1 × 1, four wings around a garden court) ----
+    function courtyardGeo(wt, y0, y1) {
+      const boxes = [
+        [1, wt, 0, -0.5 + wt / 2], [1, wt, 0, 0.5 - wt / 2],
+        [wt, 1 - 2 * wt, -0.5 + wt / 2, 0], [wt, 1 - 2 * wt, 0.5 - wt / 2, 0],
+      ];
+      const pos = [], nor = [], idx = [];
+      for (const [w, d, ox, oz] of boxes) {
+        const b = new THREE.BoxGeometry(w, y1 - y0, d);
+        b.translate(ox, (y0 + y1) / 2, oz);
+        const off = pos.length / 3;
+        pos.push(...b.attributes.position.array); nor.push(...b.attributes.normal.array);
+        for (const v of b.index.array) idx.push(v + off);
+        b.dispose();
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+      g.setIndex(idx);
+      return g;
+    }
+    const blocks = [], brickBlocks = [];
+    let subPlaced = 0;
+    const pushBlock = (x, z, w, d, seed, sub) => {
+      const h = (sub ? 16 : 18) + hrand(seed * 3 + 3) * 7;   // ~5–6 Haussmann storeys
+      const rec = { x, z, w, d, h };
+      if (hrand(seed * 5 + 9) < 0.16) brickBlocks.push(rec); else blocks.push(rec);
+      blockFootprints.push([x, z, w / 2 + 5, d / 2 + 5]);
+      if (sub) subPlaced++;
+    };
+    cells.forEach((c, ci) => {
+      if (parterreCells.has(c.i + ',' + c.j)) return;
+      if (!c.blocked) {
+        const jw = 0.92 + hrand(ci * 3 + 1) * 0.08, jd = 0.92 + hrand(ci * 3 + 2) * 0.08;
+        pushBlock(c.cx, c.cz, (PITCH - LANE) * jw, (PITCH - LANE) * jd, ci, false);
+        return;
+      }
+      // Blocked full cell: try smaller infill blocks (2 × 2 then 3 × 3) in the gaps between avenues
+      if (!inOvalK(c.cx, c.cz, 1.0)) return;
+      for (const nSub of [2, 3]) {
+        const step = PITCH / nSub, lane = nSub === 2 ? 18 : 14, bs = step - lane;
+        let placed = 0;
+        for (let a = 0; a < nSub; a++) for (let b = 0; b < nSub; b++) {
+          const x = c.cx - PITCH / 2 + (a + 0.5) * step, z = c.cz - PITCH / 2 + (b + 0.5) * step;
+          if (rectBlocked(x, z, bs / 2, bs / 2, 2)) continue;
+          pushBlock(x, z, bs * 0.94, bs * 0.94, ci * 13 + a * 3 + b + nSub * 101, true);
+          placed++;
+        }
+        if (placed) break;
+      }
+    });
+    gridStats.infillBlocks = subPlaced;
+    {
+      const bodyGeo = courtyardGeo(0.21, 0.22, 1.0);     // body top scaled by h
+      const capGeo = courtyardGeo(0.225, 0.0, 1.0);
+      const courtGeo = new THREE.PlaneGeometry(1, 1); courtGeo.rotateX(-Math.PI / 2);
+      const cornGeo = courtyardGeo(0.222, 0.955, 1.0);
+      const mCourt = new THREE.MeshStandardMaterial({ color: 0x4f7f41, roughness: 0.92 });
+      const mMansard = new THREE.MeshStandardMaterial({ color: 0x24395c, roughness: 0.5, metalness: 0.18 });
+      const cream = [0xf3ecdd, 0xeee5d2, 0xe9dfc9, 0xf6f0e4, 0xe6dcc6];
+      const place = (list, bodyMat) => {
+        if (!list.length) return;
+        const n = list.length;
+        const body = new THREE.InstancedMesh(bodyGeo, bodyMat, n);
+        const corn = new THREE.InstancedMesh(cornGeo, mTrim, n);
+        const roof = new THREE.InstancedMesh(capGeo, mMansard, n);
+        const court = new THREE.InstancedMesh(courtGeo, mCourt, n);
+        body.castShadow = corn.castShadow = roof.castShadow = true;
+        body.receiveShadow = true;
+        const d = new THREE.Object3D(), col = new THREE.Color();
+        list.forEach((b, i) => {
+          d.rotation.set(0, 0, 0);
+          d.position.set(b.x, 0, b.z); d.scale.set(b.w, b.h, b.d); d.updateMatrix(); body.setMatrixAt(i, d.matrix);
+          d.position.set(b.x, 0, b.z); d.scale.set(b.w + 1.6, b.h, b.d + 1.6); d.updateMatrix(); corn.setMatrixAt(i, d.matrix);
+          d.position.set(b.x, b.h + 0.9, b.z); d.scale.set(b.w + 0.8, 4.6, b.d + 0.8); d.updateMatrix(); roof.setMatrixAt(i, d.matrix);
+          d.position.set(b.x, 0.62, b.z); d.scale.set(b.w * 0.58, 1, b.d * 0.58); d.updateMatrix(); court.setMatrixAt(i, d.matrix);
+          col.set(cream[i % cream.length]); body.setColorAt(i, col);
+        });
+        group.add(body, corn, roof, court);
+        gridStats.drawCalls += 4;
+      };
+      place(blocks, mLimestone);
+      place(brickBlocks, mBrick);
+      gridStats.blocks = blocks.length + brickBlocks.length;
+      gridStats.brickBlocks = brickBlocks.length;
+    }
+
+    // ---- formal parterre parks (gravel walks, lawn beds, clipped hedges, central basin) ----
+    if (parterreCells.size) {
+      const list = [...parterreCells].map((key) => cellAt.get(key));
+      const n = list.length, S = PITCH - LANE;
+      const base = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.46, 1), mParterrePath, n);
+      const bed = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.1, 1), mParterreBed, n);
+      const hedge = new THREE.InstancedMesh(courtyardGeo(0.035, 0, 1), mLeaf1, n);
+      const crossA = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.06, 1), mParterrePath, n * 2);
+      const basinRim = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.9, 20), mLimestone, n);
+      const basin = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 20), mRpPool, n);
+      const d = new THREE.Object3D();
+      list.forEach((c, i) => {
+        d.rotation.set(0, 0, 0);
+        d.position.set(c.cx, 0.45, c.cz); d.scale.set(S, 1, S); d.updateMatrix(); base.setMatrixAt(i, d.matrix);          // top 0.68
+        d.position.set(c.cx, 0.68, c.cz); d.scale.set(S * 0.86, 1, S * 0.86); d.updateMatrix(); bed.setMatrixAt(i, d.matrix); // top 0.73
+        d.position.set(c.cx, 0.73, c.cz); d.scale.set(S * 0.9, 1.3, S * 0.9); d.updateMatrix(); hedge.setMatrixAt(i, d.matrix);
+        d.position.set(c.cx, 0.735, c.cz); d.scale.set(S * 0.86, 1, 7); d.updateMatrix(); crossA.setMatrixAt(i * 2, d.matrix);
+        d.position.set(c.cx, 0.735, c.cz); d.scale.set(7, 1, S * 0.86); d.updateMatrix(); crossA.setMatrixAt(i * 2 + 1, d.matrix);
+        d.position.set(c.cx, 0.9, c.cz); d.scale.set(13, 1, 13); d.updateMatrix(); basinRim.setMatrixAt(i, d.matrix);
+        d.rotation.set(-Math.PI / 2, 0, 0);
+        d.position.set(c.cx, 1.38, c.cz); d.scale.set(11, 11, 1); d.updateMatrix(); basin.setMatrixAt(i, d.matrix);
+        blockFootprints.push([c.cx, c.cz, S / 2, S / 2]);
+      });
+      base.receiveShadow = true;
+      group.add(base, bed, hedge, crossA, basinRim, basin);
+      gridStats.parterres = n;
+      gridStats.drawCalls += 6;
+    }
+
+    // ---- tree-lined new boulevards (added to the shared instanced tree list) ----
+    const before = treeCoords.length;
+    const treeOK = (x, z) => {
+      if (Math.abs(z - canalZAt(x)) < 55) return false;
+      for (const sx of [-1, 1]) if (Math.abs(x - sx * 680) < 30 && z > -1500 && z < 1200) return false;
+      if (Math.abs(z - TZ) < 32) return false;
+      if (Math.abs(x - (TX - 20)) < 190 && Math.abs(z - TZ) < 90) return false;
+      if (Math.hypot(x - PAV_X, z - PAV_Z) < 200) return false;
+      for (const [rx, rz, rr] of clearCircles) if (Math.hypot(x - rx, z - rz) < rr + 4) return false;
+      return inOvalK(x, z, 0.985);
+    };
+    for (const k of RING_K) {
+      const count = Math.round(150 * k * 2.2);
+      for (let i = 0; i < count; i++) {
+        const [px, pz] = ovalPt((i / count) * 360, k);
+        for (const f of [1 + (RING_HW - 2.5) / (k * 3200), 1 - (RING_HW - 2.5) / (k * 3200)]) {
+          const x = px * f, z = pz * f;
+          if (treeOK(x, z)) treeCoords.push([x, z]);
+        }
+      }
+    }
+    const lineTrees = (x0, z0, x1, z1, off, start) => {
+      const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len, nx = -uz, nz = ux;
+      for (let s = start; s < len - 30; s += 46) for (const o of [-off, off]) {
+        const x = x0 + ux * s + nx * o, z = z0 + uz * s + nz * o;
+        if (treeOK(x, z)) treeCoords.push([x, z]);
+      }
+    };
+    for (const s of spokes) lineTrees(s.x0, s.z0, s.x1, s.z1, SPOKE_HW + 1.5, 200);
+    for (const x of CROSS_X) { const zs = crossZSpan(x); lineTrees(x, -zs, x, zs, CROSS_HW + 1.5, 30); }
+    for (const z of CROSS_Z) { const xs = crossXSpan(z); lineTrees(-xs, z, xs, z, CROSS_HW + 1.5, 30); }
+    gridStats.avenueTrees = treeCoords.length - before;
+    gridStats.why = why;
+  }
+
   // ==========================================================================
   // 10. INSTANCED PARKLAND & BOULEVARD TREES (NATURAL MULTI-CROWN FOLIAGE)
   // ==========================================================================
@@ -811,6 +1221,18 @@ export async function buildNL3() {
     if (Math.abs(z - canalZ) < 70) continue;
     if (Math.abs(x) < 92 && z > -320 && z < 230) continue;
     treeCoords.push([x, z]);
+  }
+  // Keep grove & boulevard trees out of the new courtyard blocks, parterres and rond-points
+  {
+    const beforeN = treeCoords.length;
+    const kept = treeCoords.filter(([x, z]) => {
+      for (const [bx, bz, hw, hd] of blockFootprints) if (Math.abs(x - bx) < hw && Math.abs(z - bz) < hd) return false;
+      for (const [rx, rz, rr] of clearCircles) if (Math.hypot(x - rx, z - rz) < rr) return false;
+      return true;
+    });
+    gridStats.removedGroveTrees = beforeN - kept.length;
+    treeCoords.length = 0;
+    for (const t of kept) treeCoords.push(t);
   }
   {
     const n = treeCoords.length;
@@ -895,5 +1317,7 @@ export async function buildNL3() {
   }
 
   group.userData.trains = [expressTrain];
+  group.userData.rhenaniaGrid = gridStats;
+  gridStats.trees = treeCoords.length;
   return { group, groundMeshes, portals, xrSpots, views, groundAt, tick };
 }
