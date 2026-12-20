@@ -1468,6 +1468,449 @@ export async function buildAlbion(waterMat) {
   }
 
   // ============================================================================
+  // 6C. VENONIS OUTER ROAD NETWORK — 8 EXTENDED RADIALS TO THE 12 km BOUNDARY,
+  //     OUTER BOUNDARY PROMENADE, MID-RING BOULEVARD & D.C./PARIS CRISS-CROSS GRID
+  // ============================================================================
+  {
+    const R_WALL_OUT = WALL_CIRCUM + 8;            // just outside citadel wall / corner bastions (~276)
+    const stonesPts = (geo.stones || []).map(st => [st.x, st.z]);
+    // Outer Federal Octagon inradius from the exact stone coordinates
+    const outerInR = (() => {
+      let s = 0;
+      for (let i = 0; i < stonesPts.length; i++) {
+        const [x1, z1] = stonesPts[i], [x2, z2] = stonesPts[(i + 1) % stonesPts.length];
+        const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+        // distance from origin to edge line
+        const ex = x2 - x1, ez = z2 - z1, L = Math.hypot(ex, ez);
+        s += Math.abs(ex * (0 - z1) - (0 - x1) * ez) / L;
+      }
+      return stonesPts.length ? s / stonesPts.length : 1558;
+    })();
+    const PROM_INSET = 30;                                  // promenade centreline just inside boundary stones
+    const R_PROM = outerInR - PROM_INSET;                   // ~1528
+    const R_MID = (WALL_INRADIUS + outerInR) / 2;           // ~903, halfway citadel wall -> 12 km boundary
+
+    // Rendered terrain height: the satellite terrain is a 160x160 PlaneGeometry, so match its
+    // triangle interpolation exactly (bilinear rawTerrainY can differ by >1 unit on slopes).
+    const TSEG = 160, TSTEP = W_SIZE / TSEG;
+    function renderedTerrainY(x, z) {
+      let gx = (x + HALF_W) / TSTEP, gz = (z + HALF_W) / TSTEP;
+      gx = Math.max(0, Math.min(TSEG - 1e-6, gx));
+      gz = Math.max(0, Math.min(TSEG - 1e-6, gz));
+      const ix = Math.floor(gx), iz = Math.floor(gz);
+      const fx = gx - ix, fz = gz - iz;
+      const x0 = -HALF_W + ix * TSTEP, z0 = -HALF_W + iz * TSTEP;
+      const h00 = rawTerrainY(x0, z0), h10 = rawTerrainY(x0 + TSTEP, z0);
+      const h01 = rawTerrainY(x0, z0 + TSTEP), h11 = rawTerrainY(x0 + TSTEP, z0 + TSTEP);
+      if (fx + fz <= 1) return h00 + fx * (h10 - h00) + fz * (h01 - h00);
+      return h11 + (1 - fx) * (h01 - h11) + (1 - fz) * (h10 - h11);
+    }
+
+    // Octagon (flat sides facing N/S/E/W, same orientation as the boundary stones) membership
+    function octMax(x, z) {
+      const ax = Math.abs(x), az = Math.abs(z);
+      return Math.max(ax, az, (ax + az) * Math.SQRT1_2);
+    }
+    const octR = (deg, Rin) => Rin / Math.cos(((deg % 45) - 22.5) * Math.PI / 180);
+
+    // Region tests: road layer allowed?
+    const CIT_KEEP = R_WALL_OUT + 4;
+    const allow = {
+      radial:  (x, z) => octMax(x, z) >= R_WALL_OUT - 6 && octMax(x, z) <= outerInR - 2,
+      prom:    () => true,
+      mid:     (x, z) => octMax(x, z) <= R_PROM - 4,
+      grid:    (x, z) => octMax(x, z) >= CIT_KEEP && octMax(x, z) <= R_PROM - 5,
+      diag:    (x, z) => octMax(x, z) >= CIT_KEEP && octMax(x, z) <= R_PROM - 5
+    };
+    // Layer lifts (small separation so crossing roads never Z-fight)
+    const LIFT = { grid: 0.26, diag: 0.34, mid: 0.40, prom: 0.40, radial: 0.46, circle: 0.54, island: 0.64, curb: 0.10 };
+
+    const pos = { grand: [], grid: [], curb: [] };
+    function tri(buf, a, b, c) { buf.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); }
+    function quad(buf, a, b, c, d) { tri(buf, a, b, c); tri(buf, a, c, d); }
+
+    // Sampled polyline pieces of a straight segment, split where allowed() changes, densified to step
+    function clipPieces(x0, z0, x1, z1, ok, step = 9) {
+      const len = Math.hypot(x1 - x0, z1 - z0);
+      const n = Math.max(1, Math.ceil(len / 2.0)); // fine scan for boundary crossings
+      const pieces = [];
+      let cur = null;
+      const P = (t) => [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t];
+      let prevT = 0, prevOk = ok(...P(0));
+      if (prevOk) cur = [P(0)];
+      for (let i = 1; i <= n; i++) {
+        const t = i / n;
+        const p = P(t);
+        const o = ok(p[0], p[1]);
+        if (o !== prevOk) {
+          // binary search crossing
+          let a = prevT, b = t;
+          for (let k = 0; k < 18; k++) { const m = (a + b) / 2; const q = P(m); if (ok(q[0], q[1]) === prevOk) a = m; else b = m; }
+          const cross = P((a + b) / 2);
+          if (prevOk) { cur.push(cross); pieces.push(cur); cur = null; }
+          else { cur = [cross]; }
+        }
+        prevT = t; prevOk = o;
+      }
+      if (cur) { cur.push(P(1)); pieces.push(cur); }
+      // densify each piece
+      return pieces.map(([a, b]) => {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const m = Math.max(1, Math.ceil(L / step));
+        const out = [];
+        for (let i = 0; i <= m; i++) out.push([a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m]);
+        return out;
+      }).filter(pc => pc.length >= 2 && Math.hypot(pc[pc.length - 1][0] - pc[0][0], pc[pc.length - 1][1] - pc[0][1]) > 3);
+    }
+
+    const roadLines = [];   // for tree placement: { pts, width, kind }
+    const curbJobs = [];
+    const circles = [];     // { x, z, r, kind }
+
+    // ---- 5. Star-plaza roundabouts (rond-points / circles)
+    // 8 primary: primary radials x mid-ring; 8 secondary: corner radials x mid-ring vertices
+    for (let k = 0; k < 16; k++) {
+      const deg = k * 22.5, a = deg * Math.PI / 180;
+      const r = octR(deg, R_MID);
+      circles.push({ x: Math.sin(a) * r, z: -Math.cos(a) * r, r: k % 2 === 0 ? 40 : 32, kind: k % 2 === 0 ? 'primary' : 'secondary', idx: k });
+    }
+    // Outer rond-points where the 8 primary radials meet the boundary promenade
+    for (let k = 0; k < 8; k++) {
+      const deg = k * 45, a = deg * Math.PI / 180;
+      circles.push({ x: Math.sin(a) * R_PROM, z: -Math.cos(a) * R_PROM, r: 30, kind: 'outer', idx: k });
+    }
+    // Grid rond-points: grand diagonal (c = ±880) x E–W/N–S grid crossings inside the zone
+    const extra = [];
+    for (const c of [880, -880]) {
+      for (const gx of [-660, -440, 440, 660]) {
+        extra.push([gx, gx - c]);      // on x - z = c
+        extra.push([gx, c - gx]);      // on x + z = c
+      }
+    }
+    for (const [x, z] of extra) {
+      const m = octMax(x, z);
+      if (m < CIT_KEEP + 60 || m > R_PROM - 60) continue;
+      if (circles.some(cc => Math.hypot(cc.x - x, cc.z - z) < 120)) continue;
+      circles.push({ x, z, r: 24, kind: 'grid' });
+    }
+
+
+    // Terrain-hugging road ribbon along a polyline, with 3 columns across (left, centre, right)
+    function buildTerrainRoadRibbon(pts, width, lift, buf, curbBuf, closed = false) {
+      const n = pts.length;
+      const hw = width / 2;
+      const rows = [];
+      for (let i = 0; i < n; i++) {
+        const p = pts[i];
+        const a = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)];
+        const b = pts[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
+        let tx = b[0] - a[0], tz = b[1] - a[1];
+        const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+        // miter scale for closed/jointed polylines
+        let scale = 1;
+        if (closed || (i > 0 && i < n - 1)) {
+          const d1x = p[0] - a[0], d1z = p[1] - a[1], l1 = Math.hypot(d1x, d1z) || 1;
+          const nx1 = -d1z / l1, nz1 = d1x / l1;
+          const nx = -tz, nz = tx;
+          const c = Math.abs(nx * nx1 + nz * nz1);
+          scale = c > 0.5 ? 1 / c : 1;
+        }
+        const nx = -tz * scale, nz = tx * scale;
+        const cols = [];
+        for (const o of [-hw, 0, hw]) {
+          const x = p[0] + nx * o, z = p[1] + nz * o;
+          cols.push([x, renderedTerrainY(x, z) + lift, z]);
+        }
+        rows.push({ cols, p, nx, nz, scale });
+      }
+      const segs = closed ? n : n - 1;
+      for (let i = 0; i < segs; i++) {
+        const r0 = rows[i].cols, r1 = rows[(i + 1) % n].cols;
+        quad(buf, r0[0], r0[1], r1[1], r1[0]);
+        quad(buf, r0[1], r0[2], r1[2], r1[1]);
+      }
+      if (curbBuf) {
+        const cw = 1.7, ch = LIFT.curb;
+        for (const side of [0, 2]) {
+          const dir = side === 0 ? -1 : 1;
+          const inner = [], outer = [];
+          for (const r of rows) {
+            const e = r.cols[side];
+            const ux = r.nx * dir / r.scale, uz = r.nz * dir / r.scale;
+            const ox = e[0] + ux * cw, oz = e[2] + uz * cw;
+            inner.push([e[0], e[1] + ch, e[2]]);
+            outer.push([ox, renderedTerrainY(ox, oz) + lift + ch, oz]);
+          }
+          for (let i = 0; i < segs; i++) {
+            const j = (i + 1) % n;
+            curbJobs.push({ pts, hw: width / 2, inner: [inner[i], outer[i], outer[j], inner[j]] });
+          }
+        }
+      }
+    }
+
+    function addStraightRoad(x0, z0, x1, z1, width, kind, buf, curbBuf) {
+      const pieces = clipPieces(x0, z0, x1, z1, allow[kind]);
+      for (const pc of pieces) {
+        buildTerrainRoadRibbon(pc, width, LIFT[kind], buf, curbBuf);
+        roadLines.push({ pts: pc, width, kind });
+      }
+    }
+
+    // ---- 1. Eight primary radial boulevards: centre -> through the 8 gates -> mid-edge boundary stones
+    // ---- plus eight corner radials from outside the corner bastions -> the 8 corner stones
+    const radialTargets = [];
+    for (let k = 0; k < 16; k++) {
+      const deg = k * 22.5;
+      const a = deg * Math.PI / 180;
+      const R = octR(deg, outerInR) - 3.0; // reach the boundary marker base
+      const primary = (k % 2 === 0);
+      const r0 = primary ? WALL_INRADIUS - 4 : WALL_CIRCUM + 10;
+      const x0 = Math.sin(a) * r0, z0 = -Math.cos(a) * r0;
+      const x1 = Math.sin(a) * R, z1 = -Math.cos(a) * R;
+      addStraightRoad(x0, z0, x1, z1, primary ? 16 : 11, 'radial', pos.grand, pos.curb);
+      radialTargets.push({ deg, a, primary });
+    }
+
+    // ---- 2. Grand Outer Boundary Promenade (just inside the 12 km octagon, linking all 32 stones)
+    function octagonPts(Rin, step = 9) {
+      const pts = [];
+      const verts = [];
+      for (let i = 0; i < 8; i++) {
+        const a = (i * 45 + 22.5) * Math.PI / 180;
+        const R = Rin / Math.cos(22.5 * Math.PI / 180);
+        verts.push([Math.sin(a) * R, -Math.cos(a) * R]);
+      }
+      for (let i = 0; i < 8; i++) {
+        const [x1, z1] = verts[i], [x2, z2] = verts[(i + 1) % 8];
+        const m = Math.max(1, Math.ceil(Math.hypot(x2 - x1, z2 - z1) / step));
+        for (let j = 0; j < m; j++) pts.push([x1 + (x2 - x1) * j / m, z1 + (z2 - z1) * j / m]);
+      }
+      return pts;
+    }
+    const promPts = octagonPts(R_PROM, 9);
+    buildTerrainRoadRibbon(promPts, 14, LIFT.prom, pos.grand, pos.curb, true);
+    roadLines.push({ pts: promPts.concat([promPts[0]]), src: promPts, width: 14, kind: 'prom', closed: true });
+
+    // Short stone spurs from the promenade out to each of the 32 boundary stones
+    for (const [sx, sz] of stonesPts) {
+      const r = Math.hypot(sx, sz);
+      const ux = sx / r, uz = sz / r;
+      const m = octMax(sx, sz);
+      const rProm = r * (R_PROM / m);
+      const a = [ux * (rProm - 2), uz * (rProm - 2)], b = [ux * (r - 2.2), uz * (r - 2.2)];
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const n = Math.max(2, Math.ceil(L / 6));
+      const pc = [];
+      for (let i = 0; i <= n; i++) pc.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+      buildTerrainRoadRibbon(pc, 6, LIFT.prom - 0.02, pos.grand, null);
+    }
+
+    // ---- 3. Mid-Ring Grand Boulevard (octagonal, Paris Grands Boulevards style)
+    const midPts = octagonPts(R_MID, 9);
+    buildTerrainRoadRibbon(midPts, 15, LIFT.mid, pos.grand, pos.curb, true);
+    roadLines.push({ pts: midPts.concat([midPts[0]]), src: midPts, width: 15, kind: 'mid', closed: true });
+
+    // ---- 4A. Orthogonal grid avenues (N–S and E–W)
+    const GRID = 220;
+    const EXT = outerInR + 260;
+    for (let c = -6; c <= 6; c++) {
+      const v = c * GRID;
+      if (c === 0) continue; // the N–S / E–W radials already occupy the axes
+      addStraightRoad(v, -EXT, v, EXT, 8.5, 'grid', pos.grid, null);
+      addStraightRoad(-EXT, v, EXT, v, 8.5, 'grid', pos.grid, null);
+    }
+
+    // ---- 4B. Criss-cross diagonal grand boulevards (45°), including the diagonals through the
+    //         mid-ring rond-points (DC Pennsylvania/Massachusetts-style, Paris stars)
+    const diagOffsets = [0, 440, -440, 880, -880, 1320, -1320, R_MID * Math.SQRT2, -R_MID * Math.SQRT2, 1760, -1760];
+    const drawn = new Set();
+    for (const c of diagOffsets) {
+      const key = Math.round(c);
+      if (drawn.has(key)) continue;
+      drawn.add(key);
+      const grand = Math.abs(c) < 1 || Math.abs(Math.abs(c) - R_MID * Math.SQRT2) < 1 || Math.abs(c) === 880;
+      const w = grand ? 12 : 10;
+      // family x - z = c  and family x + z = c ; parametrize across the map
+      addStraightRoad(-EXT + c, -EXT, EXT + c, EXT, w, 'diag', pos.grand, grand ? pos.curb : null);
+      addStraightRoad(-EXT + c, EXT, EXT + c, -EXT, w, 'diag', pos.grand, grand ? pos.curb : null);
+    }
+
+    const monuments = []; // filled below, built as small meshes
+    function drapedDisc(cx, cz, rIn, rOut, lift, buf, segs = 40, rings = 3) {
+      for (let s = 0; s < segs; s++) {
+        const a0 = (s / segs) * Math.PI * 2, a1 = ((s + 1) / segs) * Math.PI * 2;
+        for (let q = 0; q < rings; q++) {
+          const r0 = rIn + (rOut - rIn) * q / rings, r1 = rIn + (rOut - rIn) * (q + 1) / rings;
+          const V = (a, r) => { const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; return [x, renderedTerrainY(x, z) + lift, z]; };
+          if (r0 <= 0.001) tri(buf, V(a0, 0), V(a1, r1), V(a0, r1));
+          else quad(buf, V(a0, r0), V(a1, r0), V(a1, r1), V(a0, r1));
+        }
+      }
+    }
+    const lawnPos = [];
+    circles.forEach((c, i) => {
+      const islandR = c.r * 0.56;
+      drapedDisc(c.x, c.z, islandR + 1.2, c.r, LIFT.circle, pos.grand, 44, 3);        // circulatory carriageway
+      drapedDisc(c.x, c.z, 0, islandR + 1.2, LIFT.circle + 0.05, pos.curb, 44, 2);    // stone island curb
+      drapedDisc(c.x, c.z, 0, islandR, LIFT.island, lawnPos, 40, 3);                   // manicured central lawn
+      monuments.push({ ...c, islandR, i });
+
+    // Emit deferred curbs, skipping pieces that would run across a roundabout or across another road
+    function segDist(px, pz, ax, az, bx, bz) {
+      const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+      let t = ((px - ax) * dx + (pz - az) * dz) / L2; t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (ax + dx * t), pz - (az + dz * t));
+    }
+    for (const job of curbJobs) {
+      const [p0, p1, p2, p3] = job.inner;
+      const mx = (p0[0] + p1[0] + p2[0] + p3[0]) / 4, mz = (p0[2] + p1[2] + p2[2] + p3[2]) / 4;
+      if (circles.some(c => Math.hypot(mx - c.x, mz - c.z) < c.r + 2.5)) continue;
+      let cross = false;
+      for (const rl of roadLines) {
+        if (rl.pts === job.pts || rl.src === job.pts) continue;
+          const thr = rl.width / 2 + 1.0;
+        const pts = rl.pts;
+        for (let i = 0; i < pts.length - 1 && !cross; i++) {
+          if (segDist(mx, mz, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]) < thr) cross = true;
+        }
+        if (cross) break;
+      }
+      if (cross) continue;
+      quad(pos.curb, p0, p1, p2, p3);
+    }
+    });
+
+    // ---- 6. Boulevard trees along extended primary radials, corner radials & grand diagonals
+    const ruins = (geo.venonis || []).map(v => [v.x, v.z]);
+    function distToCircle(x, z) {
+      let best = Infinity, hit = null;
+      for (const c of circles) { const d = Math.hypot(x - c.x, z - c.z) - c.r; if (d < best) { best = d; hit = c; } }
+      return best;
+    }
+    function nearAnyRoad(x, z, skip) {
+      for (const rl of roadLines) {
+        if (rl === skip) continue;
+        const pts = rl.pts;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [ax, az] = pts[i], [bx, bz] = pts[i + 1];
+          const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+          let t = ((x - ax) * dx + (z - az) * dz) / L2; t = Math.max(0, Math.min(1, t));
+          if (Math.hypot(x - (ax + dx * t), z - (az + dz * t)) < rl.width / 2 + 1.5) return true;
+        }
+      }
+      return false;
+    }
+    let treeCount = 0;
+    for (const rl of roadLines) {
+      if (!(rl.kind === 'radial' || (rl.kind === 'diag' && rl.width >= 12))) continue;
+      const pts = rl.pts;
+      // cumulative lengths
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const total = cum[cum.length - 1];
+      const off = rl.width / 2 + 5.5;
+      for (let d = 14; d < total - 8; d += 24) {
+        let i = 1; while (i < cum.length - 1 && cum[i] < d) i++;
+        const t = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
+        const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, z = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t;
+        let tx = pts[i][0] - pts[i - 1][0], tz = pts[i][1] - pts[i - 1][1];
+        const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+        for (const side of [-1, 1]) {
+          const px = x - tz * side * off, pz = z + tx * side * off;
+          if (octMax(px, pz) < R_WALL_OUT + 2 || octMax(px, pz) > R_PROM - 6) continue;
+          if (distToCircle(px, pz) < 9) continue;
+          if (ruins.some(([rx, rz]) => Math.hypot(px - rx, pz - rz) < 24)) continue;
+          if (nearAnyRoad(px, pz, rl)) continue;
+          instTreePos.push({ x: px, y: rawTerrainY(px, pz), z: pz, s: 1.15 + ((treeCount * 7) % 5) * 0.1, tone: treeCount % 3 });
+          treeCount++;
+        }
+      }
+    }
+    // Ring of trees around each rond-point island edge (outside the carriageway)
+    circles.forEach((c, ci) => {
+      const n = Math.round(c.r / 4.2);
+      for (let j = 0; j < n; j++) {
+        const a = (j / n) * Math.PI * 2 + ci;
+        const px = c.x + Math.cos(a) * (c.r + 6), pz = c.z + Math.sin(a) * (c.r + 6);
+        if (nearAnyRoad(px, pz, null)) continue;
+        if (ruins.some(([rx, rz]) => Math.hypot(px - rx, pz - rz) < 24)) continue;
+        instTreePos.push({ x: px, y: rawTerrainY(px, pz), z: pz, s: 1.0, tone: j % 3 });
+        treeCount++;
+      }
+    });
+
+    // ---- Build merged meshes (3 road meshes + 1 lawn mesh)
+    const roadTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 2600; i++) {
+        const x = Math.random() * w, y = Math.random() * h;
+        g.fillStyle = Math.random() > 0.5 ? 'rgba(255,252,240,0.10)' : 'rgba(60,52,40,0.10)';
+        g.fillRect(x, y, 2, 2);
+      }
+      g.strokeStyle = 'rgba(70,62,48,0.10)'; g.lineWidth = 1;
+      for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(k * 32, 0); g.lineTo(k * 32, h); g.stroke(); g.beginPath(); g.moveTo(0, k * 32); g.lineTo(w, k * 32); g.stroke(); }
+    }, 1, 1, true);
+    function mkMesh(arr, color, name, map = roadTex) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+      // planar UVs in world units
+      const uv = [];
+      for (let i = 0; i < arr.length; i += 3) uv.push(arr[i] / 14, arr[i + 2] / 14);
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      g.computeVertexNormals();
+      const m = new THREE.MeshStandardMaterial({ color, map, roughness: 0.9, metalness: 0.0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      const mesh = new THREE.Mesh(g, m);
+      mesh.name = name;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      return mesh;
+    }
+    mkMesh(pos.grand, 0xb8b09c, 'venonis-grand-boulevards');
+    mkMesh(pos.grid, 0xa59e8d, 'venonis-grid-avenues');
+    mkMesh(pos.curb, 0x7d7566, 'venonis-stone-curbs');
+    mkMesh(lawnPos, 0x4a6136, 'venonis-rond-point-lawns', null);
+
+    // ---- Roundabout centrepieces: tiered stone fountains (primary/outer) & classical obelisks (others)
+    const fountainStone = mTrim;
+    monuments.forEach((c) => {
+      const gy = renderedTerrainY(c.x, c.z) + LIFT.island;
+      const g = new THREE.Group();
+      g.position.set(c.x, gy, c.z);
+      if (c.kind === 'primary' || c.kind === 'outer') {
+        const s = c.kind === 'primary' ? 1.0 : 0.8;
+        const basin = new THREE.Mesh(new THREE.CylinderGeometry(9 * s, 9.6 * s, 1.3 * s, 32), fountainStone);
+        basin.position.y = 0.65 * s; g.add(basin);
+        const water = new THREE.Mesh(new THREE.CylinderGeometry(8.2 * s, 8.2 * s, 0.2, 32), new THREE.MeshStandardMaterial({ color: 0x3f5f6b, roughness: 0.15, metalness: 0.2 }));
+        water.position.y = 1.25 * s; g.add(water);
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.6 * s, 2.2 * s, 4.2 * s, 16), fountainStone);
+        ped.position.y = 3.2 * s; g.add(ped);
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(4.4 * s, 2.2 * s, 1.1 * s, 24), fountainStone);
+        bowl.position.y = 5.6 * s; g.add(bowl);
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.7 * s, 1.0 * s, 2.6 * s, 12), fountainStone);
+        top.position.y = 7.4 * s; g.add(top);
+        const finial = new THREE.Mesh(new THREE.SphereGeometry(0.8 * s, 12, 10), mGold);
+        finial.position.y = 9.1 * s; g.add(finial);
+      } else {
+        const s = c.kind === 'secondary' ? 1.0 : 0.8;
+        const b1 = new THREE.Mesh(new THREE.BoxGeometry(6.4 * s, 1.4 * s, 6.4 * s), mRusticated);
+        b1.position.y = 0.7 * s; g.add(b1);
+        const b2 = new THREE.Mesh(new THREE.BoxGeometry(4.6 * s, 1.6 * s, 4.6 * s), fountainStone);
+        b2.position.y = 2.2 * s; g.add(b2);
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.95 * s, 1.45 * s, 17 * s, 4), mAshlar);
+        shaft.rotation.y = Math.PI / 4; shaft.position.y = 11.5 * s; g.add(shaft);
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(1.35 * s, 3.0 * s, 4), mGold);
+        tip.rotation.y = Math.PI / 4; tip.position.y = 21.5 * s; g.add(tip);
+      }
+      group.add(g);
+    });
+
+    // Camera presets for the road network
+    group.userData.roadNet = { outerInR, R_MID, R_PROM, circles: circles.length, trees: treeCount };
+  }
+
+
+  // ============================================================================
   // 7. FLUSH INSTANCED MESHES (CORINTHIAN COLUMNS, ORGANIC TREES, BOXWOOD HEDGES)
   // ============================================================================
   // 7A. Instanced Fluted Corinthian Columns (Stone, Carrara, Rosso Levanto) + Gilded Capitals
@@ -1601,7 +2044,10 @@ export async function buildAlbion(waterMat) {
     'a-mirrors':    mCam,
     'a-court':      cCam,
     'a-highcross':  { p: [hc.x + 18, hc.y + 9.5, hc.z + 22], t: [hc.x, hc.y + 6.5, hc.z] },
-    'a-ring':       { p: [0, 1380, 1950], t: [0, 0, 0] }
+    'a-ring':       { p: [0, 1380, 1950], t: [0, 0, 0] },
+    'a-roads':      { p: [0, 2950, 1850], t: [0, 0, -60] },
+    'a-grid':       { p: [330, 470, 1000], t: [-40, 10, -260] },
+    'a-rond':       { p: [62, 62, 1018], t: [-10, 22, 880] }
   };
 
   const xrSpots = [
