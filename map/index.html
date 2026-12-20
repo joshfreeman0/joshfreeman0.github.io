@@ -90,6 +90,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
       <button class="chip" type="button" data-zoom="rhenania">Rhenania</button>
       <button class="chip" type="button" data-zoom="tristate">Tristate Network</button>
       <button class="chip" type="button" data-zoom="northsea">Direct North Sea HSR</button>
+      <button class="chip" type="button" data-zoom="asn">Albion–Stavanger–Nordia</button>
+      <button class="chip" type="button" data-zoom="rn">Rhenania–Nordia</button>
     </div>
 
     <h2>Layers</h2>
@@ -100,6 +102,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
       <label><input type="checkbox" data-layer="rhenania" checked><span class="sw" style="background:#9E1B32"></span>Rhenania — 8 × 5 km oval</label>
       <label><input type="checkbox" data-layer="stones" checked><span class="sw" style="background:#f5d77a;border-radius:50%"></span>Boundary stones &amp; landmarks</label>
       <label><input type="checkbox" data-layer="tristate" checked><span class="sw" style="background:#34d399"></span>Tristate City Network</label>
+      <label><input type="checkbox" data-layer="asn" checked><span class="sw ln" style="background:#FFD700;height:6px"></span>Albion ↔ Stavanger ↔ Nordia HSR</label>
+      <label><input type="checkbox" data-layer="rn" checked><span class="sw ln" style="background:#00E5FF;height:6px"></span>Rhenania ↔ Nordia HSR</label>
       <label><input type="checkbox" data-layer="northsea" checked><span class="sw ln" style="background:#C59B27"></span>Direct Rhenania ↔ Albion North Sea HSR</label>
       <label><input type="checkbox" data-layer="channel" checked><span class="sw ln" style="background:#f5c670"></span>Southern Channel Tunnel HSR</label>
       <label><input type="checkbox" data-layer="trunks" checked><span class="sw ln" style="background:#ffffff"></span>Capital Quartet trunk corridors</label>
@@ -121,6 +125,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
 
 <div id="legend">
   <div><i class="dot" style="background:#C59B27;border:1.5px solid #9E1B32"></i>Capital center</div>
+  <div><i style="background:#FFD700;height:6px"></i>Albion ↔ Stavanger ↔ Nordia HSR</div>
+  <div><i style="background:#00E5FF;height:6px"></i>Rhenania ↔ Nordia HSR</div>
   <div><i style="background:#C59B27;height:6px"></i>Direct North Sea HSR</div>
   <div><i style="background:#f5c670"></i>Channel Tunnel HSR</div>
   <div><i style="background:#ffffff"></i>Capital Quartet trunk corridors</div>
@@ -160,10 +166,12 @@ footer.links a{color:#f5d77a;margin-right:10px}
   function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
 
   var groups = {};
-  ['danubia','nordia','albion','rhenania','stones','tristate','northsea','channel','trunks','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
+  ['danubia','nordia','albion','rhenania','stones','tristate','asn','rn','northsea','channel','trunks','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
   var capBounds = {};
   var allBounds = L.latLngBounds([]);
   var northseaBounds = L.latLngBounds([]);
+  var asnBounds = L.latLngBounds([]);
+  var rnBounds = L.latLngBounds([]);
   var tristateBounds = L.latLngBounds([]);
 
   fetch('/map/capital-quartet.geojson').then(function(r){ if(!r.ok) throw new Error('geojson ' + r.status); return r.json(); }).then(function(fc){
@@ -173,7 +181,9 @@ footer.links a{color:#f5d77a;margin-right:10px}
       if (L_ === 1) {
         target = cap; 
       } else if (L_ === 2) {
-        if (/^Direct Rhenania/.test(n) || /Portal \(North Sea HSR\)/.test(n)) target = 'northsea';
+        if (/^Albion ↔ Stavanger ↔ Nordia/.test(n) || /^Stavanger Station/.test(n) || /^Holderness/.test(n)) target = 'asn';
+        else if (/^Rhenania ↔ Nordia/.test(n) || /^Bremen Hauptbahnhof/.test(n) || /^Fehmarn Belt/.test(n)) target = 'rn';
+        else if (/^Direct Rhenania/.test(n) || /Portal \(North Sea HSR\)/.test(n)) target = 'northsea';
         else if (/^Southern Continental/.test(n) || /St Pancras/.test(n)) target = 'channel';
         else target = 'trunks';
       } else if (L_ === 3) {
@@ -189,6 +199,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
             return { color: col, weight: 3, fillColor: col, fillOpacity: cap === 'albion' ? 0.18 : 0.22 };
           }
           if (L_ === 2) {
+            if (target === 'asn') return { color: '#FFD700', weight: 6.5, opacity: 1 };
+            if (target === 'rn') return { color: '#00E5FF', weight: 6.5, opacity: 1 };
             if (target === 'northsea') return { color: '#C59B27', weight: 6, opacity: 0.95 };
             if (target === 'channel') return { color: '#f5c670', weight: 4, opacity: 0.9, dashArray: '10 6' };
             return { color: /Danubia ↔ Nordia/.test(n) ? '#ffe0b0' : (/Rhenania ↔ Nordia/.test(n) ? '#cfe6ff' : '#ffffff'), weight: 3.5, opacity: 0.9 };
@@ -209,6 +221,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
           }
           var fill = '#f5d77a', r = 4, stroke = '#13294B';
           if (L_ === 2) { fill = target === 'northsea' ? '#C59B27' : '#ffffff'; r = 5; }
+          if (target === 'asn') { fill = '#FFD700'; r = /^Stavanger Station/.test(n) ? 8 : 5; stroke = '#9E1B32'; }
+          if (target === 'rn') { fill = '#00E5FF'; r = 6; }
           if (L_ === 3) {
             fill = '#e6fffb'; r = 3.5;
             if (/Schiphol|Airport/.test(n)) { fill = '#0ea5e9'; r = 4.5; }
@@ -238,6 +252,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
       if (b.isValid()) {
         allBounds.extend(b);
         if (target === 'northsea') northseaBounds.extend(b);
+        if (target === 'asn') asnBounds.extend(b);
+        if (target === 'rn') rnBounds.extend(b);
         if (L_ === 3 || target === 'rhenania') tristateBounds.extend(b);
         if (L_ === 1 && cap && !isPoint) capBounds[cap] = b;
       }
@@ -249,6 +265,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
     });
     window.__unifiedReady = true;
     fitEurope();
+  var wantView = new URLSearchParams(location.search).get('view');
+  if (wantView) { var vb = document.querySelector('#zooms button[data-zoom="' + wantView.replace(/[^a-z]/g, '') + '"]'); if (vb) setTimeout(function(){ vb.click(); }, 300); }
   }).catch(function(e){ window.__unifiedError = String(e); console.error(e); });
 
   function fitEurope(){ if (allBounds.isValid()) map.fitBounds(allBounds, { padding: [30, 30] }); }
@@ -264,7 +282,11 @@ footer.links a{color:#f5d77a;margin-right:10px}
     else if (capBounds[z]) { map.fitBounds(capBounds[z], o); }
     else if (z === 'tristate' && tristateBounds.isValid()) { map.fitBounds(tristateBounds, o); }
     else if (z === 'northsea' && northseaBounds.isValid()) { map.fitBounds(northseaBounds, o); }
+    else if (z === 'asn' && asnBounds.isValid()) { map.fitBounds(asnBounds, o); }
+    else if (z === 'rn' && rnBounds.isValid()) { map.fitBounds(rnBounds, o); }
   });
+
+
 
   document.getElementById('layers').addEventListener('change', function(ev){
     var cb = ev.target; if (!cb.matches('input[data-layer]')) return;

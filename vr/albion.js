@@ -2783,6 +2783,14 @@ export async function buildAlbion(waterMat) {
     group.add(pNl3.group);
     portals.push(pNl3.hitMesh);
   }
+  // Albion Central Rail Terminus forecourt → Nordia via Stavanger (Albion ↔ Stavanger ↔ Nordia North Sea–Nordic HSR, ~1,161 km)
+  {
+    const stA = 236 * Math.PI / 180, stC = [Math.sin(stA) * 372, -Math.cos(stA) * 372], stD = [Math.sin(stA), -Math.cos(stA)], stS = [-stD[1], stD[0]];
+    const qx = stC[0] - stD[0] * 118 + stS[0] * 16, qz = stC[1] - stD[1] * 118 + stS[1] * 16;
+    const pNorStav = makeVrPortal('nordia', 'Nordia via Stavanger', 'North Sea–Nordic HSR (~1,161 km)', qx, groundAt(qx, qz) + 0.1, qz, faceTo(qx, qz, stC[0] - stD[0] * 80, stC[1] - stD[1] * 80));
+    group.add(pNorStav.group);
+    portals.push(pNorStav.hitMesh);
+  }
 
   // ============================================================================
   // 9. CAMERA VIEWS & WALKABLE WEBXR SPOTS

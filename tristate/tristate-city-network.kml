@@ -18,6 +18,42 @@
   <Style id="hsrJunction"><IconStyle><color>ff42c5f5</color><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/rail.png</href></Icon></IconStyle></Style>
   <Style id="directNorthSea"><LineStyle><color>ff44d6ff</color><width>6</width></LineStyle></Style>
   <Style id="express"><LineStyle><color>ff42c5f5</color><width>6</width></LineStyle></Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="hsr-asn">
+    <LineStyle>
+      <color>ff00d7ff</color>
+      <width>6</width>
+    </LineStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="hsr-rn-primary">
+    <LineStyle>
+      <color>ffffe500</color>
+      <width>6</width>
+    </LineStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="pin-stavanger">
+    <IconStyle>
+      <scale>1.2</scale>
+      <Icon>
+        <href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href>
+      </Icon>
+    </IconStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="pin-portal-asn">
+    <IconStyle>
+      <scale>0.9</scale>
+      <Icon>
+        <href>http://maps.google.com/mapfiles/kml/shapes/ferry.png</href>
+      </Icon>
+    </IconStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="via-station">
+    <IconStyle>
+      <scale>0.9</scale>
+      <Icon>
+        <href>http://maps.google.com/mapfiles/kml/shapes/rail.png</href>
+      </Icon>
+    </IconStyle>
+  </Style>
   <Folder><name>Tristate City Network region</name>
     <Placemark><name>Tristate City Network region</name><styleUrl>#region</styleUrl><description>Netherlands, Flanders and Brussels (Belgium), Liège province, North Rhine-Westphalia (Germany) and Nord-Pas-de-Calais (Lille, France).</description>
       <MultiGeometry>
@@ -187,6 +223,80 @@ Serves: Düsseldorf and the Rhine-Ruhr</description><Point><coordinates>6.7668,5
     <Placemark><name>Direct Rhenania ↔ Albion North Sea HSR (~420 km · &lt;1h 30m)</name><styleUrl>#directNorthSea</styleUrl><description>Direct Rhenania ↔ Albion North Sea High-Speed Rail Link (~420 km, under 1h 30m at 320 km/h): Rhenania (52.0850° N, 4.8000° E) → The Hague / Scheveningen Portal (52.095° N, 4.260° E) → North Sea Direct Undersea Tunnel (52.16° N, 3.00° E → 52.23° N, 1.73° E Suffolk/Lowestoft coast) → Cambridge / Peterborough corridor (52.36° N, 0.25° E) → Albion Central Rail Terminus (52.4956° N, 1.3206° W).</description><LineString><tessellate>1</tessellate><coordinates>4.8,52.085,0 4.26,52.095,0 3.0,52.16,0 1.73,52.23,0 0.25,52.36,0 -1.3206,52.4956,0</coordinates></LineString></Placemark>
     <Placemark><name>The Hague / Scheveningen Portal (North Sea HSR)</name><styleUrl>#hsrJunction</styleUrl><description>Dutch coastal portal for the Direct Rhenania ↔ Albion North Sea Undersea Tunnel.</description><Point><coordinates>4.26,52.095,0</coordinates></Point></Placemark>
     <Placemark><name>Suffolk / Lowestoft Portal (North Sea HSR)</name><styleUrl>#hsrJunction</styleUrl><description>English coastal portal for the Direct Rhenania ↔ Albion North Sea Undersea Tunnel.</description><Point><coordinates>1.73,52.23,0</coordinates></Point></Placemark>
-  </Folder>
+      <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Albion ↔ Stavanger ↔ Nordia — North Sea–Nordic HSR (~1,161 km · ~3 h 38 min)</name>
+      <description>Primary North Sea–Nordic high-speed rail corridor, ~1,161 km, about 3 h 38 min at 320 km/h. Albion Central Rail Terminus (52.4956° N, 1.3206° W) → north-east across England to the Holderness / East Yorkshire Coast Portal (53.8317° N, 0.0778° W, 170.1 km) → direct North Sea crossing to Stavanger, Norway (673.5 km) → east across southern Norway to Nordia at Svinesund / Iddefjord (59.0975° N, 11.2706° E, 317.0 km). &lt;a href="https://joshfreeman.org/albion/"&gt;Albion&lt;/a&gt; · &lt;a href="https://joshfreeman.org/nordia/"&gt;Nordia&lt;/a&gt; · &lt;a href="https://joshfreeman.org/map/?view=asn"&gt;Unified map&lt;/a&gt;</description>
+      <styleUrl>#hsr-asn</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>-1.320600,52.495600,0 -1.282916,52.537546,0 -1.245159,52.579479,0 -1.207330,52.621401,0 -1.169429,52.663310,0 -1.131455,52.705207,0 -1.093408,52.747093,0 -1.055288,52.788966,0 -1.017094,52.830826,0 -0.978827,52.872675,0 -0.940485,52.914511,0 -0.902070,52.956335,0 -0.863580,52.998146,0 -0.825016,53.039945,0 -0.786377,53.081731,0 -0.747663,53.123505,0 -0.708873,53.165267,0 -0.670008,53.207015,0 -0.631067,53.248751,0 -0.592050,53.290474,0 -0.552957,53.332185,0 -0.513787,53.373883,0 -0.474541,53.415568,0 -0.435217,53.457240,0 -0.395816,53.498899,0 -0.356338,53.540545,0 -0.316782,53.582178,0 -0.277148,53.623798,0 -0.237436,53.665405,0 -0.197645,53.706998,0 -0.157776,53.748579,0 -0.117828,53.790146,0 -0.077800,53.831700,0 0.081463,53.996087,0 0.241988,54.160261,0 0.403791,54.324220,0 0.566888,54.487961,0 0.731296,54.651481,0 0.897032,54.814776,0 1.064111,54.977844,0 1.232553,55.140680,0 1.402373,55.303283,0 1.573591,55.465648,0 1.746223,55.627772,0 1.920288,55.789652,0 2.095806,55.951284,0 2.272793,56.112665,0 2.451270,56.273790,0 2.631256,56.434656,0 2.812771,56.595260,0 2.995833,56.755597,0 3.180464,56.915663,0 3.366684,57.075456,0 3.554514,57.234969,0 3.743974,57.394200,0 3.935086,57.553144,0 4.127871,57.711797,0 4.322353,57.870155,0 4.518551,58.028212,0 4.716490,58.185965,0 4.916193,58.343409,0 5.117681,58.500540,0 5.320979,58.657351,0 5.526111,58.813840,0 5.733100,58.970000,0 5.905347,58.977550,0 6.077668,58.984872,0 6.250062,58.991965,0 6.422525,58.998828,0 6.595056,59.005463,0 6.767653,59.011867,0 6.940312,59.018043,0 7.113033,59.023988,0 7.285812,59.029704,0 7.458647,59.035190,0 7.631536,59.040445,0 7.804477,59.045471,0 7.977467,59.050266,0 8.150505,59.054831,0 8.323587,59.059165,0 8.496712,59.063269,0 8.669877,59.067141,0 8.843080,59.070783,0 9.016319,59.074195,0 9.189591,59.077375,0 9.362893,59.080324,0 9.536225,59.083042,0 9.709583,59.085529,0 9.882964,59.087784,0 10.056367,59.089809,0 10.229790,59.091602,0 10.403230,59.093163,0 10.576684,59.094494,0 10.750150,59.095592,0 10.923627,59.096460,0 11.097111,59.097096,0 11.270600,59.097500,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Stavanger Station — North Sea Gateway (Albion ↔ Stavanger ↔ Nordia HSR)</name>
+      <description>Stavanger, Norway · 58.9700° N, 5.7331° E. Intermediate gateway on the Albion ↔ Stavanger ↔ Nordia North Sea–Nordic HSR (~1,161 km · ~3 h 38 min). Albion → Stavanger ~844 km · Stavanger → Nordia ~317 km.</description>
+      <styleUrl>#pin-stavanger</styleUrl>
+      <Point>
+        <coordinates>5.733100,58.970000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Holderness / East Yorkshire Coast Portal (Albion ↔ Stavanger North Sea HSR)</name>
+      <description>English North Sea coastal portal where the direct Albion → Stavanger alignment leaves the Holderness coast of East Yorkshire (53.8317° N, 0.0778° W).</description>
+      <styleUrl>#pin-portal-asn</styleUrl>
+      <Point>
+        <coordinates>-0.077800,53.831700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Rhenania ↔ Nordia — North Sea–Baltic HSR via Bremen, Hamburg, Fehmarn Belt, Copenhagen &amp; Gothenburg (~1,065 km · ~3 h 20 min)</name>
+      <description>Primary Rhenania ↔ Nordia high-speed rail corridor, ~1,065 km, about 3 h 20 min at 320 km/h. Rhenania (52.0850° N, 4.8000° E) → Bremen (293.0 km) → Hamburg (94.9 km) → Fehmarn Belt (136.4 km) → Copenhagen (151.4 km) → Gothenburg (229.3 km) → Nordia, Svinesund / Iddefjord (159.7 km). Schematic alignment through the named stations (great-circle legs). &lt;a href="https://joshfreeman.org/tristate/"&gt;Tristate &amp;amp; Rhenania&lt;/a&gt; · &lt;a href="https://joshfreeman.org/nordia/"&gt;Nordia&lt;/a&gt; · &lt;a href="https://joshfreeman.org/map/?view=rn"&gt;Unified map&lt;/a&gt;</description>
+      <styleUrl>#hsr-rn-primary</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>4.800000,52.085000,0 4.996308,52.138103,0 5.193082,52.190879,0 5.390324,52.243327,0 5.588030,52.295446,0 5.786201,52.347234,0 5.984835,52.398689,0 6.183932,52.449811,0 6.383489,52.500598,0 6.583507,52.551048,0 6.783984,52.601161,0 6.984918,52.650934,0 7.186309,52.700367,0 7.388154,52.749457,0 7.590454,52.798204,0 7.793206,52.846607,0 7.996409,52.894663,0 8.200061,52.942372,0 8.404162,52.989732,0 8.608708,53.036742,0 8.813700,53.083400,0 8.872728,53.107146,0 8.931821,53.130863,0 8.990980,53.154550,0 9.050204,53.178208,0 9.109493,53.201837,0 9.168848,53.225436,0 9.228268,53.249006,0 9.287753,53.272546,0 9.347304,53.296057,0 9.406920,53.319538,0 9.466602,53.342989,0 9.526350,53.366410,0 9.586163,53.389801,0 9.646043,53.413163,0 9.705987,53.436494,0 9.765998,53.459796,0 9.826075,53.483067,0 9.886217,53.506308,0 9.946426,53.529519,0 10.006700,53.552700,0 10.068469,53.601876,0 10.130381,53.651019,0 10.192438,53.700131,0 10.254640,53.749210,0 10.316987,53.798257,0 10.379481,53.847272,0 10.442120,53.896255,0 10.504907,53.945204,0 10.567841,53.994121,0 10.630924,54.043005,0 10.694154,54.091855,0 10.757534,54.140673,0 10.821063,54.189457,0 10.884743,54.238208,0 10.948573,54.286925,0 11.012554,54.335608,0 11.076687,54.384257,0 11.140972,54.432872,0 11.205409,54.481453,0 11.270000,54.530000,0 11.332994,54.587461,0 11.396167,54.644889,0 11.459518,54.702285,0 11.523049,54.759647,0 11.586759,54.816976,0 11.650651,54.874271,0 11.714725,54.931533,0 11.778981,54.988761,0 11.843421,55.045955,0 11.908045,55.103115,0 11.972854,55.160241,0 12.037849,55.217332,0 12.103031,55.274389,0 12.168400,55.331411,0 12.233958,55.388397,0 12.299705,55.445349,0 12.365641,55.502265,0 12.431769,55.559146,0 12.498088,55.615991,0 12.564600,55.672800,0 12.536527,55.774670,0 12.508308,55.876533,0 12.479940,55.978389,0 12.451422,56.080240,0 12.422753,56.182083,0 12.393931,56.283920,0 12.364956,56.385750,0 12.335825,56.487573,0 12.306537,56.589390,0 12.277091,56.691199,0 12.247486,56.793002,0 12.217719,56.894798,0 12.187790,56.996586,0 12.157696,57.098367,0 12.127437,57.200141,0 12.097010,57.301908,0 12.066415,57.403667,0 12.035649,57.505419,0 12.004711,57.607163,0 11.973600,57.708900,0 11.939740,57.778420,0 11.905750,57.847930,0 11.871629,57.917432,0 11.837375,57.986924,0 11.802988,58.056407,0 11.768467,58.125880,0 11.733811,58.195345,0 11.699019,58.264800,0 11.664091,58.334245,0 11.629025,58.403681,0 11.593821,58.473107,0 11.558477,58.542524,0 11.522993,58.611931,0 11.487368,58.681328,0 11.451601,58.750715,0 11.415690,58.820092,0 11.379636,58.889459,0 11.343437,58.958816,0 11.307092,59.028163,0 11.270600,59.097500,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Bremen Hauptbahnhof (Rhenania ↔ Nordia HSR station)</name>
+      <description>Bremen · 53.0834° N, 8.8137° E. Station on the Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>8.813700,53.083400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Fehmarn Belt Crossing (Rhenania ↔ Nordia HSR)</name>
+      <description>Fehmarn Belt between Germany and Denmark · 54.5300° N, 11.2700° E. Crossing on the Hamburg → Copenhagen leg of the Rhenania ↔ Nordia HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>11.270000,54.530000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Hamburg Hauptbahnhof (Rhenania ↔ Nordia HSR station)</name>
+      <description>Station on the primary Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>10.0067,53.5527,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>København H (Rhenania ↔ Nordia HSR station)</name>
+      <description>Station on the primary Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>12.5646,55.6728,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Göteborg Centralstation (Rhenania ↔ Nordia HSR station)</name>
+      <description>Station on the primary Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>11.9736,57.7089,0</coordinates>
+      </Point>
+    </Placemark>
+</Folder>
 </Document>
 </kml>
