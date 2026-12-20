@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VENONIS — Federal Capital of the United Kingdom · High Cross / Roman Venonis</title>
+<meta name="description" content="Venonis, the Federal Capital of the United Kingdom at High Cross / Roman Venonis (52.4956° N, 1.3206° W), where Watling Street meets the Fosse Way: a 12 km regular octagon (119.29 km²) with 32 four-nation civic boundary stones, British Classical Baroque and Palladian architecture, and the UK Federal Parliament of the 12 ITL 1 regions.">
+<link rel="canonical" href="https://joshfreeman.org/venonis/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VENONIS — Federal Capital of the United Kingdom · High Cross / Roman Venonis">
+<meta property="og:description" content="12 km octagon federal capital at the Roman crossroads of Britain · 32 civic stones in English, Welsh, Scottish Gaelic and Irish · UK Federal Parliament of 12 ITL 1 regions.">
+<meta property="og:url" content="https://joshfreeman.org/venonis/">
+<meta property="og:image" content="https://joshfreeman.org/venonis/venonis-map.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpolygon points='22,7 42,7 57,22 57,42 42,57 22,57 7,42 7,22' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3EV%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1A32;
+  --navy-soft:#1E3A63;
+  --gold:#C59B27;
+  --gold-light:#E5C97B;
+  --crimson:#9E1B32;
+  --white:#FFFFFF;
+  --ivory:#FAF8F3;
+  --ink:#1B2533;
+  --muted:#4E5D70;
+  --line:#DDD6C7;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:30;
+  background:rgba(11,26,50,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(197,155,39,.35);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
+.brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.chapters{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{
+  background:transparent;border:1px solid transparent;color:rgba(255,255,255,.72);
+  font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.chapters button:hover{color:#fff;border-color:rgba(197,155,39,.45)}
+.chapters button.active{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-btn{
+  background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.top-btn:hover{background:rgba(255,255,255,.16);border-color:var(--gold)}
+.top-btn.vr-cta{background:var(--crimson);border-color:var(--crimson)}
+.top-btn.vr-cta:hover{background:#b8223d}
+
+.deck{
+  position:fixed;top:54px;bottom:56px;left:0;right:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,2vw,24px);
+}
+.slide{
+  display:none;width:100%;max-width:1240px;height:100%;max-height:760px;
+  background:var(--ivory);border-radius:14px;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.48);border:1px solid rgba(197,155,39,.35);
+  position:relative;padding:clamp(22px,3.2vw,44px) clamp(22px,3.8vw,52px);
+}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:fadeIn .26s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.slide.hero{
+  background:radial-gradient(circle at 82% 20%,rgba(197,155,39,.18),transparent 46%),
+             linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#18355E 100%);
+  color:#fff;border-color:rgba(197,155,39,.55);
+}
+.slide.hero .kicker{color:var(--gold-light)}
+.slide.hero h1{color:#fff;font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.14em;line-height:1.02;margin:10px 0 14px}
+.slide.hero .subtitle{color:#E4E9F1;font-family:var(--serif);font-size:clamp(1.1rem,2.1vw,1.5rem);font-weight:400;max-width:46rem;line-height:1.42}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(197,155,39,.45);
+  color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;
+  background:var(--gold);color:var(--navy-deep);font-weight:700;font-size:14px;text-decoration:none;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-crimson{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;
+  background:var(--crimson);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:none;cursor:pointer;
+}
+.btn-crimson:hover{background:#b8223d}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;
+  background:rgba(255,255,255,.09);color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.28);cursor:pointer;
+}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(255,255,255,.15)}
+
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);margin-bottom:6px}
+h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--navy);line-height:1.15;margin-bottom:12px}
+.lead{font-size:clamp(0.95rem,1.35vw,1.08rem);color:var(--muted);line-height:1.55;max-width:62rem;margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.map-split{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:10px;padding:15px 16px;box-shadow:0 3px 12px rgba(19,41,75,.05);
+}
+.card.navy{border-top-color:var(--navy)}
+.card.crimson{border-top-color:var(--crimson)}
+.card h3{font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin-bottom:6px}
+.card p,.card li{font-size:0.89rem;color:var(--muted);line-height:1.48}
+.card ul{padding-left:16px;margin-top:6px}
+.card li{margin-bottom:4px}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:4px solid var(--navy)}
+.stat .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.stat .val{font-family:var(--serif);font-size:1.38rem;font-weight:700;color:var(--navy);margin-top:2px}
+.stat .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+.map-frame{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 6px 24px rgba(19,41,75,.1)}
+.map-frame img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;border-radius:6px}
+
+.quote-box{
+  background:var(--navy);color:#fff;border-left:4px solid var(--gold);border-radius:10px;
+  padding:15px 18px;margin-top:14px;font-family:var(--serif);font-size:0.98rem;line-height:1.5;
+}
+.quote-box small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);margin-bottom:4px}
+
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:0.86rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 11px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.tbl td{padding:8px 11px;border-top:1px solid var(--line);color:var(--ink)}
+.tbl tr:nth-child(even) td{background:#FAF8F3}
+
+.res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:10px;padding:13px 16px;text-decoration:none;color:var(--ink);transition:all .15s;
+}
+.res-link:hover{border-color:var(--navy);transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,41,75,.09)}
+.r-title{font-weight:700;color:var(--navy);font-size:0.95rem}
+.r-sub{font-size:0.82rem;color:var(--muted);margin-top:2px}
+.arrow{font-size:1.2rem;color:var(--crimson);font-weight:700}
+
+.bottombar{
+  position:fixed;bottom:0;left:0;right:0;height:56px;z-index:30;
+  background:rgba(11,26,50,.96);border-top:1px solid rgba(197,155,39,.3);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:16px;color:#fff;
+}
+.progress-track{flex:1;height:5px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;max-width:520px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:9%;transition:width .2s}
+.nav-controls{display:flex;align-items:center;gap:8px}
+.nav-btn{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.nav-btn:hover{border-color:var(--gold);background:rgba(255,255,255,.18)}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.counter{font-size:13px;font-weight:600;color:var(--gold-light);min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+
+@media (max-width:860px){
+  .grid-2,.grid-3,.grid-4,.map-split,.stat-row,.res-grid{grid-template-columns:1fr}
+  .chapters{display:none}
+  .slide.active{justify-content:flex-start}
+}
+
+.quartet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;border-top:3px solid var(--gold)}
+.qcard.here{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qcard svg{width:84px;height:84px;display:block;margin:0 auto 8px}
+.qcard h3{font-family:var(--serif);color:var(--navy);font-size:1.05rem}
+.qcard.here h3{color:var(--gold-light)}
+.qcard p{font-size:.84rem;color:var(--muted);line-height:1.45}
+.qcard.here p{color:#DCE4F0}
+.qcard a{color:var(--crimson);font-weight:700;text-decoration:none;font-size:.85rem}
+.insc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.insc div{background:var(--navy);color:#fff;border-top:3px solid var(--gold);border-radius:8px;padding:12px;font-family:var(--serif);text-align:center}
+.insc small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px}
+.reg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reg div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:8px 10px;font-size:.84rem;color:var(--ink)}
+.reg div b{color:var(--crimson);font-family:var(--serif);margin-right:4px}
+.reg div.alb{border-left-color:var(--gold);background:#FFF9EA}
+@media (max-width:860px){.quartet,.insc,.reg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:65vw}
+.top-actions::-webkit-scrollbar{display:none}
+.arch-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(19,41,75,.09)}
+.arch-card img{display:block;width:100%;height:auto;object-fit:cover}
+.arch-cap{padding:9px 12px;font-size:.82rem;color:var(--muted);background:#FAF8F3;border-top:1px solid var(--line);line-height:1.45}
+.arch-cap b{color:var(--navy)}
+.ruin-badge{display:inline-block;background:var(--crimson);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.06em;margin-right:4px}
+@media (max-width:860px){
+  .topbar{padding:0 10px;gap:8px}
+  .brand{font-size:13.5px;letter-spacing:.09em}
+  .top-btn{padding:5px 8px;font-size:11px}
+}
+@media (max-width:560px){
+  .top-actions{max-width:68vw;gap:5px}
+  .top-btn{padding:5px 7px;font-size:10.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#s1" onclick="goSlide(0);return false"><span class="diamond"></span>VENONIS</a>
+  <nav class="chapters" id="chapters" aria-label="Slide navigation"></nav>
+  <div class="top-actions">
+    <a class="top-btn vr-cta" href="https://joshfreeman.org/vr/?spot=venonis">Enter Venonis in VR</a>
+    <a class="top-btn" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Google Map ↗</a>
+    <a class="top-btn" href="Venonis-One-Page-Summary.pdf" target="_blank" rel="noopener">1-Page PDF</a>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: HERO -->
+  <section class="slide hero active" data-title="Vision">
+    <div class="kicker">Federal Capital of the United Kingdom · High Cross / Roman Venonis</div>
+    <h1>VENONIS</h1>
+    <p class="subtitle" style="font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.75rem);color:var(--gold-light);margin:-4px 0 12px">Federal Capital of the United Kingdom</p>
+    <p class="subtitle"><b>Venonis</b> is the authentic Roman name of the town at High Cross, recorded in the Roman road itineraries. A brand-new British federal capital at High Cross, the Roman town of Venonis, where Watling Street and the Fosse Way cross on the Leicestershire–Warwickshire border — the historic crossroads of Britain. A 12 km regular octagon of British Classical Baroque and Palladian avenues, colonnades and domes, home of the United Kingdom Federal Parliament.</p>
+    <div class="hero-meta">
+      <span class="pill">52.4956° N, 1.3206° W</span>
+      <span class="pill">12 km octagon · 119.29 km² · 39.765 km perimeter</span>
+      <span class="pill">32 Four-Nation Civic Stones (EN / CY / GD / GA)</span>
+      <span class="pill">TLF East Midlands · TLG West Midlands</span>
+      <span class="pill">British Classical Baroque &amp; Palladian</span>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="Venonis-One-Page-Summary.pdf" target="_blank" rel="noopener">Download One-Page Summary PDF ↓</a>
+      <a class="btn-crimson" href="https://joshfreeman.org/vr/?spot=venonis">Enter Venonis in VR →</a>
+      <button class="btn-ghost" onclick="goSlide(1)">Roman Venonis History →</button>
+      <button class="btn-ghost" onclick="goSlide(3)">Map &amp; Roman Ruins →</button>
+      <a class="btn-ghost" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Google My Maps ↗</a>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: WHY HIGH CROSS -->
+  
+<section class="slide" data-title="Roman Venonis">
+  <div class="slide-inner">
+    <div class="kicker">Archaeology &amp; Three-Era Frontier · Historic England SM 1003566</div>
+    <h2>Roman Venonis &amp; the 1712 High Cross Monument</h2>
+    <p class="lead">Venonis rises on one of the most layered crossroads in British history — <b>Venonis</b> (<i>Venonae</i>), where Watling Street met the Fosse Way across three distinct frontier eras.</p>
+    <div class="grid-2" style="margin-top:12px;align-items:start">
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <h3>Three Frontiers, One Crossroads</h3>
+          <ul>
+            <li><b>Iron Age Tribal Border:</b> Frontier between the <b>Corieltauvi</b> (East Midlands) and <b>Dobunni</b> (West Midlands) tribes on England's main watershed.</li>
+            <li><b>AD 44–47 Roman Frontier Fort (Wigston Parva):</b> 2-acre turf-and-timber fort (~1.15 km NW along Watling Street) discovered from the air by J. K. St Joseph — 3.1 m turf rampart, V-shaped ditch, timber gateways, cobbled intervallum street; likely rallying zone before the Battle of Watling Street against Boudica.</li>
+            <li><b>Antonine Itinerary Hub:</b> <b>3 of Roman Britain's 15 imperial routes</b> (Iter II, VI &amp; VIII) converged at Venonis — occupied continuously from Flavian times (AD 69–96) to the House of Valentinian (AD 364–378), with a Roman villa 450 m east.</li>
+            <li><b>Viking Danelaw &amp; 1712 Monument:</b> Watling Street later divided Anglo-Saxon England from the <b>Viking Danelaw</b>. In <b>1712</b>, the Earl of Denbigh raised a stone monument with <b>four Doric columns</b>, orb, cross, and Latin inscriptions marking the centre of Roman Britain; lightning struck it in 1791, leaving the Grade II listed stone plinth standing today.</li>
+          </ul>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Heritage Site</th><th>OS Grid · WGS84</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ruin-badge">V-01</span></td><td><b>1712 High Cross Monument Plinth</b> (Bumblebee Ln)</td><td>SP 4733 8873 · 52.4944° N, 1.3043° W</td></tr>
+            <tr><td><span class="ruin-badge">V-02</span></td><td><b>Venonis Settlement Core</b> (SM 1003566, 455 m SE)</td><td>SP 4747 8859 · 52.4932° N, 1.3023° W</td></tr>
+            <tr><td><span class="ruin-badge">V-03</span></td><td><b>AD 44–47 Roman Fort</b> (Wigston Parva, NW)</td><td>SP 4640 8940 · 52.5005° N, 1.3179° W</td></tr>
+            <tr><td><span class="ruin-badge">V-04</span></td><td><b>Venonis Roman Villa Site</b> (450 m E of junction)</td><td>SP 4778 8873 · 52.4944° N, 1.2977° W</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="arch-card">
+        <img src="img/venonis-roman-ruins-park.png" alt="Preserved Roman Venonis archaeological park framed by Classical Baroque pavilions">
+        <div class="arch-cap"><b>Venonis Archaeological Sanctuary:</b> Low excavated Roman wall foundations and cobbled Watling Street × Fosse Way crossroads paving, preserved inside Venonis's green central precinct and framed by Portland stone Baroque pavilions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Why High Cross">
+    <div class="kicker">Strategic Geography · The Roman Crossroads of Britain</div>
+    <h2>Why High Cross / Venonis</h2>
+    <p class="lead">High Cross stands where the two great Roman roads of Britain cross: <b>Watling Street</b> (the A5), running from the Kent coast through London and St Albans to Wroxeter and Chester, and the <b>Fosse Way</b>, running from Exeter through Cirencester to Leicester and Lincoln. The Roman station of <b>Venonis</b> (Venonae) grew up at this junction, on the county boundary between Leicestershire and Warwickshire.</p>
+    <div class="grid-3">
+      <div class="card navy">
+        <h3>The Crossing of the Two Roads</h3>
+        <p>No other point in Britain joins the north-west road and the south-west-to-north-east road so directly. A capital here sits on the oldest national crossroads, with Watling Street and the Fosse Way becoming its two grand ceremonial avenues.</p>
+      </div>
+      <div class="card">
+        <h3>Between East and West Midlands</h3>
+        <p>The site lies on the Leicestershire (<b>TLF</b> East Midlands) – Warwickshire (<b>TLG</b> West Midlands) border, between Hinckley, Lutterworth, Rugby and Nuneaton, and within reach of Coventry and Leicester.</p>
+      </div>
+      <div class="card crimson">
+        <h3>Central to the Whole Kingdom</h3>
+        <p>About 145 km north-west of London, 35 km east of Birmingham, 150 km south-east of Manchester and 180 km north-east of Cardiff, with the M1, M6 and M69 motorways and the West Coast Main Line close by — a capital placed for every nation and region of the UK.</p>
+      </div>
+    </div>
+    <div class="quote-box"><small>Founding Idea</small>London remains the historic royal and commercial capital; Venonis is the new federal seat, set at the crossroads where England's Roman roads — and the roads to Wales, Scotland and the Irish Sea — meet.</div>
+  </section>
+
+  <!-- SLIDE 3: MAP -->
+  <section class="slide" data-title="Map">
+    <div class="kicker">Real-Terrain Cartography · Exact Geodesic Survey</div>
+    <h2>The 12 km Octagon on the Midlands Landscape</h2>
+    <div class="map-split">
+      <div class="map-frame">
+        <a href="venonis-map.png" target="_blank" rel="noopener"><img src="venonis-map.png" alt="Venonis real-terrain geodesic map: 12 km octagon and 32 boundary stones around High Cross"></a>
+      </div>
+      <div>
+        <div class="card">
+          <h3>What the Map Shows</h3>
+          <ul>
+            <li>The gold-and-navy 12 km octagon centred on High Cross (52.4956° N, 1.3206° W)</li>
+            <li>All 32 civic stones VN-01 – VN-32: 8 gold corner diamonds and 24 navy intermediate stones</li>
+            <li>Watling Street (A5) in crimson and the Fosse Way in green, from OpenStreetMap</li>
+            <li>The Leicestershire–Warwickshire county boundary and neighbouring Northamptonshire</li>
+            <li>Hinckley, Lutterworth, Rugby, Nuneaton, Coventry and Leicester, plus the M1, M6 and M69</li>
+          </ul>
+        </div>
+        <div class="card navy" style="margin-top:12px">
+          <h3>Survey Note</h3>
+          <p>The design centre (52.4956° N, 1.3206° W) lies about 1.1 km west of the present A5 × Fosse Way crossroads at the High Cross hamlet, on the Warwickshire side of the county boundary, about 370 m from the boundary line. Geometry is computed on WGS84 geodesics.</p>
+        </div>
+        <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn-primary" href="venonis-map.png" target="_blank" rel="noopener">Open Full-Res Map PNG ↗</a><a class="btn-crimson" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Open Google My Maps ↗</a><a class="btn-ghost" style="color:var(--navy);border-color:var(--navy)" href="venonis-roman-ruins.kml" download>Roman Ruins KML ↓</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: OCTAGON & STONES -->
+  <section class="slide" data-title="Octagon &amp; Stones">
+    <div class="kicker">District Geometry · 32 Four-Nation Civic Boundary Stones</div>
+    <h2>The 12 km Octagon &amp; Stones VN-01 – VN-32</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="lbl">Flat-to-Flat</div><div class="val">12.0 km</div><div class="sub">Apothem 6.0 km · flat sides face N, NE, E, SE, S, SW, W, NW</div></div>
+      <div class="stat"><div class="lbl">Circumradius / Side</div><div class="val">6.494 km</div><div class="sub">Side length 4.971 km</div></div>
+      <div class="stat"><div class="lbl">Perimeter / Area</div><div class="val">39.765 km</div><div class="sub">Area 119.29 km²</div></div>
+      <div class="stat"><div class="lbl">Boundary Stones</div><div class="val">32 Stones</div><div class="sub">4 per side: 8 corners + 24 intermediate · 1.243 km spacing</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Eight Corners of the Octagon</h3>
+        <table class="tbl">
+          <tr><th>Stone</th><th>Corner</th><th>Latitude</th><th>Longitude</th></tr>
+          <tr><td>VN-01</td><td>North-North-East</td><td>52.5495137° N</td><td>1.2839623° W</td></tr>
+          <tr><td>VN-05</td><td>East-North-East</td><td>52.5179012° N</td><td>1.2322121° W</td></tr>
+          <tr><td>VN-09</td><td>East-South-East</td><td>52.4732328° N</td><td>1.2323017° W</td></tr>
+          <tr><td>VN-13</td><td>South-South-East</td><td>52.4416745° N</td><td>1.2840518° W</td></tr>
+          <tr><td>VN-17</td><td>South-South-West</td><td>52.4416745° N</td><td>1.3571482° W</td></tr>
+          <tr><td>VN-21</td><td>West-South-West</td><td>52.4732328° N</td><td>1.4088983° W</td></tr>
+          <tr><td>VN-25</td><td>West-North-West</td><td>52.5179012° N</td><td>1.4089879° W</td></tr>
+          <tr><td>VN-29</td><td>North-North-West</td><td>52.5495137° N</td><td>1.3572377° W</td></tr>
+        </table>
+        <p style="font-size:.84rem;color:var(--muted);margin-top:8px">Numbered clockwise from VN-01. Three intermediate stones stand on each side at the quarter points, 1,242.6 m apart. Maximum computed spacing error 0.005 m.</p>
+      </div>
+      <div class="card crimson">
+        <h3>Strictly Civic Four-Nation Inscription</h3>
+        <p>Each stone is a Portland stone pillar with a bronze plaque carrying a strictly civic inscription in the four languages of the United Kingdom — English, Welsh, Scottish Gaelic and Irish — with no emblems beyond the federal seal:</p>
+        <div class="insc">
+          <div><small>English</small>Jurisdiction of the Federal Capital of Venonis</div>
+          <div><small>Cymraeg · Welsh</small>Awdurdodaeth Prifddinas Ffederal Venonis</div>
+          <div><small>Gàidhlig · Scottish Gaelic</small>Ùghdarras Prìomh-bhaile Feadarail Venonis</div>
+          <div><small>Gaeilge · Irish</small>Dlínse Phríomhchathair Chónaidhme Venonis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: MASTER PLAN -->
+  <section class="slide" data-title="Cleared-Footprint City">
+  <div class="slide-inner">
+    <div class="kicker">Full Cleared-Footprint Capital Buildout · Zero Modern Glass Towers</div>
+    <h2>Venonis: Cleared-Footprint Classical Baroque Capital City</h2>
+    <p class="lead">Obstructing modern structures inside the central federal precinct are cleared completely to create a unified Wren &amp; Vanbrugh Portland stone capital around the preserved Roman Venonis crossroads.</p>
+    <div class="grid-2" style="margin-top:12px;align-items:start">
+      <div class="arch-card">
+        <img src="img/venonis-aerial-baroque.png" alt="Aerial rendering of Venonis 12 km Classical Baroque octagonal capital city">
+        <div class="arch-cap"><b>12 km Regular Octagon Master Plan:</b> Formal radiating Versailles-style green avenues along Watling Street and the Fosse Way, octagonal grand ring boulevard, classical stone ministries, and rolling English Midlands parkland.</div>
+      </div>
+      <div class="card">
+        <h3>Cleared-Footprint Urban Code</h3>
+        <ul>
+          <li><b>Full Precinct Clearance:</b> All obstructing modern buildings, warehouses, and ad-hoc commercial strips within the central federal core are removed to restore unbroken axial sightlines from the Great Rotunda to the 12 km octagonal perimeter.</li>
+          <li><b>Protected Archaeological Core:</b> The four Roman Venonis sites (<code>V-01</code>–<code>V-04</code>) remain untouched beneath open manicured lawns and stone-paved sanctuary plazas.</li>
+          <li><b>Classical Baroque &amp; Palladian Mandate:</b> Warm Portland stone, Bath limestone, Welsh slate, lead domes, and rusticated colonnades inspired by Sir Christopher Wren and Sir John Vanbrugh. <b>Zero steel-and-glass skyscrapers.</b></li>
+          <li><b>Four-Nation Gardens &amp; Octagonal Ring:</b> Ceremonial gardens for England, Wales, Scotland, and Northern Ireland ringed by the 39.77 km perimeter boulevard and 32 inscribed civic boundary stones (<code>VN-01</code>–<code>VN-32</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="High Cross &amp; VR">
+  <div class="slide-inner">
+    <div class="kicker">Restored 1712 Monument · Walkable WebXR Capital</div>
+    <h2>The Restored High Cross Monument &amp; Great Federal Rotunda</h2>
+    <p class="lead">At the heart of the cleared precinct, the 1712 Four-Doric-Column Monument stands restored inside the Venonis Sanctuary directly before the domed UK Federal Parliament.</p>
+    <div class="grid-2" style="margin-top:12px;align-items:start">
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h3>Walk Venonis Live in 3D &amp; Meta Quest VR</h3>
+          <ul>
+            <li><b>Watling Street &amp; Fosse Way Grand Avenues:</b> Full-scale ceremonial stone boulevards intersecting at the Venonis Sanctuary.</li>
+            <li><b>Restored 1712 High Cross Monument:</b> Four classical Doric columns on a stepped plinth crowned by the carved orb and cross, flanked by excavated Roman ruin walls.</li>
+            <li><b>Great Federal Rotunda &amp; UK Parliament:</b> Domed Portland stone capitol with pedimented portico, colonnaded wings, crimson/navy/gold banners, and Classical Baroque Ministries.</li>
+            <li><b>Glowing 12 km Octagonal Boundary Ring:</b> All 32 civic stones visible on the skyline, with in-VR portals linking directly to Danubia, Nordia, Palaces, and Fowling Pond.</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn-crimson" href="https://joshfreeman.org/vr/?spot=venonis">Enter Venonis in VR →</a>
+          <a class="btn-primary" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener">Explore Google My Maps ↗</a>
+        </div>
+      </div>
+      <div class="arch-card">
+        <img src="img/venonis-high-cross-rotunda.png" alt="Restored 1712 High Cross Four-Doric-Column Monument in front of Venonis Great Federal Rotunda">
+        <div class="arch-cap"><b>High Cross Plaza &amp; Parliament:</b> Restored 1712 four-column Doric monument with orb and cross in front of the domed UK Federal Parliament adorned with crimson, navy, and gold civic banners.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- SLIDE 6: PARLIAMENT -->
+  <section class="slide" data-title="Parliament">
+    <div class="kicker">United Kingdom Federal Parliament · VEN Federal District Presiding Seat</div>
+    <h2>UK Federal Parliament of the 12 ITL 1 Regions</h2>
+    <p class="lead">Venonis houses the United Kingdom Federal Parliament, uniting all 12 UK ITL 1 regions (TLC–TLN), the 3 Crown Dependencies and the 13 British Overseas Territories, with the <b>ALB Venonis Federal District</b> as the neutral presiding seat.</p>
+    <div class="reg">
+      <div><b>TLC</b>North East</div><div><b>TLD</b>North West</div><div><b>TLE</b>Yorkshire &amp; the Humber</div><div><b>TLF</b>East Midlands</div>
+      <div><b>TLG</b>West Midlands</div><div><b>TLH</b>East of England</div><div><b>TLI</b>London</div><div><b>TLJ</b>South East</div>
+      <div><b>TLK</b>South West</div><div><b>TLL</b>Wales</div><div><b>TLM</b>Scotland</div><div><b>TLN</b>Northern Ireland</div>
+      <div class="alb"><b>VEN</b>Venonis Federal District (presiding seat)</div>
+      <div><b>CD</b>Jersey · Guernsey · Isle of Man</div>
+      <div style="grid-column:span 2"><b>BOT</b>13 British Overseas Territories: Gibraltar, Bermuda, Falkland Islands, Cayman Islands, British Virgin Islands, Turks &amp; Caicos, Anguilla, Montserrat, St Helena, Ascension &amp; Tristan da Cunha, Pitcairn, British Indian Ocean Territory, South Georgia &amp; South Sandwich Islands, Akrotiri &amp; Dhekelia</div>
+    </div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card navy"><h3>Two Chambers</h3><p>A regional chamber of the 12 ITL 1 regions seated by territory, and a chamber for the nations and territories, meeting in a Palladian parliament palace on the Watling Street axis.</p></div>
+      <div class="card"><h3>Non-Partisan Territorial Seating</h3><p>Following the Danubia model, benches sit by region rather than party bloc, with voluntary cross-border issue caucuses and no party control of the floor.</p></div>
+      <div class="card crimson"><h3>Twin of Observer Chamber II</h3><p>Venonis is the domestic capital twin of <b>Observer Chamber II (United Kingdom &amp; Realms)</b> in Danubia's Parliament — <a href="/danubia/parliament/">joshfreeman.org/danubia/parliament/</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CAPITAL QUARTET -->
+  <section class="slide" data-title="Capital Quartet">
+    <div class="kicker">Four Capitals · Four Classical Geometries</div>
+    <h2>The Capital Quartet: Danubia, Nordia, NL3 &amp; Venonis</h2>
+    <p class="lead">Venonis completes a set of four European capitals, each with its own classical geometry.</p>
+    <div class="quartet">
+      <div class="qcard">
+        <svg viewBox="0 0 100 100"><polygon points="50,8 92,50 50,92 8,50" fill="#FAF8F3" stroke="#13294B" stroke-width="4"/><polygon points="50,8 92,50 50,92 8,50" fill="none" stroke="#C59B27" stroke-width="1.6" transform="scale(0.9) translate(5.5,5.5)"/></svg>
+        <h3>Danubia</h3><p><b>16 × 16 km diamond</b> · 256 km²<br>European Federal Capital, Austria–Slovakia–Hungary tripoint</p><a href="/danubia/">joshfreeman.org/danubia/ ↗</a>
+      </div>
+      <div class="qcard">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="#FAF8F3" stroke="#13294B" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="#C59B27" stroke-width="1.6"/></svg>
+        <h3>Nordia</h3><p><b>10 km circle</b> · 78.54 km²<br>Northern Capital for Danubia, Svinesund / Iddefjord</p><a href="/nordia/">joshfreeman.org/nordia/ ↗</a>
+      </div>
+      <div class="qcard">
+        <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="28" fill="#FAF8F3" stroke="#13294B" stroke-width="4"/><ellipse cx="50" cy="50" rx="39" ry="23.5" fill="none" stroke="#C59B27" stroke-width="1.6"/></svg>
+        <h3>NL3 Oval</h3><p><b>8 × 5 km oval</b><br>Western / Day Capital for Danubia, Groene Hart (NL3)</p><a href="https://www.google.com/maps/d/viewer?mid=1zk9iD4mSpFhsYoqQdKLA_swAkIoIKYI" target="_blank" rel="noopener">NL3 Oval on Google My Maps ↗</a>
+      </div>
+      <div class="qcard here">
+        <svg viewBox="0 0 100 100"><polygon points="34,8 66,8 92,34 92,66 66,92 34,92 8,66 8,34" fill="#0B1A32" stroke="#C59B27" stroke-width="4"/></svg>
+        <h3>Venonis</h3><p><b>12 km octagon</b> · 119.29 km²<br>Federal Capital of the United Kingdom, High Cross / Venonis</p><a href="#s1" onclick="goSlide(0);return false" style="color:var(--gold-light)">You are here</a>
+      </div>
+    </div>
+    <div class="quote-box"><small>Shared Design Code</small>All four capitals share the Classical Baroque code — stone colonnades, domes, grand avenues and civic boundary stones — in navy, gold and crimson, with each capital carrying the geometry of its own landscape.</div>
+  </section>
+
+  <!-- SLIDE 8: RESOURCES -->
+  <section class="slide" data-title="Resources">
+    <div class="kicker">Downloads &amp; Sister Capitals</div>
+    <h2>Venonis Resources &amp; Links</h2>
+    <div class="res-grid">
+      <a class="res-link" href="https://joshfreeman.org/vr/?spot=venonis"><div><div class="r-title">Enter Venonis in VR (WebXR &amp; 3D)</div><div class="r-sub">Walk the cleared-footprint Classical Baroque capital, 1712 Monument &amp; Roman Venonis ruins</div></div><span class="arrow">→</span></a>
+      <a class="res-link" href="https://www.google.com/maps/d/viewer?mid=1HyDTjmVNd0m_zvzvVMXY5uvn4oz3nhI" target="_blank" rel="noopener"><div><div class="r-title">Venonis on Google My Maps</div><div class="r-sub">Interactive 12 km octagon, Roman roads, and 32 four-nation boundary stones</div></div><span class="arrow">↗</span></a>
+      <a class="res-link" href="venonis-roman-ruins.kml" download><div><div class="r-title">Roman Venonis Ruins KML (V-01 – V-04)</div><div class="r-sub">4 verified Roman &amp; 1712 High Cross heritage placemarks ready for Google My Maps</div></div><span class="arrow">↓</span></a>
+
+      <a class="res-link" href="Venonis-One-Page-Summary.pdf" target="_blank" rel="noopener"><div><div class="r-title">Venonis One-Page Summary (PDF)</div><div class="r-sub">Print-ready A4 landscape executive brief with map, key stats, 12 ITL 1 regions and 32-stone octagon</div></div><span class="arrow">↓</span></a>
+      <a class="res-link" href="venonis-map.png" target="_blank" rel="noopener"><div><div class="r-title">Real-Terrain Geodesic Map (PNG)</div><div class="r-sub">12 km octagon, Roman roads, county boundaries and 32 civic stones</div></div><span class="arrow">↓</span></a>
+      <a class="res-link" href="venonis-32-markers.kml" download><div><div class="r-title">32 Boundary Stones &amp; Octagon (KML)</div><div class="r-sub">WGS84 octagon boundary, centre pin, Roman road axes and stones VN-01 – VN-32 for Google Earth / My Maps</div></div><span class="arrow">↓</span></a>
+      <a class="res-link" href="markers_32.json" target="_blank" rel="noopener"><div><div class="r-title">Geodetic Data (JSON)</div><div class="r-sub">Exact coordinates, dimensions, axes and inscriptions for all 32 stones</div></div><span class="arrow">↓</span></a>
+      <a class="res-link" href="/danubia/parliament/"><div><div class="r-title">Danubia Parliament &amp; Observer Parliaments</div><div class="r-sub">Observer Chamber II — United Kingdom &amp; Realms (12 ITL 1 + Crown Dependencies + BOTs)</div></div><span class="arrow">↗</span></a>
+      <a class="res-link" href="/danubia/"><div><div class="r-title">Danubia — European Federal Capital</div><div class="r-sub">16 × 16 km Classical Baroque capital on the Danube tri-border</div></div><span class="arrow">↗</span></a>
+      <a class="res-link" href="/nordia/"><div><div class="r-title">Nordia — Northern Capital for Danubia</div><div class="r-sub">10 km circular Classical Baroque Nordic district at Svinesund / Iddefjord</div></div><span class="arrow">↗</span></a>
+      <a class="res-link" href="/"><div><div class="r-title">joshfreeman.org Home</div><div class="r-sub">Return to main portfolio &amp; projects directory</div></div><span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottombar">
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn">← Prev</button>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </div>
+  <div class="counter" id="counter">1 / 11</div>
+</footer>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const chapEl = document.getElementById('chapters');
+const progEl = document.getElementById('progress');
+const cntEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+let cur = 0;
+
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.textContent = (i + 1) + '. ' + (s.dataset.title || ('Slide ' + (i + 1)));
+  b.onclick = () => goSlide(i);
+  chapEl.appendChild(b);
+});
+const chapBtns = Array.from(chapEl.querySelectorAll('button'));
+
+function goSlide(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  chapBtns.forEach((b, k) => b.classList.toggle('active', k === cur));
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  cntEl.textContent = (cur + 1) + ' / ' + slides.length;
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  history.replaceState(null, '', '#s' + (cur + 1));
+}
+prevBtn.onclick = () => goSlide(cur - 1);
+nextBtn.onclick = () => goSlide(cur + 1);
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goSlide(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goSlide(cur - 1); }
+});
+const hashM = location.hash.match(/^#s(\d+)$/);
+if (hashM) goSlide(parseInt(hashM[1], 10) - 1);
+else goSlide(0);
+</script>
+</body>
+</html>

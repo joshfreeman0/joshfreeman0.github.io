@@ -361,11 +361,11 @@ export async function buildAlbion(waterMat) {
   const portals = [];
 
   // Load geographic metadata, real ESRI satellite imagery, and real AWS Terrarium elevation
-  const geo = await (await fetch('albion-geo.json?v=albion2')).json();
+  const geo = await (await fetch('albion-geo.json?v=venonis1')).json();
   const [satTex, hImg] = await Promise.all([
     new Promise((res, rej) => {
       const loader = new THREE.TextureLoader();
-      loader.load('albion-terrain.jpg?v=albion2', (t) => {
+      loader.load('albion-terrain.jpg?v=venonis1', (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 8;
         res(t);
@@ -375,7 +375,7 @@ export async function buildAlbion(waterMat) {
       const img = new Image();
       img.onload = () => res(img);
       img.onerror = rej;
-      img.src = 'albion-height.png?v=albion2';
+      img.src = 'albion-height.png?v=venonis1';
     })
   ]);
 
@@ -991,11 +991,11 @@ export async function buildAlbion(waterMat) {
       } else if (w === 7 && side === 1) {
         buildWalkablePalace('court', px, pz, faceCenter);
         courtPos = { x: px, z: pz, rot: faceCenter };
-        makeLabel(group, 'Supreme Court of Albion', px, 35.5, pz, 0.85);
+        makeLabel(group, 'Supreme Court of Venonis', px, 35.5, pz, 0.85);
       } else if (w === 3 && side === -1) {
         buildWalkablePalace('treasury', px, pz, faceCenter);
         treasuryPos = { x: px, z: pz, rot: faceCenter };
-        makeLabel(group, 'Grand Treasury Rotunda', px, 35.5, pz, 0.85);
+        makeLabel(group, 'Grand Treasury of Venonis', px, 35.5, pz, 0.85);
       } else {
         buildExteriorRingPalace(px, pz, faceCenter);
       }
@@ -1380,7 +1380,7 @@ export async function buildAlbion(waterMat) {
     dummy.position.set(st.x, sy + 9.8, st.z);
     dummy.updateMatrix();
     capInst.setMatrixAt(idx, dummy.matrix);
-    const shortId = (st.name.match(/A-d+/) || [st.name])[0];
+    const shortId = ((st.name.match(/A-\d+/) || [st.name])[0]).replace(/^A-/, 'VN-');
     // Show crisp floating labels on corner stones and every 2nd stone for readability
     if (idx % 2 === 0) {
       makeLabel(group, shortId, st.x, sy + 14.5, st.z, 1.45, 'rgba(19,41,75,0.9)', '#f5d77a');
@@ -1605,12 +1605,12 @@ export async function buildAlbion(waterMat) {
   };
 
   const xrSpots = [
-    () => ({ x: 0, z: 68, y: 0.16, face: [0, 0], banner: 'ALBION · GRAND CAPITOL PLAZA' }),
+    () => ({ x: 0, z: 68, y: 0.16, face: [0, 0], banner: 'VENONIS · GRAND CAPITOL PLAZA' }),
     () => ({ x: 0, z: 9, y: 2.64, face: [0, -10], banner: 'CAPITOL GRAND ROTUNDA · COFFERED DOME' }),
-    () => ({ x: 0, z: -21, y: 2.64, face: [0, -40], banner: 'UK FEDERAL PARLIAMENT HEMICYCLE' }),
+    () => ({ x: 0, z: -21, y: 2.64, face: [0, -40], banner: 'VENONIS FEDERAL PARLIAMENT HEMICYCLE' }),
     () => ({ x: 0, z: 38, y: 2.64, face: [0, 22], banner: 'IMPERIAL GRAND MARBLE STAIRCASE' }),
-    () => ({ x: mirrorsPos ? mirrorsPos.x : 78, z: mirrorsPos ? mirrorsPos.z : 182, y: 1.44, face: [0, 0], banner: 'DIPLOMATIC HALL OF MIRRORS' }),
-    () => ({ x: courtPos ? courtPos.x : -78, z: courtPos ? courtPos.z : 182, y: 1.44, face: [0, 0], banner: 'SUPREME COURT OF ALBION' }),
+    () => ({ x: mirrorsPos ? mirrorsPos.x : 78, z: mirrorsPos ? mirrorsPos.z : 182, y: 1.44, face: [0, 0], banner: 'DIPLOMATIC HALL OF MIRRORS · VENONIS' }),
+    () => ({ x: courtPos ? courtPos.x : -78, z: courtPos ? courtPos.z : 182, y: 1.44, face: [0, 0], banner: 'SUPREME COURT OF VENONIS' }),
     () => ({ x: hc.x + 10, z: hc.z + 12, y: hc.y + 0.35, face: [hc.x, hc.z], banner: 'V-01 · 1712 HIGH CROSS & ROMAN VENONIS' })
   ];
 
