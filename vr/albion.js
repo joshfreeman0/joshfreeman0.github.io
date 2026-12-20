@@ -2775,6 +2775,14 @@ export async function buildAlbion(waterMat) {
   const pPal = makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', 36, 0.16, 66, faceTo(36, 66, 0, 58));
   group.add(pFp.group, pDan.group, pNor.group, pPal.group);
   portals.push(pFp.hitMesh, pDan.hitMesh, pNor.hitMesh, pPal.hitMesh);
+  // Albion Central Rail Terminus forecourt → NL3 Groene Hart Oval (Tristate City Capital) via the Continental Express HSR
+  {
+    const stA = 236 * Math.PI / 180, stC = [Math.sin(stA) * 372, -Math.cos(stA) * 372], stD = [Math.sin(stA), -Math.cos(stA)];
+    const px = stC[0] - stD[0] * 118, pz = stC[1] - stD[1] * 118;
+    const pNl3 = makeVrPortal('tristate', 'Tristate / NL3', 'Groene Hart Oval · Express HSR', px, groundAt(px, pz) + 0.1, pz, faceTo(px, pz, stC[0] - stD[0] * 80, stC[1] - stD[1] * 80));
+    group.add(pNl3.group);
+    portals.push(pNl3.hitMesh);
+  }
 
   // ============================================================================
   // 9. CAMERA VIEWS & WALKABLE WEBXR SPOTS

@@ -4,6 +4,7 @@ import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
 import { buildNordia } from './nordia.js?v=nordia3';
 import { buildAlbion } from './albion.js?v=albion4';
+import { buildNL3 } from './nl3.js?v=nl3a';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
 
 const $ = (id) => document.getElementById(id);
@@ -30,8 +31,8 @@ function heightAt(x, z) {
 }
 function wetAt(x, z) { const c = Math.max(0, Math.min(M.gw - 1, Math.round((x - M.x0) / M.cell - 0.5))), r = Math.max(0, Math.min(M.gh - 1, Math.round((z - M.z0) / M.cell - 0.5))); return WET[r * M.gw + c]; }
 const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
-let activeWorld = 'fowling', danubia = null, nordia = null, albion = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
-const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
+let activeWorld = 'fowling', danubia = null, nordia = null, albion = null, nl3 = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
+const groundAt = (x, z) => (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'tristate' && nl3) ? nl3.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -350,6 +351,10 @@ albion = await buildAlbion(waterMat);
 albion.group.visible = false;
 scene.add(albion.group);
 Object.assign(views, albion.views);
+nl3 = await buildNL3();
+nl3.group.visible = false;
+scene.add(nl3.group);
+Object.assign(views, nl3.views);
 
 // VR Portals inside Fowling Pond (near Summer Village spawn) to enter Danubia or Palaces without leaving VR
 const fpPortal = makeVrPortal(
@@ -382,6 +387,9 @@ danubia.group.add(danAlbionPortal.group);
 danubia.portals.push(danAlbionPortal.hitMesh);
 const fpAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x + 16, SV.V.z - 3, SV.V.x, SV.V.z));
 fpGroup.add(fpAlbionPortal.group);
+// Fowling Pond → Tristate / NL3 Groene Hart Oval (Tristate City Capital)
+const fpNl3Portal = makeVrPortal('tristate', 'Tristate / NL3', 'Groene Hart Oval Capital', SV.V.x + 16, fpGroundAt(SV.V.x + 16, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x + 16, SV.V.z + 5, SV.V.x, SV.V.z));
+fpGroup.add(fpNl3Portal.group);
 
 async function ensurePalaces() {
   if (palaces) return palaces;
@@ -404,9 +412,9 @@ async function ensurePalaces() {
   return palacesLoading;
 }
 
-const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
-const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpAlbionPortal.hitMesh];
-const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
+const activeGroundMeshes = () => (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'tristate' && nl3) ? nl3.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
+const activePortals = () => (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh];
+const activeXrSpots = () => (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'tristate' && nl3) ? nl3.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
 
 function showBanner(text) {
   const c = flyTag.userData.c, g = c.getContext('2d');
@@ -419,26 +427,29 @@ function showBanner(text) {
 }
 
 async function switchWorld(name, opts = {}) {
-  if (name !== 'danubia' && name !== 'nordia' && name !== 'albion' && name !== 'fowling' && name !== 'palaces') return;
+  if (name !== 'danubia' && name !== 'nordia' && name !== 'albion' && name !== 'tristate' && name !== 'fowling' && name !== 'palaces') return;
   if (name === 'palaces') await ensurePalaces();
   activeWorld = name;
   fpGroup.visible = (name === 'fowling');
   danubia.group.visible = (name === 'danubia');
   if (nordia) nordia.group.visible = (name === 'nordia');
   if (albion) albion.group.visible = (name === 'albion');
-  if (scene.fog) { scene.fog.near = name === 'albion' ? 3200 : 700; scene.fog.far = name === 'albion' ? 22000 : 6000; } // Albion: clear Midlands air so the 12 km parkland reads from the air
+  if (nl3) nl3.group.visible = (name === 'tristate');
+  if (scene.fog) { scene.fog.near = (name === 'albion' || name === 'tristate') ? 3200 : 700; scene.fog.far = (name === 'albion' || name === 'tristate') ? 22000 : 6000; } // Albion: clear Midlands air so the 12 km parkland reads from the air
   if (palaces) palaces.group.visible = (name === 'palaces');
   document.body.classList.toggle('world-danubia', name === 'danubia');
   document.body.classList.toggle('world-nordia', name === 'nordia');
   document.body.classList.toggle('world-albion', name === 'albion');
+  document.body.classList.toggle('world-tristate', name === 'tristate');
   document.body.classList.toggle('world-palaces', name === 'palaces');
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
-  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodyAlb = $('info-albion'), bodyPal = $('info-palaces');
-  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'albion' ? 'VR · Albion' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
+  const titleEl = $('info-title'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodyAlb = $('info-albion'), bodyNl3 = $('info-tristate'), bodyPal = $('info-palaces');
+  if (titleEl) titleEl.textContent = name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · NL3 Tristate Capital' : name === 'palaces' ? 'VR · Palaces' : 'VR · Fowling Pond';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
   if (bodyNor) bodyNor.style.display = name === 'nordia' ? '' : 'none';
   if (bodyAlb) bodyAlb.style.display = name === 'albion' ? '' : 'none';
+  if (bodyNl3) bodyNl3.style.display = name === 'tristate' ? '' : 'none';
   if (bodyPal) bodyPal.style.display = name === 'palaces' ? '' : 'none';
 
   const targetPalaceSpot = (name === 'palaces') ? (resolvePalaceSpot(opts.spot) || currentPalaceSpot || 'blenheim-palace') : null;
@@ -454,6 +465,7 @@ async function switchWorld(name, opts = {}) {
       if (name === 'danubia') u.searchParams.set('spot', 'danubia');
       else if (name === 'nordia') u.searchParams.set('spot', 'nordia');
     else if (name === 'albion') u.searchParams.set('spot', 'albion');
+    else if (name === 'tristate') u.searchParams.set('spot', 'tristate');
       else if (name === 'palaces') u.searchParams.set('spot', targetPalaceSpot || 'blenheim-palace');
       else u.searchParams.delete('spot');
       history.replaceState(null, '', u.pathname + u.search);
@@ -466,9 +478,9 @@ async function switchWorld(name, opts = {}) {
       ? palaces.xrSpotById[targetPalaceSpot]()
       : activeXrSpots()[0]();
     placeRig(xrTarget);
-    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'NL3 GROENE HART OVAL · TRISTATE CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : 'FOWLING POND 1600'));
   } else {
-    const viewKey = name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : 'overview';
+    const viewKey = name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : 'overview';
     const v = views[viewKey];
     if (v) {
       if (opts.instant) {
@@ -540,17 +552,17 @@ let worldFlight = null;
 async function flyBetweenWorlds(targetWorld) {
   if (targetWorld === activeWorld) return;
   if (renderer.xr.isPresenting) {
-    showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK FEDERAL CAPITAL' : 'FLYING TO FOWLING POND 1600');
+    showBanner(targetWorld === 'albion' ? 'FLYING TO ALBION · UK FEDERAL CAPITAL' : targetWorld === 'tristate' ? 'FLYING TO NL3 · TRISTATE CAPITAL' : targetWorld === 'danubia' ? 'FLYING TO DANUBIA' : targetWorld === 'nordia' ? 'FLYING TO NORDIA' : 'FLYING TO FOWLING POND 1600');
     await switchWorld(targetWorld);
     return;
   }
-  const destViewKey = targetWorld === 'albion' ? 'a-overview' : targetWorld === 'danubia' ? 'd-overview' : targetWorld === 'nordia' ? 'n-overview' : 'overview';
+  const destViewKey = targetWorld === 'albion' ? 'a-overview' : targetWorld === 'tristate' ? 't-arrival' : targetWorld === 'danubia' ? 'd-overview' : targetWorld === 'nordia' ? 'n-overview' : 'overview';
   const startP = camera.position.clone();
   const startT = controls.target.clone();
   const climbP = startP.clone().add(new THREE.Vector3(0, 680, -320));
   const climbT = startT.clone().add(new THREE.Vector3(0, 140, -240));
   fly = null;
-  status(targetWorld === 'albion' ? 'Flying to Albion · Venonis Citadel, High Cross…' : 'Flying to Fowling Pond 1600…');
+  status(targetWorld === 'albion' ? 'Flying to Albion · Venonis Citadel, High Cross…' : targetWorld === 'tristate' ? 'Flying to NL3 Groene Hart Oval · Tristate City Capital…' : targetWorld === 'danubia' ? 'Flying to Danubia…' : targetWorld === 'nordia' ? 'Flying to Nordia…' : 'Flying to Fowling Pond 1600…');
   worldFlight = { phase: 'climb', t0: performance.now(), dur: 1100, targetWorld, destViewKey, p0: startP, q0: startT, p1: climbP, q1: climbT };
 }
 document.querySelectorAll('[data-fly-world]').forEach(b => b.addEventListener('click', () => flyBetweenWorlds(b.dataset.flyWorld)));
@@ -716,6 +728,7 @@ const initSpot = new URLSearchParams(location.search).get('spot');
 const initPalace = resolvePalaceSpot(initSpot);
 if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
+else if (initSpot === 'tristate' || initSpot === 'nl3') { switchWorld('tristate', { instant: true, keepUrl: initSpot === 'tristate' }); status(''); } // ?spot=nl3 is an alias -> URL bar becomes ?spot=tristate
 else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
   status(''); }
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }

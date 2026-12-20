@@ -38,7 +38,10 @@ canvas{display:block}
 #hud button.world-btn.active{background:#C59B27;color:#13294B;border-color:#C59B27}
 #hud a.hud-link.slides-btn{background:#9E1B32;color:#fff}
 #hud .fp-only{display:inline-flex}
-#hud .danubia-only,#hud .nordia-only,#hud .albion-only,#hud .palaces-only{display:none}
+#hud .danubia-only,#hud .nordia-only,#hud .albion-only,#hud .palaces-only,#hud .tristate-only{display:none}
+body.world-danubia #hud .tristate-only,body.world-nordia #hud .tristate-only,body.world-albion #hud .tristate-only,body.world-palaces #hud .tristate-only{display:none}
+body.world-tristate #hud .fp-only,body.world-tristate #hud .danubia-only,body.world-tristate #hud .nordia-only,body.world-tristate #hud .albion-only,body.world-tristate #hud .palaces-only{display:none}
+body.world-tristate #hud .tristate-only{display:inline-flex}
 body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world-danubia #hud .albion-only,body.world-danubia #hud .palaces-only{display:none}
 body.world-danubia #hud .danubia-only{display:inline-flex}
 body.world-nordia #hud .fp-only,body.world-nordia #hud .danubia-only,body.world-nordia #hud .albion-only,body.world-nordia #hud .palaces-only{display:none}
@@ -49,7 +52,7 @@ body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only,body.worl
 body.world-palaces #hud .palaces-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;box-sizing:border-box;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
-#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-nordia,#info.hide #info-albion,#info.hide #info-palaces,#info.hide #info-more{display:none}
+#info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-nordia,#info.hide #info-albion,#info.hide #info-tristate,#info.hide #info-palaces,#info.hide #info-more{display:none}
 #info ul{margin:6px 0;padding-left:18px}
 #info a{color:#13294B;font-weight:600}
 #info-more{margin-top:10px;padding-top:6px;border-top:1px solid rgba(197,155,39,.55)}#info-more h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9E7A16;margin:8px 0 2px}#info-more ul{margin:2px 0 4px;padding-left:18px}#info-credit{margin:8px 0 0;font-size:11.5px;color:#6a5a40}#info-space{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 4px}#info-space a{display:inline-block;padding:3px 9px;border-radius:12px;border:1.5px solid rgba(197,155,39,.6);background:rgba(19,41,75,.06);font-size:12px;line-height:1.3;text-decoration:none}
@@ -98,6 +101,12 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <p><strong>Albion</strong> — pure white Portland-stone &amp; marble Beaux-Arts UK Federal Capital, with the <strong>Venonis Citadel</strong> (historic Roman crossroads) at its heart at High Cross / Roman Venonis (<code>52.4956° N, 1.3206° W</code>) on real Midlands satellite imagery &amp; elevation. Beaux-Arts &amp; Classical Baroque octagonal citadel with walkable Capitol interiors (Grand Rotunda, Parliament Hemicycle, Imperial Marble Staircase), 16 domed ring palaces (walkable Hall of Mirrors, Supreme Court, Grand Treasury), eight wide tree-lined Park Boulevards with green medians running from the Venonis Citadel out to all 32 boundary stones, sweeping curved parkways, a Grand Reflecting Canal, a meandering river and ponds, white-stone villas and crescents, the Albion Central Rail Terminus with four high-speed lines, and the outer Orbital Motorway Ring, all 32 Albion boundary stones (<code>A-01</code>–<code>A-32</code>), and all 4 Roman Venonis ruins (<code>V-01</code>–<code>V-04</code>).</p>
 <p><b>Fly Seamless:</b> Click <b>✈ Fly to Fowling Pond</b> (or enter the glowing VR Portal on Capitol Plaza) to fly directly between Albion and Fowling Pond inside the same VR world.</p>
 </div>
+<div id="info-tristate" style="display:none">
+<p><b>NL3 Groene Hart Oval — Tristate City Capital</b> (<code>52.0850° N, 4.8000° E</code>) — the <b>8 × 5 km Western Day Capital</b> of the <a href="/tristate/">Tristate City Network</a>, on the Oude Rijn in the Groene Hart, halfway between Zoetermeer and Utrecht.</p>
+<ul><li>Gold &amp; navy Classical Baroque Day Capital pavilion with dome, portico and formal parterres</li><li>Oude Rijn canal and cross-canal with stone bridges</li><li>24 civic boundary stones (W-01 … W-24) around the gold-and-crimson oval promenade</li><li><b>Albion–NL3 High-Speed Rail Terminus</b> with the Continental Express from Albion (via London St Pancras, the Channel Tunnel, Lille, Brussels, Antwerp and Rotterdam)</li></ul>
+<p><b>In VR:</b> Point at the glowing <b>Fowling Pond</b> or <b>Albion</b> VR Portals and pull the trigger to travel back without leaving VR.</p>
+<p><a href="/tristate/">Open the Tristate City interactive map ↗</a> · <a href="https://www.google.com/maps/d/viewer?mid=1zk9iD4mSpFhsYoqQdKLA_swAkIoIKYI" target="_blank" rel="noopener">NL3 Oval on Google My Maps ↗</a> · <a href="/albion/">Albion ↗</a></p>
+</div>
 <div id="info-palaces" style="display:none">
 <p><b>Palaces &amp; Conservatory Showcase</b> — 14 walkable classical palaces and estates built from historic architectural floor plans, plus a soaring glass-vaulted botanical conservatory.</p>
 <ul><li><b>Grand Palaces:</b> Blenheim Palace, Château de Bordeaux, Orangerie Palace, Royal Courtyard Palace, Royal State Palace</li><li><b>Historic Estates &amp; Landmarks:</b> Biltmore Estate, Windsor Court Estate, Imperial Hotel Tokyo (FLW), Arts &amp; Industries Building, Thornfield Hall</li><li><b>Classical Villas &amp; Rotundas:</b> Octagonal-Rotunda Palace, Grand Apse &amp; Rotunda Estate, Sater Courtyard Villa, Double-Stair Atrium Villa, Botanical Glass Conservatory</li></ul>
@@ -123,16 +132,19 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-btn" data-world="danubia">Danubia</button>
 <button class="world-btn" data-world="nordia">Nordia</button>
 <button class="world-btn" data-world="albion">Albion</button>
+<button class="world-btn" data-world="tristate">Tristate / NL3</button>
 <button class="world-btn" data-world="palaces">Palaces</button>
 <a class="hud-link slides-btn danubia-only" href="/danubia/">Danubia Slides ↗</a>
 <a class="hud-link slides-btn nordia-only" href="/nordia/">Nordia Slides ↗</a>
 <a class="hud-link slides-btn albion-only" href="/albion/">Albion Slides ↗</a>
+<a class="hud-link slides-btn tristate-only" href="/tristate/">Tristate Map ↗</a>
 <button class="fp-only" data-view="overview">Overview</button>
 <button class="fp-only" data-view="village">Summer village</button>
 <button class="fp-only" data-view="landing">Canoe landing</button>
 <button class="fp-only" data-view="river">River camp</button>
 <button class="fp-only" data-view="fowling">Fowling camp</button>
 <button class="fp-only world-btn" data-fly-world="albion">✈ Fly to Albion</button>
+<button class="fp-only world-btn" data-fly-world="tristate">✈ Fly to Tristate / NL3 Capital</button>
 <button class="danubia-only" data-view="d-overview">Diamond</button>
 <button class="danubia-only" data-view="d-mall">Grand Mall</button>
 <button class="danubia-only" data-view="d-bastion">The Danube Bastion</button>
@@ -160,7 +172,16 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="albion-only" data-view="a-parkland">Royal Parkland</button>
 <button class="albion-only" data-view="a-boulevard">Park Boulevard</button>
 <button class="albion-only" data-view="a-station">Rail Terminus</button>
+<button class="albion-only world-btn" data-fly-world="tristate">🚄 Fly to Tristate / NL3 Capital</button>
 <button class="albion-only world-btn" data-fly-world="fowling">✈ Fly to Fowling Pond</button>
+<button class="tristate-only" data-view="t-arrival">Arrival</button>
+<button class="tristate-only" data-view="t-pavilion">Day Capital Pavilion</button>
+<button class="tristate-only" data-view="t-terminus">HSR Terminus</button>
+<button class="tristate-only" data-view="t-canal">Oude Rijn Canal</button>
+<button class="tristate-only" data-view="t-overview">Oval Overview</button>
+<button class="tristate-only" data-view="t-oval">8 × 5 km Oval</button>
+<button class="tristate-only world-btn" data-fly-world="albion">🚄 Fly to Albion</button>
+<button class="tristate-only world-btn" data-fly-world="fowling">✈ Fly to Fowling Pond</button>
 <button class="palaces-only" id="palace-prev" aria-label="Previous palace">◀</button>
 <select class="palaces-only" id="palace-select" aria-label="Choose a palace or interior"></select>
 <button class="palaces-only" id="palace-next" aria-label="Next palace">▶</button>
@@ -172,7 +193,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button id="night">Night</button>
 <button id="flybtn">Fly</button>
 </div>
-<script type="module" src="app.js?v=albion4"></script>
+<script type="module" src="app.js?v=nl3a"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');
