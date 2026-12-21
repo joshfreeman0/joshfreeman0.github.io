@@ -1275,6 +1275,10 @@ export async function buildNL3() {
   const tNor = makeVrPortal('nordia', 'Nordia Express', 'via Hamburg · Copenhagen (~719 km)', TX - 130, 1.6, TZ + 45, faceTo(TX - 130, TZ + 45, TX - 90, TZ));
   group.add(tNor.group);
   portals.push(tNor.hitMesh);
+  // Terminus Platform Portal → Scandia (Svinesund · Norway–Sweden Administrative Capital)
+  const tSca = makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden', TX - 130, 1.6, TZ + 60, faceTo(TX - 130, TZ + 60, TX - 90, TZ));
+  group.add(tSca.group);
+  portals.push(tSca.hitMesh);
 
   // ==========================================================================
   // 12. CAMERA PRESETS, WALKABLE XR SPOTS & ANIMATION TICK

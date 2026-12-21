@@ -116,5 +116,32 @@
         <coordinates>11.973600,57.708900,0</coordinates>
       </Point>
     </Placemark>
+    <Placemark>
+        <name>Oslo ↔ Scandia ↔ Gothenburg ↔ Nordia — Scandinavian Rail Spine (~446 km · ~1 h 24 min)</name>
+        <description>Scandinavian high-speed rail spine, ~446 km. Oslo Central Station (59.9139° N, 10.7522° E) → Scandia at Svinesund / Iddefjord (59.0975° N, 11.2706° E, 95.6 km) → Gothenburg (57.7089° N, 11.9736° E, 160.0 km) → Nordia at the Øresund chokepoint, Helsingør–Helsingborg (56.040° N, 12.660° E, 190.5 km).</description>
+        <styleUrl>#hsr-asn</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+10.752200,59.913900,0 10.805179,59.832358,0 10.857899,59.750794,0 10.910363,59.669208,0 10.962573,59.587599,0 11.014530,59.505970,0 11.066237,59.424318,0 11.117696,59.342645,0 11.168908,59.260951,0 11.219875,59.179236,0 11.270600,59.097500,0 11.322683,58.998455,0 11.374467,58.899387,0 11.425956,58.800297,0 11.477153,58.701185,0 11.528059,58.602052,0 11.578678,58.502896,0 11.629012,58.403720,0 11.679064,58.304522,0 11.728837,58.205303,0 11.778333,58.106064,0 11.827555,58.006803,0 11.876505,57.907522,0 11.925186,57.808221,0 11.973600,57.708900,0 12.018332,57.604720,0 12.062809,57.500522,0 12.107033,57.396307,0 12.151007,57.292075,0 12.194732,57.187826,0 12.238213,57.083560,0 12.281449,56.979277,0 12.324445,56.874977,0 12.367202,56.770661,0 12.409723,56.666329,0 12.452009,56.561981,0 12.494063,56.457616,0 12.535887,56.353236,0 12.577483,56.248839,0 12.618853,56.144427,0 12.660000,56.040000,0
+        </coordinates>
+        </LineString>
+      </Placemark>
+    <Placemark>
+        <name>Oslo Central Station (Oslo ↔ Scandia ↔ Gothenburg ↔ Nordia rail spine)</name>
+        <description>Oslo, Norway · 59.9139° N, 10.7522° E. Northern end of the Oslo ↔ Scandia ↔ Gothenburg ↔ Nordia Scandinavian rail spine.</description>
+        <styleUrl>#via-station</styleUrl>
+        <Point>
+          <coordinates>10.752200,59.913900,0</coordinates>
+        </Point>
+      </Placemark>
+    <Placemark>
+        <name>Scandia Station — Svinesund (Oslo ↔ Scandia ↔ Gothenburg ↔ Nordia rail spine)</name>
+        <description>Scandia, Svinesund / Iddefjord · 59.0975° N, 11.2706° E. Station on the Oslo ↔ Scandia ↔ Gothenburg ↔ Nordia Scandinavian rail spine.</description>
+        <styleUrl>#via-station</styleUrl>
+        <Point>
+          <coordinates>11.270600,59.097500,0</coordinates>
+        </Point>
+      </Placemark>
   </Document>
 </kml>

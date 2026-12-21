@@ -61,6 +61,7 @@ const PAGE_INFO = {
   '/danubia/parliament/': { category: 'Slides/PDF', keywords: 'danubia parliament 92 + 1 nuts 1 observer parliaments chamber vote' },
   '/albion/': { category: 'Slides/PDF', keywords: 'albion slides venonis uk united kingdom federal capital octagon white stone' },
   '/nordia/': { category: 'Slides/PDF', keywords: 'nordia slides nordic capital oresund øresund helsingor helsingborg ven denmark sweden' },
+  '/scandia/': { category: 'Slides/PDF', keywords: 'scandia slides norway sweden peninsula administrative capital svinesund iddefjord halden fredriksten oslo gothenburg' },
   '/tristate/': { category: 'Map', keywords: 'tristate city network rhenania map netherlands flanders' },
   '/map/': { title: 'Capital Map — Capital Quartet & Tristate Network (Unified 2D Map)', category: 'Map', keywords: 'capital map unified map 2d route rail map capital quartet roman roads high-speed rail legions' },
   '/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office federal diamond' },
@@ -69,7 +70,7 @@ const PAGE_INFO = {
   '/south-coast-rail/': { category: 'Research', keywords: 'south coast rail scr phase 2 phase 3 stoughton electric full build fowling pond raynham taunton east taunton cotley junction mbta massdot train railroad' },
 };
 
-const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
+const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
 
 const entries = [];
 function add(e) {
@@ -177,6 +178,7 @@ const VR = [
   ['rhenania', 'Rhenania — 3D/VR', 'Classical capital of the Tristate City Network: 8 × 5 km oval on the Oude Rijn in the Netherlands with a 12-spoke classical block grid.', 'rhenania tristate nl3 netherlands oval'],
   ['albion', 'Albion (Venonis Core) — 3D/VR', 'Pure white-stone Beaux-Arts UK federal capital, 12 km octagon with the Venonis Citadel at High Cross.', 'albion venonis uk britain high cross octagon'],
   ['nordia', 'Nordia — 3D/VR', 'Northern capital for Danubia: 10 km circular Nordic district at the Øresund chokepoint, the Helsingør–Helsingborg strait between Denmark and Sweden, with Ven Island.', 'nordia nordic oresund helsingor helsingborg ven denmark sweden'],
+  ['scandia', 'Scandia — 3D/VR', 'Norway–Sweden Peninsula Administrative Capital: 10 km circular Classical Nordic Baroque district at Svinesund / Iddefjord on the Norway–Sweden border, paired with Nordia at the Øresund.', 'scandia svinesund iddefjord norway sweden peninsula administrative capital halden'],
   ['fowling', 'Fowling Pond (~1600) — 3D/VR', 'Historic reconstruction of Fowling Pond (Pine Swamp), Raynham / Taunton MA, as it may have looked about 1600.', 'fowling pond pine swamp raynham taunton massachusetts 1600 restoration'],
   ['palaces', 'Palaces Showcase — 3D/VR', 'Walkable classical palaces and estates plus a glass-vaulted botanical conservatory.', 'palaces showcase estates conservatory'],
   ['dc', 'Washington, D.C. & White House — 3D/VR', 'White House, State Ballroom, walkable Oval Office and the restored 10 × 10-mile Federal Diamond.', 'washington dc white house oval office federal diamond'],

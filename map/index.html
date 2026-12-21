@@ -86,6 +86,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
       <button class="chip wide on" type="button" data-zoom="europe">🌍 All Europe (Overview)</button>
       <button class="chip" type="button" data-zoom="danubia">Danubia</button>
       <button class="chip" type="button" data-zoom="nordia">Nordia</button>
+      <button class="chip" type="button" data-zoom="scandia">Scandia</button>
       <button class="chip" type="button" data-zoom="albion">Albion</button>
       <button class="chip" type="button" data-zoom="rhenania">Rhenania</button>
       <button class="chip" type="button" data-zoom="tristate">Tristate Network</button>
@@ -98,6 +99,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
     <div class="layers" id="layers">
       <label><input type="checkbox" data-layer="danubia" checked><span class="sw" style="background:#C59B27"></span>Danubia — 16 × 16 km diamond</label>
       <label><input type="checkbox" data-layer="nordia" checked><span class="sw" style="background:#ffd166"></span>Nordia — 10 km circle</label>
+      <label><input type="checkbox" data-layer="scandia" checked><span class="sw" style="background:#f4e3a8"></span>Scandia — 10 km circle (Svinesund)</label>
       <label><input type="checkbox" data-layer="albion" checked><span class="sw" style="background:#ffffff"></span>Albion — 12 km octagon</label>
       <label><input type="checkbox" data-layer="rhenania" checked><span class="sw" style="background:#9E1B32"></span>Rhenania — 8 × 5 km oval</label>
       <label><input type="checkbox" data-layer="stones" checked><span class="sw" style="background:#f5d77a;border-radius:50%"></span>Boundary stones &amp; landmarks</label>
@@ -120,9 +122,9 @@ footer.links a{color:#f5d77a;margin-right:10px}
       <a class="btn primary" id="kml" href="/map/capital-quartet.kml" download="capital-quartet.kml">Download unified KML (all capitals &amp; corridors)</a>
       <a class="btn" href="/map/capital-quartet.geojson" download="capital-quartet.geojson">Download GeoJSON</a>
     </div>
-    <p class="note">The unified KML has 7 layers and imports into Google My Maps as one map holding Danubia, Nordia, Albion, Rhenania, the Tristate network and all rail corridors.</p>
+    <p class="note">The unified KML has 8 layers (including Scandia at Svinesund) and imports into Google My Maps as one map holding Danubia, Nordia, Albion, Rhenania, the Tristate network and all rail corridors.</p>
 
-    <footer class="links"><a href="/">joshfreeman.org</a><a href="/danubia/">Danubia</a><a href="/nordia/">Nordia</a><a href="/albion/">Albion</a><a href="/tristate/">Tristate</a><a href="/vr/">VR</a></footer>
+    <footer class="links"><a href="/">joshfreeman.org</a><a href="/danubia/">Danubia</a><a href="/nordia/">Nordia</a><a href="/scandia/">Scandia</a><a href="/albion/">Albion</a><a href="/tristate/">Tristate</a><a href="/vr/">VR</a></footer>
   </div>
 </section>
 
@@ -152,12 +154,14 @@ footer.links a{color:#f5d77a;margin-right:10px}
     danubia:  { name: 'Danubia',  ll: [48.0067, 17.1605], page: '/danubia/',  vr: '/vr/?spot=danubia',  sub: '16 × 16 km diamond · 256 km² · 64 boundary stones', color: '#C59B27' },
     nordia:   { name: 'Nordia',   ll: [56.040, 12.660], page: '/nordia/',   vr: '/vr/?spot=nordia',   sub: '10 km circle · Øresund chokepoint · Helsingør–Helsingborg · 32 boundary stones', color: '#ffd166' },
     albion:   { name: 'Albion',   ll: [52.4956, -1.3206], page: '/albion/',   vr: '/vr/?spot=albion',   sub: '12 km octagon · Venonis Core · 32 boundary stones', color: '#ffffff' },
+    scandia:  { name: 'Scandia',  ll: [59.0975, 11.2706], page: '/scandia/', vr: '/vr/?spot=scandia', sub: '10 km circle · Svinesund / Iddefjord · Norway–Sweden Peninsula Administrative Capital · 32 boundary stones', color: '#f4e3a8' },
     rhenania: { name: 'Rhenania', ll: [52.0850, 4.8000],  page: '/tristate/', vr: '/vr/?spot=rhenania', sub: '8 × 5 km Groene Hart oval · Tristate Capital · 24 boundary stones', color: '#ff6b7f' }
   };
   function capOf(n){
     n = n || '';
     if (/^Danubia — 16/.test(n) || /^Danubia — Capital/.test(n)) return 'danubia';
     if (/^Nordia — 10/.test(n) || /^Nordia — Capital/.test(n)) return 'nordia';
+    if (/^Scandia — 10/.test(n) || /^Scandia — Capital/.test(n)) return 'scandia';
     if (/^Albion — 12/.test(n) || /^Albion — Capital/.test(n)) return 'albion';
     if (/^Rhenania — 8/.test(n) || /^Rhenania \(NL3/.test(n)) return 'rhenania';
     return null;
@@ -169,7 +173,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
   function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
 
   var groups = {};
-  ['danubia','nordia','albion','rhenania','stones','tristate','asn','rn','northsea','channel','trunks','romanRoads','imperialHsr','legions','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
+  ['danubia','nordia','scandia','albion','rhenania','stones','tristate','asn','rn','northsea','channel','trunks','romanRoads','imperialHsr','legions','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
   var capBounds = {};
   var allBounds = L.latLngBounds([]);
   var northseaBounds = L.latLngBounds([]);
@@ -191,6 +195,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
         else target = 'trunks';
       } else if (L_ === 3) {
         target = 'tristate';
+      } else if (L_ === 8) {
+        target = 'scandia';
       } else {
         target = 'stones';
       }
@@ -198,7 +204,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
       var gj = L.geoJSON(f, {
         style: function(){
           if (L_ === 1 && cap) {
-            var col = { danubia:'#C59B27', nordia:'#ffd166', albion:'#ffffff', rhenania:'#e0314b' }[cap];
+            var col = { danubia:'#C59B27', nordia:'#ffd166', scandia:'#f4e3a8', albion:'#ffffff', rhenania:'#e0314b' }[cap];
             return { color: col, weight: 3, fillColor: col, fillOpacity: cap === 'albion' ? 0.18 : 0.22 };
           }
           if (L_ === 2) {
@@ -234,6 +240,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
           if (L_ === 6 && /^V-0/.test(n)) { fill = '#ff8fa3'; r = 5; }
           if (L_ === 4 && !/^Boundary Stone/.test(n)) { fill = '#ffffff'; r = 3.5; }
           if (L_ === 5 && !/^N-\d\d/.test(n)) { fill = '#ffffff'; r = 4; }
+          if (L_ === 8 && !/^S-\d\d/.test(n)) { fill = '#ffffff'; r = 4; }
           return L.circleMarker(ll, { radius: r, color: stroke, weight: 1.2, fillColor: fill, fillOpacity: 0.95 });
         },
         onEachFeature: function(feat, layer){
@@ -243,7 +250,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
             html = '<b>' + esc(n) + '</b><div>' + c.sub + '</div>' + links(cap);
           } else {
             html = '<b>' + esc(n) + '</b>' + (p.desc ? '<div style="margin-top:4px">' + p.desc + '</div>' : '');
-            var owner = { 4:'danubia', 5:'nordia', 6:'albion', 7:'rhenania' }[L_];
+            var owner = { 4:'danubia', 5:'nordia', 8:'scandia', 6:'albion', 7:'rhenania' }[L_];
             if (owner) html += links(owner);
           }
           layer.bindPopup(html, { maxWidth: 320 });
