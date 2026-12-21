@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VR · Josh Freeman</title>
-<meta name="description" content="Explore Fowling Pond (about 1600), Danubia — the 16×16 km Danube Federal Capital master plan — and 14 walkable classical palaces &amp; botanical conservatory in 3D or WebXR VR.">
+<meta name="description" content="Explore Fowling Pond (about 1600), Danubia — the 16×16 km Danube Federal Capital master plan — and 17 walkable classical palaces (including Hofburg Vienna, Laxenburg &amp; Franzensburg, and Papal Residence in Rome) &amp; botanical conservatory in 3D or WebXR VR.">
 <link rel="canonical" href="https://joshfreeman.org/vr/">
 <meta name="theme-color" content="#13294B">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 </style>
 </head>
 <body>
-<div id="info"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
+<div id="info" class="collapsed"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
 <div id="info-head"><img id="info-logo" src="logo.jpg" alt="VR logo"><h1 id="info-title">VR</h1></div>
 <div id="info-fp">
 <p>Pine Swamp, Raynham / Taunton MA, as it may have looked about 1600: the pond open again, no landfills, no roads and no bridges. Ground shape is USGS 3DEP elevation (heights ×2) with every landfill, gravel pit, fill pad, highway, road bed and rail bed rebuilt as natural ground.</p>
@@ -127,8 +127,6 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <ul><li><a href="https://danubia-voice.tesseractprogram.workers.dev/" target="_blank" rel="noopener">Live Drop-In Voice Rooms — Danubia Voice ↗</a></li></ul>
 <h2>Earth · Civic &amp; Craft</h2>
 <ul><li><a href="https://fowlingpond.com/" target="_blank" rel="noopener">Fowling Pond ↗</a></li><li><a href="https://wampumworld-vr.tesseractprogram.workers.dev/" target="_blank" rel="noopener">Wampum World VR Gallery ↗</a></li></ul>
-<h2>Off-World · Clubs &amp; Lounges</h2>
-<ul><li><a href="https://redplanetlounge.pages.dev/" target="_blank" rel="noopener">Red Planet Lounge ↗</a></li><li><a href="https://joshfreeman-music.pages.dev/" target="_blank" rel="noopener">Josh Freeman Music ↗</a></li></ul>
 <h2>Spaceflight &amp; Exploration</h2>
 <div id="info-space"><a href="https://www.spacex.com/" target="_blank" rel="noopener">SpaceX ↗</a><a href="https://www.blueorigin.com/" target="_blank" rel="noopener">Blue Origin ↗</a><a href="https://www.ulalaunch.com/" target="_blank" rel="noopener">United Launch Alliance ↗</a><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA ↗</a><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA ↗</a><a href="https://rocketlabcorp.com/" target="_blank" rel="noopener">Rocket Lab ↗</a><a href="https://www.arianespace.com/" target="_blank" rel="noopener">Arianespace ↗</a></div>
 <p id="info-credit">Created by <a href="https://www.wampumworld.com/" target="_blank" rel="noopener">Josh Freeman · Wampum World</a></p>
@@ -139,16 +137,40 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <div id="status">Loading 3D VR World…</div>
 <div id="hud">
 <button class="world-btn" data-world="world">World Map</button>
-  <button class="world-btn active" data-world="fowling">Fowling Pond</button>
 <button class="world-btn" data-world="danubia">Danubia</button>
-<button class="world-btn" data-world="nordia">Nordia</button>
-<button class="world-btn" data-world="albion">Albion</button>
-<button class="world-btn" data-world="tristate">Rhenania</button>
-<button class="world-btn" data-world="palaces">Palaces</button>
 <button class="world-btn" data-world="roma">Rome</button>
-<button class="world-btn" data-world="carthage">Carthage</button>
-<button class="world-btn" data-world="lugdunum">Lugdunum</button>
-<button class="world-btn" data-world="mogontiacum">Mogontiacum</button>
+<button class="world-btn" data-world="palaces">Palaces</button>
+<select id="explore-select" aria-label="Jump to any city or palace" style="background:rgba(19,41,75,0.92);color:#f5e6be;border:1px solid rgba(197,155,39,0.65);border-radius:18px;padding:6px 12px;font-size:13px;font-weight:600;max-width:210px">
+  <option value="">All Cities &amp; Palaces ▾</option>
+  <optgroup label="Tier 1 · Imperial Capitals">
+    <option value="danubia">Danubia (Admin Palace &amp; Mall)</option>
+    <option value="roma">Rome (Supreme HQ &amp; Vatican)</option>
+    <option value="constantinople">Constantinople (Eastern Capital)</option>
+    <option value="palace:hofburg-palace">Hofburg Palace (Vienna)</option>
+    <option value="palace:laxenburg-palaces">Laxenburg &amp; Franzensburg</option>
+    <option value="palace:papal-residence">Papal Residence (St. Peter’s)</option>
+  </optgroup>
+  <optgroup label="Tier 2 · Regional Power Hubs">
+    <option value="florentia">Florence (Florentia · Duomo)</option>
+    <option value="prague">Prague (Bohemian Citadel)</option>
+    <option value="mogontiacum">Mainz / Frankfurt (Mogontiacum)</option>
+    <option value="warsaw">Warsaw (Vistula Citadel)</option>
+    <option value="lugdunum">Lyon (Lugdunum)</option>
+  </optgroup>
+  <optgroup label="Tier 3 · Chokepoint Fortresses">
+    <option value="olomouc">Olomouc (Moravian Gate)</option>
+    <option value="wroclaw">Wrocław (Oder Crossing)</option>
+    <option value="regensburg">Regensburg (Castra Regina)</option>
+  </optgroup>
+  <optgroup label="Other 3D Worlds">
+    <option value="tristate">Rhenania (Tristate Capital)</option>
+    <option value="albion">Albion (Venonis Core)</option>
+    <option value="nordia">Nordia (Svinesund)</option>
+    <option value="carthage">Carthage</option>
+    <option value="fowling">Fowling Pond (1600)</option>
+    <option value="href:/dc-vr/">Washington, D.C. &amp; White House ↗</option>
+  </optgroup>
+</select>
 <a class="hud-link slides-btn danubia-only" href="/danubia/">Danubia Slides ↗</a>
 <a class="hud-link slides-btn nordia-only" href="/nordia/">Nordia Slides ↗</a>
 <a class="hud-link slides-btn albion-only" href="/albion/">Albion Slides ↗</a>
@@ -163,6 +185,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="danubia-only" data-view="d-overview">Diamond</button>
 <button class="danubia-only" data-view="d-mall">Grand Mall</button>
 <button class="danubia-only" data-view="d-bastion">The Danube Bastion</button>
+<button class="danubia-only" data-view="d-admin">Admin Palace</button>
 <button class="danubia-only" data-view="d-parl">Parliament</button>
 <button class="danubia-only" data-view="d-flood">Flood Defense</button>
 <button class="danubia-only" data-view="d-rail">Euro-Rail</button>
@@ -203,6 +226,9 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="palaces-only" id="palace-prev" aria-label="Previous palace">◀</button>
 <select class="palaces-only" id="palace-select" aria-label="Choose a palace or interior"></select>
 <button class="palaces-only" id="palace-next" aria-label="Next palace">▶</button>
+<button class="palaces-only" data-palace="hofburg-palace">Hofburg</button>
+<button class="palaces-only" data-palace="laxenburg-palaces">Laxenburg</button>
+<button class="palaces-only" data-palace="papal-residence">Papal Rome</button>
 <button class="palaces-only" data-palace="blenheim-palace">Blenheim</button>
 <button class="palaces-only" data-palace="chateau-bordeaux">Bordeaux</button>
 <button class="palaces-only" data-palace="biltmore-estate">Biltmore</button>
@@ -211,6 +237,9 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-only" data-world-focus="all">All Builds</button>
   <button class="world-only" data-world-focus="europe">Europe (4 Capitals)</button>
   <button class="world-only" data-world-focus="americas">Americas</button>
+  <button class="world-only" id="roads-toggle" aria-pressed="true">Roman Roads: On</button>
+  <button class="world-only" id="hsr-toggle" aria-pressed="true">HSR: On</button>
+  <button class="world-only" id="legions-toggle" aria-pressed="true">Legions: On</button>
   <button class="world-only" id="provinces-toggle" aria-pressed="true">Provinces: On</button>
   <a id="dc-jump-btn" class="hud-link world-only" href="/dc-vr/">Open Washington, D.C. 3D/VR →</a>
   <button id="night">Night</button>
@@ -221,7 +250,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
   <button id="zoom-out" type="button" title="Zoom out">−</button>
   <div id="alt-badge">VR</div>
 </div>
-<script type="module" src="app.js?v=world3"></script>
+<script type="module" src="app.js?v=imp1"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

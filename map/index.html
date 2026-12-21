@@ -107,6 +107,9 @@ footer.links a{color:#f5d77a;margin-right:10px}
       <label><input type="checkbox" data-layer="northsea" checked><span class="sw ln" style="background:#C59B27"></span>Direct Rhenania ↔ Albion North Sea HSR</label>
       <label><input type="checkbox" data-layer="channel" checked><span class="sw ln" style="background:#f5c670"></span>Southern Channel Tunnel HSR</label>
       <label><input type="checkbox" data-layer="trunks" checked><span class="sw ln" style="background:#ffffff"></span>Capital Quartet trunk corridors</label>
+      <label><input type="checkbox" data-layer="romanRoads" checked><span class="sw ln" style="background:#D9822B;height:5px"></span>Historic Roman Road Network</label>
+      <label><input type="checkbox" data-layer="imperialHsr" checked><span class="sw ln" style="background:#38D9F5;height:5px"></span>Imperial Parallel HSR (West–East)</label>
+      <label><input type="checkbox" data-layer="legions" checked><span class="sw" style="background:#C8263F;border-radius:50%"></span>Roman Legions &amp; Imperial Hubs</label>
       <label><input type="checkbox" data-layer="labels" checked><span class="sw" style="background:#94a3b8"></span>Capital labels</label>
     </div>
 
@@ -166,7 +169,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
   function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
 
   var groups = {};
-  ['danubia','nordia','albion','rhenania','stones','tristate','asn','rn','northsea','channel','trunks','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
+  ['danubia','nordia','albion','rhenania','stones','tristate','asn','rn','northsea','channel','trunks','romanRoads','imperialHsr','legions','labels'].forEach(function(k){ groups[k] = L.layerGroup().addTo(map); });
   var capBounds = {};
   var allBounds = L.latLngBounds([]);
   var northseaBounds = L.latLngBounds([]);
@@ -264,6 +267,60 @@ footer.links a{color:#f5d77a;margin-right:10px}
       L.marker(c.ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: '<div class="cap-label" data-cap="' + k + '" style="position:absolute;transform:translate(-50%,-100%);margin-top:-20px">' + c.name + '</div>', iconSize: [0, 0], iconAnchor: [0, 0] }), zIndexOffset: 900 }).addTo(groups.labels);
     });
     window.__unifiedReady = true;
+
+    // Unified Western + Central + Eastern Roman Empire Overlay (Roads, Parallel HSR & Legions commanded from Rome)
+    (function addImperialEmpireLayers() {
+      var roads = [
+        { n: 'Via Cassia (Rome → Florence → Bologna)', pts: [[41.8902,12.4922],[42.42,12.10],[43.32,11.33],[43.7696,11.2558],[44.4949,11.3426]] },
+        { n: 'Via Emilia & Via Annia (Bologna → Aquileia)', pts: [[44.4949,11.3426],[45.4064,11.8768],[45.4408,12.3155],[45.7703,13.3672]] },
+        { n: 'Amber Road (Aquileia → Carnuntum → Olomouc → Wrocław → Warsaw)', pts: [[45.7703,13.3672],[46.0569,14.5058],[46.42,15.87],[47.2307,16.6218],[47.6817,16.5845],[48.1114,16.8664],[49.5938,17.2509],[51.1079,17.0385],[52.2297,21.0122]] },
+        { n: 'Danube Limes Road (Mainz → Regensburg → Vienna → Carnuntum → Danubia → Constantinople)', pts: [[49.9929,8.2473],[49.0134,12.1016],[48.3069,14.2858],[48.2066,16.3653],[48.1114,16.8664],[48.0067,17.1605],[47.4979,19.0402],[44.7866,20.4489],[42.6977,23.3219],[41.0082,28.9784]] },
+        { n: 'Bohemian Imperial Road (Regensburg → Prague → Olomouc → Wrocław)', pts: [[49.0134,12.1016],[50.0755,14.4378],[49.5938,17.2509],[51.1079,17.0385]] },
+        { n: 'Via Egnatia & Hellenic Road (Rome → Thessaloniki → Constantinople & Athens)', pts: [[41.8902,12.4922],[40.63,17.94],[41.32,19.45],[40.6401,22.9444],[41.0082,28.9784]] },
+        { n: 'Hellenic Spur (Thessaloniki → Athens)', pts: [[40.6401,22.9444],[37.9838,23.7275]] },
+        { n: 'Eastern Imperial Trunk (Warsaw → Kyiv → Moscow → St. Petersburg)', pts: [[52.2297,21.0122],[50.4501,30.5234],[55.7558,37.6173],[59.9343,30.3351]] }
+      ];
+      roads.forEach(function(r){
+        L.polyline(r.pts, { color: '#D9822B', weight: 3.2, opacity: 0.9, dashArray: '8 5' }).bindPopup('<b>' + r.n + '</b>').addTo(groups.romanRoads);
+      });
+      var hsrs = [
+        { n: 'Rome–Florence–Vienna–Carnuntum–Danubia HSR', pts: [[41.92,12.60],[43.78,11.38],[44.52,11.48],[45.48,12.44],[45.82,13.52],[47.07,15.44],[48.07,16.46],[48.21,16.48],[48.13,16.95],[48.02,17.22]] },
+        { n: 'Central Europe Fortress HSR (Mainz–Regensburg–Prague–Olomouc–Wrocław–Warsaw)', pts: [[50.02,8.34],[49.04,12.18],[50.10,14.54],[49.62,17.34],[51.14,17.14],[52.26,21.12]] },
+        { n: 'Danubia–Constantinople–Athens HSR', pts: [[48.02,17.22],[47.52,19.14],[44.82,20.56],[42.72,23.44],[41.04,29.08],[40.68,23.04],[38.01,23.82]] },
+        { n: 'Eastern Imperial HSR (Warsaw–Kyiv–Moscow–St. Petersburg)', pts: [[52.26,21.12],[50.48,30.64],[55.78,37.74],[59.96,30.46]] }
+      ];
+      hsrs.forEach(function(h){
+        L.polyline(h.pts, { color: '#38D9F5', weight: 3.0, opacity: 0.92 }).bindPopup('<b>' + h.n + '</b>').addTo(groups.imperialHsr);
+      });
+      var hubs = [
+        { n: 'Rome — Supreme Imperial Legion HQ & Papal Residence', ll: [41.8902,12.4922], vr: '/vr/?spot=roma', r: 9, d: 'Supreme Imperial Command · St. Peter’s, Apostolic Palace & Quirinal (1731).' },
+        { n: 'Carnuntum — Roman Pannonia Superior HQ', ll: [48.1114,16.8664], vr: '/vr/?spot=danubia', r: 7, d: 'Legio XIV Gemina · ~25 km (15.4 mi) WNW of Danubia.' },
+        { n: 'Vienna — The Hofburg Palace (Vindobona)', ll: [48.2066,16.3653], vr: '/vr/?spot=hofburg-palace', r: 8, d: 'Legio X Gemina · Imperial Habsburg Residence (~63 km NW of Danubia).' },
+        { n: 'Laxenburg Palaces & Franzensburg Island', ll: [48.0650,16.3578], vr: '/vr/?spot=laxenburg-palaces', r: 6, d: 'Imperial Summer Residence · Blauer Hof & Castle Lake (~60 km WNW of Danubia).' },
+        { n: 'Constantinople — Eastern Imperial Capital', ll: [41.0082,28.9784], vr: '/vr/?spot=constantinople', r: 9, d: 'Legio I Orientis · Hagia Sophia, Great Palace & Bosphorus Crossing.' },
+        { n: 'Florence (Florentia)', ll: [43.7696,11.2558], vr: '/vr/?spot=florentia', r: 7, d: 'Legio VII Florentia · Duomo, Palazzo Vecchio & Ponte Vecchio.' },
+        { n: 'Prague — Bohemian Basin Citadel', ll: [50.0755,14.4378], vr: '/vr/?spot=prague', r: 7, d: 'Legio XVI Bohemica · Prague Castle & Vltava Crossing.' },
+        { n: 'Mainz / Frankfurt (Mogontiacum)', ll: [49.9929,8.2473], vr: '/vr/?spot=mogontiacum', r: 7, d: 'Legio XXII Primigenia · Rhine–Main Junction.' },
+        { n: 'Warsaw — Vistula Crossing & Citadel', ll: [52.2297,21.0122], vr: '/vr/?spot=warsaw', r: 7, d: 'Legio XVIII Vistulana · Royal Castle & Modlin Corridor.' },
+        { n: 'Olomouc — Moravian Gate Star Fortress', ll: [49.5938,17.2509], vr: '/vr/?spot=olomouc', r: 6, d: 'Legio XV Moravica · Amber Road Bottleneck Fortress.' },
+        { n: 'Wrocław — Oder River Crossing', ll: [51.1079,17.0385], vr: '/vr/?spot=wroclaw', r: 6, d: 'Legio XVII Silesiaca · Northern Exit of Moravian Gate.' },
+        { n: 'Regensburg (Castra Regina)', ll: [49.0134,12.1016], vr: '/vr/?spot=regensburg', r: 6, d: 'Legio III Italica · Upper Danube Bend Fortress.' },
+        { n: 'Lyon (Lugdunum)', ll: [45.7597,4.8194], vr: '/vr/?spot=lugdunum', r: 7, d: 'Legio XIII Gemina · Capital of the Three Gauls.' },
+        { n: 'Athens', ll: [37.9838,23.7275], vr: '/vr/?spot=world', r: 6, d: 'Legio IV Attica · Aegean Gate.' },
+        { n: 'Thessaloniki', ll: [40.6401,22.9444], vr: '/vr/?spot=world', r: 6, d: 'Legio V Macedonica · Via Egnatia Hub.' },
+        { n: 'Kyiv', ll: [50.4501,30.5234], vr: '/vr/?spot=world', r: 7, d: 'Legio XIX Dnieprica · Dnieper Imperial Hub.' },
+        { n: 'Moscow', ll: [55.7558,37.6173], vr: '/vr/?spot=world', r: 8, d: 'Legio XX Moskovia · Northern Imperial Capital.' },
+        { n: 'St. Petersburg', ll: [59.9343,30.3351], vr: '/vr/?spot=world', r: 7, d: 'Legio XXI Baltica · Baltic Neva Gate.' }
+      ];
+      hubs.forEach(function(h){
+        if (h.ll[0] !== 41.8902) {
+          L.polyline([[41.8902,12.4922], h.ll], { color: '#FFD166', weight: 1.1, opacity: 0.35, dashArray: '3 6' }).addTo(groups.legions);
+        }
+        L.circleMarker(h.ll, { radius: h.r, color: '#FFD166', weight: 1.6, fillColor: '#C8263F', fillOpacity: 0.92 })
+          .bindPopup('<b>' + h.n + '</b><div style="margin-top:4px">' + h.d + '</div><div style="margin-top:6px"><a href="' + h.vr + '">Open in 3D/VR →</a></div>')
+          .addTo(groups.legions);
+      });
+    })();
     fitEurope();
   var wantView = new URLSearchParams(location.search).get('view');
   if (wantView) { var vb = document.querySelector('#zooms button[data-zoom="' + wantView.replace(/[^a-z]/g, '') + '"]'); if (vb) setTimeout(function(){ vb.click(); }, 300); }

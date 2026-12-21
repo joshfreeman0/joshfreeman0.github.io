@@ -917,6 +917,190 @@ export async function buildDanubia(waterMat) {
   makeLabel(group, 'Eastern Retention Wetlands (S1–S4)', toX(7.0), 24, toZ(-0.9), 0.8, 'rgba(30,90,60,0.85)');
   makeLabel(group, 'Donauinsel Flood-Relief Bypass', toX(4.8), 26, toZ(5.2), 0.82, 'rgba(20,60,110,0.85)');
 
+
+  // 6B. ADMINISTRATIVE PALACE (FEDERAL CHANCELLERY) & IMPERIAL DANUBIA BEEF-UP
+  {
+    const mTrim = new THREE.MeshStandardMaterial({ color: 0xf4eee0, roughness: 0.60, metalness: 0.06 });
+    const mAdminSlate = new THREE.MeshStandardMaterial({ color: 0x2c3d52, roughness: 0.58, metalness: 0.18 });
+    const mAdminCopper = new THREE.MeshStandardMaterial({ color: 0x4c907c, roughness: 0.40, metalness: 0.38 });
+    const mAdminGold = new THREE.MeshStandardMaterial({ color: 0xd4aa37, roughness: 0.25, metalness: 0.82 });
+    const mAdminPlaza = new THREE.MeshStandardMaterial({ color: 0xdcd3c2, roughness: 0.82, metalness: 0.03 });
+    const mAdminHedge = new THREE.MeshStandardMaterial({ color: 0x2a542d, roughness: 0.88, metalness: 0.02 });
+    const mAdminArch = new THREE.MeshStandardMaterial({ color: 0x1e2c3d, roughness: 0.4, metalness: 0.2 });
+
+    const ax = toX(-2.12), az = toZ(0), ay = 6.12;
+    const ap = new THREE.Group();
+    ap.name = 'danubia-administrative-palace';
+    ap.position.set(ax, ay, az);
+
+    const box = (w, h, d, x, y, z, mat, isGround = false) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = !isGround;
+      m.receiveShadow = true;
+      ap.add(m);
+      if (isGround) groundMeshes.push(m);
+      return m;
+    };
+
+    // Elevated Civic Plaza & Formal Parterre Forecourt
+    box(92, 0.7, 102, 0, 0.35, 0, mAdminPlaza, true);
+    box(86, 0.45, 96, 0, 0.90, 0, mTrim, true);
+    // Parterre hedges flanking the Cour d'Honneur
+    box(28, 1.4, 4.5, 16, 1.8, -32, mAdminHedge);
+    box(28, 1.4, 4.5, 16, 1.8,  32, mAdminHedge);
+    // Central Cour d'Honneur Monumental Fountain
+    const fBase = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.8, 1.2, 20), mTrim);
+    fBase.position.set(14, 1.7, 0); ap.add(fBase);
+    const fPool = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.4, 0.35, 20), waterMat);
+    fPool.position.set(14, 2.25, 0); ap.add(fPool);
+    const fSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.6, 5.5, 12), mTrim);
+    fSpire.position.set(14, 4.8, 0); ap.add(fSpire);
+
+    // Main West Chancellery Corps de Logis (3-story Classical Baroque)
+    box(24, 18.5, 76, -24, 10.35, 0, mCreamPalace);
+    const mainRoof = new THREE.Mesh(new THREE.CylinderGeometry(11, 17, 77, 4), mAdminSlate);
+    mainRoof.rotation.x = Math.PI / 2; mainRoof.rotation.y = Math.PI / 4;
+    mainRoof.scale.set(1.0, 1.0, 0.36); mainRoof.position.set(-24, 22.8, 0); ap.add(mainRoof);
+
+    // Grand East-Facing Corinthian Portico & Pediment
+    for (let i = 0; i < 8; i++) {
+      const cz = -16 + (i / 7) * 32;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 17.5, 12), mTrim);
+      col.position.set(-10.5, 9.8, cz); ap.add(col);
+    }
+    box(5.5, 2.4, 36, -10.5, 19.6, 0, mTrim);
+    const ped = new THREE.Mesh(new THREE.ConeGeometry(16, 6.2, 3), mTrim);
+    ped.rotation.z = -Math.PI / 2; ped.rotation.x = Math.PI / 6;
+    ped.scale.set(0.35, 1.25, 1.0); ped.position.set(-10.5, 22.8, 0); ap.add(ped);
+
+    // North & South Administrative Wings enclosing the Courtyard
+    box(46, 15.0, 18, 4, 8.6, -34, mCreamPalace);
+    box(46, 15.0, 18, 4, 8.6,  34, mCreamPalace);
+    // Wing Mansard Roofs & Corner Pavilions
+    for (const wz of [-34, 34]) {
+      box(47, 3.6, 18.6, 4, 17.9, wz, mAdminSlate);
+      box(20, 17.5, 20, 26, 9.85, wz, mCreamPalace);
+      const cDome = new THREE.Mesh(new THREE.SphereGeometry(6.8, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), mAdminCopper);
+      cDome.position.set(26, 18.8, wz); ap.add(cDome);
+    }
+
+    // East Ceremonial Screen Colonnade & Triumphal Entrance Gate facing Tri-Border Basin
+    for (let i = 0; i < 10; i++) {
+      const cz = -24 + (i / 9) * 48;
+      if (Math.abs(cz) < 6) continue;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.68, 11.5, 10), mTrim);
+      col.position.set(36, 6.8, cz); ap.add(col);
+    }
+    box(4.2, 2.2, 54, 36, 13.4, 0, mTrim);
+    box(7.0, 14.5, 14, 36, 8.3, 0, mTrim);
+    box(7.6, 9.5, 7.5, 36, 5.8, 0, mAdminArch);
+    box(5.0, 2.2, 9.5, 36, 16.4, 0, mAdminGold);
+
+    // Central Octagonal Imperial Copper Dome & Four-Faced Clocktower Pavilion
+    box(16, 10.5, 16, -24, 24.5, 0, mTrim);
+    for (const [cx, cz, rw, rd] of [[-15.8, 0, 0.4, 4.2], [-32.2, 0, 0.4, 4.2], [-24, 8.2, 4.2, 0.4], [-24, -8.2, 4.2, 0.4]]) {
+      box(rw, 4.2, rd, cx, 25.2, cz, mAdminGold);
+    }
+    const aDrum = new THREE.Mesh(new THREE.CylinderGeometry(8.8, 9.2, 6.2, 16), mTrim);
+    aDrum.position.set(-24, 32.8, 0); ap.add(aDrum);
+    const aCup = new THREE.Mesh(new THREE.SphereGeometry(8.8, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), mAdminCopper);
+    aCup.scale.set(1, 1.25, 1); aCup.position.set(-24, 35.8, 0); ap.add(aCup);
+    const aSpire = new THREE.Mesh(new THREE.ConeGeometry(1.4, 6.8, 8), mAdminGold);
+    aSpire.position.set(-24, 49.5, 0); ap.add(aSpire);
+
+    group.add(ap);
+    makeLabel(group, 'Administrative Palace · Federal Chancellery', ax, 64, az, 1.0, 'rgba(19,41,75,0.94)', '#f5d77a');
+
+    // ---- IMPERIAL DANUBIA BEEF-UP: TRIUMPHAL ARCHES, GRAND MALL COLONNADES & DENSE BAROQUE PALAZZI ----
+    function addTriumphalArch(x, y, z, rotY) {
+      const ag = new THREE.Group();
+      ag.position.set(x, y, z);
+      ag.rotation.y = rotY;
+      const body = new THREE.Mesh(new THREE.BoxGeometry(28, 22, 9.5), mTrim);
+      body.position.y = 11; ag.add(body);
+      const attic = new THREE.Mesh(new THREE.BoxGeometry(29.5, 4.2, 10.5), mTrim);
+      attic.position.y = 24; ag.add(attic);
+      const crest = new THREE.Mesh(new THREE.BoxGeometry(8, 3.2, 4.5), mAdminGold);
+      crest.position.y = 27.6; ag.add(crest);
+      const arch = new THREE.Mesh(new THREE.BoxGeometry(10.5, 14.5, 10.5), mAdminArch);
+      arch.position.y = 7.25; ag.add(arch);
+      group.add(ag);
+    }
+    // 4 Imperial Triumphal Gateways framing the Grand Mall & Meridian Axes
+    addTriumphalArch(toX(-1.66), 6.1, toZ(0), Math.PI / 2);      // West Administrative Gate
+    addTriumphalArch(toX(1.78),  6.1, toZ(0), Math.PI / 2);      // East Capitol Approach Arch
+    addTriumphalArch(toX(0),     6.1, toZ(1.08), 0);             // North Executive Meridian Arch
+    addTriumphalArch(toX(0),     6.1, toZ(-1.08), 0);            // South Judicial Meridian Arch
+
+    // Grand European Mall Double-Row Classical Colonnades lining the Tri-Border Reflecting Basin
+    const mallColGeo = new THREE.CylinderGeometry(0.62, 0.72, 10.5, 8);
+    const mallCols = [];
+    for (let kx = -1.48; kx <= 1.48; kx += 0.16) {
+      if (Math.abs(kx) < 0.22) continue;
+      for (const kz of [-0.24, 0.24]) mallCols.push([toX(kx), 11.4, toZ(kz)]);
+    }
+    const imMallCol = new THREE.InstancedMesh(mallColGeo, mTrim, mallCols.length);
+    const mm = new THREE.Matrix4();
+    mallCols.forEach(([x, y, z], i) => { mm.makeTranslation(x, y, z); imMallCol.setMatrixAt(i, mm); });
+    group.add(imMallCol);
+    // Continuous entablature beams over the Mall colonnades
+    for (const side of [-1, 1]) {
+      for (const seg of [[-0.85, 1.28], [0.85, 1.28]]) {
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(seg[1] * S, 1.6, 3.2), mTrim);
+        beam.position.set(toX(seg[0]), 17.2, toZ(side * 0.24));
+        group.add(beam);
+      }
+    }
+
+    // Danube Federal Harbor Imperial Gateway Columns (Rostral Columns)
+    for (const hz of [1.18, 1.58]) {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.3, 28, 12), mTrim);
+      col.position.set(toX(6.58), 20, toZ(hz)); group.add(col);
+      const top = new THREE.Mesh(new THREE.SphereGeometry(2.4, 10, 10), mAdminGold);
+      top.position.set(toX(6.58), 35.2, toZ(hz)); group.add(top);
+    }
+
+    // Dense Classical Baroque Imperial Urban Palazzi filling out the Civic Plinth Quarters
+    const urbanZones = [
+      [-1.35,  1.25], [ 1.35,  1.25], [-1.35, -1.25], [ 1.35, -1.25],
+      [-2.10,  1.45], [-2.10, -1.45], [ 1.55,  2.25], [-1.55,  2.25],
+      [-1.55, -2.25], [ 1.55, -2.25], [-3.85,  0.55], [-3.85, -0.55],
+      [ 4.10, -0.65], [ 4.10,  0.65]
+    ];
+    const palBlocks = [];
+    let uSeed = 1731;
+    const uRnd = () => { uSeed = (uSeed * 16807) % 2147483647; return (uSeed - 1) / 2147483646; };
+    for (const [ux, uy] of urbanZones) {
+      for (let i = 0; i < 12; i++) {
+        const px = ux + (uRnd() - 0.5) * 0.92;
+        const py = uy + (uRnd() - 0.5) * 0.78;
+        if (Math.hypot(px - (-2.12), py) < 0.55) continue;
+        if (Math.abs(py) < 0.34 && Math.abs(px) < 1.85) continue;
+        palBlocks.push([toX(px), 6.1, toZ(py), (Math.floor(uRnd() * 4) * Math.PI) / 2, 14 + uRnd() * 14, 10 + uRnd() * 9]);
+      }
+    }
+    const pGeo = new THREE.BoxGeometry(1, 1, 1); pGeo.translate(0, 0.5, 0);
+    const imPal = new THREE.InstancedMesh(pGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), palBlocks.length);
+    const prGeo = new THREE.CylinderGeometry(0.42, 0.70, 1, 4); prGeo.rotateY(Math.PI / 4); prGeo.translate(0, 0.5, 0);
+    const imPalR = new THREE.InstancedMesh(prGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), palBlocks.length);
+    const m4p = new THREE.Matrix4(), qp = new THREE.Quaternion(), sp = new THREE.Vector3(), pp = new THREE.Vector3(), upV = new THREE.Vector3(0, 1, 0), colp = new THREE.Color();
+    const wPal = [0xede1c7, 0xe4d1ae, 0xf2eadb, 0xded0b8];
+    const rPal = [0x2c3d52, 0x3b4d61, 0x4c907c, 0x8d4a36];
+    palBlocks.forEach((b, i) => {
+      qp.setFromAxisAngle(upV, b[3]);
+      sp.set(b[4], b[5], b[4] * 0.78);
+      pp.set(b[0], b[1], b[2]);
+      m4p.compose(pp, qp, sp); imPal.setMatrixAt(i, m4p);
+      colp.setHex(wPal[i % wPal.length]); imPal.setColorAt(i, colp);
+      sp.set(b[4] * 1.04, 3.6, b[4] * 0.82);
+      pp.set(b[0], b[1] + b[5], b[2]);
+      m4p.compose(pp, qp, sp); imPalR.setMatrixAt(i, m4p);
+      colp.setHex(rPal[i % rPal.length]); imPalR.setColorAt(i, colp);
+    });
+    group.add(imPal, imPalR);
+  }
+
   // 7. The Danube Bastion — Monumental Central European Danube Ashlar Stonework
   buildDanubeBastion(group, waterMat, groundMeshes);
 
@@ -1068,6 +1252,7 @@ export async function buildDanubia(waterMat) {
     'd-bastion':  { p: [toX(5.12), 34, toZ(1.05)], t: [toX(4.65), 10, toZ(1.42)] },
     'd-citadel':  { p: [toX(5.12), 34, toZ(1.05)], t: [toX(4.65), 10, toZ(1.42)] },
     'd-parl':     { p: [toX(1.75), 95, toZ(-0.95)], t: [toX(2.85), 25, toZ(0)] },
+    'd-admin':    { p: [toX(-1.32), 54, toZ(-0.56)], t: [toX(-2.12), 18, toZ(0)] },
     'd-flood':    { p: [toX(7.9), 185, toZ(3.1)], t: [toX(5.9), 8, toZ(1.1)] },
     'd-rail':     { p: [-160, 110, toZ(2.5)], t: [0, 14, toZ(3.7)] },
   };
@@ -1076,6 +1261,7 @@ export async function buildDanubia(waterMat) {
     () => ({ x: -24, y: 6.1, z: 32, face: [toX(2.85), 0] }),                                   // Grand Mall & Obelisk
     () => ({ x: toX(4.36), y: 6.3, z: toZ(1.36), face: [toX(4.75), toZ(1.45)] }),              // The Danube Bastion Promenade Gate
     () => ({ x: toX(2.25), y: 9.1, z: 18, face: [toX(2.85), 0] }),                             // Capitol Island Parliament
+    () => ({ x: toX(-1.74), y: 6.8, z: 14, face: [toX(-2.12), 0] }),                           // Administrative Palace & Chancellery
     () => ({ x: toX(3.35) - 55, y: 6.1, z: toZ(2.25) + 55, face: [toX(3.35), toZ(2.25)] }),    // Defense HQ & Naval Basin
     () => ({ x: -30, y: 6.1, z: toZ(3.15), face: [0, toZ(3.7)] }),                             // Central Euro-Rail Terminal
     () => ({ x: toX(6.45), y: 6.1, z: toZ(1.15), face: [toX(6.78), toZ(1.38)] }),              // Harbor Lock L1 & Wetlands

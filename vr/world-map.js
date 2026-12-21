@@ -175,14 +175,120 @@ export const WORLD_BUILDS = [
     worldId: 'mogontiacum',
     unitsPerKm: 1000,
     spot: 'mogontiacum',
-    name: 'Mogontiacum',
-    subtitle: 'Roman Mainz · Capital of Germania Superior',
+    name: 'Mainz / Frankfurt',
+    subtitle: 'Mogontiacum · Rhine–Main Legion Hub (Tier 2)',
+    tier: 2,
     lat: 49.9929,
     lon: 8.2473,
     color: 0xC59B27,
     accent: 0x9E1B32,
     enterView: 't-overview',
     localScaleKm: 10,
+  },
+  {
+    id: 'florentia',
+    worldId: 'florentia',
+    unitsPerKm: 1000,
+    spot: 'florentia',
+    name: 'Florence (Florentia)',
+    subtitle: 'Duomo · Palazzo Vecchio · Ponte Vecchio (Tier 2)',
+    lat: 43.7696,
+    lon: 11.2558,
+    color: 0xC59B27,
+    accent: 0x9E1B32,
+    enterView: 't-overview',
+    localScaleKm: 10,
+    tier: 2,
+  },
+  {
+    id: 'constantinople',
+    worldId: 'constantinople',
+    unitsPerKm: 1000,
+    spot: 'constantinople',
+    name: 'Constantinople',
+    subtitle: 'Eastern Imperial Capital · Hagia Sophia (Tier 1)',
+    lat: 41.0082,
+    lon: 28.9784,
+    color: 0xF2C94C,
+    accent: 0x7A1424,
+    enterView: 't-overview',
+    localScaleKm: 14,
+    tier: 1,
+  },
+  {
+    id: 'prague',
+    worldId: 'prague',
+    unitsPerKm: 1000,
+    spot: 'prague',
+    name: 'Prague',
+    subtitle: 'Bohemian Basin Citadel · Prague Castle (Tier 2)',
+    lat: 50.0755,
+    lon: 14.4378,
+    color: 0xC59B27,
+    accent: 0x13294B,
+    enterView: 't-overview',
+    localScaleKm: 10,
+    tier: 2,
+  },
+  {
+    id: 'warsaw',
+    worldId: 'warsaw',
+    unitsPerKm: 1000,
+    spot: 'warsaw',
+    name: 'Warsaw',
+    subtitle: 'Vistula Crossing · Modlin Citadel (Tier 2)',
+    lat: 52.2297,
+    lon: 21.0122,
+    color: 0xC59B27,
+    accent: 0x13294B,
+    enterView: 't-overview',
+    localScaleKm: 10,
+    tier: 2,
+  },
+  {
+    id: 'olomouc',
+    worldId: 'olomouc',
+    unitsPerKm: 1000,
+    spot: 'olomouc',
+    name: 'Olomouc',
+    subtitle: 'Moravian Gate Star Fortress · Amber Road (Tier 3)',
+    lat: 49.5938,
+    lon: 17.2509,
+    color: 0xB88B2E,
+    accent: 0x4A2530,
+    enterView: 't-overview',
+    localScaleKm: 8,
+    tier: 3,
+  },
+  {
+    id: 'wroclaw',
+    worldId: 'wroclaw',
+    unitsPerKm: 1000,
+    spot: 'wroclaw',
+    name: 'Wrocław',
+    subtitle: 'Oder Crossing · Northern Moravian Gate (Tier 3)',
+    lat: 51.1079,
+    lon: 17.0385,
+    color: 0xB88B2E,
+    accent: 0x4A2530,
+    enterView: 't-overview',
+    localScaleKm: 8,
+    tier: 3,
+  },
+  {
+    id: 'regensburg',
+    worldId: 'regensburg',
+    unitsPerKm: 1000,
+    spot: 'regensburg',
+    name: 'Regensburg',
+    subtitle: 'Castra Regina · Upper Danube Bend (Tier 3)',
+    lat: 49.0134,
+    lon: 12.1016,
+    color: 0xB88B2E,
+    accent: 0x4A2530,
+    enterView: 't-overview',
+    localScaleKm: 8,
+    tier: 3,
   },
 ].map((b) => {
   const [x, z] = latLonToXZ(b.lat, b.lon);
@@ -919,6 +1025,149 @@ export function buildWorldMap() {
     return provincesWanted;
   }
 
+
+  // 3e. UNIFIED ROMAN ROAD NETWORK, PARALLEL IMPERIAL HSR & EUROPE-WIDE LEGION COMMAND (COMMANDED FROM ROME)
+  const romanRoadsGroup = new THREE.Group();
+  romanRoadsGroup.name = 'roman-roads-network';
+  group.add(romanRoadsGroup);
+
+  const imperialHsrGroup = new THREE.Group();
+  imperialHsrGroup.name = 'imperial-hsr-corridor';
+  group.add(imperialHsrGroup);
+
+  const legionsGroup = new THREE.Group();
+  legionsGroup.name = 'roman-legions-command';
+  group.add(legionsGroup);
+
+  function addLayerLine(parent, lonLatPts, colorHex, yLift, widthKm = 4.2, opacity = 0.92) {
+    const pts = lonLatPts.map(([lon, lat]) => {
+      const [x, z] = latLonToXZ(lat, lon);
+      return new THREE.Vector3(x, yLift, z);
+    });
+    const pos = [], idx = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      let dx = b.x - a.x, dz = b.z - a.z;
+      const len = Math.hypot(dx, dz) || 1;
+      dx /= len; dz /= len;
+      const nx = -dz * (widthKm * 0.5), nz = dx * (widthKm * 0.5);
+      pos.push(pts[i].x + nx, yLift, pts[i].z + nz, pts[i].x - nx, yLift, pts[i].z - nz);
+      if (i > 0) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    const mat = new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: opacity < 1, opacity, depthWrite: false });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.renderOrder = 6;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  // Historic Roman Road Network (Antique Bronze-Ochre 0xD9822B)
+  const ROMAN_ROADS = [
+    { name: 'Via Cassia', pts: [[12.4922, 41.8902], [12.10, 42.42], [11.33, 43.32], [11.2558, 43.7696], [11.3426, 44.4949]] },
+    { name: 'Via Emilia & Via Annia', pts: [[11.3426, 44.4949], [11.8768, 45.4064], [12.3155, 45.4408], [13.3672, 45.7703]] },
+    { name: 'Amber Road (Via Sucinaria)', pts: [[13.3672, 45.7703], [14.5058, 46.0569], [15.8700, 46.4200], [16.6218, 47.2307], [16.5845, 47.6817], [16.8664, 48.1114], [17.2509, 49.5938], [17.0385, 51.1079], [21.0122, 52.2297]] },
+    { name: 'Danube Limes Road (West–East)', pts: [[8.2473, 49.9929], [12.1016, 49.0134], [14.2858, 48.3069], [16.3653, 48.2066], [16.8664, 48.1114], [17.1605, 48.0067], [19.0402, 47.4979], [20.4489, 44.7866], [23.3219, 42.6977], [28.9784, 41.0082]] },
+    { name: 'Laxenburg Imperial Spur', pts: [[16.3653, 48.2066], [16.3578, 48.0650], [16.8664, 48.1114]] },
+    { name: 'Bohemian Imperial Road', pts: [[12.1016, 49.0134], [14.4378, 50.0755], [17.2509, 49.5938], [17.0385, 51.1079]] },
+    { name: 'Via Egnatia & Aegean Road', pts: [[12.4922, 41.8902], [14.25, 40.85], [17.94, 40.63], [19.45, 41.32], [22.9444, 40.6401], [28.9784, 41.0082]] },
+    { name: 'Hellenic Road (Thessaloniki–Athens)', pts: [[22.9444, 40.6401], [22.41, 39.64], [23.7275, 37.9838]] },
+    { name: 'Eastern Imperial / Varangian Trunk', pts: [[21.0122, 52.2297], [30.5234, 50.4501], [37.6173, 55.7558], [30.3351, 59.9343]] },
+    { name: 'Black Sea–Kyiv Imperial Road', pts: [[28.9784, 41.0082], [28.65, 44.18], [30.72, 46.48], [30.5234, 50.4501]] }
+  ];
+  for (const r of ROMAN_ROADS) addLayerLine(romanRoadsGroup, r.pts, 0xD9822B, 3.8, 5.4, 0.94);
+
+  // Parallel Imperial High-Speed Rail Corridor (Electric Cyan 0x38D9F5, cleanly offset alongside Roman Roads)
+  const IMPERIAL_HSR = [
+    { name: 'Rome–Florence–Vienna–Danubia HSR', pts: [[12.60, 41.92], [11.38, 43.78], [11.48, 44.52], [12.44, 45.48], [13.52, 45.82], [15.44, 47.07], [16.46, 48.07], [16.48, 48.21], [16.95, 48.13], [17.22, 48.02]] },
+    { name: 'Central Europe Fortress HSR', pts: [[8.34, 50.02], [12.18, 49.04], [14.54, 50.10], [17.34, 49.62], [17.14, 51.14], [21.12, 52.26]] },
+    { name: 'Danubia–Olomouc–Warsaw Amber HSR', pts: [[17.22, 48.02], [17.34, 49.62], [17.14, 51.14], [21.12, 52.26]] },
+    { name: 'Danubia–Constantinople–Athens HSR', pts: [[17.22, 48.02], [19.14, 47.52], [20.56, 44.82], [23.44, 42.72], [29.08, 41.04], [23.04, 40.68], [23.82, 38.01]] },
+    { name: 'Eastern Imperial HSR (Warsaw–Kyiv–Moscow–St. Petersburg)', pts: [[21.12, 52.26], [30.64, 50.48], [37.74, 55.78], [30.46, 59.96]] },
+    { name: 'Constantinople–Kyiv Express HSR', pts: [[29.08, 41.04], [30.82, 46.52], [30.64, 50.48]] }
+  ];
+  for (const h of IMPERIAL_HSR) addLayerLine(imperialHsrGroup, h.pts, 0x38D9F5, 4.1, 4.2, 0.92);
+
+  // Europe-Wide Roman Legion Command System (All Reporting to Supreme HQ: Rome)
+  const LEGION_GARRISONS = [
+    { legion: 'Legio I Danubia',          city: 'Danubia',            lat: 48.0067, lon: 17.1605 },
+    { legion: 'Legio XIV Gemina',         city: 'Carnuntum',          lat: 48.1114, lon: 16.8664 },
+    { legion: 'Legio X Gemina',           city: 'Vindobona (Vienna)', lat: 48.2066, lon: 16.3653 },
+    { legion: 'Legio III Italica',        city: 'Regensburg',         lat: 49.0134, lon: 12.1016 },
+    { legion: 'Legio XXII Primigenia',    city: 'Mainz / Frankfurt',  lat: 49.9929, lon: 8.2473  },
+    { legion: 'Legio XIII Gemina',        city: 'Lyon (Lugdunum)',    lat: 45.7597, lon: 4.8194  },
+    { legion: 'Legio VIII Augusta',       city: 'Milan (Mediolanum)', lat: 45.4642, lon: 9.1900  },
+    { legion: 'Legio II Italica',         city: 'Aquileia',           lat: 45.7703, lon: 13.3672 },
+    { legion: 'Legio VII Florentia',      city: 'Florence',           lat: 43.7696, lon: 11.2558 },
+    { legion: 'Legio XV Moravica',        city: 'Olomouc',            lat: 49.5938, lon: 17.2509 },
+    { legion: 'Legio XVI Bohemica',       city: 'Prague',             lat: 50.0755, lon: 14.4378 },
+    { legion: 'Legio XVII Silesiaca',     city: 'Wrocław',            lat: 51.1079, lon: 17.0385 },
+    { legion: 'Legio XVIII Vistulana',    city: 'Warsaw',             lat: 52.2297, lon: 21.0122 },
+    { legion: 'Legio I Orientis',         city: 'Constantinople',     lat: 41.0082, lon: 28.9784 },
+    { legion: 'Legio V Macedonica',       city: 'Thessaloniki',       lat: 40.6401, lon: 22.9444 },
+    { legion: 'Legio IV Attica',          city: 'Athens',             lat: 37.9838, lon: 23.7275 },
+    { legion: 'Legio XIX Dnieprica',      city: 'Kyiv',               lat: 50.4501, lon: 30.5234 },
+    { legion: 'Legio XX Moskovia',        city: 'Moscow',             lat: 55.7558, lon: 37.6173 },
+    { legion: 'Legio XXI Baltica',        city: 'St. Petersburg',     lat: 59.9343, lon: 30.3351 }
+  ];
+  const [romeX, romeZ] = latLonToXZ(41.8902, 12.4922);
+  const legLineMat = new THREE.LineBasicMaterial({ color: 0xFFD166, transparent: true, opacity: 0.42 });
+  const legNodeGeo = new THREE.OctahedronGeometry(5.5, 0);
+  const legNodeMat = new THREE.MeshBasicMaterial({ color: 0xC8263F });
+  for (const lg of LEGION_GARRISONS) {
+    const [gx, gz] = latLonToXZ(lg.lat, lg.lon);
+    const midX = (romeX + gx) * 0.5, midZ = (romeZ + gz) * 0.5;
+    const dist = Math.hypot(gx - romeX, gz - romeZ);
+    const curve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(romeX, 6, romeZ),
+      new THREE.Vector3(midX, Math.min(180, 24 + dist * 0.08), midZ),
+      new THREE.Vector3(gx, 6, gz)
+    );
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(18));
+    legionsGroup.add(new THREE.Line(lineGeo, legLineMat));
+    const node = new THREE.Mesh(legNodeGeo, legNodeMat);
+    node.position.set(gx, 7.5, gz);
+    legionsGroup.add(node);
+  }
+
+  // Historic & Eastern Imperial Hub Pins (Carnuntum, Hofburg, Laxenburg, Papal Vatican, Athens, Thessaloniki, Kyiv, Moscow, St. Petersburg)
+  const HISTORIC_LANDMARKS = [
+    { name: 'Carnuntum',          subtitle: 'Roman Pannonia HQ · ~25 km NW of Danubia', lat: 48.1114, lon: 16.8664, palaceSpot: null },
+    { name: 'Hofburg Palace',     subtitle: 'Vienna · Habsburg Imperial Residence',      lat: 48.2066, lon: 16.3653, palaceSpot: 'hofburg-palace' },
+    { name: 'Laxenburg Palaces',  subtitle: 'Lower Austria · Franzensburg Island',       lat: 48.0650, lon: 16.3578, palaceSpot: 'laxenburg-palaces' },
+    { name: 'Papal Residence',    subtitle: 'Vatican · St. Peter’s & Quirinal (1731)',   lat: 41.9022, lon: 12.4539, palaceSpot: 'papal-residence' },
+    { name: 'Athens',             subtitle: 'Eastern Classical Hub · Aegean Gate',       lat: 37.9838, lon: 23.7275, palaceSpot: null },
+    { name: 'Thessaloniki',       subtitle: 'Via Egnatia Imperial Hub',                  lat: 40.6401, lon: 22.9444, palaceSpot: null },
+    { name: 'Kyiv',               subtitle: 'Dnieper Imperial Hub · Eastern Corridor',   lat: 50.4501, lon: 30.5234, palaceSpot: null },
+    { name: 'Moscow',             subtitle: 'Northern Imperial Capital · Eastern Trunk', lat: 55.7558, lon: 37.6173, palaceSpot: null },
+    { name: 'St. Petersburg',     subtitle: 'Baltic Imperial Capital · Neva Gate',       lat: 59.9343, lon: 30.3351, palaceSpot: null }
+  ];
+  const landmarkMarkers = [];
+  for (const lm of HISTORIC_LANDMARKS) {
+    const [lx, lz] = latLonToXZ(lm.lat, lm.lon);
+    const pin = new THREE.Group();
+    pin.position.set(lx, 4.6, lz);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.75, 20), new THREE.MeshBasicMaterial({ color: 0xD9822B, depthWrite: false }));
+    dot.rotation.x = -Math.PI / 2; pin.add(dot);
+    const lblTex = makePinLabel(lm.name, lm.subtitle);
+    const lbl = new THREE.Sprite(new THREE.SpriteMaterial({ map: lblTex, transparent: true, depthTest: false, depthWrite: false }));
+    lbl.position.set(0, 3.6, 0);
+    lbl.scale.set(7.6, 1.9, 1);
+    lbl.renderOrder = 19;
+    pin.add(lbl);
+    group.add(pin);
+    landmarkMarkers.push({ lm, pin, lbl });
+  }
+
+  function setRomanRoadsVisible(v) { romanRoadsGroup.visible = !!v; }
+  function getRomanRoadsVisible() { return romanRoadsGroup.visible; }
+  function setHsrVisible(v) { imperialHsrGroup.visible = !!v; }
+  function getHsrVisible() { return imperialHsrGroup.visible; }
+  function setLegionsVisible(v) { legionsGroup.visible = !!v; }
+  function getLegionsVisible() { return legionsGroup.visible; }
+
   // 4. Interactive 3D Build Markers (auto-scaling pins + crisp labels)
   const markers = [];
   const hitMeshes = [];
@@ -980,6 +1229,11 @@ export function buildWorldMap() {
     const camAlt = Math.max(4, camera.position.y);
     const camDistW = Math.max(4, camera.position.distanceTo(target));
     if (provincesLayer) provincesLayer.update(camDistW);
+    const lmScale = Math.max(1.2, Math.min(26, camDistW * 0.011));
+    for (const lm of landmarkMarkers) {
+      lm.pin.scale.setScalar(lmScale * 0.72);
+      lm.pin.visible = camDistW < 3400;
+    }
     // Rail corridors: ~3 px wide on screen at every zoom (never giant slabs)
     const viewH = 2 * camDistW * Math.tan((camera.fov * Math.PI) / 360);
     const pxH = Math.max(200, (typeof window !== 'undefined' ? window.innerHeight : 800));
@@ -1097,6 +1351,12 @@ export function buildWorldMap() {
     raycastBuild,
     setProvincesVisible,
     getProvincesVisible,
+    setRomanRoadsVisible,
+    getRomanRoadsVisible,
+    setHsrVisible,
+    getHsrVisible,
+    setLegionsVisible,
+    getLegionsVisible,
     provincesReady,
     railRoutes: RAIL_ROUTES,
   };

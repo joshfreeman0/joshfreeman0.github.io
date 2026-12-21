@@ -1,16 +1,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
-import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia3';
+import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia4';
 import { buildNordia } from './nordia.js?v=nordia3';
 import { buildAlbion } from './albion.js?v=rhenania1';
 import { buildNL3 } from './nl3.js?v=world3';
-import { buildWorldMap } from './world-map.js?v=world3';
-import { buildRoma } from './roma.js?v=world3';
+import { buildWorldMap } from './world-map.js?v=imp1';
+import { buildRoma } from './roma.js?v=imp1';
 import { buildCarthage } from './carthage.js?v=world3';
 import { buildLugdunum } from './lugdunum.js?v=world3';
 import { buildMogontiacum } from './mogontiacum.js?v=world3';
-import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=pub1';
+import { buildFlorentia } from './florentia.js?v=imp1';
+import { buildFortressWorld } from './fortresses.js?v=imp1';
+import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=imp1';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
@@ -39,16 +41,23 @@ const ROMAN_WORLDS = {
   roma:        { label: 'Rome',        title: 'VR · Rome',        banner: 'ROMA · IMPERIAL ROME' },
   carthage:    { label: 'Carthage',    title: 'VR · Carthage',    banner: 'CARTHAGO · PUNIC–ROMAN CARTHAGE' },
   lugdunum:    { label: 'Lugdunum',    title: 'VR · Lugdunum',    banner: 'LVGDVNVM · CAPITAL OF THE THREE GAULS' },
-  mogontiacum: { label: 'Mogontiacum', title: 'VR · Mogontiacum', banner: 'MOGONTIACVM · GERMANIA SUPERIOR' },
+  mogontiacum:    { label: 'Mainz / Frankfurt', title: 'VR · Mainz / Frankfurt (Mogontiacum)', banner: 'MOGONTIACVM · MAINZ / FRANKFURT' },
+  florentia:      { label: 'Florence',          title: 'VR · Florence (Florentia)',            banner: 'FLORENTIA · DUOMO & PONTE VECCHIO' },
+  constantinople: { label: 'Constantinople',    title: 'VR · Constantinople',                  banner: 'CONSTANTINOPLE · EASTERN IMPERIAL CAPITAL' },
+  prague:         { label: 'Prague',            title: 'VR · Prague',                          banner: 'PRAGUE · BOHEMIAN BASIN CITADEL' },
+  warsaw:         { label: 'Warsaw',            title: 'VR · Warsaw',                          banner: 'WARSAW · VISTULA CROSSING & CITADEL' },
+  olomouc:        { label: 'Olomouc',           title: 'VR · Olomouc',                         banner: 'OLOMOUC · MORAVIAN GATE STAR FORTRESS' },
+  wroclaw:        { label: 'Wrocław',           title: 'VR · Wrocław',                         banner: 'WROCŁAW · ODER RIVER CROSSING' },
+  regensburg:     { label: 'Regensburg',        title: 'VR · Regensburg (Castra Regina)',      banner: 'REGENSBURG · CASTRA REGINA (UPPER DANUBE)' },
 };
 const isRomanWorld = (n) => Object.prototype.hasOwnProperty.call(ROMAN_WORLDS, n);
-const romanWorlds = () => ({ roma, carthage, lugdunum, mogontiacum });
+const romanWorlds = () => ({ roma, carthage, lugdunum, mogontiacum, florentia, constantinople, prague, warsaw, olomouc, wroclaw, regensburg });
 const romanOf = (n) => (isRomanWorld(n) ? romanWorlds()[n] : null);
 // Portal targets -> internal world ids ('rhenania' portals land in Rhenania / tristate).
 const WORLD_ALIASES = { rhenania: 'tristate', tristate: 'tristate', nl3: 'tristate', rome: 'roma', map: 'world' };
 const resolveWorldTarget = (t) => (t && WORLD_ALIASES[t]) || t;
 const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
-let activeWorld = 'fowling', danubia = null, nordia = null, albion = null, nl3 = null, roma = null, carthage = null, lugdunum = null, mogontiacum = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
+let activeWorld = 'fowling', danubia = null, nordia = null, albion = null, nl3 = null, roma = null, carthage = null, lugdunum = null, mogontiacum = null, florentia = null, constantinople = null, prague = null, warsaw = null, olomouc = null, wroclaw = null, regensburg = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
 const groundAt = (x, z) => (romanOf(activeWorld)) ? romanOf(activeWorld).groundAt(x, z) : (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'tristate' && nl3) ? nl3.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
@@ -380,6 +389,13 @@ roma = await buildRoma();
 carthage = await buildCarthage();
 lugdunum = await buildLugdunum();
 mogontiacum = await buildMogontiacum();
+florentia = await buildFlorentia();
+constantinople = await buildFortressWorld('constantinople');
+prague = await buildFortressWorld('prague');
+warsaw = await buildFortressWorld('warsaw');
+olomouc = await buildFortressWorld('olomouc');
+wroclaw = await buildFortressWorld('wroclaw');
+regensburg = await buildFortressWorld('regensburg');
 for (const [id, w] of Object.entries(romanWorlds())) {
   w.group.visible = false;
   scene.add(w.group);
@@ -673,6 +689,28 @@ document.querySelectorAll('[data-world-focus]').forEach(b => b.addEventListener(
   const syncProvBtn = () => { if (provBtn) { const on = worldMap.getProvincesVisible(); provBtn.classList.toggle('on', on); provBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); provBtn.textContent = on ? 'Provinces: On' : 'Provinces: Off'; } };
   if (provBtn) provBtn.addEventListener('click', () => { worldMap.setProvincesVisible(!worldMap.getProvincesVisible()); syncProvBtn(); });
   syncProvBtn();
+  const bindLayerToggle = (id, getFn, setFn, label) => {
+    const b = $(id);
+    if (!b || !getFn || !setFn) return;
+    const sync = () => { const on = getFn(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = label + (on ? ': On' : ': Off'); };
+    b.addEventListener('click', () => { setFn(!getFn()); sync(); });
+    sync();
+  };
+  bindLayerToggle('roads-toggle', worldMap.getRomanRoadsVisible, worldMap.setRomanRoadsVisible, 'Roman Roads');
+  bindLayerToggle('hsr-toggle', worldMap.getHsrVisible, worldMap.setHsrVisible, 'HSR');
+  bindLayerToggle('legions-toggle', worldMap.getLegionsVisible, worldMap.setLegionsVisible, 'Legions');
+
+  const expSel = $('explore-select');
+  if (expSel) {
+    expSel.addEventListener('change', () => {
+      const val = expSel.value;
+      if (!val) return;
+      if (val.startsWith('palace:')) goToPalace(val.slice(7));
+      else if (val.startsWith('href:')) location.href = val.slice(5);
+      else switchWorld(val);
+      expSel.value = '';
+    });
+  }
 }
 
 function zoomBy(factor) {
@@ -999,5 +1037,5 @@ else if (initSpot === 'rhenania' || initSpot === 'tristate' || initSpot === 'nl3
 else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
   status(''); }
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
-else if (isRomanWorld(initSpot) || initSpot === 'rome') { await switchWorld(resolveWorldTarget(initSpot), { instant: true, keepUrl: initSpot !== 'rome' }); status(''); }
+else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); status(''); }
 window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };

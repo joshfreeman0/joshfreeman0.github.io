@@ -77,7 +77,14 @@ export const PALACE_SPOTS = [
   { id: 'atrium-villa',           label: 'Double-Stair Atrium Villa',        site: 'atrium',     dx: 14, dy: 0.16, dz: 44, lx:  0, ly: 7,  lz:  -4, camH: 8.5, banner: 'ATRIUM VILLA',           highlight: true },
   { id: 'atrium-villa-hall',      label: 'Atrium Villa · Double-Stair Hall', site: 'atrium',     dx:  0, dy: 0.65, dz:  7, lx:  0, ly: 4,  lz: -14, camH: 2.0, banner: 'ATRIUM · STAIR HALL' },
   // Classical Glass-Vaulted Conservatory
-  { id: 'bank-conservatory',      label: 'Botanical Glass Conservatory',     site: 'conservatory', dx: -20, dy: 0.30, dz: 0, lx: 14, ly: 4.5, lz: 0, camH: 2.2, banner: 'BOTANICAL CONSERVATORY', highlight: true }
+  { id: 'bank-conservatory',      label: 'Botanical Glass Conservatory',     site: 'conservatory', dx: -20, dy: 0.30, dz: 0, lx: 14, ly: 4.5, lz: 0, camH: 2.2, banner: 'BOTANICAL CONSERVATORY', highlight: true },
+  // Imperial & Papal Palaces (Vienna, Lower Austria & Rome)
+  { id: 'hofburg-palace',         label: 'The Hofburg Palace (Vienna)',      site: 'hofburg',   dx: 16,  dy: 0.50, dz: 96, lx:  0, ly: 16, lz: 28,  camH: 18,  banner: 'THE HOFBURG PALACE · VIENNA',       highlight: true },
+  { id: 'hofburg-courtyard',      label: 'Hofburg · In der Burg Courtyard',  site: 'hofburg',   dx: 14,  dy: 0.55, dz: 22, lx:  0, ly: 10, lz: -24, camH: 3.2, banner: 'HOFBURG · IMPERIAL COURTYARD' },
+  { id: 'laxenburg-palaces',      label: 'Laxenburg Palaces & Franzensburg', site: 'laxenburg', dx: 42,  dy: 0.45, dz: 96, lx:  0, ly: 12, lz: -18, camH: 26,  banner: 'LAXENBURG PALACES · LOWER AUSTRIA', highlight: true },
+  { id: 'laxenburg-franzensburg', label: 'Laxenburg · Franzensburg Island',  site: 'laxenburg', dx: 18,  dy: 1.50, dz: 14, lx: -4, ly: 14, lz: -40, camH: 6.5, banner: 'FRANZENSBURG · LAKE ISLAND CASTLE' },
+  { id: 'papal-residence',        label: 'Papal Residence in Rome (Vatican)',site: 'papal',     dx: 28,  dy: 0.55, dz: 112,lx:  0, ly: 22, lz: -42, camH: 24,  banner: 'PAPAL RESIDENCE · ST. PETER’S & VATICAN', highlight: true },
+  { id: 'papal-piazza',           label: 'Rome · St. Peter’s Square',        site: 'papal',     dx: -16, dy: 0.55, dz: 44, lx: 18, ly: 18, lz: -38, camH: 4.0, banner: 'ST. PETER’S SQUARE & APOSTOLIC PALACE' }
 ];
 
 export const PALACE_ALIASES = {
@@ -96,7 +103,15 @@ export const PALACE_ALIASES = {
   'grand-apse': 'grand-apse-estate',
   'royal-state': 'royal-state-palace',
   'double-stair-villa': 'atrium-villa',
-  'conservatory': 'bank-conservatory'
+  'conservatory': 'bank-conservatory',
+  'hofburg': 'hofburg-palace',
+  'vienna': 'hofburg-palace',
+  'laxenburg': 'laxenburg-palaces',
+  'franzensburg': 'laxenburg-franzensburg',
+  'papal': 'papal-residence',
+  'vatican': 'papal-residence',
+  'st-peters': 'papal-residence',
+  'quirinal': 'papal-residence'
 };
 
 export function resolvePalaceSpot(raw) {
@@ -144,9 +159,11 @@ export async function buildPalacesShowcase() {
   await loadScript('./showcase/palaces-1.js?v=pub1');
   await loadScript('./showcase/palaces-2.js?v=pub1');
   await loadScript('./showcase/conservatory.js?v=pub1');
+  await loadScript('./showcase/palaces-imperial.js?v=imp1');
 
   if (typeof W3D.showcasePalaces1Build === 'function') W3D.showcasePalaces1Build();
   if (typeof W3D.showcasePalaces2Build === 'function') W3D.showcasePalaces2Build();
+  if (typeof W3D.showcasePalacesImperialBuild === 'function') W3D.showcasePalacesImperialBuild();
   if (typeof W3D.buildBankConservatory === 'function') {
     W3D.buildBankConservatory({
       root: group,
@@ -162,12 +179,14 @@ export async function buildPalacesShowcase() {
     {},
     W3D.showcasePalaces1Sites || {},
     W3D.showcasePalaces2Sites || {},
+    W3D.showcasePalacesImperialSites || {},
     { conservatory: { id: 'bank-conservatory', name: 'Botanical Glass Conservatory', x: 926, z: -339, r: 30 } }
   );
   const allBuilt = Object.assign(
     {},
     (W3D.showcasePalaces1 && W3D.showcasePalaces1.BUILT) || {},
     (W3D.showcasePalaces2 && W3D.showcasePalaces2.BUILT) || {},
+    (W3D.showcasePalacesImperial && W3D.showcasePalacesImperial.BUILT) || {},
     { conservatory: { baseY: GROUND_Y } }
   );
 

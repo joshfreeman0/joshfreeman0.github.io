@@ -3,55 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Josh Freeman · Massachusetts</title>
-<meta name="description" content="Josh Freeman, business owner in Massachusetts.">
+<title>Josh Freeman · 3D Architecture, Palaces &amp; European Worldbuilding</title>
+<meta name="description" content="Interactive 3D architecture, historical European urban design, classical palaces, Roman road networks, and high-speed rail worldbuilding by Josh Freeman.">
 <link rel="canonical" href="https://joshfreeman.org/">
 <meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f4a63'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
-<style>*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(1.5rem,6vw,4rem);background:#f4f1ea;color:#2f3640;font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;line-height:1.65}
-main{width:100%;max-width:34rem}
-h1{font-size:clamp(2rem,6vw,2.75rem);font-weight:400;letter-spacing:.01em;line-height:1.15;color:#232a33}
-.place{margin-top:.35rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#6b7683}
-hr{border:0;border-top:1px solid #d6d1c4;margin:2rem 0}
-p{font-size:1.1rem}
-p+p{margin-top:.55rem}
-h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6b7683;margin-bottom:.6rem}
-section+section{margin-top:1.75rem}
-a{color:#2f4a63;text-decoration:underline;text-decoration-color:#a9b7c4;text-underline-offset:.2em;transition:color .15s,text-decoration-color .15s}
-a:hover,a:focus-visible{color:#16293b;text-decoration-color:#16293b}
-a:focus-visible{outline:2px solid #2f4a63;outline-offset:3px;border-radius:2px}
-.desc{color:#4b5563}
-@media (prefers-color-scheme:dark){body{background:#1d2127;color:#d9dde2}h1{color:#f1f3f5}.place,h2{color:#97a2ae}hr{border-color:#38404a}a{color:#a8c3dc;text-decoration-color:#4d6479}a:hover,a:focus-visible{color:#fff;text-decoration-color:#fff}.desc{color:#aab3bd}}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --card: #ffffff;
+    --ink: #1f2630;
+    --muted: #525d6b;
+    --navy: #13294b;
+    --gold: #b88b22;
+    --crimson: #8f1d2c;
+    --border: #dfd9cc;
+    --pill: #ebe6da;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    padding: clamp(1rem, 3.5vw, 2.5rem);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  /* Header & Plain-English Hero */
+  header.hero {
+    background: linear-gradient(135deg, #13294b 0%, #1d3c68 62%, #2b4c77 100%);
+    color: #f7f4ec;
+    border-radius: 18px;
+    padding: clamp(1.4rem, 4vw, 2.4rem);
+    border: 1px solid rgba(197, 155, 39, 0.35);
+    box-shadow: 0 12px 30px rgba(19, 41, 75, 0.14);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f0d078;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", Palatino, serif;
+    font-size: clamp(1.85rem, 5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .lead {
+    margin-top: 0.75rem;
+    font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+    color: #e4ebf3;
+    max-width: 68ch;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: #d4aa37;
+    color: #13294b;
+  }
+  .btn-primary:hover { background: #e3bc4f; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+  .how-to {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.86rem;
+    color: #cbd7e6;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .how-to strong { color: #f6df98; font-weight: 600; }
+
+  /* Quick Filter Tabs */
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.5rem 0 1.25rem;
+  }
+  nav.tabs button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  nav.tabs button.active, nav.tabs button:hover {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  /* Sections & Cards */
+  section.group { margin-top: 1.65rem; }
+  section.group.hidden { display: none; }
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--navy);
+  }
+  .group-sub {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 0.85rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+  .card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 6px 18px rgba(19, 41, 75, 0.08);
+    transform: translateY(-1px);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    background: var(--pill);
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .tag.t1 { background: #f8ecc9; color: #7a5406; }
+  .tag.t2 { background: #e3ecf6; color: #13294b; }
+  .tag.t3 { background: #f4e2e5; color: #7d1725; }
+  .card p {
+    font-size: 0.89rem;
+    color: var(--muted);
+    flex: 1;
+  }
+  .card .go {
+    margin-top: 0.25rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--crimson);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151921;
+      --card: #1d232e;
+      --ink: #e9edf2;
+      --muted: #a4b0be;
+      --navy: #dce8f8;
+      --border: #2c3545;
+      --pill: #283244;
+    }
+    .tag.t1 { background: #3f3314; color: #f4d275; }
+    .tag.t2 { background: #1f324d; color: #b7d3f7; }
+    .tag.t3 { background: #451c24; color: #f2a7b3; }
+    .card .go { color: #f0c869; }
+    nav.tabs button.active, nav.tabs button:hover { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
+  }
+</style>
 </head>
 <body>
-<main>
-<header>
-<h1>Josh Freeman</h1>
-<div class="place">Massachusetts</div>
-</header>
-<hr>
-<p>I'm a business owner based in Massachusetts. I run Wampum World, and as a hobby I work on VR, design projects, and some art.</p>
-<section>
-<h2>Work</h2>
-<p><a href="https://wampumworld.com">Wampum World</a> <span class="desc">— quahog wampum jewelry and craft.</span></p>
-</section>
-<section>
-<h2>Projects</h2>
-<p><a href="/map/">Unified Capital Quartet Map</a> <span class="desc">— one map of <a href="/danubia/">Danubia</a>, <a href="/nordia/">Nordia</a>, <a href="/albion/">Albion</a> and <a href="/tristate/">Rhenania &amp; the Tristate City Network</a> together, with every high-speed rail corridor, including the Direct Rhenania ↔ Albion North Sea HSR (<a href="/map/capital-quartet.kml">unified KML</a>).</span></p>
-<p><a href="/gallery/">Art Gallery</a> <span class="desc">— my paintings and visual artwork.</span></p>
-<p><a href="/danubia/">Danubia</a> <span class="desc">— 16 × 16 km Classical Baroque European federal capital: interactive presentation, <a href="/danubia/parliament/">92 + 1 Parliament &amp; 5 Observer Parliaments</a> (<a href="/danubia/Danubia-Parliament-Complete.pdf">PDF</a>), Master Plan &amp; One-Page Summary PDFs, and 3D/VR.</span></p>
-<p><a href="/nordia/">Nordia — Northern Capital for Danubia</a> <span class="desc">— compact 10 km circular (5 km radius) Classical Baroque Nordic district at Svinesund / Iddefjord (Norway–Sweden), with 32 trilingual boundary stones: real-terrain geodesic map, interactive presentation, One-Page Summary PDF, and <a href="/vr/?spot=nordia">3D/VR</a>.</span></p>
-<p><a href="/albion/">Albion — UK Federal Capital (Venonis Core)</a> <span class="desc">— 12 km octagonal pure white Portland-stone and marble Beaux-Arts federal capital at High Cross / Roman Venonis (Watling Street × Fosse Way, Leicestershire–Warwickshire), with the Venonis Citadel, the historic Roman crossroads, at its heart, and 32 four-nation civic boundary stones A-01 – A-32: real-terrain geodesic map, interactive presentation, One-Page Summary PDF, KML, and <a href="/vr/?spot=albion">3D/VR</a>.</span></p>
-<p><a href="/tristate/">Tristate City Network</a> <span class="desc">— interactive map of a polycentric 30M+ European metropolis spanning the Netherlands, Flanders (Belgium), North Rhine-Westphalia (Germany), and Lille (France), anchored by <b>Rhenania</b> (8 × 5 km Groene Hart oval capital) and both the <b>Direct Rhenania ↔ Albion North Sea HSR (~420 km)</b> and southern Channel Tunnel HSR, with 24 cities, Rotterdam &amp; Antwerp mega-ports, airports, high-speed rail, and the Rhine, Maas, and Scheldt waterways (<a href="/tristate/tristate-city-network.kml">KML</a> · <a href="/vr/?spot=rhenania">3D/VR</a>).</span></p>
-<p><a href="/vr/">3D &amp; VR Worlds</a> <span class="desc">— Fowling Pond (1600), Classical Baroque Danubia, Classical Baroque Nordia (Svinesund), Albion (Venonis Core), Rhenania (NL3 Groene Hart Oval · Tristate Capital), and 14 walkable classical palaces plus the botanical conservatory in WebXR.</span></p>
-<p><a href="/dc-vr/">Washington, D.C. &amp; White House VR</a> <span class="desc">— neoclassical concept model of the White House, the new Classical White House State Ballroom, and walkable Oval Office; the restored 10×10-mile Federal Diamond with Virginia returned; Jones Point &amp; South Boundary Marker reconstruction with the lighthouse; all 40 replacement boundary markers; and the walkable Boundary Marker Museum, in WebXR.</span></p>
-</section>
-<section>
-<h2>Contact</h2>
-<p><a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></p>
-</section>
-</main>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Josh Freeman · Massachusetts</div>
+    <h1>3D Architecture, Palaces &amp; European Worldbuilding</h1>
+    <p class="lead">
+      Welcome to my interactive 3D architecture and historical urban design showcase. Here you can walk through classical European palaces, explore a unified Western and Eastern Roman Empire rebuild — linking Rome, Danubia, Vienna, Florence, Central Europe, and Constantinople with historic Roman roads and high-speed rail — right in your browser or VR headset.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/vr/?spot=world">Open Interactive 3D Europe &amp; World Map →</a>
+      <a class="btn btn-ghost" href="/map/">2D Route &amp; Rail Map</a>
+      <a class="btn btn-ghost" href="/vr/?spot=hofburg-palace">Walk Classical Palaces</a>
+    </div>
+    <div class="how-to">
+      <span><strong>Start Here:</strong> Click or drag to look around</span>
+      <span><strong>Step Inside:</strong> Tap any city pin on the 3D map</span>
+      <span><strong>Layers:</strong> Toggle Roman Roads, High-Speed Rail &amp; Legions</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Filter projects by category">
+    <button class="active" data-filter="all">All Projects</button>
+    <button data-filter="tier1">Imperial Capitals &amp; Palaces</button>
+    <button data-filter="tier2">Regional Hubs</button>
+    <button data-filter="tier3">Chokepoint Fortresses</button>
+    <button data-filter="more">Other 3D Worlds &amp; Art</button>
+  </nav>
+
+  <!-- TIER 1: IMPERIAL CAPITALS & PALACES -->
+  <section class="group" data-cat="tier1">
+    <div class="group-head">
+      <h2>Imperial Capitals &amp; Historic Palaces</h2>
+      <span class="group-sub">Tier 1 · West, Central Danube Hinge &amp; East</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="/vr/?spot=danubia">
+        <div class="card-top"><h3>Danubia &amp; Administrative Palace</h3><span class="tag t1">Central Hinge</span></div>
+        <p>16 × 16 km Classical Baroque federal capital at the Austria–Slovakia–Hungary tri-border, featuring the new Administrative Palace, Parliament, Triumphal Arches, and Grand Mall.</p>
+        <span class="go">Explore in 3D/VR →</span>
+      </a>
+      <a class="card" href="/vr/?spot=roma">
+        <div class="card-top"><h3>Rome · Supreme HQ &amp; Vatican</h3><span class="tag t1">Western Capital</span></div>
+        <p>Imperial Rome expanded with St. Peter’s Basilica, Bernini’s Colonnade, Apostolic Palace, Quirinal Palace (1731), Castel Sant’Angelo, Forum, Colosseum, and Supreme Legion Command.</p>
+        <span class="go">Explore in 3D/VR →</span>
+      </a>
+      <a class="card" href="/vr/?spot=constantinople">
+        <div class="card-top"><h3>Constantinople</h3><span class="tag t1">Eastern Capital</span></div>
+        <p>Eastern Roman Imperial capital on the Bosphorus Strait, featuring Hagia Sophia’s great dome, the Great Palace, Hippodrome Obelisk, and East–West rail terminus.</p>
+        <span class="go">Explore in 3D/VR →</span>
+      </a>
+      <a class="card" href="/vr/?spot=hofburg-palace">
+        <div class="card-top"><h3>The Hofburg Palace (Vienna)</h3><span class="tag t1">Imperial Palace</span></div>
+        <p>Walkable 3D Habsburg imperial residence in Vienna with the curved Michaelertrakt facade, copper Michaelerkuppel dome, In der Burg courtyard, Schweizertor, and Heldenplatz.</p>
+        <span class="go">Walk the Hofburg →</span>
+      </a>
+      <a class="card" href="/vr/?spot=laxenburg-palaces">
+        <div class="card-top"><h3>Laxenburg &amp; Franzensburg</h3><span class="tag t1">Summer Palace</span></div>
+        <p>Habsburg imperial summer estate outside Vienna with the Blauer Hof, landscaped park grounds, castle lake, stone bridge, and Franzensburg Castle on its island.</p>
+        <span class="go">Visit Laxenburg →</span>
+      </a>
+      <a class="card" href="/vr/?spot=papal-residence">
+        <div class="card-top"><h3>Papal Residence in Rome</h3><span class="tag t1">Papal Palace</span></div>
+        <p>Dedicated walkable showcase of St. Peter’s Square, Michelangelo’s dome, Bernini’s colonnade, the Vatican Apostolic Palace wings, and the 1731 Quirinal Palace pavilion.</p>
+        <span class="go">Walk St. Peter’s Square →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- TIER 2: REGIONAL POWER HUBS -->
+  <section class="group" data-cat="tier2">
+    <div class="group-head">
+      <h2>Regional Power Hubs</h2>
+      <span class="group-sub">Tier 2 · Connected by Roman Roads &amp; Parallel High-Speed Rail</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="/vr/?spot=florentia">
+        <div class="card-top"><h3>Florence (Florentia)</h3><span class="tag t2">Via Cassia</span></div>
+        <p>Renaissance and Roman Florentia on the Arno: Brunelleschi’s Duomo dome, Giotto’s Campanile, Palazzo Vecchio, Uffizi wings, Ponte Vecchio, and Roman castrum grid.</p>
+        <span class="go">Explore Florence →</span>
+      </a>
+      <a class="card" href="/vr/?spot=prague">
+        <div class="card-top"><h3>Prague</h3><span class="tag t2">Bohemian Basin</span></div>
+        <p>Mountain-ringed Bohemian citadel featuring elevated Prague Castle, St. Vitus Cathedral spires, Charles Bridge over the Vltava, Old Town clocktower, and rail hub.</p>
+        <span class="go">Explore Prague →</span>
+      </a>
+      <a class="card" href="/vr/?spot=mogontiacum">
+        <div class="card-top"><h3>Mainz / Frankfurt (Mogontiacum)</h3><span class="tag t2">Rhine–Main</span></div>
+        <p>Germany’s master Rhine–Main river junction and Roman legionary capital of Germania Superior, anchoring the western Danube–Rhine corridor.</p>
+        <span class="go">Explore Mainz / Frankfurt →</span>
+      </a>
+      <a class="card" href="/vr/?spot=warsaw">
+        <div class="card-top"><h3>Warsaw</h3><span class="tag t2">Vistula Corridor</span></div>
+        <p>Vistula River crossing linking Central Europe to Kyiv, Moscow, and St. Petersburg, with the Royal Castle, Sigismund’s Column, and Modlin-style star bastion.</p>
+        <span class="go">Explore Warsaw →</span>
+      </a>
+      <a class="card" href="/vr/?spot=lugdunum">
+        <div class="card-top"><h3>Lyon (Lugdunum)</h3><span class="tag t2">Western Gate</span></div>
+        <p>Historic Roman capital of the Three Gauls at the Rhône–Saône confluence, linking Rome and the Mediterranean to the Rhine and Britain.</p>
+        <span class="go">Explore Lyon →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- TIER 3: CHOKEPOINT FORTRESSES -->
+  <section class="group" data-cat="tier3">
+    <div class="group-head">
+      <h2>Chokepoint Fortresses &amp; Frontier Gates</h2>
+      <span class="group-sub">Tier 3 · Amber Road, Oder &amp; Upper Danube Limes</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="/vr/?spot=olomouc">
+        <div class="card-top"><h3>Olomouc</h3><span class="tag t3">Moravian Gate</span></div>
+        <p>Polygonal star fortress guarding the narrow Amber Road bottleneck between Danubia and Poland, with St. Wenceslas Cathedral and Holy Trinity Column.</p>
+        <span class="go">Explore Olomouc →</span>
+      </a>
+      <a class="card" href="/vr/?spot=wroclaw">
+        <div class="card-top"><h3>Wrocław</h3><span class="tag t3">Oder Crossing</span></div>
+        <p>Fortified Oder River crossing at the northern exit of the Moravian Gate, featuring Ostrów Tumski Cathedral Island and Rynek Market Square.</p>
+        <span class="go">Explore Wrocław →</span>
+      </a>
+      <a class="card" href="/vr/?spot=regensburg">
+        <div class="card-top"><h3>Regensburg (Castra Regina)</h3><span class="tag t3">Upper Danube</span></div>
+        <p>Roman legionary fortress at the Danube’s northernmost bend, featuring the 16-arch Stone Bridge, Porta Praetoria walls, and Legio III Italica HQ.</p>
+        <span class="go">Explore Regensburg →</span>
+      </a>
+      <a class="card" href="/map/">
+        <div class="card-top"><h3>Carnuntum &amp; Eastern Corridor</h3><span class="tag t3">Map &amp; Legions</span></div>
+        <p>View Carnuntum (~25 km NW of Danubia), Athens, Thessaloniki, Kyiv, Moscow, and St. Petersburg with toggleable Roman Roads, High-Speed Rail, and Legion commands.</p>
+        <span class="go">Open Route &amp; Legion Map →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MORE 3D WORLDS, PALACES & ART -->
+  <section class="group" data-cat="more">
+    <div class="group-head">
+      <h2>More 3D Worlds, Capital Quartet &amp; Art</h2>
+      <span class="group-sub">Walkable Palaces, Civic Designs &amp; Paintings</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="/vr/?spot=palaces">
+        <div class="card-top"><h3>17 Walkable Classical Palaces</h3><span class="tag">VR Showcase</span></div>
+        <p>Step inside 17 classical palaces — including Blenheim, Biltmore, Hofburg, Laxenburg, Papal Rome — plus a glass-vaulted botanical conservatory.</p>
+        <span class="go">Browse All Palaces →</span>
+      </a>
+      <a class="card" href="/danubia/">
+        <div class="card-top"><h3>Danubia Master Plan &amp; Slides</h3><span class="tag">Architecture</span></div>
+        <p>Interactive presentation, 92 + 1 Parliament floor plan, and downloadable Master Plan &amp; One-Page Summary PDFs for the Danubia federal capital.</p>
+        <span class="go">View Presentation →</span>
+      </a>
+      <a class="card" href="/dc-vr/">
+        <div class="card-top"><h3>Washington, D.C. &amp; White House VR</h3><span class="tag">3D/VR</span></div>
+        <p>Neoclassical concept model of the White House, State Ballroom, walkable Oval Office, and the restored 10 × 10-mile Federal Diamond with all 40 boundary markers.</p>
+        <span class="go">Explore D.C. in 3D →</span>
+      </a>
+      <a class="card" href="/tristate/">
+        <div class="card-top"><h3>Rhenania &amp; Tristate Network</h3><span class="tag">Urban Design</span></div>
+        <p>Interactive map and 3D oval capital linking the Netherlands, Flanders, North Rhine-Westphalia, and Lille with Direct North Sea high-speed rail.</p>
+        <span class="go">Open Tristate Map →</span>
+      </a>
+      <a class="card" href="/albion/">
+        <div class="card-top"><h3>Albion (Venonis Core) &amp; Nordia</h3><span class="tag">Capital Quartet</span></div>
+        <p>Beaux-Arts octagonal capital at Roman Venonis in the UK alongside Nordia, the circular Nordic capital district on the Norway–Sweden border (<a href="/nordia/" style="color:inherit">Nordia ↗</a>).</p>
+        <span class="go">Explore Albion →</span>
+      </a>
+      <a class="card" href="/gallery/">
+        <div class="card-top"><h3>Art Gallery &amp; Fowling Pond (1600)</h3><span class="tag">Art &amp; History</span></div>
+        <p>Browse my original paintings and visual artwork, or walk through a historic 1600 reconstruction of Fowling Pond in Massachusetts (<a href="/vr/?spot=fowling" style="color:inherit">3D/VR ↗</a>).</p>
+        <span class="go">Open Art Gallery →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Work:</strong> <a href="https://wampumworld.com">Wampum World</a> — quahog wampum jewelry and craft in Massachusetts.</div>
+    <div><strong>Contact:</strong> <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('nav.tabs button');
+  var secs = document.querySelectorAll('section.group');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.toggle('active', x === b); });
+      var f = b.getAttribute('data-filter');
+      secs.forEach(function(s){
+        s.classList.toggle('hidden', f !== 'all' && s.getAttribute('data-cat') !== f);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

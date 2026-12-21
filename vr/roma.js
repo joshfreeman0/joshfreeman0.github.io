@@ -1358,6 +1358,172 @@ export async function buildRoma() {
     }
   }
 
+
+  // ==========================================================================
+  // 13B. PAPAL VATICAN QUARTER, CASTEL SANT'ANGELO, QUIRINAL PALACE & ROMAN CITYSCAPE BEEF-UP
+  // ==========================================================================
+  const VAT_X = -1140, VAT_Z = -580;
+  const CSA_X = -820,  CSA_Z = -530;
+  const QUIR_X = 240,  QUIR_Z = -560;
+  {
+    const mTravR = new THREE.MeshStandardMaterial({ color: 0xe6dac4, roughness: 0.72, metalness: 0.04 });
+    const mTrimR = new THREE.MeshStandardMaterial({ color: 0xf4eee0, roughness: 0.58, metalness: 0.05 });
+    const mLeadR = new THREE.MeshStandardMaterial({ color: 0x677382, roughness: 0.45, metalness: 0.35 });
+    const mGoldR = new THREE.MeshStandardMaterial({ color: 0xd4aa37, roughness: 0.24, metalness: 0.84 });
+    const mOchreR = new THREE.MeshStandardMaterial({ color: 0xdcb982, roughness: 0.76, metalness: 0.04 });
+    const mTerraR = new THREE.MeshStandardMaterial({ color: 0xb65536, roughness: 0.74, metalness: 0.05 });
+    const mGranR = new THREE.MeshStandardMaterial({ color: 0x9b5d4a, roughness: 0.58, metalness: 0.08 });
+    const mWatR = new THREE.MeshStandardMaterial({ color: 0x2a7b9b, roughness: 0.12, metalness: 0.34, transparent: true, opacity: 0.88 });
+
+    const rBox = (parent, w, h, d, x, y, z, mat, isGround = false) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); m.castShadow = !isGround; m.receiveShadow = true;
+      parent.add(m);
+      if (isGround) groundMeshes.push(m);
+      return m;
+    };
+
+    // 1. VATICAN APOSTOLIC PALACE & ST. PETER'S SQUARE (facing East toward Tiber & Castel Sant'Angelo)
+    const vat = new THREE.Group();
+    vat.position.set(VAT_X, 0.5, VAT_Z);
+    rBox(vat, 240, 0.6, 200, 30, 0.3, 0, mTravR, true);
+    // Bernini's Elliptical Colonnade (opening East +X)
+    const cGeo = new THREE.CylinderGeometry(0.75, 0.85, 13, 10);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i <= 18; i++) {
+        const a = -0.9 + (i / 18) * 1.8;
+        for (const dr of [0, 6.5]) {
+          const cx = 66 + Math.sin(a) * (42 + dr);
+          const cz = side * Math.cos(a) * (54 + dr);
+          const col = new THREE.Mesh(cGeo, mTravR);
+          col.position.set(cx, 7.0, cz); vat.add(col);
+        }
+        const ent = new THREE.Mesh(new THREE.BoxGeometry(8.5, 2.4, 11.5), mTrimR);
+        ent.position.set(66 + Math.sin(a) * 45.2, 14.5, side * Math.cos(a) * 57.2);
+        ent.rotation.y = side * a; vat.add(ent);
+      }
+    }
+    // St. Peter's Square Obelisk & Twin Fountains
+    const ob = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.4, 24, 4), mGranR);
+    ob.rotation.y = Math.PI / 4; ob.position.set(66, 14, 0); vat.add(ob);
+    rBox(vat, 5.2, 4.2, 5.2, 66, 2.4, 0, mTrimR);
+    for (const fz of [-26, 26]) {
+      const fb = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.6, 1.3, 16), mTrimR);
+      fb.position.set(66, 1.1, fz); vat.add(fb);
+      const fp = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 0.4, 16), mWatR);
+      fp.position.set(66, 1.6, fz); vat.add(fp);
+    }
+    // St. Peter's Basilica Maderno Facade & Michelangelo's Great Dome
+    rBox(vat, 18, 30, 86, -8, 15.5, 0, mTravR);
+    rBox(vat, 64, 26, 60, -48, 13.5, 0, mTravR);
+    rBox(vat, 34, 24, 96, -54, 12.5, 0, mTravR);
+    const vDrum = new THREE.Mesh(new THREE.CylinderGeometry(20, 20.5, 16, 20), mTrimR);
+    vDrum.position.set(-52, 34, 0); vat.add(vDrum);
+    const vCup = new THREE.Mesh(new THREE.SphereGeometry(20, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), mLeadR);
+    vCup.scale.set(1, 1.30, 1); vCup.position.set(-52, 42, 0); vat.add(vCup);
+    const vLant = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.2, 10, 10), mTrimR);
+    vLant.position.set(-52, 71, 0); vat.add(vLant);
+    const vCross = new THREE.Mesh(new THREE.ConeGeometry(3.2, 8, 8), mGoldR);
+    vCross.position.set(-52, 79, 0); vat.add(vCross);
+    // Apostolic Palace Wings (north of St. Peter's Square)
+    rBox(vat, 68, 25, 32, 12, 13.0, -76, mOchreR);
+    rBox(vat, 70, 3.8, 34, 12, 26.8, -76, mTerraR);
+    rBox(vat, 34, 28, 28, 36, 14.5, -62, mOchreR);
+    group.add(vat);
+    makeLabel(group, 'PAPAL RESIDENCE · ST. PETER’S BASILICA & APOSTOLIC PALACE', VAT_X - 10, 96, VAT_Z, 1.35, 'rgba(72,18,24,0.95)', '#ffd977');
+
+    // 2. CASTEL SANT'ANGELO (MAUSOLEUM OF HADRIAN) & PONTE SANT'ANGELO
+    const csa = new THREE.Group();
+    csa.position.set(CSA_X, 0.5, CSA_Z);
+    rBox(csa, 62, 12, 62, 0, 6.2, 0, mTravR);
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(24, 25, 22, 20), mTravR);
+    cyl.position.set(0, 22, 0); csa.add(cyl);
+    rBox(csa, 16, 12, 16, 0, 36, 0, mOchreR);
+    const angel = new THREE.Mesh(new THREE.ConeGeometry(2.2, 6.5, 6), mGoldR);
+    angel.position.set(0, 45, 0); csa.add(angel);
+    // Ponte Sant'Angelo crossing south over the Tiber
+    rBox(csa, 14, 3.5, 92, 8, 4.2, 76, mTravR, true);
+    group.add(csa);
+    makeLabel(group, 'CASTEL SANT’ANGELO & PONTE SANT’ANGELO', CSA_X, 58, CSA_Z, 1.0);
+
+    // 3. QUIRINAL PALACE (PALAZZO DEL QUIRINALE — PRIMARY PAPAL RESIDENCE IN 1731)
+    const quir = new THREE.Group();
+    quir.position.set(QUIR_X, 16.5, QUIR_Z);
+    rBox(quir, 160, 16.5, 130, 0, -8.25, 0, mTravR, true); // Quirinal Hill terrace
+    rBox(quir, 126, 20, 22, 0, 10, -42, mOchreR);
+    rBox(quir, 128, 3.2, 24, 0, 21.4, -42, mTerraR);
+    rBox(quir, 22, 19, 86, -52, 9.5, 4, mOchreR);
+    rBox(quir, 22, 19, 86,  52, 9.5, 4, mOchreR);
+    rBox(quir, 118, 17, 18, 0, 8.5, 42, mOchreR);
+    rBox(quir, 12, 32, 12, -52, 16, 44, mOchreR); // Torre del Torrino
+    // Quirinal Obelisk in front piazza
+    const qOb = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.0, 16, 4), mGranR);
+    qOb.rotation.y = Math.PI / 4; qOb.position.set(0, 9.5, 68); quir.add(qOb);
+    group.add(quir);
+    makeLabel(group, 'QUIRINAL PALACE (1731 PAPAL RESIDENCE)', QUIR_X, 58, QUIR_Z, 1.15, 'rgba(72,18,24,0.94)', '#ffd977');
+
+    // 4. TRAJAN'S COLUMN & PIAZZA NAVONA BAROQUE SQUARE
+    const trCol = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.3, 34, 14), mTrimR);
+    trCol.position.set(-25, 18, -195); group.add(trCol);
+    const trTop = new THREE.Mesh(new THREE.SphereGeometry(2.2, 10, 10), mGoldR);
+    trTop.position.set(-25, 36.2, -195); group.add(trTop);
+    makeLabel(group, 'TRAJAN’S COLUMN & IMPERIAL FORA', -25, 46, -195, 0.88);
+
+    // Piazza Navona Obelisk & Sant'Agnese Baroque Dome
+    const navOb = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.1, 18, 4), mGranR);
+    navOb.rotation.y = Math.PI / 4; navOb.position.set(-470, 10.5, -325); group.add(navOb);
+    const navD = new THREE.Mesh(new THREE.SphereGeometry(12, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), mLeadR);
+    navD.position.set(-508, 22, -325); group.add(navD);
+    makeLabel(group, 'PIAZZA NAVONA · BAROQUE ROME', -470, 42, -325, 0.92);
+
+    // 5. DENSE ROMAN BAROQUE CITYSCAPE & SKYLINE DOMES (Campus Martius, Esquiline, Tiber)
+    const domeSpots = [
+      [-320, -180], [-210, -340], [-640, -240], [-360, -520], [60, -360],
+      [420, -320], [680, -140], [-520, 120], [360, 560], [-260, 620]
+    ];
+    for (const [dx, dz] of domeSpots) {
+      const base = new THREE.Mesh(new THREE.BoxGeometry(34, 18, 28), mTravR);
+      base.position.set(dx, 9.5, dz); group.add(base);
+      const dm = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 10, 6, 12), mTrimR);
+      dm.position.set(dx, 21, dz); group.add(dm);
+      const cp = new THREE.Mesh(new THREE.SphereGeometry(9.5, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), mLeadR);
+      cp.position.set(dx, 24, dz); group.add(cp);
+    }
+
+    const rBlocks = [];
+    let rSeed = 753;
+    const rRnd = () => { rSeed = (rSeed * 16807) % 2147483647; return (rSeed - 1) / 2147483646; };
+    const rZones = [[-420, -210], [-620, -380], [180, -310], [490, -210], [740, 80], [-340, 210], [520, 580], [-950, -320]];
+    for (const [zx, zz] of rZones) {
+      for (let i = 0; i < 16; i++) {
+        const bx = zx + (rRnd() - 0.5) * 260;
+        const bz = zz + (rRnd() - 0.5) * 220;
+        if (Math.hypot(bx, bz) < 210) continue;
+        if (Math.hypot(bx - VAT_X, bz - VAT_Z) < 175) continue;
+        if (Math.hypot(bx - QUIR_X, bz - QUIR_Z) < 120) continue;
+        if (Math.hypot(bx - COLO_X, bz - COLO_Z) < 165) continue;
+        rBlocks.push([bx, 0.5, bz, (Math.floor(rRnd() * 4) * Math.PI) / 2, 22 + rRnd() * 26, 13 + rRnd() * 10]);
+      }
+    }
+    const rbGeo = new THREE.BoxGeometry(1, 1, 1); rbGeo.translate(0, 0.5, 0);
+    const imRB = new THREE.InstancedMesh(rbGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), rBlocks.length);
+    const rrGeo = new THREE.BoxGeometry(1.04, 2.4, 1.04); rrGeo.translate(0, 0.5, 0);
+    const imRR = new THREE.InstancedMesh(rrGeo, mTerraR, rBlocks.length);
+    const m4r = new THREE.Matrix4(), qr = new THREE.Quaternion(), sr = new THREE.Vector3(), pr = new THREE.Vector3(), upR = new THREE.Vector3(0, 1, 0), colr = new THREE.Color();
+    const rColors = [0xe6d6bc, 0xdcc196, 0xeadfcc, 0xd5b082];
+    rBlocks.forEach((b, i) => {
+      qr.setFromAxisAngle(upR, b[3]);
+      sr.set(b[4], b[5], b[4] * 0.78);
+      pr.set(b[0], b[1], b[2]);
+      m4r.compose(pr, qr, sr); imRB.setMatrixAt(i, m4r);
+      colr.setHex(rColors[i % rColors.length]); imRB.setColorAt(i, colr);
+      sr.set(b[4], 1, b[4] * 0.78);
+      pr.set(b[0], b[1] + b[5], b[2]);
+      m4r.compose(pr, qr, sr); imRR.setMatrixAt(i, m4r);
+    });
+    group.add(imRB, imRR);
+  }
+
   // ==========================================================================
   // 14. IN-VR TRAVEL PORTALS (ALL CLICKS KEEP USER INSIDE VR)
   // ==========================================================================
@@ -1365,8 +1531,9 @@ export async function buildRoma() {
   const pDanForum = makeVrPortal('danubia',  'Danubia',  'Rome ↔ Danubia Alpine Express', 28, 0.5, 36, faceTo(28, 36, VESTA_X, VESTA_Z));
   const pCarForum = makeVrPortal('carthage', 'Carthage', 'Tyrrhenian Sea-Rail Corridor', 12, 0.5, 48, faceTo(12, 48, VESTA_X, VESTA_Z));
   const pLugForum = makeVrPortal('lugdunum', 'Lugdunum', 'Via Aurelia · Gaul Corridor', -6, 0.5, 58, faceTo(-6, 58, VESTA_X, VESTA_Z));
-  group.add(pDanForum.group, pCarForum.group, pLugForum.group);
-  portals.push(pDanForum.hitMesh, pCarForum.hitMesh, pLugForum.hitMesh);
+  const pFloForum = makeVrPortal('florentia', 'Florentia', 'Via Cassia · High-Speed Rail to Florence', -24, 0.5, 66, faceTo(-24, 66, VESTA_X, VESTA_Z));
+  group.add(pDanForum.group, pCarForum.group, pLugForum.group, pFloForum.group);
+  portals.push(pDanForum.hitMesh, pCarForum.hitMesh, pLugForum.hitMesh, pFloForum.hitMesh);
 
   // Roma Termini Imperiale platform portals
   const pDanTerm = makeVrPortal('danubia',  'Danubia Express',  'Direct High-Speed Rail to Danubia', TERM_X - 88, 2.0, TERM_Z - 26, faceTo(TERM_X - 88, TERM_Z - 26, TERM_X, TERM_Z));
@@ -1388,6 +1555,8 @@ export async function buildRoma() {
     't-colosseum': { p: [COLO_X - 215, 76, COLO_Z + 170],    t: [COLO_X, 24, COLO_Z] },
     't-forum':     { p: [-145, 42, 112],                     t: [15, 10, 8] },
     't-terminus':  { p: [TERM_X - 285, 68, TERM_Z + 160],    t: [TERM_X, 16, TERM_Z] },
+    't-vatican':   { p: [VAT_X + 210, 88, VAT_Z + 115],      t: [VAT_X - 24, 28, VAT_Z] },
+    't-quirinal':  { p: [QUIR_X - 145, 72, QUIR_Z + 145],    t: [QUIR_X, 24, QUIR_Z] },
   };
 
   const xrSpots = [
@@ -1399,6 +1568,8 @@ export async function buildRoma() {
     () => ({ x: BATHS_X - 10, z: BATHS_Z - 65, y: 2.75, face: [BATHS_X, BATHS_Z], banner: 'BATHS OF CARACALLA · FRIGIDARIUM & NATATIO' }),
     () => ({ x: COLO_X - 118, z: COLO_Z + 48, y: 0.65, face: [COLO_X, COLO_Z], banner: 'COLOSSEUM · FLAVIAN AMPHITHEATRE' }),
     () => ({ x: PANT_X, z: PANT_Z + 12, y: 1.15, face: [PANT_X, PANT_Z + 22], banner: 'PANTHEON · WALKABLE ROTUNDA & COFFERED DOME' }),
+    () => ({ x: VAT_X + 92, z: VAT_Z + 14, y: 1.2, face: [VAT_X - 30, VAT_Z], banner: 'ST. PETER’S SQUARE · PAPAL RESIDENCE & VATICAN' }),
+    () => ({ x: QUIR_X - 10, z: QUIR_Z + 80, y: 17.0, face: [QUIR_X, QUIR_Z], banner: 'QUIRINAL PALACE · 1731 PAPAL RESIDENCE' }),
     () => ({ x: TERM_X - 75, z: TERM_Z - 12, y: 2.1, face: [TERM_X + 20, TERM_Z + 10], banner: 'ROMA TERMINI IMPERIALE · DIRECT TO DANUBIA' }),
   ];
 
