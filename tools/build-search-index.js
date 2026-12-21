@@ -62,6 +62,7 @@ const PAGE_INFO = {
   '/albion/': { category: 'Slides/PDF', keywords: 'albion slides venonis uk united kingdom federal capital octagon white stone' },
   '/nordia/': { category: 'Slides/PDF', keywords: 'nordia slides nordic capital oresund øresund helsingor helsingborg ven denmark sweden' },
   '/scandia/': { category: 'Slides/PDF', keywords: 'scandia slides norway sweden peninsula administrative capital svinesund iddefjord halden fredriksten oslo gothenburg' },
+  '/magdeburg/': { category: 'Slides/PDF', keywords: 'magdeburg germany north-central european imperial administrative capital elbe mittelland canal wasserstrassenkreuz aqueduct cathedral otto henry quedlinburg hsr' },
   '/tristate/': { category: 'Map', keywords: 'tristate city network rhenania map netherlands flanders' },
   '/map/': { title: 'Capital Map — Capital Quartet & Tristate Network (Unified 2D Map)', category: 'Map', keywords: 'capital map unified map 2d route rail map capital quartet roman roads high-speed rail legions' },
   '/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office federal diamond' },

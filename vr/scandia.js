@@ -538,6 +538,7 @@ export async function buildScandia(waterMat) {
   addPortal(makeVrPortal('albion', 'Albion', 'UK Federal Capital · via Stavanger', -9, cY, 44, faceTo(-9, 44, 0, 44)));
   addPortal(makeVrPortal('tristate', 'Rhenania', 'North Sea–Baltic HSR', 9, cY, 44, faceTo(9, 44, 0, 44)));
   addPortal(makeVrPortal('world', 'World Map', 'All Builds · Unified World Map', 27, cY, 44, faceTo(27, 44, 0, 44)));
+  addPortal(makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · Imperial Capital · 776 km S', 45, cY, 44, faceTo(45, 44, 0, 44)));
 
   // Camera Views & Walkable WebXR Spots
   const views = {

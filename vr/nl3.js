@@ -1279,6 +1279,10 @@ export async function buildNL3() {
   const tSca = makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden', TX - 130, 1.6, TZ + 60, faceTo(TX - 130, TZ + 60, TX - 90, TZ));
   group.add(tSca.group);
   portals.push(tSca.hitMesh);
+  // Terminus Platform Portal → Magdeburg (Elbe–Mittelland Imperial Capital · 462 km E)
+  const tMag = makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · 462 km E', TX - 130, 1.6, TZ + 75, faceTo(TX - 130, TZ + 75, TX - 90, TZ));
+  group.add(tMag.group);
+  portals.push(tMag.hitMesh);
 
   // ==========================================================================
   // 12. CAMERA PRESETS, WALKABLE XR SPOTS & ANIMATION TICK

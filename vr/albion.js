@@ -2798,6 +2798,10 @@ export async function buildAlbion(waterMat) {
     const pScaStav = makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden · via Stavanger & Oslo', qx, groundAt(qx, qz) + 0.1, qz, faceTo(qx, qz, stC[0] - stD[0] * 80, stC[1] - stD[1] * 80));
     group.add(pScaStav.group);
     portals.push(pScaStav.hitMesh);
+    const mx = stC[0] - stD[0] * 118 + stS[0] * 16, mz = stC[1] - stD[1] * 118 + stS[1] * 16;
+    const pMagHsr = makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · Imperial Capital · 886 km E', mx, groundAt(mx, mz) + 0.1, mz, faceTo(mx, mz, stC[0] - stD[0] * 80, stC[1] - stD[1] * 80));
+    group.add(pMagHsr.group);
+    portals.push(pMagHsr.hitMesh);
   }
 
   // ============================================================================

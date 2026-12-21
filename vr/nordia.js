@@ -773,6 +773,7 @@ export async function buildNordia(waterMat) {
   addPortal(makeVrPortal('albion', 'Albion', 'UK Federal Capital · via Stavanger', HSR.x, HSR.y, HSR.z + 28, faceTo(HSR.x, HSR.z + 28, HSR.x, HSR.z + 14)));
   addPortal(makeVrPortal('world', 'World Map', 'All Builds · Unified World Map', HSR.x + 18, HSR.y, HSR.z + 26, faceTo(HSR.x + 18, HSR.z + 26, HSR.x, HSR.z + 14)));
   addPortal(makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden Administrative Capital', HSR.x + 36, HSR.y, HSR.z + 24, faceTo(HSR.x + 36, HSR.z + 24, HSR.x, HSR.z + 14)));
+  addPortal(makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · North-Central European Capital · 440 km S', HSR.x - 36, HSR.y, HSR.z + 24, faceTo(HSR.x - 36, HSR.z + 24, HSR.x, HSR.z + 14)));
 
   // ---------------------------------------------------------------- 15. CAMERA VIEWS & WALKABLE WEBXR SPOTS
   const views = {

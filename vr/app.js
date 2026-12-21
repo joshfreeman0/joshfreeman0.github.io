@@ -2,11 +2,12 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia4';
-import { buildNordia } from './nordia.js?v=scandia1';
-import { buildScandia } from './scandia.js?v=scandia1';
-import { buildAlbion } from './albion.js?v=scandia1';
-import { buildNL3 } from './nl3.js?v=scandia1';
-import { buildWorldMap } from './world-map.js?v=scandia1';
+import { buildNordia } from './nordia.js?v=magdeburg1';
+import { buildScandia } from './scandia.js?v=magdeburg1';
+import { buildMagdeburg } from './magdeburg.js?v=magdeburg1';
+import { buildAlbion } from './albion.js?v=magdeburg1';
+import { buildNL3 } from './nl3.js?v=magdeburg1';
+import { buildWorldMap } from './world-map.js?v=magdeburg1';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
 import { buildLugdunum } from './lugdunum.js?v=world3';
@@ -58,8 +59,8 @@ const romanOf = (n) => (isRomanWorld(n) ? romanWorlds()[n] : null);
 const WORLD_ALIASES = { rhenania: 'tristate', tristate: 'tristate', nl3: 'tristate', rome: 'roma', map: 'world' };
 const resolveWorldTarget = (t) => (t && WORLD_ALIASES[t]) || t;
 const fpGroundAt = (x, z) => { const h = heightAt(x, z), w = wetAt(x, z); return w === 1 ? Math.max(h, 0) : w === 2 ? Math.max(h, M.riverY) : w === 3 ? Math.max(h, M.lakeY) : h; };
-let activeWorld = 'fowling', danubia = null, nordia = null, scandia = null, albion = null, nl3 = null, roma = null, carthage = null, lugdunum = null, mogontiacum = null, florentia = null, constantinople = null, prague = null, warsaw = null, olomouc = null, wroclaw = null, regensburg = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
-const groundAt = (x, z) => (romanOf(activeWorld)) ? romanOf(activeWorld).groundAt(x, z) : (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'scandia' && scandia) ? scandia.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'tristate' && nl3) ? nl3.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
+let activeWorld = 'fowling', danubia = null, nordia = null, scandia = null, magdeburg = null, albion = null, nl3 = null, roma = null, carthage = null, lugdunum = null, mogontiacum = null, florentia = null, constantinople = null, prague = null, warsaw = null, olomouc = null, wroclaw = null, regensburg = null, palaces = null, palacesLoading = null, currentPalaceSpot = 'blenheim-palace';
+const groundAt = (x, z) => (romanOf(activeWorld)) ? romanOf(activeWorld).groundAt(x, z) : (activeWorld === 'danubia' && danubia) ? danubia.groundAt(x, z) : (activeWorld === 'nordia' && nordia) ? nordia.groundAt(x, z) : (activeWorld === 'scandia' && scandia) ? scandia.groundAt(x, z) : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.groundAt(x, z) : (activeWorld === 'albion' && albion) ? albion.groundAt(x, z) : (activeWorld === 'tristate' && nl3) ? nl3.groundAt(x, z) : (activeWorld === 'palaces' && palaces) ? palaces.groundAt(x, z) : fpGroundAt(x, z);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -381,6 +382,10 @@ scandia = await buildScandia(waterMat);
 scandia.group.visible = false;
 scene.add(scandia.group);
 Object.assign(views, scandia.views);
+magdeburg = await buildMagdeburg(waterMat);
+magdeburg.group.visible = false;
+scene.add(magdeburg.group);
+Object.assign(views, magdeburg.views);
 albion = await buildAlbion(waterMat);
 albion.group.visible = false;
 scene.add(albion.group);
@@ -435,6 +440,11 @@ const fpNordiaPortal = makeVrPortal('nordia', 'Nordia', 'Nordic Federal Capital'
 fpGroup.add(fpNordiaPortal.group);
 const fpScandiaPortal = makeVrPortal('scandia', 'Scandia', 'Svinesund · Norway–Sweden', SV.V.x - 24, fpGroundAt(SV.V.x - 24, SV.V.z - 3), SV.V.z - 3, faceTo(SV.V.x - 24, SV.V.z - 3, SV.V.x, SV.V.z));
 fpGroup.add(fpScandiaPortal.group);
+const fpMagdeburgPortal = makeVrPortal('magdeburg', 'Magdeburg', 'Elbe–Mittelland · Imperial Capital', SV.V.x - 24, fpGroundAt(SV.V.x - 24, SV.V.z + 5), SV.V.z + 5, faceTo(SV.V.x - 24, SV.V.z + 5, SV.V.x, SV.V.z));
+fpGroup.add(fpMagdeburgPortal.group);
+const danMagdeburgPortal = makeVrPortal('magdeburg', 'Magdeburg', 'North-Central European Capital · 606 km NW', -22, danubia.groundAt(-22, 34), 34, faceTo(-22, 34, 0, 26));
+danubia.group.add(danMagdeburgPortal.group);
+danubia.portals.push(danMagdeburgPortal.hitMesh);
 const danAlbionPortal = makeVrPortal('albion', 'Albion', 'UK Federal Capital · Venonis Core', 0, danubia.groundAt(0, 28), 28, faceTo(0, 28, 0, 12));
 danubia.group.add(danAlbionPortal.group);
 danubia.portals.push(danAlbionPortal.hitMesh);
@@ -465,9 +475,9 @@ async function ensurePalaces() {
   return palacesLoading;
 }
 
-const activeGroundMeshes = () => (romanOf(activeWorld)) ? romanOf(activeWorld).groundMeshes : (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'scandia' && scandia) ? scandia.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'tristate' && nl3) ? nl3.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
-const activePortals = () => (romanOf(activeWorld)) ? romanOf(activeWorld).portals : (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'scandia' && scandia) ? scandia.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpScandiaPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh];
-const activeXrSpots = () => (romanOf(activeWorld) && romanOf(activeWorld).xrSpots && romanOf(activeWorld).xrSpots.length) ? romanOf(activeWorld).xrSpots : (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'scandia' && scandia) ? scandia.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'tristate' && nl3) ? nl3.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
+const activeGroundMeshes = () => (romanOf(activeWorld)) ? romanOf(activeWorld).groundMeshes : (activeWorld === 'danubia' && danubia) ? danubia.groundMeshes : (activeWorld === 'nordia' && nordia) ? nordia.groundMeshes : (activeWorld === 'scandia' && scandia) ? scandia.groundMeshes : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.groundMeshes : (activeWorld === 'albion' && albion) ? albion.groundMeshes : (activeWorld === 'tristate' && nl3) ? nl3.groundMeshes : (activeWorld === 'palaces' && palaces) ? palaces.groundMeshes : ground;
+const activePortals = () => (romanOf(activeWorld)) ? romanOf(activeWorld).portals : (activeWorld === 'danubia' && danubia) ? danubia.portals : (activeWorld === 'nordia' && nordia) ? nordia.portals : (activeWorld === 'scandia' && scandia) ? scandia.portals : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.portals : (activeWorld === 'albion' && albion) ? albion.portals : (activeWorld === 'tristate' && nl3) ? nl3.portals : (activeWorld === 'palaces' && palaces) ? palaces.portals : [fpPortal.hitMesh, fpPalacePortal.hitMesh, fpNordiaPortal.hitMesh, fpScandiaPortal.hitMesh, fpMagdeburgPortal.hitMesh, fpAlbionPortal.hitMesh, fpNl3Portal.hitMesh];
+const activeXrSpots = () => (romanOf(activeWorld) && romanOf(activeWorld).xrSpots && romanOf(activeWorld).xrSpots.length) ? romanOf(activeWorld).xrSpots : (activeWorld === 'danubia' && danubia) ? danubia.xrSpots : (activeWorld === 'nordia' && nordia) ? nordia.xrSpots : (activeWorld === 'scandia' && scandia) ? scandia.xrSpots : (activeWorld === 'magdeburg' && magdeburg) ? magdeburg.xrSpots : (activeWorld === 'albion' && albion) ? albion.xrSpots : (activeWorld === 'tristate' && nl3) ? nl3.xrSpots : (activeWorld === 'palaces' && palaces) ? palaces.xrSpots : xrSpots;
 
 function showBanner(text) {
   const c = flyTag.userData.c, g = c.getContext('2d');
@@ -555,7 +565,7 @@ function enterWorldMap(opts = {}) {
 
 async function switchWorld(name, opts = {}) {
   name = resolveWorldTarget(name);
-  if (name !== 'world' && name !== 'danubia' && name !== 'nordia' && name !== 'scandia' && name !== 'albion' && name !== 'tristate' && name !== 'fowling' && name !== 'palaces' && !isRomanWorld(name)) return;
+  if (name !== 'world' && name !== 'danubia' && name !== 'nordia' && name !== 'scandia' && name !== 'magdeburg' && name !== 'albion' && name !== 'tristate' && name !== 'fowling' && name !== 'palaces' && !isRomanWorld(name)) return;
   if (isRomanWorld(name) && !romanOf(name)) return;
   if (name === 'palaces') await ensurePalaces();
   activeWorld = name;
@@ -564,6 +574,7 @@ async function switchWorld(name, opts = {}) {
   danubia.group.visible = (name === 'danubia');
   if (nordia) nordia.group.visible = (name === 'nordia');
   if (scandia) scandia.group.visible = (name === 'scandia');
+  if (magdeburg) magdeburg.group.visible = (name === 'magdeburg');
   if (albion) albion.group.visible = (name === 'albion');
   if (nl3) nl3.group.visible = (name === 'tristate');
   for (const [id, w] of Object.entries(romanWorlds())) if (w) w.group.visible = (name === id);
@@ -574,19 +585,21 @@ async function switchWorld(name, opts = {}) {
   document.body.classList.toggle('world-danubia', name === 'danubia');
   document.body.classList.toggle('world-nordia', name === 'nordia');
   document.body.classList.toggle('world-scandia', name === 'scandia');
+  document.body.classList.toggle('world-magdeburg', name === 'magdeburg');
   document.body.classList.toggle('world-albion', name === 'albion');
   document.body.classList.toggle('world-tristate', name === 'tristate');
   document.body.classList.toggle('world-palaces', name === 'palaces');
   document.body.classList.toggle('world-roman', isRomanWorld(name));
   for (const id of Object.keys(ROMAN_WORLDS)) document.body.classList.toggle('world-' + id, name === id);
   document.querySelectorAll('[data-world]').forEach(b => b.classList.toggle('active', b.dataset.world === name));
-  const titleEl = $('info-title'), bodyWorld = $('info-world'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodySca = $('info-scandia'), bodyAlb = $('info-albion'), bodyNl3 = $('info-tristate'), bodyPal = $('info-palaces');
-  if (titleEl) titleEl.textContent = name === 'world' ? 'VR · Unified World Map' : name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'scandia' ? 'VR · Scandia' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · Rhenania' : name === 'palaces' ? 'VR · Palaces' : isRomanWorld(name) ? ROMAN_WORLDS[name].title : 'VR · Fowling Pond';
+  const titleEl = $('info-title'), bodyWorld = $('info-world'), bodyFp = $('info-fp'), bodyDan = $('info-danubia'), bodyNor = $('info-nordia'), bodySca = $('info-scandia'), bodyMag = $('info-magdeburg'), bodyAlb = $('info-albion'), bodyNl3 = $('info-tristate'), bodyPal = $('info-palaces');
+  if (titleEl) titleEl.textContent = name === 'world' ? 'VR · Unified World Map' : name === 'danubia' ? 'VR · Danubia' : name === 'nordia' ? 'VR · Nordia' : name === 'scandia' ? 'VR · Scandia' : name === 'magdeburg' ? 'VR · Magdeburg' : name === 'albion' ? 'VR · Albion' : name === 'tristate' ? 'VR · Rhenania' : name === 'palaces' ? 'VR · Palaces' : isRomanWorld(name) ? ROMAN_WORLDS[name].title : 'VR · Fowling Pond';
   if (bodyWorld) bodyWorld.style.display = name === 'world' ? '' : 'none';
   if (bodyFp) bodyFp.style.display = name === 'fowling' ? '' : 'none';
   if (bodyDan) bodyDan.style.display = name === 'danubia' ? '' : 'none';
   if (bodyNor) bodyNor.style.display = name === 'nordia' ? '' : 'none';
   if (bodySca) bodySca.style.display = name === 'scandia' ? '' : 'none';
+  if (bodyMag) bodyMag.style.display = name === 'magdeburg' ? '' : 'none';
   if (bodyAlb) bodyAlb.style.display = name === 'albion' ? '' : 'none';
   if (bodyNl3) bodyNl3.style.display = name === 'tristate' ? '' : 'none';
   if (bodyPal) bodyPal.style.display = name === 'palaces' ? '' : 'none';
@@ -605,6 +618,7 @@ async function switchWorld(name, opts = {}) {
       else if (name === 'danubia') u.searchParams.set('spot', 'danubia');
       else if (name === 'nordia') u.searchParams.set('spot', 'nordia');
       else if (name === 'scandia') u.searchParams.set('spot', 'scandia');
+      else if (name === 'magdeburg') u.searchParams.set('spot', 'magdeburg');
     else if (name === 'albion') u.searchParams.set('spot', 'albion');
     else if (name === 'tristate') u.searchParams.set('spot', 'rhenania');
       else if (name === 'palaces') u.searchParams.set('spot', targetPalaceSpot || 'blenheim-palace');
@@ -620,13 +634,13 @@ async function switchWorld(name, opts = {}) {
       ? palaces.xrSpotById[targetPalaceSpot]()
       : activeXrSpots()[0]();
     placeRig(xrTarget);
-    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'scandia' ? 'SCANDIA · SVINESUND · NORWAY–SWEDEN' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'RHENANIA · TRISTATE CITY CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : isRomanWorld(name) ? ROMAN_WORLDS[name].banner : 'FOWLING POND 1600'));
+    showBanner((xrTarget && xrTarget.banner) || (name === 'danubia' ? 'DANUBIA CAPITAL' : name === 'nordia' ? 'NORDIA CAPITAL' : name === 'scandia' ? 'SCANDIA · SVINESUND · NORWAY–SWEDEN' : name === 'magdeburg' ? 'MAGDEBURG · IMPERIAL CAPITAL · ELBE' : name === 'albion' ? 'ALBION · UK FEDERAL CAPITAL' : name === 'tristate' ? 'RHENANIA · TRISTATE CITY CAPITAL' : name === 'palaces' ? 'PALACES SHOWCASE' : isRomanWorld(name) ? ROMAN_WORLDS[name].banner : 'FOWLING POND 1600'));
   } else if (name === 'world') {
     if (!opts.skipDefaultCamera) focusWorldRegion(opts.region || 'all', { instant: !!opts.instant });
   } else {
     const viewKey = opts.fromWorldMap
-      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview')
-      : (name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview');
+      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'magdeburg' ? 'm-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview')
+      : (name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'magdeburg' ? 'm-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview');
     const v = views[viewKey];
     if (v) {
       if (opts.instant) {
@@ -1045,6 +1059,7 @@ if (initSpot === 'world' || initSpot === 'map') { switchWorld('world', { instant
 else if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'scandia' || initSpot === 'svinesund') { switchWorld('scandia', { instant: true, keepUrl: initSpot === 'scandia' }); status(''); }
+else if (initSpot === 'magdeburg' || initSpot === 'elbe') { switchWorld('magdeburg', { instant: true, keepUrl: initSpot === 'magdeburg' }); status(''); }
 else if (initSpot === 'rhenania' || initSpot === 'tristate' || initSpot === 'nl3') { switchWorld('tristate', { instant: true, keepUrl: initSpot === 'rhenania' }); status(''); } // ?spot=tristate and ?spot=nl3 are aliases -> URL bar becomes ?spot=rhenania
 else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion', { instant: true, keepUrl: initSpot === 'albion' }); // ?spot=venonis is an alias -> URL bar becomes ?spot=albion
   status(''); }
