@@ -129,6 +129,35 @@
   .btn-navy { background: #13294b; color: #fff; }
   .btn-crimson { background: #9e1b32; color: #fff; }
   .btn-outline { background: #fff; color: #13294b; border: 1px solid #13294b; }
+
+  /* Interactive rail network (Leaflet + Google My Maps) */
+  .rn-views { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; background: var(--pill); border: 1px solid var(--border); border-radius: 12px; margin: 0.4rem 0 0.8rem; }
+  .rn-views button { font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 42px; padding: 0.45rem 1rem; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--navy); cursor: pointer; }
+  .rn-views button[aria-selected="true"] { background: #13294b; color: #fff; border-color: #c59b27; box-shadow: 0 2px 6px rgba(19,41,75,0.2); }
+  .rn-views button:focus-visible { outline: 2px solid #c59b27; outline-offset: 2px; }
+  .rn-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.4rem 0.7rem; margin: 0 0 0.8rem; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 12px; background: var(--stripe); }
+  .rn-layers label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 32px; }
+  .rn-layers input { width: 17px; height: 17px; accent-color: #13294b; flex: none; margin: 0; }
+  .rn-sw { display: inline-block; flex: none; width: 26px; height: 6px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
+  .rn-sw.dot { width: 13px; height: 13px; border-radius: 50%; margin: 0 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+  .rn-sw.goldline { background: linear-gradient(90deg, #9e1b32 0 55%, #c59b27 55%); }
+  .rn-sw.split { background: linear-gradient(90deg, #0d6e6e 0 45%, #b45309 45%); }
+  .rn-mapwrap { position: relative; width: 100%; border: 2px solid #13294b; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 26px rgba(19,41,75,0.16); background: #dfe6ee; }
+  .rn-map, .rn-google { display: block; width: 100%; height: 580px; border: 0; }
+  .rn-map { z-index: 0; }
+  .rn-google { background: #fff; }
+  [hidden] { display: none !important; }
+  .rn-map .leaflet-popup-content { font-size: 0.85rem; line-height: 1.45; margin: 10px 14px; }
+  .rn-map .leaflet-popup-content strong { color: #13294b; }
+  .rn-map .leaflet-popup-content .rn-pop-layer { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9e1b32; margin-bottom: 2px; }
+  .rn-actions { margin-top: 0.8rem; }
+  .rn-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.35rem 0.9rem; margin: 0.9rem 0 0.2rem; padding: 0; list-style: none !important; }
+  .rn-legend li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin: 0 !important; }
+  .rn-hist { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.8rem; margin-top: 0.9rem; }
+  .rn-hist .place { border-top: 4px solid var(--gold); }
+  .rn-hist .place h3 { margin-top: 0.35rem; }
+  .rn-hist .place p { font-size: 0.92rem; }
+  @media (max-width: 700px) { .rn-map, .rn-google { height: 440px; } .rn-views { display: flex; } .rn-views button { flex: 1 1 auto; padding: 0.45rem 0.6rem; } }
 </style>
 </head>
 <body>
@@ -167,6 +196,8 @@
 
   <nav class="toc" aria-label="On this page">
     <a href="#corridor-map">Corridor Map</a>
+    <a href="#interactive-rail-network">Interactive Rail Network Map</a>
+    <a href="#historic-old-colony-network">Historic Old Colony Network</a>
     <a href="#summary">Summary &amp; Key Numbers</a>
     <a href="#phases">Phases 1–3</a>
     <a href="#fowling-pond">Fowling Pond Tunnel</a>
@@ -196,6 +227,80 @@
       <a class="btn btn-outline" href="south-coast-rail-corridor-map.png" download>Download Corridor Map (PNG)</a>
     </div>
     <p class="small muted">The KML file has four layers — Phase 1, Phase 2 with the Fowling Pond tunnel, Phase 3, and the 26 historic 1850–1950 corridor stations — ready to import into Google My Maps or open in Google Earth.</p>
+  </section>
+
+
+  <!-- INTERACTIVE RAIL NETWORK -->
+  <section class="block" id="interactive-rail-network">
+    <h2>Interactive Rail Network Map — 8 Layers</h2>
+    <p>The full South Coast rail network on one interactive map: <strong>South Coast Rail Phases 1, 2 &amp; 3</strong>, the <strong>26 historic 1850–1950 corridor stations</strong>, and the four <strong>historic Old Colony regional lines</strong> (1846–1958). Switch between <strong>Satellite</strong>, <strong>Street</strong> and the <strong>Google My Maps</strong> view, and turn any of the 8 layers on or off. Click a line or station pin for details.</p>
+    <div class="rn-views" role="tablist" aria-label="Map view">
+      <button type="button" role="tab" id="rn-tab-satellite" aria-controls="rn-panel-leaflet" aria-selected="true" data-view="satellite">🛰 Satellite View</button>
+      <button type="button" role="tab" id="rn-tab-street" aria-controls="rn-panel-leaflet" aria-selected="false" data-view="street">Street Map</button>
+      <button type="button" role="tab" id="rn-tab-google" aria-controls="rn-panel-google" aria-selected="false" data-view="google">Google My Maps</button>
+    </div>
+    <div class="rn-layers" id="rn-layers" role="group" aria-label="Toggle map layers">
+      <label><input type="checkbox" data-layer="phase1" checked><span class="rn-sw" style="background:#7b2cbf"></span>Phase 1 — Middleborough Secondary</label>
+      <label><input type="checkbox" data-layer="phase2" checked><span class="rn-sw goldline"></span>Phase 2 — Stoughton Electric + gold Fowling Pond tunnel</label>
+      <label><input type="checkbox" data-layer="phase3" checked><span class="rn-sw" style="background:#13294b"></span>Phase 3 — Regional branches</label>
+      <label><input type="checkbox" data-layer="hist-stations" checked><span class="rn-sw dot" style="background:#c59b27"></span>Historic 1850–1950 corridor stations (26)</label>
+      <label><input type="checkbox" data-layer="h-newport" checked><span class="rn-sw split"></span>Historic Newport–Fall River–Boston &amp; Dighton &amp; Somerset</label>
+      <label><input type="checkbox" data-layer="h-providence" checked><span class="rn-sw" style="background:#2563eb"></span>Historic Fall River–Warren–Providence</label>
+      <label><input type="checkbox" data-layer="h-nb" checked><span class="rn-sw" style="background:#15803d"></span>Historic Fall River–New Bedford</label>
+      <label><input type="checkbox" data-layer="h-cape" checked><span class="rn-sw" style="background:#0e7490"></span>Historic New Bedford–Fairhaven–Wareham–Cape Cod</label>
+    </div>
+    <div class="rn-mapwrap" id="rn-panel-leaflet" role="tabpanel" aria-labelledby="rn-tab-satellite">
+      <div class="rn-map" id="rn-map" aria-label="Interactive satellite and street map of the South Coast rail network"></div>
+      <noscript><p style="padding:1rem">The interactive satellite map needs JavaScript. Use the <a href="https://www.google.com/maps/d/viewer?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" target="_blank" rel="noopener">Google My Map</a> instead.</p></noscript>
+    </div>
+    <div class="rn-mapwrap" id="rn-panel-google" role="tabpanel" aria-labelledby="rn-tab-google" hidden>
+      <iframe class="rn-google" id="rn-google" data-src="https://www.google.com/maps/d/embed?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" title="South Coast Rail &amp; Historic Old Colony rail network — Google My Map" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="cta-row rn-actions">
+      <a class="btn btn-crimson" href="https://www.google.com/maps/d/viewer?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" target="_blank" rel="noopener">Open Fullscreen in Google Maps</a>
+      <a class="btn btn-navy" href="south-coast-rail-phases-1-3.kml" download>Download Phases 1–3 KML</a>
+      <a class="btn btn-outline" href="south-coast-rail-historic-network.kml" download>Download Historic Network KML</a>
+    </div>
+    <ul class="rn-legend" aria-label="Map layers">
+      <li><span class="rn-sw" style="background:#7b2cbf"></span><span><strong>Phase 1</strong> (purple) — Middleborough Secondary, open since 2025</span></li>
+      <li><span class="rn-sw goldline"></span><span><strong>Phase 2</strong> (crimson) + gold Fowling Pond under-pond rail tunnel</span></li>
+      <li><span class="rn-sw" style="background:#13294b"></span><span><strong>Phase 3</strong> (navy) — regional branches</span></li>
+      <li><span class="rn-sw dot" style="background:#c59b27"></span><span>26 historic 1850–1950 corridor station pins (gold)</span></li>
+      <li><span class="rn-sw split"></span><span>Historic Newport–Fall River (teal) &amp; Dighton &amp; Somerset–Randolph–Boston (amber), 1846–1932</span></li>
+      <li><span class="rn-sw" style="background:#2563eb"></span><span>Historic Fall River–Warren–Providence (blue), 1865</span></li>
+      <li><span class="rn-sw" style="background:#15803d"></span><span>Historic Fall River–New Bedford (green), 1875</span></li>
+      <li><span class="rn-sw" style="background:#0e7490"></span><span>Historic New Bedford–Fairhaven–Wareham–Cape Cod (cyan), 1854</span></li>
+    </ul>
+    <p class="small muted">Satellite imagery and labels: Esri World Imagery. Street map: OpenStreetMap. In the Google My Maps view, use the layer list on the left of the map to toggle layers. Rail lines follow OpenStreetMap rail, abandoned-rail and rail-trail alignments.</p>
+  </section>
+
+  <!-- HISTORIC OLD COLONY REGIONAL NETWORK -->
+  <section class="block" id="historic-old-colony-network">
+    <h2>Historic Old Colony Regional Network (1846–1958)</h2>
+    <p>Before the highways, a web of Old Colony-era railroads linked Fall River, Newport, New Bedford, Providence, Taunton, Randolph and Cape Cod to Boston. These four historic corridors are mapped as their own layers on the <a href="#interactive-rail-network">interactive rail network map</a> above and in the <a href="south-coast-rail-historic-network.kml" download>Historic Network KML</a>.</p>
+    <div class="rn-hist">
+      <div class="place">
+        <span class="kind">1846 · 1864 · 1866</span>
+        <h3>Newport–Fall River–Boston &amp; Dighton &amp; Somerset</h3>
+        <p>The original <strong>1846 Fall River Railroad</strong> ran up the east bank via Myricks and Middleborough to Boston, and was extended south to <strong>Newport, RI in 1864</strong> (Old Colony &amp; Newport Railway) for the <em>Fall River Line</em> boat train. In <strong>1866</strong> the <strong>Dighton &amp; Somerset Railroad</strong> opened up the west bank of the Taunton River through Somerset, Dighton, Weir Junction and Taunton, then Raynham, Easton and Stoughton Junction, before crossing <strong>east through Randolph to Braintree Highlands / South Braintree</strong> to join the Old Colony main line.</p>
+        <p class="small muted">Through passenger trains used the Randolph route until about 1927, and Braintree–Randolph service lasted until 1938. West-bank service south of Weir Junction ended after the Taunton River drawbridge was damaged in 1932.</p>
+      </div>
+      <div class="place">
+        <span class="kind">1865</span>
+        <h3>Fall River–Warren–Providence</h3>
+        <p>The <strong>Fall River, Warren &amp; Providence Railroad</strong> (linked across the Taunton River by <strong>Slade’s Ferry Bridge in 1875</strong>) ran from Fall River via Somerset / Brayton Point and Swansea / Touisset to Warren, RI. There it joined the Providence, Warren &amp; Bristol line — today the <strong>East Bay Bike Path</strong> — through Barrington, Riverside and East Providence, across Crook Point Bridge and through the East Side Tunnel into Providence Union Station.</p>
+      </div>
+      <div class="place">
+        <span class="kind">1875</span>
+        <h3>Fall River–New Bedford</h3>
+        <p>The <strong>1875 Fall River Railroad</strong> (Watuppa Branch) connected Watuppa Station in Fall River, running along South Watuppa Pond (today the <strong>Quequechan River Rail Trail</strong>) through North Westport, Westport Factory, Hicksville and North Dartmouth to Mt. Pleasant and New Bedford station.</p>
+      </div>
+      <div class="place">
+        <span class="kind">1854</span>
+        <h3>New Bedford–Fairhaven–Wareham–Cape Cod</h3>
+        <p>The <strong>1854 Fairhaven Branch Railroad</strong> began across the harbor from New Bedford, reached by the Acushnet River ferry to Fairhaven, then ran east along today’s <strong>Phoenix Bike Trail</strong> through East Fairhaven, Mattapoisett and Marion to West Wareham / Tremont on the Cape Cod main line, which continued through Wareham and Onset to Buzzards Bay.</p>
+      </div>
+    </div>
   </section>
 
   <!-- SUMMARY -->
@@ -577,6 +682,87 @@
   </footer>
 
 </div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  var mapEl = document.getElementById('rn-map');
+  if (!mapEl || typeof L === 'undefined') return;
+  var LAYERS = ['phase1','phase2','phase3','hist-stations','h-newport','h-providence','h-nb','h-cape'];
+  var LABEL = { 'phase1':'Phase 1 — Middleborough Secondary', 'phase2':'Phase 2 — Stoughton Electric & Fowling Pond Tunnel', 'phase3':'Phase 3 — Regional Branches', 'hist-stations':'Historic 1850–1950 Corridor Station', 'h-newport':'Historic Newport–Fall River–Boston & Dighton & Somerset', 'h-providence':'Historic Fall River–Warren–Providence', 'h-nb':'Historic Fall River–New Bedford', 'h-cape':'Historic New Bedford–Fairhaven–Cape Cod' };
+  var COLOR = { p1line:'#7b2cbf', p1pin:'#7b2cbf', p2line:'#9e1b32', p2pin:'#9e1b32', p2tunnel:'#c59b27', tunnelpin:'#c59b27', p3line:'#13294b', p3pin:'#13294b', jctpin:'#13294b', histpin:'#c59b27', ln_teal:'#0d6e6e', pt_teal:'#0d6e6e', ln_amber:'#b45309', pt_amber:'#b45309', ln_blue:'#2563eb', pt_blue:'#2563eb', ln_green:'#15803d', pt_green:'#15803d', ln_cyan:'#0e7490', pt_cyan:'#0e7490' };
+  var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+  var attr = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
+  var sat = L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: attr }),
+    L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, pane: 'overlayPane' })
+  ]);
+  var street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
+  var base = 'satellite';
+  sat.addTo(map);
+  var groups = {}; LAYERS.forEach(function (k) { groups[k] = L.layerGroup().addTo(map); });
+  var halo = L.layerGroup();
+  var all = L.latLngBounds([]);
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function popup(p) { return '<span class="rn-pop-layer">' + esc(LABEL[p.layer] || p.folder) + '</span><strong>' + esc(p.name) + '</strong>' + (p.desc ? '<br>' + esc(p.desc) : ''); }
+  function restyle() {
+    var w = base === 'satellite' ? 5 : 4;
+    Object.keys(groups).forEach(function (k) { groups[k].eachLayer(function (l) { if (l._rnLine) { l.setStyle({ weight: w }); if (l._rnHalo) l._rnHalo.setStyle({ weight: w + 3 }); } }); });
+  }
+  fetch('rail-network.geojson').then(function (r) { return r.json(); }).then(function (gj) {
+    L.geoJSON(gj, {
+      style: function (f) { var c = COLOR[f.properties.style] || '#c59b27'; return { color: c, weight: 5, opacity: 0.95 }; },
+      pointToLayer: function (f, ll) { var c = COLOR[f.properties.style] || '#c59b27'; var hist = f.properties.layer === 'hist-stations'; return L.circleMarker(ll, { radius: hist ? 5 : 6, color: '#ffffff', weight: 2, fillColor: c, fillOpacity: 1 }); },
+      onEachFeature: function (f, layer) {
+        var k = f.properties.layer, g = groups[k]; if (!g) return;
+        layer.bindPopup(popup(f.properties), { maxWidth: 320 });
+        if (layer instanceof L.Polyline) {
+          layer._rnLine = true;
+          var h = L.polyline(layer.getLatLngs(), { color: '#ffffff', weight: 8, opacity: 0.85, interactive: false });
+          layer._rnHalo = h; h.addTo(halo);
+          layer.on('add', function () { if (map.hasLayer(g)) h.addTo(halo); });
+          layer.on('remove', function () { halo.removeLayer(h); });
+        }
+        layer.addTo(g);
+        if (layer.getBounds) all.extend(layer.getBounds()); else all.extend(layer.getLatLng());
+      }
+    });
+    if (all.isValid()) map.fitBounds(all, { padding: [18, 18] });
+    restyle();
+  }).catch(function () { map.setView([41.78, -71.05], 10); });
+  map.setView([41.78, -71.05], 10);
+
+  document.querySelectorAll('#rn-layers input[data-layer]').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var g = groups[cb.getAttribute('data-layer')];
+      if (cb.checked) { g.addTo(map); g.eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }
+      else { map.removeLayer(g); g.eachLayer(function (l) { if (l._rnHalo) halo.removeLayer(l._rnHalo); }); }
+    });
+  });
+
+  var tabs = document.querySelectorAll('.rn-views button[data-view]');
+  var lp = document.getElementById('rn-panel-leaflet'), gp = document.getElementById('rn-panel-google'), gf = document.getElementById('rn-google'), lc = document.getElementById('rn-layers');
+  function setView(v) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-view') === v ? 'true' : 'false'); });
+    if (v === 'google') {
+      lp.hidden = true; gp.hidden = false; lc.hidden = true;
+      if (!gf.getAttribute('src')) gf.setAttribute('src', gf.getAttribute('data-src'));
+    } else {
+      lp.hidden = false; gp.hidden = true; lc.hidden = false; lp.setAttribute('aria-labelledby', 'rn-tab-' + v);
+      if (v !== base) {
+        if (v === 'satellite') { map.removeLayer(street); sat.addTo(map); } else { map.removeLayer(sat); street.addTo(map); }
+        base = v;
+      }
+      if (base === 'satellite') { halo.addTo(map); } else { map.removeLayer(halo); }
+      setTimeout(function () { map.invalidateSize(); restyle(); }, 60);
+    }
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { setView(t.getAttribute('data-view')); }); });
+  halo.addTo(map);
+  window.rnMap = map;
+})();
+</script>
 <script src="/search.js" defer></script>
 </body>
 </html>
