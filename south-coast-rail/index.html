@@ -157,6 +157,20 @@
   .rn-hist .place { border-top: 4px solid var(--gold); }
   .rn-hist .place h3 { margin-top: 0.35rem; }
   .rn-hist .place p { font-size: 0.92rem; }
+  .rn-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem; }
+  .rn-presets .rn-presets-lbl { font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-right: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rn-presets button { font: inherit; font-size: 0.8rem; font-weight: 600; min-height: 32px; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid #13294b; background: #fff; color: #13294b; cursor: pointer; }
+  .rn-presets button:hover { background: #13294b; color: #fff; }
+  .rn-presets button:focus-visible { outline: 2px solid #c59b27; outline-offset: 2px; }
+  .rn-presets button.rn-fs { margin-left: auto; border-color: #9e1b32; color: #9e1b32; }
+  .rn-presets button.rn-fs:hover { background: #9e1b32; color: #fff; }
+  .rn-fsctl a { font-size: 18px; line-height: 26px; text-align: center; }
+  .rn-zoomlvl { background: rgba(255,255,255,0.88); color: #13294b; font: 600 11px/1 'IBM Plex Sans', system-ui, sans-serif; padding: 4px 7px; border-radius: 6px; border: 1px solid rgba(19,41,75,0.25); box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .rn-mapwrap:fullscreen { width: 100vw; height: 100vh; border-radius: 0; background: #dfe6ee; }
+  .rn-mapwrap:fullscreen .rn-map { height: 100vh; }
+  .rn-mapwrap.rn-fs-fallback { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh; border-radius: 0; }
+  .rn-mapwrap.rn-fs-fallback .rn-map { height: 100vh; }
+  .rn-map .leaflet-interactive { transition: none; }
   @media (max-width: 700px) { .rn-map, .rn-google { height: 440px; } .rn-views { display: flex; } .rn-views button { flex: 1 1 auto; padding: 0.45rem 0.6rem; } }
 </style>
 </head>
@@ -206,7 +220,7 @@
     <a href="#tod">Station-Area Housing</a>
     <a href="#historic-stations">Historic Stations</a>
     <a href="#master-budget">Master Budget</a>
-    <a href="#benchmarks">Benchmarks &amp; Civic History</a>
+    <a href="#benchmarks">Official Status &amp; Research</a>
     <a href="#sources">Sources</a>
   </nav>
 
@@ -233,7 +247,7 @@
   <!-- INTERACTIVE RAIL NETWORK -->
   <section class="block" id="interactive-rail-network">
     <h2>Interactive Rail Network Map — 8 Layers</h2>
-    <p>The full South Coast rail network on one interactive map: <strong>South Coast Rail Phases 1, 2 &amp; 3</strong>, the <strong>26 historic 1850–1950 corridor stations</strong>, and the four <strong>historic Old Colony regional lines</strong> (1846–1958). Switch between <strong>Satellite</strong>, <strong>Street</strong> and the <strong>Google My Maps</strong> view, and turn any of the 8 layers on or off. Click a line or station pin for details.</p>
+    <p>The full South Coast rail network on one interactive map: <strong>South Coast Rail Phases 1, 2 &amp; 3</strong>, the <strong>26 historic 1850–1950 corridor stations</strong>, and the four <strong>historic Old Colony regional lines</strong> (1846–1958). Switch between <strong>Satellite</strong>, <strong>Street</strong> and the <strong>Google My Maps</strong> view, and turn any of the 8 layers on or off. Click a line or station pin for details. Use the scroll wheel, pinch, double-click or the <strong>+</strong> / <strong>−</strong> buttons to zoom all the way in to street and track level, or jump to an area with the <strong>Quick zoom</strong> buttons.</p>
     <div class="rn-views" role="tablist" aria-label="Map view">
       <button type="button" role="tab" id="rn-tab-satellite" aria-controls="rn-panel-leaflet" aria-selected="true" data-view="satellite">🛰 Satellite View</button>
       <button type="button" role="tab" id="rn-tab-street" aria-controls="rn-panel-leaflet" aria-selected="false" data-view="street">Street Map</button>
@@ -243,11 +257,23 @@
       <label><input type="checkbox" data-layer="phase1" checked><span class="rn-sw" style="background:#7b2cbf"></span>Phase 1 — Middleborough Secondary</label>
       <label><input type="checkbox" data-layer="phase2" checked><span class="rn-sw goldline"></span>Phase 2 — Stoughton Electric + gold Fowling Pond tunnel</label>
       <label><input type="checkbox" data-layer="phase3" checked><span class="rn-sw" style="background:#13294b"></span>Phase 3 — Regional branches</label>
-      <label><input type="checkbox" data-layer="hist-stations" checked><span class="rn-sw dot" style="background:#c59b27"></span>Historic 1850–1950 corridor stations (26)</label>
+      <label><input type="checkbox" data-layer="hist-stations"><span class="rn-sw dot" style="background:#c59b27"></span>Historic 1850–1950 corridor stations (26)</label>
       <label><input type="checkbox" data-layer="h-newport" checked><span class="rn-sw split"></span>Historic Newport–Fall River–Boston &amp; Dighton &amp; Somerset</label>
       <label><input type="checkbox" data-layer="h-providence" checked><span class="rn-sw" style="background:#2563eb"></span>Historic Fall River–Warren–Providence</label>
       <label><input type="checkbox" data-layer="h-nb" checked><span class="rn-sw" style="background:#15803d"></span>Historic Fall River–New Bedford</label>
       <label><input type="checkbox" data-layer="h-cape" checked><span class="rn-sw" style="background:#0e7490"></span>Historic New Bedford–Fairhaven–Wareham–Cape Cod</label>
+    </div>
+    <div class="rn-presets" id="rn-presets" role="group" aria-label="Quick zoom">
+      <span class="rn-presets-lbl">Quick zoom:</span>
+      <button type="button" data-preset="full">Full Network</button>
+      <button type="button" data-preset="fowling">Fowling Pond Tunnel</button>
+      <button type="button" data-preset="cotley">East Taunton / Cotley</button>
+      <button type="button" data-preset="stoughton">Stoughton Jct / Randolph</button>
+      <button type="button" data-preset="taunton">Downtown Taunton</button>
+      <button type="button" data-preset="fallriver">Fall River &amp; Newport</button>
+      <button type="button" data-preset="providence">Providence</button>
+      <button type="button" data-preset="nb">New Bedford &amp; Cape</button>
+      <button type="button" class="rn-fs" id="rn-fullscreen" aria-pressed="false">&#x26F6; Fullscreen</button>
     </div>
     <div class="rn-mapwrap" id="rn-panel-leaflet" role="tabpanel" aria-labelledby="rn-tab-satellite">
       <div class="rn-map" id="rn-map" aria-label="Interactive satellite and street map of the South Coast rail network"></div>
@@ -306,6 +332,7 @@
   <!-- SUMMARY -->
   <section class="block" id="summary">
     <h2>Executive Summary &amp; Key Numbers</h2>
+    <div class="callout" id="terminology"><strong>How this study uses MassDOT/MBTA terms.</strong> MassDOT and the MBTA officially define South Coast Rail in two project phases: <strong>Phase 1</strong>, the Fall River/New Bedford Line via the Middleborough Secondary (opened March 24, 2025), and the <strong>Full Build</strong>, the Stoughton Electric route, which is widely called <strong>Phase 2</strong>. MassDOT/MBTA do not define a “Phase 3.” The <strong>Fowling Pond under-pond rail tunnel and full pond restoration</strong> and the <strong>proposed regional extensions</strong> labeled “Phase 3” on this page are <strong>independent civic research proposals by Josh Freeman</strong>, designed to integrate with and build on MassDOT/MBTA’s Full Build. They are not MassDOT or USDOT plans.</div>
     <p>South Coast Rail <strong>Phase 1</strong> opened on March 24, 2025, running from Boston to Fall River and New Bedford by way of Middleborough and East Taunton. <strong>Phase 2</strong> is the originally preferred <strong>Stoughton Electric</strong> route — the “Full Build” — which would run north from the East Taunton area through Taunton, Raynham and Easton to Stoughton. Phase 2 is not yet funded. This study adds three ideas to Phase 2: a <strong>rail tunnel under Fowling Pond</strong>, <strong>full restoration of the historic pond</strong>, and <strong>overnight / multi-day parking</strong>. <strong>Phase 3</strong> is a future concept linking Taunton to Attleboro, Mansfield and Raynham.</p>
     <div class="stats">
       <div class="stat"><div class="num">$1.047B</div><div class="lbl">Phase 1 funded budget (2019); about $1.1B reported at the 2025 opening</div></div>
@@ -407,6 +434,7 @@
   <!-- FOWLING POND -->
   <section class="block" id="fowling-pond">
     <h2>Fowling Pond Under-Pond Rail Tunnel &amp; Full Pond Restoration</h2>
+    <div class="callout"><strong>Original civic proposal — Josh Freeman.</strong> Fully restoring historic Fowling Pond, and routing South Coast Rail Phase 2 (the Full Build) in a tunnel beneath the restored pond and/or swamp, is <strong>Josh Freeman’s original independent civic proposal</strong>. It is not an existing MassDOT, MBTA or USDOT concept. A review of public sources (MassDOT/MBTA South Coast Rail pages, the Army Corps Pine Swamp trestle material, town and conservation records, and general web search, December 2026) found historical references to Fowling Pond — for example, the 19th-century county history noting that “King Phillip’s Fowling Pond” had “become a thick swamp,” and the Massachusetts Historical Commission’s description of the “former site of Fowling Pond” — but <strong>no prior public plan or proposal by anyone else to restore Fowling Pond</strong>.</div>
     <p>The official Stoughton route crosses <strong>Pine Swamp</strong>, the historic <strong>Fowling Pond</strong> in Raynham, on the surface. The Phase 2 plan here instead puts the railroad in a <strong>double-track tunnel under the pond</strong>, with portals one mile out on both sides, so the restored pond and its wetlands stay whole at the surface.</p>
     <div class="stats">
       <div class="stat"><div class="num">1,106 m</div><div class="lbl">Pond crossing (0.69 mi), measured on the reconstructed historic pond and the South Coast Rail alignment</div></div>
@@ -442,6 +470,16 @@
         </tbody>
       </table>
     </div>
+
+    <h3>A civic and ecological asset for Raynham and Taunton</h3>
+    <p>Restoring Fowling Pond, with the rail line carried beneath it in a tunnel, would turn a long-damaged basin on the Raynham–Taunton edge into a restored natural pond and wetland — a shared asset for both communities.</p>
+    <ul>
+      <li><strong>Reversing roughly 400 years of cumulative damage.</strong> Fowling Pond was open water in the 1600s, when King Philip is said to have kept a hunting house on its northerly side. Over the centuries since, the basin has been altered by draining and filling, landfill and dumping, industrial and highway encroachment along the Route 44 / Route 24 corridor, and severe environmental degradation, until the open pond became the wooded swamp known today as Pine Swamp.</li>
+      <li><strong>Bringing the pond back.</strong> Restoration would remove accumulated muck, fill and debris, repair and control the water level, rebuild natural shorelines, and replant native wetland and upland habitat, so that open water, marsh and wet woodland can function again as one connected system.</li>
+      <li><strong>Keeping the railroad out of the habitat.</strong> With Phase 2 in a tunnel under the restored pond and swamp, trains would be grade-separated and out of the surface habitat, so the pond, its shoreline and its wetlands stay continuous instead of being split by an embankment or rail bed.</li>
+      <li><strong>Benefits for Raynham and Taunton.</strong> A restored pond and wetland would add open space and wildlife habitat, support water storage and water quality in the Taunton River watershed, and create a scenic natural landmark near the planned Phase 2 stations in Raynham and Taunton — complementing the region’s rail investment with environmental repair.</li>
+      <li><strong>A model for sensitive wetlands.</strong> Pairing restoration with a tunnel shows how the Full Build could cross sensitive basins, including the wider Hockomock Swamp landscape, while leaving the surface habitat whole.</li>
+    </ul>
 
     <h3>Protecting Hockomock Swamp &amp; Fowling Pond</h3>
     <ul>
@@ -615,22 +653,27 @@
     <p class="small muted">For reference, former state Rep. Bill Straus estimated in 2026 that the full build alone would cost at least $6–7 billion today.</p>
   </section>
 
-  <!-- BENCHMARKS -->
+  <!-- CIVIC RESEARCH CONTEXT -->
   <section class="block" id="benchmarks">
-    <h2>Public Program Benchmarks &amp; Civic History</h2>
-    <h3>Program staffing benchmarks (Massachusetts CTHRU public payroll)</h3>
-    <p>Public payroll records list MassDOT’s “South Coast Rail Manager” position, whose annual pay rate rose from $88,500 (2011) to $132,693.82 (2026). MBTA records also list South Coast Rail program roles, such as “Manager, Prog- SCR Program” at $230,403.70 (2023) and “Dir Construction for SCR” at $156,146.36 (2023) to $165,655.67 (2024), and senior rail program roles such as “Dir Sr, Commuter Rail Infra” at $184,905.76 (2026).</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Public benchmark role</th><th class="num">Annual salary</th><th class="num">Loaded (+40% benefits &amp; overhead)</th></tr></thead>
-        <tbody>
-          <tr><td>MassDOT South Coast Rail Manager (2026 rate)</td><td class="num">$132,693.82</td><td class="num">$185,771</td></tr>
-          <tr><td>Senior program director level (Dir Sr, Commuter Rail Infra, 2026)</td><td class="num">$184,905.76</td><td class="num">$258,868</td></tr>
-          <tr><td>SCR Program Manager level (2023 rate)</td><td class="num">$230,403.70</td><td class="num">$322,565</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted">MassDOT South Coast Rail Manager annual rate by year: 2011 $88,500 · 2013 $94,372.77 · 2015 $97,704.13 · 2017 $101,153.09 · 2019 $107,354.99 · 2021 $112,239.64 · 2023 $119,063.81 · 2025 $130,091.98 · 2026 $132,693.82. Source: Massachusetts CTHRU public payroll data, MassDOT and MBTA.</p>
+    <h2>Official Status, Independent Research &amp; Civic Continuity</h2>
+
+    <h3>Official MassDOT/MBTA alignment</h3>
+    <ul>
+      <li><strong>Phase 1 (official):</strong> South Coast Rail Phase 1 extends commuter rail from Boston via Middleborough and the Middleborough Secondary to Cotley Junction and the “Southern Triangle,” adding six new stations: <strong>Middleborough, East Taunton, Freetown, Fall River Depot, Church Street (New Bedford) and New Bedford</strong>. Service opened on <strong>March 24, 2025</strong> on what is now the MBTA <strong>Fall River/New Bedford Line</strong>. MassDOT describes Phase 1 as fully funded, with construction complete.</li>
+      <li><strong>Full Build / Phase 2 (official):</strong> MassDOT’s Full Build “will travel on the Stoughton Main Line and Northeast Corridor (north of Canton Junction),” extending the Stoughton Line to the Fall River and New Bedford lines and connecting Easton and Raynham, with new stops planned in Easton and Raynham and a second Taunton stop. MassDOT notes that the Full Build “presents more challenges related to wetland impacts, complex engineering, electrification and cost,” and states that “funding has not yet been identified for the Full Build program.”</li>
+      <li><strong>No official “Phase 3”:</strong> MassDOT/MBTA define Phase 1 and the Full Build only. The regional extensions called “Phase 3” in this study are an independent civic concept.</li>
+      <li><strong>Independent additions (Josh Freeman):</strong> the Fowling Pond under-pond rail tunnel and full Fowling Pond restoration, overnight parking, stacked station hubs, and the regional branch extensions are independent civic research proposals meant to integrate with the Full Build.</li>
+    </ul>
+
+    <h3>What independent reporting found (2025–2026)</h3>
+    <ul>
+      <li><strong>Travel time:</strong> WBUR reported opening-day trips of “just over 90 minutes” from New Bedford and Fall River to South Station, with weekday trains roughly every 70 minutes and weekend trains every two hours. The New Bedford Light (2026) reports current New Bedford–South Station trips of 97 to 125 minutes, usually 100 to 110, compared with the 77 minutes estimated for the Stoughton Full Build.</li>
+      <li><strong>Ridership:</strong> CommonWealth Beacon (June 2026) reports that, according to MassDOT, average weekday ridership on the line rose from about 6,500 before the extension to about 10,000 right after opening, and that total ridership from April through December 2025 was 37 percent higher than in the same period of 2024.</li>
+      <li><strong>Full Build status:</strong> The New Bedford Light (February 2026) and CommonWealth Beacon (June 2026) both report that the Full Build has no funding in the MBTA’s five-year Capital Investment Plan, and that MassDOT says the MBTA is prioritizing maintenance and repairs of existing infrastructure. The Light notes a 2017 projection that the Full Build would attract more than double Phase 1’s ridership, and reports former state Rep. Bill Straus’s view that the Stoughton route would face a difficult environmental review because the Middleborough route now exists as an alternative.</li>
+      <li><strong>Environment:</strong> The Stoughton route crosses the Hockomock Swamp, part of the Hockomock Swamp Area of Critical Environmental Concern (ACEC) — about 16,950 acres and the largest vegetated freshwater wetland system in Massachusetts. The Fowling Pond tunnel proposal applies the same principle already used in the official plan’s Hockomock trestle — crossing wetlands with minimal surface impact — to the historic pond basin.</li>
+      <li><strong>Advocacy:</strong> TransitMatters, ahead of the opening, described Phase 1 as “compromised” but improvable, reflecting advocates’ long-standing preference for faster, electrified regional rail service.</li>
+      <li><strong>Regional planning:</strong> SRPEDD, the regional planning agency for southeastern Massachusetts, convened the Southeastern Massachusetts Commuter Rail Task Force during the project’s planning years and continues to plan for bus, rail and ferry connections in the region.</li>
+    </ul>
 
     <h3>Civic engagement since 2008</h3>
     <ul>
@@ -639,7 +682,7 @@
       <li><strong>2017:</strong> MassDOT announced Phase 1 through Middleborough while remaining “committed to the full build, known as the Stoughton Electric Route.”</li>
       <li><strong>2019–2024:</strong> construction of Phase 1, from early-action track, culvert and bridge contracts through test trains.</li>
       <li><strong>March 24, 2025:</strong> Phase 1 opened, with the launch event at East Taunton Station.</li>
-      <li><strong>2026:</strong> Phase 2 (the Stoughton Full Build) remains unfunded; this study sets out a Phase 2 plan centered on Raynham and Taunton, the Fowling Pond tunnel and full pond restoration.</li>
+      <li><strong>2026:</strong> Phase 2 (the Stoughton Full Build) remains unfunded; this study sets out a Phase 2 plan centered on Raynham and Taunton, the Fowling Pond tunnel and full pond restoration — Josh Freeman’s original civic proposal.</li>
     </ul>
   </section>
 
@@ -647,6 +690,13 @@
   <section class="block" id="sources">
     <h2>Sources &amp; Limits</h2>
     <ul class="sources">
+      <li>MassDOT, About the South Coast Rail project (Phase 1 and Full Build): <a href="https://www.mass.gov/info-details/about-the-south-coast-rail-project" target="_blank" rel="noopener">mass.gov</a> · <a href="https://www.mass.gov/info-details/south-coast-rail-project-corridor-maps" target="_blank" rel="noopener">South Coast Rail project corridor maps</a></li>
+      <li>The New Bedford Light, Feb 17, 2026: <a href="https://newbedfordlight.org/will-south-coast-rails-full-build-ever-happen/" target="_blank" rel="noopener">Will South Coast Rail’s “full build” ever happen?</a> · <a href="https://newbedfordlight.org/one-year-later-is-south-coast-rail-delivering-on-its-promises/" target="_blank" rel="noopener">One year later, is South Coast Rail delivering on its promises?</a></li>
+      <li>CommonWealth Beacon, June 11, 2026: <a href="https://commonwealthbeacon.org/transportation/gateway-city-leaders-celebrate-one-year-of-south-coast-rail-but-final-phase-remains-in-limbo/" target="_blank" rel="noopener">Gateway City leaders celebrate one year of South Coast Rail, but final phase remains in limbo</a></li>
+      <li>WBUR, Mar 24, 2025: <a href="https://www.wbur.org/news/2025/03/24/south-coast-rail-map-schedule-cost-time-boston-new-bedford-fall-river-newsletter" target="_blank" rel="noopener">South Coast Rail service has officially begun. Here’s a primer</a></li>
+      <li>TransitMatters / Fall River Herald News (Jan 2025): <a href="https://transitmatters.org/coverage-1/2025/1/9/transit-group-south-coast-rail-is-compromised-but-it-can-be-made-better-heres-how" target="_blank" rel="noopener">South Coast Rail is “compromised,” but it can be made better</a></li>
+      <li>Hockomock Swamp ACEC: <a href="https://www.mass.gov/info-details/hockomock-swamp-acec" target="_blank" rel="noopener">mass.gov</a> · SRPEDD transportation planning: <a href="https://srpedd.org/transportation/" target="_blank" rel="noopener">srpedd.org</a></li>
+      <li>Fowling Pond history: Massachusetts Historical Commission, <a href="https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ray.pdf" target="_blank" rel="noopener">MHC Reconnaissance Survey Town Report: Raynham</a> (“former site of Fowling Pond”); 19th-century Bristol County history (“King Phillip’s Fowling Pond … has become a thick swamp”).</li>
       <li>MassDOT / Army Corps Final EIS/EIR Executive Summary (2013): <a href="https://www.mass.gov/doc/south-coast-rail-feisr-executive-summary/download" target="_blank" rel="noopener">mass.gov</a></li>
       <li>Wicked Local / State House News, Mar 27, 2017: <a href="https://www.wickedlocal.com/story/journal-news-independent/2017/03/27/cost-rail-service-through-middleboro/21862555007/" target="_blank" rel="noopener">Cost of rail service through Middleboro</a></li>
       <li>WPRI, 2019: <a href="https://www.wpri.com/news/local-news/south-coast-rail-delayed-to-2023-as-cost-rises-past-1-billion/1945106070" target="_blank" rel="noopener">South Coast Rail delayed as cost rises past $1 billion</a></li>
@@ -692,75 +742,180 @@
   var LAYERS = ['phase1','phase2','phase3','hist-stations','h-newport','h-providence','h-nb','h-cape'];
   var LABEL = { 'phase1':'Phase 1 — Middleborough Secondary', 'phase2':'Phase 2 — Stoughton Electric & Fowling Pond Tunnel', 'phase3':'Phase 3 — Regional Branches', 'hist-stations':'Historic 1850–1950 Corridor Station', 'h-newport':'Historic Newport–Fall River–Boston & Dighton & Somerset', 'h-providence':'Historic Fall River–Warren–Providence', 'h-nb':'Historic Fall River–New Bedford', 'h-cape':'Historic New Bedford–Fairhaven–Cape Cod' };
   var COLOR = { p1line:'#7b2cbf', p1pin:'#7b2cbf', p2line:'#9e1b32', p2pin:'#9e1b32', p2tunnel:'#c59b27', tunnelpin:'#c59b27', p3line:'#13294b', p3pin:'#13294b', jctpin:'#13294b', histpin:'#c59b27', ln_teal:'#0d6e6e', pt_teal:'#0d6e6e', ln_amber:'#b45309', pt_amber:'#b45309', ln_blue:'#2563eb', pt_blue:'#2563eb', ln_green:'#15803d', pt_green:'#15803d', ln_cyan:'#0e7490', pt_cyan:'#0e7490' };
-  var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+  var wrap = document.getElementById('rn-panel-leaflet');
+  var map = L.map(mapEl, { scrollWheelZoom: true, doubleClickZoom: true, touchZoom: true, boxZoom: true, maxZoom: 18, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90 });
   var attr = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
   var sat = L.layerGroup([
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: attr }),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 19, attribution: attr }),
     L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, pane: 'overlayPane' })
   ]);
   var street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
   var base = 'satellite';
   sat.addTo(map);
-  var groups = {}; LAYERS.forEach(function (k) { groups[k] = L.layerGroup().addTo(map); });
+  var groups = {}; LAYERS.forEach(function (k) { groups[k] = L.layerGroup(); });
   var halo = L.layerGroup();
   var all = L.latLngBounds([]);
+
+  // Zoom-level readout
+  var ZoomInfo = L.Control.extend({ options: { position: 'bottomleft' }, onAdd: function () { var d = L.DomUtil.create('div', 'rn-zoomlvl'); d.id = 'rn-zoomlvl'; d.setAttribute('aria-live', 'off'); return d; } });
+  map.addControl(new ZoomInfo());
+  function showZoom() { var d = document.getElementById('rn-zoomlvl'); if (d) d.textContent = 'Zoom ' + (Math.round(map.getZoom() * 10) / 10); }
+
+  // Dynamic zoom-scaled styling
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lineWeight(style, z) {
+    var lo, mid, hi;
+    if (style === 'p2tunnel') { lo = 4; mid = 5.2; hi = 6.2; }
+    else if (style === 'p2line') { lo = 3.2; mid = 4.5; hi = 5.5; }
+    else if (style === 'p1line' || style === 'p3line') { lo = 2.5; mid = 4; hi = 5.2; }
+    else { lo = 2; mid = 3.5; hi = 4.6; }
+    if (z <= 10) return lo;
+    if (z <= 12) return lerp(lo, mid, (z - 10) / 2);
+    if (z <= 15) return lerp(mid, hi, (z - 12) / 3);
+    return hi;
+  }
+  function dotStyle(layer, z) {
+    var r, w;
+    if (z <= 10) { r = layer === 'hist-stations' ? 2.2 : 2.5; w = 1.5; }
+    else if (z <= 12) { r = layer === 'hist-stations' ? 3.4 : 4; w = 2; }
+    else { r = layer === 'hist-stations' ? 4.8 : 5.5; w = 2.2; }
+    return { radius: r, weight: w };
+  }
+  function restyle() {
+    var z = map.getZoom();
+    Object.keys(groups).forEach(function (k) {
+      groups[k].eachLayer(function (l) {
+        if (l._rnLine) {
+          var w = lineWeight(l._rnStyle, z);
+          l.setStyle({ weight: w, opacity: 0.9, lineCap: 'round', lineJoin: 'round' });
+          if (l._rnHalo) l._rnHalo.setStyle({ weight: w + 1.6, opacity: z >= 13 ? 0.55 : 0.7 });
+        } else if (l._rnDot) {
+          var s = dotStyle(k, z);
+          l.setStyle({ radius: s.radius, weight: s.weight });
+          l.setRadius(s.radius);
+        }
+      });
+    });
+    showZoom();
+  }
+  map.on('zoomend', restyle);
+
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function popup(p) { return '<span class="rn-pop-layer">' + esc(LABEL[p.layer] || p.folder) + '</span><strong>' + esc(p.name) + '</strong>' + (p.desc ? '<br>' + esc(p.desc) : ''); }
-  function restyle() {
-    var w = base === 'satellite' ? 5 : 4;
-    Object.keys(groups).forEach(function (k) { groups[k].eachLayer(function (l) { if (l._rnLine) { l.setStyle({ weight: w }); if (l._rnHalo) l._rnHalo.setStyle({ weight: w + 3 }); } }); });
-  }
+  function checked(k) { var cb = document.querySelector('#rn-layers input[data-layer="' + k + '"]'); return !!(cb && cb.checked); }
   fetch('rail-network.geojson').then(function (r) { return r.json(); }).then(function (gj) {
     L.geoJSON(gj, {
-      style: function (f) { var c = COLOR[f.properties.style] || '#c59b27'; return { color: c, weight: 5, opacity: 0.95 }; },
-      pointToLayer: function (f, ll) { var c = COLOR[f.properties.style] || '#c59b27'; var hist = f.properties.layer === 'hist-stations'; return L.circleMarker(ll, { radius: hist ? 5 : 6, color: '#ffffff', weight: 2, fillColor: c, fillOpacity: 1 }); },
+      style: function (f) { var c = COLOR[f.properties.style] || '#c59b27'; return { color: c, weight: lineWeight(f.properties.style, map.getZoom()), opacity: 0.9, lineCap: 'round', lineJoin: 'round' }; },
+      pointToLayer: function (f, ll) {
+        var c = COLOR[f.properties.style] || '#c59b27'; var s = dotStyle(f.properties.layer, map.getZoom());
+        var m = L.circleMarker(ll, { radius: s.radius, color: c, weight: s.weight, fillColor: '#ffffff', fillOpacity: 1 });
+        m._rnDot = true; return m;
+      },
       onEachFeature: function (f, layer) {
         var k = f.properties.layer, g = groups[k]; if (!g) return;
         layer.bindPopup(popup(f.properties), { maxWidth: 320 });
         if (layer instanceof L.Polyline) {
-          layer._rnLine = true;
-          var h = L.polyline(layer.getLatLngs(), { color: '#ffffff', weight: 8, opacity: 0.85, interactive: false });
-          layer._rnHalo = h; h.addTo(halo);
-          layer.on('add', function () { if (map.hasLayer(g)) h.addTo(halo); });
+          layer._rnLine = true; layer._rnStyle = f.properties.style;
+          var h = L.polyline(layer.getLatLngs(), { color: '#ffffff', weight: 4, opacity: 0.7, interactive: false, lineCap: 'round', lineJoin: 'round' });
+          layer._rnHalo = h;
+          layer.on('add', function () { if (base === 'satellite' && map.hasLayer(g)) h.addTo(halo); });
           layer.on('remove', function () { halo.removeLayer(h); });
         }
         layer.addTo(g);
         if (layer.getBounds) all.extend(layer.getBounds()); else all.extend(layer.getLatLng());
       }
     });
-    if (all.isValid()) map.fitBounds(all, { padding: [18, 18] });
+    LAYERS.forEach(function (k) {
+      if (checked(k)) { groups[k].addTo(map); if (base === 'satellite') groups[k].eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }
+    });
+    fitFull();
     restyle();
-  }).catch(function () { map.setView([41.78, -71.05], 10); });
-  map.setView([41.78, -71.05], 10);
+  }).catch(function () { map.setView([41.78, -71.05], 9.5); });
+  map.setView([41.9, -71.03], 9.5);
+  map.on('moveend', showZoom);
 
   document.querySelectorAll('#rn-layers input[data-layer]').forEach(function (cb) {
     cb.addEventListener('change', function () {
       var g = groups[cb.getAttribute('data-layer')];
-      if (cb.checked) { g.addTo(map); g.eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }
+      if (cb.checked) { g.addTo(map); if (base === 'satellite') g.eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }
       else { map.removeLayer(g); g.eachLayer(function (l) { if (l._rnHalo) halo.removeLayer(l._rnHalo); }); }
+      restyle();
     });
   });
 
+  // Quick-zoom presets
+  var PRESETS = {
+    full: null,
+    fowling: { c: [41.9293, -71.0747], z: 14 },
+    cotley: { c: [41.8698, -71.0632], z: 14 },
+    stoughton: { c: [42.1300, -71.0720], z: 13 },
+    taunton: { c: [41.9011, -71.1010], z: 14 },
+    fallriver: { c: [41.6050, -71.2350], z: 11 },
+    providence: { c: [41.8292, -71.4133], z: 12 },
+    nb: { c: [41.6900, -70.7900], z: 11 }
+  };
+  function fitFull() {
+    if (all.isValid()) { map.fitBounds(all, { padding: [16, 16], animate: false }); map.setZoom(9.5, { animate: false }); }
+    else map.setView([41.9, -71.03], 9.5);
+  }
+  function goPreset(name) {
+    var p = PRESETS[name];
+    if (!p) { fitFull(); return; }
+    map.setView(p.c, p.z, { animate: true });
+  }
+  document.querySelectorAll('#rn-presets button[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var gtab = document.getElementById('rn-tab-google');
+      if (gtab.getAttribute('aria-selected') === 'true') setView('satellite');
+      goPreset(b.getAttribute('data-preset'));
+    });
+  });
+
+  // Fullscreen
+  var fsBtn = document.getElementById('rn-fullscreen');
+  function fsActive() { return document.fullscreenElement === wrap || wrap.classList.contains('rn-fs-fallback'); }
+  var syncFs = function () { fsBtn.setAttribute('aria-pressed', fsActive() ? 'true' : 'false'); fsBtn.innerHTML = fsActive() ? '&#x2715; Exit fullscreen' : '&#x26F6; Fullscreen'; setTimeout(function () { map.invalidateSize(); }, 120); }
+  fsBtn.addEventListener('click', function () {
+    if (document.getElementById('rn-tab-google').getAttribute('aria-selected') === 'true') setView('satellite');
+    if (fsActive()) {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      wrap.classList.remove('rn-fs-fallback'); syncFs(); return;
+    }
+    if (wrap.requestFullscreen) {
+      try { var pr = wrap.requestFullscreen(); if (pr && pr.catch) pr.catch(function () { wrap.classList.add('rn-fs-fallback'); syncFs(); }); }
+      catch (e) { wrap.classList.add('rn-fs-fallback'); syncFs(); }
+    } else { wrap.classList.add('rn-fs-fallback'); }
+    syncFs();
+  });
+  var FsCtl = L.Control.extend({ options: { position: 'topright' }, onAdd: function () { var d = L.DomUtil.create('div', 'leaflet-bar rn-fsctl'); var a = L.DomUtil.create('a', '', d); a.href = '#'; a.id = 'rn-fsctl'; a.title = 'Exit fullscreen'; a.setAttribute('role', 'button'); a.setAttribute('aria-label', 'Exit fullscreen'); a.innerHTML = '&#x2715;'; L.DomEvent.disableClickPropagation(d); L.DomEvent.on(a, 'click', function (e) { L.DomEvent.preventDefault(e); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); wrap.classList.remove('rn-fs-fallback'); syncFs(); }); return d; } });
+  var fsCtl = new FsCtl();
+  function syncFsCtl() { if (fsActive()) { if (!map.hasLayer || true) fsCtl.addTo(map); } else { map.removeControl(fsCtl); } }
+  document.addEventListener('fullscreenchange', function () { syncFs(); syncFsCtl(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('rn-fs-fallback')) { wrap.classList.remove('rn-fs-fallback'); syncFs(); } });
+  var _syncFs0 = syncFs; syncFs = function () { _syncFs0(); syncFsCtl(); };
+
   var tabs = document.querySelectorAll('.rn-views button[data-view]');
-  var lp = document.getElementById('rn-panel-leaflet'), gp = document.getElementById('rn-panel-google'), gf = document.getElementById('rn-google'), lc = document.getElementById('rn-layers');
+  var lp = document.getElementById('rn-panel-leaflet'), gp = document.getElementById('rn-panel-google'), gf = document.getElementById('rn-google'), lc = document.getElementById('rn-layers'), pc = document.getElementById('rn-presets');
   function setView(v) {
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-view') === v ? 'true' : 'false'); });
     if (v === 'google') {
-      lp.hidden = true; gp.hidden = false; lc.hidden = true;
+      lp.hidden = true; gp.hidden = false; lc.hidden = true; pc.hidden = true;
       if (!gf.getAttribute('src')) gf.setAttribute('src', gf.getAttribute('data-src'));
     } else {
-      lp.hidden = false; gp.hidden = true; lc.hidden = false; lp.setAttribute('aria-labelledby', 'rn-tab-' + v);
+      lp.hidden = false; gp.hidden = true; lc.hidden = false; pc.hidden = false; lp.setAttribute('aria-labelledby', 'rn-tab-' + v);
       if (v !== base) {
         if (v === 'satellite') { map.removeLayer(street); sat.addTo(map); } else { map.removeLayer(sat); street.addTo(map); }
         base = v;
       }
-      if (base === 'satellite') { halo.addTo(map); } else { map.removeLayer(halo); }
+      if (base === 'satellite') { halo.addTo(map); LAYERS.forEach(function (k) { if (map.hasLayer(groups[k])) groups[k].eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }); }
+      else { map.removeLayer(halo); }
       setTimeout(function () { map.invalidateSize(); restyle(); }, 60);
     }
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { setView(t.getAttribute('data-view')); }); });
   halo.addTo(map);
   window.rnMap = map;
+  window.rnRestyle = restyle;
 })();
 </script>
 <script src="/search.js" defer></script>
