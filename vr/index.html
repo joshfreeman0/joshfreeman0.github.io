@@ -46,6 +46,8 @@ body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world
 body.world-danubia #hud .danubia-only{display:inline-flex}
 #hud .world-only{display:none}
 #hud #provinces-toggle.on{background:#C59B27;color:#13294B}
+#hud .roma-only{display:none}
+body.world-roma #hud .roma-only{display:inline-flex}
 body.world-roman #hud .fp-only,body.world-roman #hud .danubia-only,body.world-roman #hud .nordia-only,body.world-roman #hud .albion-only,body.world-roman #hud .palaces-only,body.world-roman #hud .tristate-only{display:none}
 body.world-world #hud .fp-only,body.world-world #hud .danubia-only,body.world-world #hud .nordia-only,body.world-world #hud .albion-only,body.world-world #hud .palaces-only,body.world-world #hud .tristate-only{display:none}
 body.world-world #hud .world-only{display:inline-flex}
@@ -139,6 +141,9 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <button class="world-btn" data-world="world">World Map</button>
 <button class="world-btn" data-world="danubia">Danubia</button>
 <button class="world-btn" data-world="roma">Rome</button>
+<button class="roma-only" data-view="roma:t-vesta-close">Temple of Vesta</button>
+<button class="roma-only" data-view="roma:t-atrium-close">House of the Vestals</button>
+<button class="roma-only" data-view="roma:t-overview">Rome Overview</button>
 <button class="world-btn" data-world="palaces">Palaces</button>
 <select id="explore-select" aria-label="Jump to any city or palace" style="background:rgba(19,41,75,0.92);color:#f5e6be;border:1px solid rgba(197,155,39,0.65);border-radius:18px;padding:6px 12px;font-size:13px;font-weight:600;max-width:210px">
   <option value="">All Cities &amp; Palaces ▾</option>
@@ -250,7 +255,7 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
   <button id="zoom-out" type="button" title="Zoom out">−</button>
   <div id="alt-badge">VR</div>
 </div>
-<script type="module" src="app.js?v=imp1"></script>
+<script type="module" src="app.js?v=vesta1"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

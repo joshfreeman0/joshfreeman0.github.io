@@ -1,5 +1,10 @@
 import * as THREE from 'three';
+import { GLTFLoader } from './lib/addons/loaders/GLTFLoader.js';
 import { makeVrPortal } from './danubia.js?v=danubia3';
+
+// Open-license model loader (CC BY 4.0 assets by vinish.dev, self-hosted in ./models/).
+const gltfLoader = new GLTFLoader();
+const loadGLB = (url) => gltfLoader.loadAsync(url).then((g) => g.scene);
 
 // ============================================================================
 // IMPERIAL ROMA (Classical Reconstruction · Connected to Danubia, Carthage & Lugdunum)
@@ -10,8 +15,10 @@ import { makeVrPortal } from './danubia.js?v=danubia3';
 
 // True relative coordinates around Roman Forum (0, 0)
 const SAT_X = 572, SAT_Z = 255;       // Satellite image center (41.8902° N, 12.4922° E = Colosseum)
-const VESTA_X = 75, VESTA_Z = 66;     // Temple of Vesta (Aedes Vestae)
-const ATRIUM_X = 148, ATRIUM_Z = 96;  // House of the Vestals (Atrium Vestae)
+const VESTA_X = 74.6, VESTA_Z = 89.6;   // Temple of Vesta (Aedes Vestae) — OSM 41.8916935 N, 12.4861983 E
+const ATRIUM_X = 122.8, ATRIUM_Z = 135.9; // House of the Vestals (Atrium Vestae) — OSM footprint, shifted ~18 m east along its axis so its west wing clears the Temple of Vesta
+// Long axis of the House follows the OSM footprint: 24.75° south of east, local +X toward the east tablinum (~104 m × 55 m footprint)
+const ATRIUM_ROT = -24.75 * Math.PI / 180;
 const PAL_X = 150, PAL_Z = 425;       // Imperial Palatine Palace plateau center
 const CIRCUS_X = 35, CIRCUS_Z = 735;  // Circus Maximus valley center
 const BATHS_X = 588, BATHS_Z = 1500;  // Baths of Caracalla (Thermae Antoninianae)
@@ -457,181 +464,343 @@ export async function buildRoma() {
   }
 
   // ==========================================================================
-  // 4. TEMPLE OF VESTA (AEDES VESTAE) — Circular Corinthian Tholos + Eternal Flame
+  // 4. TEMPLE OF VESTA (AEDES VESTAE) — full reconstruction, true to scale
+  //    OSM position 41.8916935 N, 12.4861983 E. Podium ~15 m diameter, 2.4 m tall,
+  //    20 Corinthian columns ~4.45 m, circular cella ~8.5 m diameter, conical roof
+  //    with smoke oculus, east steps facing the House of the Vestals.
+  //    Columns & bronze brazier: CC BY 4.0 models by vinish.dev (see models/CREDITS.txt),
+  //    with procedural fallback geometry if a model fails to load.
   // ==========================================================================
+  const glbSwaps = [];
   {
     const vesta = new THREE.Group();
+    vesta.name = 'temple-of-vesta-reconstructed';
     vesta.position.set(VESTA_X, 0.48, VESTA_Z);
+    // Face the entrance toward the House of the Vestals (local +X = entrance direction)
+    const faceDX = ATRIUM_X - VESTA_X, faceDZ = ATRIUM_Z - VESTA_Z;
+    vesta.rotation.y = Math.atan2(-faceDZ, faceDX);
 
-    // Stepped circular white-marble podium (3 steps + molded drum)
+    const mBronzeRoof = new THREE.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 0.38, metalness: 0.72 });
+    const mCellWall = new THREE.MeshStandardMaterial({ color: 0xf4efe3, roughness: 0.36, metalness: 0.05, side: THREE.DoubleSide });
+    const mDoorDark = new THREE.MeshStandardMaterial({ color: 0x3a2618, roughness: 0.6, metalness: 0.1 });
+
+    // Three-step circular crepidoma + podium (top of podium = 2.4 m)
     for (let s = 0; s < 3; s++) {
-      const step = new THREE.Mesh(new THREE.CylinderGeometry(11.8 - s * 0.6, 12.2 - s * 0.6, 0.45, 36), mMarble);
-      step.position.y = 0.225 + s * 0.45;
+      const step = new THREE.Mesh(new THREE.CylinderGeometry(8.25 - s * 0.25, 8.45 - s * 0.25, 0.3, 48), mMarble);
+      step.position.y = 0.15 + s * 0.3;
+      step.receiveShadow = true;
       vesta.add(step);
     }
-    const podium = new THREE.Mesh(new THREE.CylinderGeometry(9.8, 10.1, 2.4, 36), mMarble);
-    podium.position.y = 2.55;
+    const podium = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.6, 1.5, 48), mMarble);
+    podium.position.y = 0.9 + 0.75;
+    podium.castShadow = true; podium.receiveShadow = true;
     vesta.add(podium);
-    const podiumFloor = new THREE.Mesh(new THREE.CylinderGeometry(9.6, 9.6, 0.2, 36), mOpus);
-    podiumFloor.position.y = 3.82;
+    const podiumFloor = new THREE.Mesh(new THREE.CylinderGeometry(7.45, 7.45, 0.08, 48), mOpus);
+    podiumFloor.position.y = 2.42;
     vesta.add(podiumFloor);
+    const podiumCornice = new THREE.Mesh(new THREE.TorusGeometry(7.5, 0.14, 8, 48), mTrim);
+    podiumCornice.rotation.x = Math.PI / 2;
+    podiumCornice.position.y = 2.3;
+    vesta.add(podiumCornice);
 
-    // East entrance grand marble stair leading directly toward the House of the Vestals
-    for (let i = 0; i < 6; i++) {
-      addBox(vesta, 4.6, 0.58, 1.1, 10.2 + (5 - i) * 0.65, 0.29 + i * 0.58, 0, mMarble);
+    // East entrance stair (toward the House of the Vestals), 8 treads rising to 2.4 m
+    for (let i = 0; i < 8; i++) {
+      addBox(vesta, 0.62, 0.3, 3.6, 7.55 + (7 - i) * 0.6 + 0.3, 0.15 + i * 0.3, 0, mMarble);
     }
+    for (const side of [-1, 1]) addBox(vesta, 5.0, 1.3, 0.45, 10.0, 0.65, side * 2.0, mMarbleCream);
 
-    // Circular marble cella wall with open east portal (so Eternal Flame is visible from outside & walkable inside!)
-    const cellaGeo = new THREE.CylinderGeometry(5.8, 5.8, 9.4, 32, 1, true, 0.42, Math.PI * 2 - 0.84);
-    const cellaMat = new THREE.MeshStandardMaterial({ color: 0xf6f2e8, roughness: 0.34, metalness: 0.05, side: THREE.DoubleSide });
-    const cella = new THREE.Mesh(cellaGeo, cellaMat);
-    cella.position.y = 8.5;
-    cella.rotation.y = Math.PI / 2; // Open toward +X (east)
+    const POD = 2.44;
+    // Circular cella, ~8.5 m outer diameter, with open entrance portal facing the steps
+    const cellaR = 4.25;
+    const cellaGeo = new THREE.CylinderGeometry(cellaR, cellaR, 5.3, 40, 1, true, 0.36, Math.PI * 2 - 0.72);
+    const cella = new THREE.Mesh(cellaGeo, mCellWall);
+    cella.rotation.y = Math.PI / 2; // gap centred on +X
+    cella.position.y = POD + 2.65;
+    cella.castShadow = true;
     vesta.add(cella);
+    const cellaInner = new THREE.Mesh(new THREE.CylinderGeometry(cellaR - 0.35, cellaR - 0.35, 5.25, 40, 1, true, 0.36, Math.PI * 2 - 0.72), mMarbleCream);
+    cellaInner.rotation.y = Math.PI / 2;
+    cellaInner.material = mMarbleCream.clone(); cellaInner.material.side = THREE.BackSide;
+    cellaInner.position.y = POD + 2.62;
+    vesta.add(cellaInner);
+    // Marble cella floor
+    const cellaFloor = new THREE.Mesh(new THREE.CylinderGeometry(cellaR - 0.3, cellaR - 0.3, 0.06, 40), mOpus);
+    cellaFloor.position.y = POD + 0.04;
+    vesta.add(cellaFloor);
+    // Door frame & bronze doors (half open)
+    for (const side of [-1, 1]) addBox(vesta, 0.5, 4.2, 0.32, 4.2, POD + 2.1, side * 1.55, mTrim);
+    addBox(vesta, 0.55, 0.45, 3.5, 4.2, POD + 4.35, 0, mTrim);
+    const door = addBox(vesta, 0.12, 3.9, 1.35, 3.75, POD + 1.95, -0.95, mBronze);
+    door.rotation.y = 0.5;
 
-    // 20 Fluted Corinthian white-marble columns around the peripteros
+    // 20 Corinthian columns (~4.45 m) on the peristyle circle (fallback = procedural; swapped for GLB)
+    const colFallbacks = [];
+    const colSlots = [];
+    const COL_R = 6.35, COL_H = 4.45;
     for (let i = 0; i < 20; i++) {
       const a = (i / 20) * Math.PI * 2;
-      addCol(vesta, Math.cos(a) * 8.55, 3.85, Math.sin(a) * 8.55, 0.42, 9.6, mMarble, mGold);
+      const cx = Math.cos(a) * COL_R, cz = Math.sin(a) * COL_R;
+      const fb = addCol(vesta, cx, POD, cz, 0.27, COL_H, mMarble, mTrim);
+      colFallbacks.push(fb);
+      colSlots.push({ x: cx, z: cz, y: POD, h: COL_H, ry: -a });
     }
 
-    // Circular entablature, frieze & cornice
-    const entab = new THREE.Mesh(new THREE.CylinderGeometry(9.4, 9.1, 1.8, 36), mMarble);
-    entab.position.y = 14.35;
-    vesta.add(entab);
-    const goldRing = new THREE.Mesh(new THREE.TorusGeometry(9.35, 0.18, 10, 48), mGold);
-    goldRing.rotation.x = Math.PI / 2;
-    goldRing.position.y = 15.25;
-    vesta.add(goldRing);
+    // Entablature: architrave, decorated frieze band, cornice
+    const arch = new THREE.Mesh(new THREE.CylinderGeometry(6.85, 6.75, 0.55, 48), mMarble);
+    arch.position.y = POD + COL_H + 0.275;
+    vesta.add(arch);
+    const frieze = new THREE.Mesh(new THREE.CylinderGeometry(6.9, 6.9, 0.5, 48), mMarbleCream);
+    frieze.position.y = POD + COL_H + 0.8;
+    vesta.add(frieze);
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      const orn = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), mTrim);
+      orn.position.set(Math.cos(a) * 6.92, POD + COL_H + 0.8, Math.sin(a) * 6.92);
+      vesta.add(orn);
+    }
+    const cornice = new THREE.Mesh(new THREE.CylinderGeometry(7.35, 6.95, 0.42, 48), mMarble);
+    cornice.position.y = POD + COL_H + 1.26;
+    vesta.add(cornice);
 
-    // Domed bronze-tiled conical roof with central smoke oculus
-    const roof = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 9.9, 5.2, 36, 1, true), mBronze);
-    roof.position.y = 17.85;
-    roof.material = mBronze.clone();
+    // Conical bronze-tiled roof with radial tile ribs and central smoke oculus
+    const roofBase = POD + COL_H + 1.47;
+    const roof = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 7.3, 3.3, 48, 1, true), mBronzeRoof);
     roof.material.side = THREE.DoubleSide;
+    roof.position.y = roofBase + 1.65;
+    roof.castShadow = true;
     vesta.add(roof);
-    const oculusRim = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.24, 12, 32), mGold);
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.07, 0.09), mGold);
+      const rr = (7.3 + 1.05) / 2;
+      rib.position.set(Math.cos(a) * rr, roofBase + 1.66, Math.sin(a) * rr);
+      rib.rotation.y = -a;
+      rib.rotation.z = Math.atan2(3.3, 6.25);
+      vesta.add(rib);
+    }
+    const oculusRim = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.16, 10, 32), mGold);
     oculusRim.rotation.x = Math.PI / 2;
-    oculusRim.position.y = 20.45;
+    oculusRim.position.y = roofBase + 3.3;
     vesta.add(oculusRim);
+    const oculusDark = new THREE.Mesh(new THREE.CircleGeometry(1.0, 24), mDoorDark);
+    oculusDark.rotation.x = -Math.PI / 2;
+    oculusDark.position.y = roofBase + 3.28;
+    vesta.add(oculusDark);
+    const finial = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), mGold);
+    finial.position.set(0, roofBase + 3.75, 0);
+    vesta.add(finial);
 
-    // Sacred Altar & Glowing Eternal Flame Brazier inside the cella
-    const altar = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.75, 1.6, 16), mMarble);
-    altar.position.y = 4.65;
-    vesta.add(altar);
-    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 0.95, 0.85, 18), mGold);
-    bowl.position.y = 5.85;
-    vesta.add(bowl);
-
-    // Layered animated Eternal Flame + warm PointLight
-    const flameOuter = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.8, 12), mFlameOuter);
-    flameOuter.position.y = 7.45;
-    const flameInner = new THREE.Mesh(new THREE.ConeGeometry(0.52, 2.0, 10), mFlameCore);
-    flameInner.position.y = 7.15;
+    // Bronze brazier with the sacred eternal flame inside the cella (GLB with fallback)
+    const brazierFallback = new THREE.Group();
+    const altar = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.9, 16), mMarble);
+    altar.position.y = POD + 0.45;
+    brazierFallback.add(altar);
+    vesta.add(brazierFallback);
+    const flameOuter = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.35, 12), mFlameOuter);
+    flameOuter.position.y = POD + 1.75;
+    const flameInner = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.95, 10), mFlameCore);
+    flameInner.position.y = POD + 1.62;
     vesta.add(flameOuter, flameInner);
-    const flameLight = new THREE.PointLight(0xff9b35, 3.6, 48, 1.5);
-    flameLight.position.set(0, 8.2, 0);
+    const flameLight = new THREE.PointLight(0xff9b35, 3.6, 40, 1.5);
+    flameLight.position.set(0, POD + 2.2, 0);
     vesta.add(flameLight);
     flames.push({ outer: flameOuter, inner: flameInner, light: flameLight });
 
+    glbSwaps.push({ kind: 'vesta', vesta, colFallbacks, colSlots, brazierFallback, POD, flameOuter, flameInner, flameLight });
+
     group.add(vesta);
-    makeLabel(group, 'TEMPLE OF VESTA · ETERNAL FLAME', VESTA_X, 26, VESTA_Z, 1.15, 'rgba(92,22,18,0.94)', '#ffe39b');
+    makeLabel(group, 'TEMPLE OF VESTA · REBUILT · ETERNAL FLAME', VESTA_X, 17.5, VESTA_Z, 0.62, 'rgba(92,22,18,0.94)', '#ffe39b');
   }
 
   // ==========================================================================
-  // 5. HOUSE OF THE VESTALS (ATRIUM VESTAE) — Peristyle, 3 Reflecting Pools & Vestal Statues
+  // 5. HOUSE OF THE VESTALS (ATRIUM VESTAE) — full reconstruction, true to scale
+  //    OSM centre 41.8913240 N, 12.4866709 E. ~115 m × 55 m three-story complex,
+  //    ~69 m × 24 m two-story colonnaded peristyle (44 ground-floor columns),
+  //    3 axial reflecting pools with central octagonal basin, Chief Vestal statues
+  //    on inscribed pedestals, eastern tablinum flanked by six vaulted rooms.
   // ==========================================================================
   {
     const atrium = new THREE.Group();
+    atrium.name = 'house-of-the-vestals-reconstructed';
     atrium.position.set(ATRIUM_X, 0.48, ATRIUM_Z);
-    atrium.rotation.y = -0.38; // Aligned parallel to Via Nova & Palatine slope
+    atrium.rotation.y = ATRIUM_ROT;
 
-    // Monumental marble platform (86 m × 48 m)
-    const plat = addBox(atrium, 88, 1.2, 50, 0, 0.6, 0, mMarbleCream);
+    const mStucco = new THREE.MeshStandardMaterial({ color: 0xe8dcc2, roughness: 0.72, metalness: 0.03 });
+    const mNiche = new THREE.MeshStandardMaterial({ color: 0x2a211b, roughness: 0.8, metalness: 0.02 });
+    const mStatue = new THREE.MeshStandardMaterial({ color: 0xf7f4ec, roughness: 0.3, metalness: 0.04 });
+
+    // Ground platform (115 × 55 m)
+    const plat = addBox(atrium, 104, 0.9, 55, 0, 0.45, 0, mTrim);
     groundMeshes.push(plat);
-    // Open courtyard marble paving (70 m × 26 m)
-    addBox(atrium, 70, 0.16, 26, -2, 1.28, 0, mPaving);
+    // Courtyard paving (72 × 27 m)
+    addBox(atrium, 70, 0.12, 27, -5, 0.95, 0, mPaving);
 
-    // Three Axial Reflecting Pools (west square pool, grand central pool, east square pool)
+    // Three axial reflecting pools
     const addPool = (px, w, d) => {
-      addBox(atrium, w + 1.6, 0.65, d + 1.6, px, 1.52, 0, mMarble);
-      addBox(atrium, w, 0.18, d, px, 1.78, 0, mPoolWater);
+      addBox(atrium, w + 1.4, 0.5, d + 1.4, px, 1.1, 0, mMarble);
+      addBox(atrium, w, 0.12, d, px, 1.3, 0, mPoolWater);
     };
-    addPool(-23, 10, 9.5);   // West reflecting pool
-    addPool(-2, 22, 10.5);   // Grand central reflecting pool
-    addPool(19, 10, 9.5);    // East reflecting pool
+    addPool(-27, 12, 11);
+    addPool(15, 12, 11);
+    addPool(-6, 20, 11.5);
+    // Central octagonal basin in the middle pool's garden
+    const octRim = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.2, 0.9, 8), mMarble);
+    octRim.position.set(-6, 1.35, 0); atrium.add(octRim);
+    const octWater = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.15, 8), mPoolWater);
+    octWater.position.set(-6, 1.78, 0); atrium.add(octWater);
+    const octJet = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 1.4, 8), mMarble);
+    octJet.position.set(-6, 2.4, 0); atrium.add(octJet);
 
-    // Central octagonal rose pavilion / garden fountain edging between pools
-    const octRim = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.7, 8), mMarble);
-    octRim.position.set(-2, 1.6, 0);
-    atrium.add(octRim);
-    const octWater = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.2, 8), mPoolWater);
-    octWater.position.set(-2, 1.92, 0);
-    atrium.add(octWater);
-
-    // Two-story colonnaded peristyle along North, South, and West sides
-    for (let i = -6; i <= 5; i++) {
-      const cx = i * 5.6;
-      // Ground-floor Corinthian columns
-      addCol(atrium, cx, 1.25, -13.2, 0.36, 6.2, mMarble, mGold);
-      addCol(atrium, cx, 1.25, 13.2, 0.36, 6.2, mMarble, mGold);
-      // Second-story gallery columns
-      addCol(atrium, cx, 8.2, -13.2, 0.30, 5.2, mMarbleCream, mTrim);
-      addCol(atrium, cx, 8.2, 13.2, 0.30, 5.2, mMarbleCream, mTrim);
+    // Three-story residential wings on north & south (outer brick, marble ground story)
+    for (const sgn of [-1, 1]) {
+      addBox(atrium, 94, 5.2, 12.5, -2, 3.5, sgn * 21.2, mMarbleCream);
+      addBox(atrium, 94, 6.0, 12.5, -2, 9.1, sgn * 21.2, mBrick);
+      addBox(atrium, 94, 5.4, 12.5, -2, 14.8, sgn * 21.2, mBrick);
+      addBox(atrium, 95, 0.5, 13.0, -2, 6.3, sgn * 21.2, mTrim);
+      addBox(atrium, 95, 0.5, 13.0, -2, 12.35, sgn * 21.2, mTrim);
+      const roof = addBox(atrium, 96, 0.9, 14.5, -2, 17.9, sgn * 21.0, mTerracotta);
+      roof.rotation.x = sgn * 0.14;
+      // Window rows on the courtyard face
+      for (let x = -50; x <= 44; x += 6.5) {
+        for (const wy of [9.2, 14.9]) addBox(atrium, 1.6, 2.6, 0.2, x, wy, sgn * 14.85, mNiche);
+      }
     }
-    // West entrance colonnade facing the Temple of Vesta
-    for (let j = -2; j <= 2; j++) {
-      if (j === 0) continue; // Wide central walkable entry from Temple of Vesta
-      addCol(atrium, -36.5, 1.25, j * 4.8, 0.38, 6.2, mMarble, mGold);
+    // West entrance wing facing the Temple of Vesta
+    addBox(atrium, 9, 16.5, 55, -47.5, 9.15, 0, mBrick);
+    addBox(atrium, 9.4, 5.0, 8.0, -47.5, 3.4, 0, mNiche); // entrance passage
+
+    // Two-story peristyle: 44 ground-floor columns (16 + 16 long sides, 6 + 6 ends)
+    const peristyleFallbacks = [];
+    const peristyleSlots = [];
+    const addPeristyleCol = (x, z, y, h, r) => {
+      const fb = addCol(atrium, x, y, z, r, h, mMarble, mTrim);
+      peristyleFallbacks.push(fb);
+      peristyleSlots.push({ x, z, y, h });
+    };
+    for (let i = 0; i < 16; i++) {
+      const x = -40.5 + i * (69 / 15);
+      addPeristyleCol(x, -12.0, 0.95, 5.6, 0.34);
+      addPeristyleCol(x, 12.0, 0.95, 5.6, 0.34);
+    }
+    for (let j = 0; j < 6; j++) {
+      const z = -12.0 + j * (24 / 5);
+      if (j !== 0 && j !== 5) {
+        addPeristyleCol(-40.5, z, 0.95, 5.6, 0.34);
+        addPeristyleCol(28.5, z, 0.95, 5.6, 0.34);
+      }
+    }
+    // Entablatures + upper-story gallery (smaller columns)
+    for (const sgn of [-1, 1]) {
+      addBox(atrium, 71, 0.9, 3.2, -6, 6.95, sgn * 12.0, mMarble);
+      addBox(atrium, 71.4, 0.35, 3.5, -6, 7.55, sgn * 12.0, mTrim);
+      addBox(atrium, 71, 4.6, 0.35, -6, 9.9, sgn * 13.4, mMarbleCream); // gallery parapet
+      for (let i = 0; i < 16; i++) {
+        const x = -40.5 + i * (69 / 15);
+        addCol(atrium, x, 7.75, sgn * 12.0, 0.26, 4.4, mMarbleCream, mTrim);
+      }
+      addBox(atrium, 71, 0.8, 3.0, -6, 12.55, sgn * 12.0, mMarble);
+    }
+    for (const ex of [-40.5, 28.5]) {
+      addBox(atrium, 3.2, 0.9, 26, ex, 6.95, 0, mMarble);
+      for (let j = 1; j < 5; j++) addCol(atrium, ex, 7.75, -12.0 + j * 6.0, 0.26, 4.4, mMarbleCream, mTrim);
     }
 
-    // Row of 12 White-Marble Vestal Virgin Statues on Inscribed Pedestals along the Colonnades
+    // Chief Vestal (Vestales Maximae) marble statues on inscribed pedestals along the porticoes
     const addVestalStatue = (sx, sz, rotY) => {
       const st = new THREE.Group();
-      st.position.set(sx, 1.28, sz);
+      st.position.set(sx, 1.0, sz);
       st.rotation.y = rotY;
-      // Inscribed marble pedestal
-      addBox(st, 1.45, 1.85, 1.45, 0, 0.925, 0, mMarbleCream);
-      addBox(st, 1.65, 0.22, 1.65, 0, 1.88, 0, mTrim);
-      addBox(st, 0.95, 0.85, 0.08, 0, 1.0, 0.74, mPorphyry); // Inscription plaque
-      // Draped Vestal Virgin figure (stola, palla & veiled head)
-      const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.46, 1.95, 12), mMarble);
-      robe.position.y = 2.95;
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.28, 0.75, 12), mMarble);
-      torso.position.y = 4.05;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), mMarble);
-      head.position.y = 4.65;
-      const veil = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.30, 0.42, 10), mMarbleCream);
-      veil.position.set(0, 4.55, -0.06);
+      addBox(st, 1.25, 1.7, 1.25, 0, 0.85, 0, mMarbleCream);
+      addBox(st, 1.45, 0.2, 1.45, 0, 1.8, 0, mTrim);
+      addBox(st, 0.85, 0.75, 0.06, 0, 0.95, 0.64, mPorphyry);
+      const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.44, 1.9, 14), mStatue);
+      robe.position.y = 2.85;
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.27, 0.72, 14), mStatue);
+      torso.position.y = 3.95;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 12, 10), mStatue);
+      head.position.y = 4.5;
+      const veil = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mMarbleCream);
+      veil.position.set(0, 4.52, -0.03);
       st.add(robe, torso, head, veil);
       atrium.add(st);
     };
-    for (let i = -5; i <= 4; i += 1.8) {
-      addVestalStatue(i * 5.2, -10.8, 0);
-      addVestalStatue(i * 5.2, 10.8, Math.PI);
+    for (let i = 0; i < 8; i++) {
+      const x = -36 + i * 8.4;
+      addVestalStatue(x, -9.6, 0);
+      addVestalStatue(x + 4.2, 9.6, Math.PI);
     }
 
-    // Two-story vaulted residential wings (North & South) with terracotta roofs
+    // East end: tablinum flanked by six vaulted rooms (three each side)
+    addBox(atrium, 12, 17.0, 55, 46, 9.4, 0, mBrick);
+    addBox(atrium, 12.4, 15.5, 14, 45.8, 8.65, 0, mMarble);      // tablinum front
+    addBox(atrium, 1.0, 9.5, 8.5, 39.7, 5.7, 0, mNiche);         // tablinum opening
     for (const sgn of [-1, 1]) {
-      addBox(atrium, 74, 13.8, 9.5, -1, 8.1, sgn * 19.2, mBrick);
-      addBox(atrium, 74.4, 5.8, 9.8, -1, 4.1, sgn * 19.2, mMarbleCream);
-      // Entablature over peristyle
-      addBox(atrium, 74, 1.0, 4.6, -1, 7.8, sgn * 13.6, mMarble);
-      addBox(atrium, 74, 1.1, 4.8, -1, 13.8, sgn * 13.6, mTrim);
-      // Pitched terracotta roof
-      const rMesh = addBox(atrium, 76, 1.2, 13.5, -1, 15.2, sgn * 18.2, mTerracotta);
-      rMesh.rotation.x = sgn * 0.16;
+      for (let k = 0; k < 3; k++) {
+        const z = sgn * (11.5 + k * 6.6);
+        addBox(atrium, 1.0, 6.2, 4.2, 39.7, 4.0, z, mNiche);
+        const vault = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 1.0, 16, 1, false, 0, Math.PI), mNiche);
+        vault.rotation.z = Math.PI / 2;
+        vault.rotation.y = Math.PI / 2;
+        vault.position.set(39.7, 7.1, z);
+        atrium.add(vault);
+      }
     }
+    for (let j = -2; j <= 2; j++) addCol(atrium, 38.4, 0.95, j * 3.0, 0.38, 8.6, mPorphyry, mGold);
+    addBox(atrium, 4.0, 1.0, 16.5, 38.4, 10.05, 0, mMarble);
+    const tabPed = addPediment(atrium, 17, 3.6, 3.5, 38.8, 10.6, 0, mTrim);
+    tabPed.rotation.y = -Math.PI / 2;
 
-    // Grand East Tablinum Hall & flanking Vestal Shrines
-    addBox(atrium, 14, 17.5, 48, 36.5, 9.9, 0, mBrick);
-    addBox(atrium, 14.5, 16.5, 18, 36.2, 9.4, 0, mMarble);
-    for (let j = -2; j <= 2; j++) addCol(atrium, 29.2, 1.25, j * 4.2, 0.45, 9.8, mPorphyry, mGold);
-    addPediment(atrium, 20, 4.8, 15, 36.2, 18.2, 0, mTerracotta).rotation.y = Math.PI / 2;
+    glbSwaps.push({ kind: 'peristyle', atrium, peristyleFallbacks, peristyleSlots });
 
     group.add(atrium);
-    makeLabel(group, 'HOUSE OF THE VESTALS (ATRIUM VESTAE)', ATRIUM_X, 24, ATRIUM_Z, 1.15, 'rgba(72,18,24,0.92)', '#f8e6b8');
+    makeLabel(group, 'HOUSE OF THE VESTALS (ATRIUM VESTAE) · REBUILT', ATRIUM_X, 30, ATRIUM_Z, 0.7, 'rgba(72,18,24,0.92)', '#f8e6b8');
   }
+
+  // Swap procedural columns / brazier for the CC BY 4.0 Corinthian column & bronze brazier models.
+  // If a model fails to load (offline, blocked), the procedural fallback geometry stays in place.
+  const modelsReady = (async () => {
+    let columnScene = null, brazierScene = null;
+    try { columnScene = await loadGLB('./models/corinthian-column.glb?v=vesta1'); } catch (e) { console.warn('Corinthian column model unavailable, using fallback', e); }
+    try { brazierScene = await loadGLB('./models/bronze-brazier.glb?v=vesta1'); } catch (e) { console.warn('Bronze brazier model unavailable, using fallback', e); }
+    const placeModel = (src, parent, x, y, z, targetH, ry = 0) => {
+      const m = src.clone(true);
+      const box = new THREE.Box3().setFromObject(m);
+      const size = box.getSize(new THREE.Vector3());
+      const k = targetH / (size.y || 1);
+      m.scale.setScalar(k);
+      const c = box.getCenter(new THREE.Vector3());
+      m.position.set(x - c.x * k, y - box.min.y * k, z - c.z * k);
+      m.rotation.y = ry;
+      // keep the model's own centre: wrap so rotation happens around the column axis
+      const wrap = new THREE.Group();
+      wrap.position.set(x, y, z);
+      wrap.rotation.y = ry;
+      m.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+      m.rotation.y = 0;
+      wrap.add(m);
+      wrap.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      parent.add(wrap);
+      return wrap;
+    };
+    for (const sw of glbSwaps) {
+      if (sw.kind === 'vesta') {
+        if (columnScene) {
+          for (const fb of sw.colFallbacks) fb.visible = false;
+          for (const s of sw.colSlots) placeModel(columnScene, sw.vesta, s.x, s.y, s.z, s.h);
+        }
+        if (brazierScene) {
+          sw.brazierFallback.visible = false;
+          placeModel(brazierScene, sw.vesta, 0, sw.POD, 0, 1.4);
+          sw.flameOuter.position.y = sw.POD + 1.75;
+          sw.flameInner.position.y = sw.POD + 1.62;
+        }
+      } else if (sw.kind === 'peristyle' && columnScene) {
+        for (const fb of sw.peristyleFallbacks) fb.visible = false;
+        for (const s of sw.peristyleSlots) placeModel(columnScene, sw.atrium, s.x, s.y, s.z, s.h);
+      }
+    }
+  })();
+  group.userData.modelsReady = modelsReady;
 
   // ==========================================================================
   // 6. CAPITOLINE HILL — Tabularium Arcade & Temple of Jupiter Optimus Maximus
@@ -1549,6 +1718,8 @@ export async function buildRoma() {
   const views = {
     't-overview':  { p: [-560, 560, 1280],                   t: [160, 18, 340] },
     't-vestals':   { p: [VESTA_X - 46, 22, VESTA_Z + 52],    t: [ATRIUM_X - 24, 9, ATRIUM_Z - 10] },
+    't-vesta-close': { p: [VESTA_X - 24, 15, VESTA_Z - 28],   t: [VESTA_X + 6, 5.5, VESTA_Z + 5] },
+    't-atrium-close': { p: [ATRIUM_X - 44, 52, ATRIUM_Z - 40], t: [ATRIUM_X + 4, 2, ATRIUM_Z + 2] },
     't-palace':    { p: [PAL_X - 165, 92, PAL_Z + 225],      t: [PAL_X, 34, PAL_Z] },
     't-circus':    { p: [CIRCUS_X - 310, 96, CIRCUS_Z - 175], t: [CIRCUS_X + 40, 12, CIRCUS_Z + 20] },
     't-baths':     { p: [BATHS_X - 195, 118, BATHS_Z + 255], t: [BATHS_X, 24, BATHS_Z] },
