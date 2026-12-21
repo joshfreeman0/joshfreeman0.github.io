@@ -122,6 +122,13 @@
     a.maplink { color: #f0c869; }
     nav.toc a:hover { background: #d4aa37; color: #13294b; }
   }
+  .corridor-map { margin: 1rem 0 1rem; }
+  .corridor-map img { display: block; width: 100%; height: auto; border: 1px solid var(--border, #d9d3c3); border-radius: 12px; box-shadow: 0 6px 24px rgba(19,41,75,0.12); }
+  .corridor-map figcaption { font-size: 0.85rem; color: #5d6673; margin-top: 0.5rem; }
+  .map-actions { margin-top: 0.6rem; }
+  .btn-navy { background: #13294b; color: #fff; }
+  .btn-crimson { background: #9e1b32; color: #fff; }
+  .btn-outline { background: #fff; color: #13294b; border: 1px solid #13294b; }
 </style>
 </head>
 <body>
@@ -150,11 +157,15 @@
       <a class="btn btn-primary" href="#summary">Executive Summary ↓</a>
       <a class="btn btn-ghost" href="#fowling-pond">Fowling Pond Tunnel &amp; Restoration</a>
       <a class="btn btn-ghost" href="/vr/?spot=fowling">See Fowling Pond in 3D/VR ↗</a>
+      <a class="btn btn-ghost" href="#corridor-map">Phases 1–3 Corridor Map ↓</a>
+      <a class="btn btn-ghost" href="South-Coast-Rail-Phase-2-Presentation.pdf" download>Download PDF Presentation</a>
+      <a class="btn btn-ghost" href="south-coast-rail-phases-1-3.kml" download>Download KML for Google Earth / Maps</a>
     </div>
     <p class="hero-note">Prepared December 2026. All figures are published costs or clearly labeled planning estimates. Nothing here is an official MassDOT/MBTA estimate unless it is cited as one.</p>
   </header>
 
   <nav class="toc" aria-label="On this page">
+    <a href="#corridor-map">Corridor Map</a>
     <a href="#summary">Summary &amp; Key Numbers</a>
     <a href="#phases">Phases 1–3</a>
     <a href="#fowling-pond">Fowling Pond Tunnel</a>
@@ -166,6 +177,24 @@
     <a href="#benchmarks">Benchmarks &amp; Civic History</a>
     <a href="#sources">Sources</a>
   </nav>
+
+  <!-- CORRIDOR MAP -->
+  <section class="block" id="corridor-map">
+    <h2>Phases 1, 2 &amp; 3 Corridor Map</h2>
+    <p>Rail lines and stations for South Coast Rail <strong>Phase 1</strong> (via Middleborough, opened March 24, 2025), <strong>Phase 2</strong> (the Stoughton Electric “Full Build”, with the gold <strong>Fowling Pond under-pond rail tunnel</strong>) and <strong>Phase 3</strong> (regional branches to Attleboro, Mansfield and Raynham), with close-ups of the Fowling Pond tunnel and of <strong>East Taunton Station vs. Cotley Junction</strong>. Click the map to open it full size.</p>
+    <figure class="corridor-map">
+      <a href="south-coast-rail-corridor-map.png" target="_blank" rel="noopener" title="Open the full-size corridor map">
+        <img src="south-coast-rail-corridor-map.png" width="2800" height="1800" loading="lazy" alt="South Coast Rail Phases 1, 2 and 3 corridor map showing rail lines and stations from Boston to Fall River and New Bedford, the Phase 2 Stoughton Electric route, the Fowling Pond under-pond rail tunnel inset, and the East Taunton Station vs. Cotley Junction inset">
+      </a>
+      <figcaption>South Coast Rail — Phases 1, 2 &amp; 3 Corridor Map (2,800 × 1,800 px). Basemap: Esri Light Gray Canvas. Rail lines follow OpenStreetMap track geometry. <a href="south-coast-rail-corridor-map.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+    </figure>
+    <div class="cta-row map-actions">
+      <a class="btn btn-navy" href="South-Coast-Rail-Phase-2-Presentation.pdf" download>Download PDF Presentation</a>
+      <a class="btn btn-crimson" href="south-coast-rail-phases-1-3.kml" download>Download KML for Google Earth / Maps</a>
+      <a class="btn btn-outline" href="south-coast-rail-corridor-map.png" download>Download Corridor Map (PNG)</a>
+    </div>
+    <p class="small muted">The KML file has four layers — Phase 1, Phase 2 with the Fowling Pond tunnel, Phase 3, and the 26 historic 1850–1950 corridor stations — ready to import into Google My Maps or open in Google Earth.</p>
+  </section>
 
   <!-- SUMMARY -->
   <section class="block" id="summary">

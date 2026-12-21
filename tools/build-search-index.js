@@ -141,6 +141,7 @@ const PDF_TITLES = {
   'danubia/Danubia-Parliament-Complete.pdf': 'Danubia Parliament — Complete (PDF)',
   'albion/Albion-One-Page-Summary.pdf': 'Albion One-Page Summary (PDF)',
   'nordia/Nordia-One-Page-Summary.pdf': 'Nordia One-Page Summary (PDF)',
+  'south-coast-rail/South-Coast-Rail-Phase-2-Presentation.pdf': 'South Coast Rail Phase 2 Presentation (PDF)',
 };
 for (const rel of files.filter(f => f.toLowerCase().endsWith('.pdf'))) {
   if (rel.startsWith('venonis/')) continue; // old redirect path duplicate
@@ -148,6 +149,12 @@ for (const rel of files.filter(f => f.toLowerCase().endsWith('.pdf'))) {
   try { txt = execFileSync('pdftotext', ['-l', '3', path.join(ROOT, rel), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' '); } catch (e) {}
   add({ title: PDF_TITLES[rel] || path.basename(rel), url: '/' + rel, category: 'Slides/PDF', excerpt: txt, keywords: 'pdf download ' + path.basename(rel, '.pdf').replace(/[-_]/g, ' ') + ' ' + clip(txt, 1200) });
 }
+
+// South Coast Rail corridor map and KML
+for (const [rel, t, cat, ex, kw] of [
+  ['south-coast-rail/south-coast-rail-corridor-map.png', 'South Coast Rail Phases 1–3 Corridor Map (PNG)', 'Map', 'High-resolution map of South Coast Rail Phases 1, 2 and 3 rail lines and stations, with the Phase 2 Fowling Pond under-pond rail tunnel and the East Taunton Station vs. Cotley Junction inset.', 'south coast rail map corridor phases stations png google maps fowling pond tunnel'],
+  ['south-coast-rail/south-coast-rail-phases-1-3.kml', 'South Coast Rail Phases 1–3 — KML for Google My Maps / Google Earth', 'Map', 'KML with four layers: Phase 1, Phase 2 with the Fowling Pond tunnel, Phase 3, and 26 historic 1850–1950 corridor stations. Import into Google My Maps or open in Google Earth.', 'south coast rail kml google my maps google earth phases stations historic'],
+]) if (fs.existsSync(path.join(ROOT, rel))) add({ title: t, url: '/' + rel, category: cat, excerpt: ex, keywords: kw });
 
 // VR spots / builds
 const VR = [
