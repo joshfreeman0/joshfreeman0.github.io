@@ -1271,8 +1271,8 @@ export async function buildNL3() {
   const tAlb = makeVrPortal('albion',  'Albion',       'Direct North Sea Express (~420 km)', TX - 130, 1.6, TZ + 15, faceTo(TX - 130, TZ + 15, TX - 90, TZ));
   group.add(tFp.group, tAlb.group);
   portals.push(tFp.hitMesh, tAlb.hitMesh);
-  // Terminus Platform Portal → Nordia (Rhenania ↔ Nordia North Sea–Baltic HSR via Bremen, Hamburg, Fehmarn Belt, Copenhagen & Gothenburg, ~1,065 km)
-  const tNor = makeVrPortal('nordia', 'Nordia Express', 'via Hamburg · Copenhagen · Gothenburg (~1,065 km)', TX - 130, 1.6, TZ + 45, faceTo(TX - 130, TZ + 45, TX - 90, TZ));
+  // Terminus Platform Portal → Nordia (Rhenania ↔ Nordia North Sea–Baltic HSR via Bremen, Hamburg, Fehmarn Belt, Copenhagen, ~719 km)
+  const tNor = makeVrPortal('nordia', 'Nordia Express', 'via Hamburg · Copenhagen (~719 km)', TX - 130, 1.6, TZ + 45, faceTo(TX - 130, TZ + 45, TX - 90, TZ));
   group.add(tNor.group);
   portals.push(tNor.hitMesh);
 
