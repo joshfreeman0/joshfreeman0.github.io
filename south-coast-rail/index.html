@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Coast Rail — Phase 2 Plan &amp; Fowling Pond Restoration · Josh Freeman</title>
+<meta name="description" content="South Coast Rail Phase 2 research by Josh Freeman: Phases 1–3 cost estimates, the Stoughton Electric Full Build, a rail tunnel under a restored Fowling Pond, East Taunton Station vs. Cotley Junction, station-area housing, and historic 1850–1950 Old Colony stations.">
+<link rel="canonical" href="https://joshfreeman.org/south-coast-rail/">
+<meta name="theme-color" content="#13294b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
+    --navy: #13294b; --gold: #c59b27; --crimson: #9e1b32; --border: #dfd9cc; --pill: #ebe6da;
+    --thead: #13294b; --stripe: #faf8f3; --link: #13294b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; }
+  a { color: var(--link); }
+
+  /* Top nav */
+  .topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.97); color: #fff; border-bottom: 2px solid var(--gold); backdrop-filter: blur(6px); }
+  .topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0.55rem clamp(1rem, 3.5vw, 2rem); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+  .brand .diamond { width: 11px; height: 11px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
+  .navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-left: auto; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); min-height: 40px; display: inline-flex; align-items: center; }
+  .navlinks a:hover { background: rgba(255,255,255,0.14); }
+  .navlinks a.gold { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(1rem, 3.5vw, 2rem); }
+
+  header.hero { background: linear-gradient(135deg, #13294b 0%, #1d3c68 62%, #2b4c77 100%); color: #f7f4ec; border-radius: 18px; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid rgba(197,155,39,0.35); box-shadow: 0 12px 30px rgba(19,41,75,0.14); }
+  .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.5rem; }
+  h1 { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-size: clamp(1.75rem, 4.6vw, 2.6rem); font-weight: 400; line-height: 1.15; color: #ffffff; }
+  .lead { margin-top: 0.75rem; font-size: clamp(0.98rem, 2.2vw, 1.1rem); color: #e4ebf3; max-width: 72ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1.05rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; text-decoration: none; min-height: 44px; }
+  .btn-primary { background: #d4aa37; color: #13294b; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+  .hero-note { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.84rem; color: #cbd7e6; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.4rem 0 0.4rem; }
+  nav.toc a { border: 1px solid var(--border); background: var(--card); color: var(--navy); padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+  nav.toc a:hover { background: #13294b; color: #fff; border-color: #13294b; }
+
+  section.block { margin-top: 1.8rem; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.05rem, 3vw, 1.8rem); box-shadow: 0 4px 14px rgba(19,41,75,0.05); }
+  section.block h2 { font-family: Georgia, serif; font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 400; color: var(--navy); padding-bottom: 0.45rem; border-bottom: 2px solid var(--gold); margin-bottom: 0.9rem; }
+  section.block h3 { font-size: 1.05rem; color: var(--navy); margin: 1.2rem 0 0.45rem; }
+  section.block p { margin: 0.55rem 0; }
+  section.block ul, section.block ol { margin: 0.5rem 0 0.5rem 1.25rem; }
+  section.block li { margin: 0.3rem 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.86rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.7rem; margin: 0.9rem 0 0.4rem; }
+  .stat { background: var(--stripe); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 10px; padding: 0.7rem 0.85rem; }
+  .stat .num { font-family: Georgia, serif; font-size: 1.3rem; color: var(--navy); font-weight: 700; }
+  .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+  .stat.red { border-left-color: var(--crimson); }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.8rem 0; border: 1px solid var(--border); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--card); }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+  thead th { background: #13294b; color: #f7f4ec; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--stripe); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; background: #f8ecc9 !important; color: #13294b; }
+  td.coord { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+  .approx { color: var(--muted); font-size: 0.78rem; }
+  a.maplink { display: inline-block; white-space: nowrap; font-weight: 600; color: var(--crimson); text-decoration: none; padding: 0.2rem 0; }
+  a.maplink:hover { text-decoration: underline; }
+  table.stations td:nth-child(2) { min-width: 260px; }
+
+  .callout { margin: 0.9rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: #f8ecc9; border: 1px solid #e6cf8a; color: #3d3110; }
+  .callout strong { color: #13294b; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin: 0.8rem 0; }
+  .place { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; background: var(--stripe); }
+  .place h3 { margin-top: 0; }
+  .place .kind { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: #e3ecf6; color: #13294b; }
+  .place.junction .kind { background: #f4e2e5; color: #7d1725; }
+
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+  .phase { border-top: 4px solid var(--gold); }
+
+  footer { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--muted); }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .sources li { font-size: 0.88rem; overflow-wrap: anywhere; }
+
+  @media (max-width: 700px) {
+    table.stations, table.stations tbody, table.stations tr, table.stations td { display: block; width: 100%; }
+    table.stations thead { display: none; }
+    table.stations tr { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+    table.stations tbody tr:last-child { border-bottom: 0; }
+    table.stations td { border: 0; padding: 0.12rem 0; min-width: 0 !important; }
+    table.stations td.coord { white-space: normal; }
+    table.stations td:last-child { margin-top: 0.15rem; }
+    table.stations a.maplink { padding: 0.35rem 0; }
+  }
+  @media (max-width: 700px) {
+    table:not(.stations) { font-size: 0.78rem; }
+    table:not(.stations) th, table:not(.stations) td { padding: 0.4rem 0.38rem; }
+    table:not(.stations) td.num, table:not(.stations) th.num { white-space: normal; }
+    table:not(.stations) td { overflow-wrap: break-word; }
+    table:not(.stations) td.num { overflow-wrap: normal; }
+  }
+  @media (max-width: 640px) {
+    .navlinks { width: 100%; margin-left: 0; }
+    .navlinks a { flex: 1 1 auto; justify-content: center; }
+    table { font-size: 0.85rem; }
+    th, td { padding: 0.5rem 0.55rem; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --pill: #283244; --stripe: #202734; --link: #bcd4f5; }
+    .stat { background: #202734; }
+    tr.total td { background: #3f3314 !important; color: #f4d275; }
+    .callout { background: #3a3116; border-color: #6b5720; color: #f1e3b8; }
+    .callout strong { color: #f6df98; }
+    .place { background: #202734; }
+    a.maplink { color: #f0c869; }
+    nav.toc a:hover { background: #d4aa37; color: #13294b; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a class="gold" href="/vr/?spot=world">World Map</a>
+      <a href="/map/">Capital Map</a>
+    </div>
+    <div data-site-search="nav"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Civic Research · Raynham &amp; Taunton, Massachusetts</div>
+    <h1>South Coast Rail — Phase 2 Plan &amp; Fowling Pond Restoration</h1>
+    <p class="lead">
+      A planning study of South Coast Rail Phases 1–3, focused on <strong>Phase 2, the Stoughton Electric “Full Build”</strong> from the East Taunton area north through Taunton, Raynham and Easton to Stoughton — with a rail tunnel under a fully restored historic Fowling Pond, overnight parking, Zoetermeer-style stacked station hubs, and quiet electric trains.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#summary">Executive Summary ↓</a>
+      <a class="btn btn-ghost" href="#fowling-pond">Fowling Pond Tunnel &amp; Restoration</a>
+      <a class="btn btn-ghost" href="/vr/?spot=fowling">See Fowling Pond in 3D/VR ↗</a>
+    </div>
+    <p class="hero-note">Prepared December 2026. All figures are published costs or clearly labeled planning estimates. Nothing here is an official MassDOT/MBTA estimate unless it is cited as one.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#summary">Summary &amp; Key Numbers</a>
+    <a href="#phases">Phases 1–3</a>
+    <a href="#fowling-pond">Fowling Pond Tunnel</a>
+    <a href="#east-taunton">East Taunton vs. Cotley</a>
+    <a href="#stacked-hubs">Stacked Hubs &amp; Electric Trains</a>
+    <a href="#tod">Station-Area Housing</a>
+    <a href="#historic-stations">Historic Stations</a>
+    <a href="#master-budget">Master Budget</a>
+    <a href="#benchmarks">Benchmarks &amp; Civic History</a>
+    <a href="#sources">Sources</a>
+  </nav>
+
+  <!-- SUMMARY -->
+  <section class="block" id="summary">
+    <h2>Executive Summary &amp; Key Numbers</h2>
+    <p>South Coast Rail <strong>Phase 1</strong> opened on March 24, 2025, running from Boston to Fall River and New Bedford by way of Middleborough and East Taunton. <strong>Phase 2</strong> is the originally preferred <strong>Stoughton Electric</strong> route — the “Full Build” — which would run north from the East Taunton area through Taunton, Raynham and Easton to Stoughton. Phase 2 is not yet funded. This study adds three ideas to Phase 2: a <strong>rail tunnel under Fowling Pond</strong>, <strong>full restoration of the historic pond</strong>, and <strong>overnight / multi-day parking</strong>. <strong>Phase 3</strong> is a future concept linking Taunton to Attleboro, Mansfield and Raynham.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">$1.047B</div><div class="lbl">Phase 1 funded budget (2019); about $1.1B reported at the 2025 opening</div></div>
+      <div class="stat"><div class="num">$2.9–3.2B</div><div class="lbl">Phase 2 baseline, Stoughton corridor (2026 dollars, derived)</div></div>
+      <div class="stat red"><div class="num">$3.7–4.8B</div><div class="lbl">Phase 2 with tunnel, pond restoration &amp; overnight parking (mid ≈ $4.2B)</div></div>
+      <div class="stat"><div class="num">$0.6–1.6B</div><div class="lbl">Phase 3 future concept (mid ≈ $1.1B)</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phase</th><th>What it is</th><th>Headline total</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Phase 1</strong> (built, opened Mar 24, 2025)</td><td>Middleborough to East Taunton, then south through Berkley (Myricks Junction), splitting to Fall River and New Bedford</td><td>$1.047 billion funded budget (2019); about $1.1 billion reported at opening</td><td>MassDOT/MBTA financing plan (2019); Trains (2025)</td></tr>
+          <tr><td><strong>Phase 2 baseline</strong> (official plan)</td><td>Stoughton corridor north: East Taunton area to Stoughton, electrification, new stations at Taunton, Raynham Place, Easton Village and North Easton</td><td>About $2.1–$2.3 billion in 2017 dollars; about $2.9–$3.2 billion in Nov 2026 dollars</td><td>Derived: published full-build total minus Phase 1</td></tr>
+          <tr><td><strong>Phase 2 with additions</strong> (focus)</td><td>Baseline + Fowling Pond under-pond tunnel + full Fowling Pond restoration + overnight parking</td><td>About $3.7–$4.8 billion (2026 dollars), midpoint about $4.2 billion</td><td>Baseline + parametric planning estimates</td></tr>
+          <tr><td><strong>Phase 3</strong> (future concept)</td><td>Weir Junction area to Whittenton, splitting to Attleboro and Mansfield, plus a northeast branch through Raynham to Phase 2 near the Raynham Center Post Office</td><td>About $0.6–$1.6 billion (2026 dollars), midpoint about $1.1 billion</td><td>Conceptual parametric estimate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted"><strong>Service goals:</strong> a direct, electrified Stoughton route to Boston with quiet electric multiple-unit trains, more frequent service, overnight parking at key stations, and stacked station hubs that combine rail, housing, retail, civic space and parking.</p>
+    <p class="small muted"><strong>Funding status:</strong> Phase 2 has no funding in the MBTA FY2027–2031 Capital Investment Plan, which lists about $35.3M for other South Coast Rail items. In 2026, former state Rep. Bill Straus estimated that the full build alone would cost at least $6–7 billion today (his estimate, not a MassDOT figure).</p>
+  </section>
+
+  <!-- PHASES -->
+  <section class="block" id="phases">
+    <h2>Phases 1–3 Overview</h2>
+
+    <h3>Phase 1 — built (opened March 24, 2025)</h3>
+    <ul>
+      <li><strong>Route:</strong> from Middleborough west on the Middleborough Secondary to Cotley Junction, then south on the New Bedford Main Line past East Taunton Station, through Berkley to Myricks Junction, where it splits to Fall River (Freetown, Fall River Depot) and New Bedford (Church Street, New Bedford). North from Middleborough to South Station.</li>
+      <li><strong>Cost:</strong> financing plan $1.047 billion (2019), up from $957 million; reported at the opening as approximately $1.1 billion (about $1.38 billion in Nov 2026 dollars).</li>
+      <li><strong>Scope:</strong> 36.1 miles of track rebuilt for passenger service, 6 new stations, 2 layover yards, and Positive Train Control (PTC).</li>
+    </ul>
+
+    <h3>Phase 2 baseline — the Stoughton corridor (official figures)</h3>
+    <ul>
+      <li><strong>2013 Final EIS/EIR:</strong> Stoughton Electric Alternative total $1.817 billion in 2012 dollars (infrastructure $1.091B, real estate $52M, professional services $148M, contingency $346M, vehicles $181M) — the whole Stoughton route before the project was split into phases.</li>
+      <li><strong>2017 phasing plan:</strong> Phase 1 via Middleborough about $1.1 billion; electrified Stoughton route about $3.2–$3.4 billion.</li>
+      <li><strong>Current plan:</strong> Phase 2 is not funded; building it would bring the total projected cost to about $3.42 billion.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phase 2 baseline = full build − Phase 1</th><th class="num">2017 dollars</th><th class="num">Nov 2026 dollars (CPI-U)</th></tr></thead>
+        <tbody>
+          <tr><td>$3.2B − $1.1B</td><td class="num">$2.10B</td><td class="num">$2.88B</td></tr>
+          <tr><td>$3.3B − $1.1B</td><td class="num">$2.20B</td><td class="num">$3.02B</td></tr>
+          <tr><td>$3.4B − $1.1B</td><td class="num">$2.30B</td><td class="num">$3.15B</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Baseline used: $2.9B (low) / $3.0B (mid) / $3.2B (high), 2026 dollars — Stoughton corridor track, the Hockomock Swamp trestle, signals, electrification, stations, bridges, right-of-way, vehicles share, soft costs and contingency as in the official plan. The official route runs on the surface through Pine Swamp (the historic Fowling Pond) in Raynham; the tunnel below replaces that surface crossing, and because the surface crossing’s cost is not published separately, the tunnel is added in full.</p>
+
+    <h3>Phase 2 with additions — line by line</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr></thead>
+        <tbody>
+          <tr><td>Phase 2 baseline, Stoughton corridor (derived, 2026 $)</td><td class="num">$2,880M</td><td class="num">$3,020M</td><td class="num">$3,150M</td></tr>
+          <tr><td>Fowling Pond under-pond tunnel</td><td class="num">$583M</td><td class="num">$803M</td><td class="num">$1,063M</td></tr>
+          <tr><td>Soft costs + contingency on tunnel (30%)</td><td class="num">$175M</td><td class="num">$241M</td><td class="num">$319M</td></tr>
+          <tr><td>Full Fowling Pond restoration</td><td class="num">$40M</td><td class="num">$93M</td><td class="num">$222M</td></tr>
+          <tr><td>Overnight / multi-day parking</td><td class="num">$13M</td><td class="num">$21M</td><td class="num">$37M</td></tr>
+          <tr class="total"><td>Phase 2 total with additions</td><td class="num">≈ $3.69B</td><td class="num">≈ $4.18B</td><td class="num">≈ $4.79B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Overnight / multi-day parking</h3>
+    <p>East Taunton Station has a 363-space lot but no overnight parking today. Phase 2 would add a dedicated overnight / multi-day section or small garage of about 200–400 spaces with lighting, cameras, gates and payment ($7M–$25M), plus overnight bays at the key Phase 2 stations — Taunton, Raynham Place, North Easton / Easton Village and Stoughton ($6M–$12M). Subtotal: <strong>$13M / $21M / $37M</strong>.</p>
+
+    <h3>Phase 3 — future expansion (conceptual)</h3>
+    <p>Phase 3 starts at a junction in Taunton near The Weir (Weir Junction), runs to the Whittenton area, splits to Attleboro and Mansfield, and also splits northeast into Raynham, connecting near the Raynham Center Post Office to Phase 2. The historic Whittenton Branch ran 3.0 miles from Whittenton Junction to Raynham on the Dighton &amp; Somerset line.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Segment (approx., not surveyed)</th><th class="num">Miles</th></tr></thead>
+        <tbody>
+          <tr><td>Weir Junction to Whittenton</td><td class="num">~3</td></tr>
+          <tr><td>Whittenton to Attleboro</td><td class="num">~11</td></tr>
+          <tr><td>Whittenton to Mansfield</td><td class="num">~12</td></tr>
+          <tr><td>Whittenton / Raynham branch to Phase 2 near Raynham Center Post Office</td><td class="num">~3–4</td></tr>
+          <tr class="total"><td>Total</td><td class="num">~29–30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phase 3 item</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr></thead>
+        <tbody>
+          <tr><td>~30 route miles track rehabilitation / rebuilding at $12M / $20M / $30M per mile</td><td class="num">$360M</td><td class="num">$600M</td><td class="num">$900M</td></tr>
+          <tr><td>Junctions / interlockings (Weir, Whittenton, Attleboro, Mansfield, Raynham connection)</td><td class="num">$40M</td><td class="num">$70M</td><td class="num">$110M</td></tr>
+          <tr><td>Stations (3–5) at ~$25–35M each</td><td class="num">$75M</td><td class="num">$120M</td><td class="num">$175M</td></tr>
+          <tr><td>Signals / PTC, bridges, grade crossings</td><td class="num">$40M</td><td class="num">$70M</td><td class="num">$110M</td></tr>
+          <tr class="total"><td>Phase 3 total (incl. ~25% soft costs &amp; contingency)</td><td class="num">≈ $0.64B</td><td class="num">≈ $1.08B</td><td class="num">≈ $1.6B</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Benchmarks: Phase 1 rebuilt 36.1 miles with 6 stations and 2 yards for $1.047B (2019), about $29M per mile all-in, about $38M per mile in 2026 dollars.</p>
+  </section>
+
+  <!-- FOWLING POND -->
+  <section class="block" id="fowling-pond">
+    <h2>Fowling Pond Under-Pond Rail Tunnel &amp; Full Pond Restoration</h2>
+    <p>The official Stoughton route crosses <strong>Pine Swamp</strong>, the historic <strong>Fowling Pond</strong> in Raynham, on the surface. The Phase 2 plan here instead puts the railroad in a <strong>double-track tunnel under the pond</strong>, with portals one mile out on both sides, so the restored pond and its wetlands stay whole at the surface.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">1,106 m</div><div class="lbl">Pond crossing (0.69 mi), measured on the reconstructed historic pond and the South Coast Rail alignment</div></div>
+      <div class="stat"><div class="num">4,325 m</div><div class="lbl">Tunnel, portal to portal — 14,190 ft, 2.69 mi, double-track</div></div>
+      <div class="stat"><div class="num">243–376 ac</div><div class="lbl">Historic pond: 243 acres of Pine Swamp (Heritage Landscape Inventory, “a large pond during 1600s”); ≈376 acres of open water in the reconstructed outline</div></div>
+    </div>
+
+    <h3>Tunnel cost estimate (2026 dollars)</h3>
+    <p class="small muted">Benchmarks: Maryland Purple Line capital cost report composite section costs (2007 dollars) for cut-and-cover double box tunnel — $18,568 per route-foot (avg 30 ft depth), $21,572 (40 ft), $24,575 (50 ft) — escalated to Nov 2026 by CPI-U (×1.621), with a wet-site planning factor of 1.25 / 1.50 / 1.75 for cofferdams or sheeted excavation, dewatering and waterproofing under a restored pond and muck soils.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr></thead>
+        <tbody>
+          <tr><td>Tunnel structure, 14,190 ft cut-and-cover double box (30 / 40 / 50 ft depth, with wet-site factor)</td><td class="num">$534M</td><td class="num">$744M</td><td class="num">$989M</td></tr>
+          <tr><td>Tunnel systems: direct-fixation track (2 tracks), overhead power, drainage, fire protection (~$2,400 per ft)</td><td class="num">$34M</td><td class="num">$34M</td><td class="num">$34M</td></tr>
+          <tr><td>Pumping stations, ventilation / egress shafts, portals (allowance)</td><td class="num">$15M</td><td class="num">$25M</td><td class="num">$40M</td></tr>
+          <tr class="total"><td>Tunnel subtotal (construction)</td><td class="num">$583M</td><td class="num">$803M</td><td class="num">$1,063M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">For comparison, a twin bored (TBM) tunnel at $17,206 per route-foot (2007) would be about $396M in 2026 dollars for the bores alone, before portals, shafts and systems; a bored option could be studied as an alternative.</p>
+
+    <h3>Full Fowling Pond restoration</h3>
+    <p>Today the basin is wooded swamp on deep muck. Restoration would remove accumulated muck and sediment, control the water level, and restore shoreline and habitat. Benchmark: Nantucket’s Miacomet Pond dredging (2024) — more than $4 million to remove up to 100,000 cubic yards from a 46-acre pond, about $40 per cubic yard and about $87,000 per acre.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr></thead>
+        <tbody>
+          <tr><td>Muck / sediment removal (243 ac × 2 ft ≈ 0.78M cy; 376 ac × 3 ft ≈ 1.82M cy; 376 ac × 4 ft ≈ 2.43M cy) at $40–$75/cy</td><td class="num">$31M</td><td class="num">$73M</td><td class="num">$182M</td></tr>
+          <tr><td>Water-level control (outlet / water-control structure), shoreline and habitat restoration, planting (allowance)</td><td class="num">$5M</td><td class="num">$12M</td><td class="num">$25M</td></tr>
+          <tr><td>Permitting, environmental mitigation, monitoring (allowance)</td><td class="num">$4M</td><td class="num">$8M</td><td class="num">$15M</td></tr>
+          <tr class="total"><td>Restoration subtotal</td><td class="num">$40M</td><td class="num">$93M</td><td class="num">$222M</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Protecting Hockomock Swamp &amp; Fowling Pond</h3>
+    <ul>
+      <li><strong>No surface fragmentation:</strong> a tunnel keeps the restored pond, its shoreline and wetland habitat continuous, instead of dividing the basin with an embankment, trestle or rail bed.</li>
+      <li><strong>Hockomock Swamp:</strong> the official Phase 2 plan already relies on a trestle through the Hockomock Swamp, one of the route’s most sensitive environmental stretches; the Fowling Pond tunnel applies the same goal — carrying trains across sensitive wetlands with the least surface impact — to the historic pond.</li>
+      <li><strong>Water and habitat:</strong> restoration pairs muck removal with a water-control structure, shoreline planting, permitting, mitigation and monitoring.</li>
+    </ul>
+    <p><a href="/vr/?spot=fowling">Walk the historic 1600 Fowling Pond reconstruction in 3D/VR →</a></p>
+  </section>
+
+  <!-- EAST TAUNTON VS COTLEY -->
+  <section class="block" id="east-taunton">
+    <h2>East Taunton Station vs. Cotley Junction</h2>
+    <div class="callout"><strong>Two different places.</strong> Cotley Junction is not East Taunton. They are about a quarter mile apart — roughly 1,400 ft (about 0.27 mile) — and are kept separate throughout this plan.</div>
+    <div class="two-col">
+      <div class="place">
+        <span class="kind">Station</span>
+        <h3>East Taunton Station</h3>
+        <p>MBTA commuter rail station at <strong>1141 County St (Route 140)</strong>, reached from Industrial Drive / Debra Drive. 363-space parking lot; opened March 24, 2025 with Phase 1. The four Taunton Crossing apartment buildings are across from this station.</p>
+        <p class="coord">41.8682, -71.0617 · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.8682,-71.0617" target="_blank" rel="noopener">Google Maps ↗</a></p>
+      </div>
+      <div class="place junction">
+        <span class="kind">Junction only · no platform</span>
+        <h3>Cotley Junction</h3>
+        <p>Rail junction just north of East Taunton Station where the Middleborough Secondary (from Middleborough) meets the New Bedford Main Line. There is no station at Cotley Junction; Phase 1 trains from Middleborough pass through it before reaching East Taunton Station.</p>
+        <p class="coord">41.8714, -71.0646 · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.8714,-71.0646" target="_blank" rel="noopener">Google Maps ↗</a></p>
+      </div>
+    </div>
+    <h3>Other junctions kept separate</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Place</th><th>What it is</th><th>Location</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Myricks Junction</strong> (Berkley)</td><td>Where the line south splits into the Fall River Secondary and the New Bedford Main Line</td><td class="coord">≈ 41.831, -71.027 · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.831,-71.027" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+          <tr><td><strong>Weir Junction</strong> (Taunton)</td><td>Where the Stoughton-corridor line (Dighton &amp; Somerset) meets the New Bedford Main Line; Phase 3 starts near here</td><td class="coord">41.8907, -71.0879 · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.8907,-71.0879" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+          <tr><td><strong>Whittenton Junction</strong> (Taunton)</td><td>Junction of the Whittenton Branch; Phase 3 split area toward Attleboro / Mansfield</td><td class="coord">41.9166, -71.1141 · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.9166,-71.1141" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>East Taunton Station is also where Phase 2 would add overnight / multi-day parking, and where a Zoetermeer-style multi-modal hub could grow beside the Taunton Crossing apartments (see below).</p>
+  </section>
+
+  <!-- STACKED HUBS -->
+  <section class="block" id="stacked-hubs">
+    <h2>Zoetermeer-Style Stacked Hubs &amp; Quiet Electric Trains</h2>
+    <h3>The model: Stadhuis station, Zoetermeer (Netherlands)</h3>
+    <p>The Stadhuis station sits under Zoetermeer’s town hall (stadhuis) in the Stadshart town center (<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=52.0611232,4.4931836" target="_blank" rel="noopener">52.0611, 4.4932 · Google Maps ↗</a>), with two platforms below street level, shops and the market square around it, apartments above, and parking built into the center. Rail, civic buildings, retail, housing and parking are stacked in one hub instead of spread out as a station plus a surface lot.</p>
+    <p><strong>Applied to South Coast Rail:</strong> Phases 2 and 3 get stacked station hubs — station + apartments + town square + civic / town hall space + retail + parking garage — instead of bare platforms with surface lots. The stacked hubs also carry the overnight / multi-day parking.</p>
+
+    <h3>Downtown Taunton hub behind the RMV (Phase 3 highlight)</h3>
+    <p>The signature Phase 3 hub is downtown Taunton, behind the RMV, next to the historic Taunton Central station site (now a shopping plaza). It would stack the Phase 3 station platforms, a parking garage with overnight parking, ground-floor retail, a town square / plaza, civic space, and apartments above, tying Phase 3 (Weir Junction → downtown Taunton → Whittenton) to downtown Taunton’s redevelopment.</p>
+
+    <h3>Quiet, fast electric trains</h3>
+    <p>Replace loud, vibrating diesel locomotives — with their horns and bells at crossings — with quiet, fast electric multiple-unit (EMU) trains on 25 kV AC overhead catenary, light-metro-grade electric regional rail like the RandstadRail model. EMUs accelerate faster, are quieter, produce no exhaust at stations, and allow more frequent service.</p>
+    <ul>
+      <li><strong>Phase 2:</strong> the official Stoughton plan was already the “Stoughton Electric” alternative, so catenary on the Phase 2 corridor is inside the Phase 2 baseline. Added here: electric EMU trains for Phase 2 service, and electrifying the Phase 1 tracks from Cotley Junction south (East Taunton, Fall River, New Bedford) so the routes can share electric equipment.</li>
+      <li><strong>Phase 3:</strong> the Phase 3 estimate above is diesel-based; electrification of all Phase 3 branches and EMUs are added in the master budget.</li>
+    </ul>
+
+    <h3>Cost estimates (2026 dollars, planning estimates)</h3>
+    <p class="small muted">Electrification benchmark: TransitMatters (2021) estimated overhead catenary electrification of the whole MBTA commuter rail network at $800M–$1.5B, not including EMUs — about $2.4–4.7M per route mile in 2026 dollars; this estimate uses $3M / $4.5M / $6M per route mile to allow for substations and bridge clearance work. EMU benchmark: new North American commuter EMU cars commonly cost about $5–8M each.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr></thead>
+        <tbody>
+          <tr><td>Electrify Phase 1 tracks, Cotley Junction south to Fall River &amp; New Bedford (~36 route miles)</td><td class="num">$108M</td><td class="num">$162M</td><td class="num">$217M</td></tr>
+          <tr><td>Phase 3 electrification (~30 route miles)</td><td class="num">$90M</td><td class="num">$135M</td><td class="num">$180M</td></tr>
+          <tr><td>Electric EMU fleet allowance (30 / 36 / 45 cars)</td><td class="num">$150M</td><td class="num">$216M</td><td class="num">$338M</td></tr>
+          <tr><td>Stacked hubs, Phase 2 (5 hubs: Taunton – Dean Street, Raynham Place, Stoughton, Easton Village, North Easton)</td><td class="num">$275M</td><td class="num">$410M</td><td class="num">$590M</td></tr>
+          <tr><td>Stacked hubs, Phase 3 (4 hubs, including the Downtown Taunton RMV hub)</td><td class="num">$220M</td><td class="num">$325M</td><td class="num">$460M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Per-hub planning allowances: Downtown Taunton RMV hub $110M / $160M / $220M; Whittenton $50M / $75M / $110M; Attleboro and Mansfield $30M / $45M / $65M each; Taunton – Dean Street $75M / $110M / $160M; Raynham Place and Stoughton $60M / $90M / $130M each; Easton Village and North Easton $40M / $60M / $85M each. Each hub = station/platform upgrade + parking garage (about $33,300 per space hard cost, WGI 2026, plus soft costs) + plaza / town square + retail and civic shell. Apartments over or beside hubs are private development and counted separately.</p>
+  </section>
+
+  <!-- TOD -->
+  <section class="block" id="tod">
+    <h2>Transit-Oriented Development (TOD) Around New Stations</h2>
+    <h3>The 4 apartment buildings at East Taunton Station — Taunton Crossing</h3>
+    <ul>
+      <li><strong>Site:</strong> Taunton Crossing, 1141 County St, Taunton, across from East Taunton Station’s parking lot — four buildings on a 43-acre site, two-thirds of it wetlands.</li>
+      <li><strong>Developer:</strong> The Hanover Company (with Honeycomb named at the groundbreaking), which took over in 2025 from the original developer, Alliance Residential Co.</li>
+      <li><strong>Size:</strong> 275 apartments — about 137–145 one-bedroom and 130–138 two-bedroom units.</li>
+      <li><strong>Mix:</strong> all market-rate; the 10% affordable-unit requirement was met with a $1.6M payment into Taunton’s Affordable Housing Trust. City tax agreement (TIE): about $2.5M over 10 years.</li>
+      <li><strong>Status:</strong> groundbreaking September 2025; about 22 months of construction. A 4,980 sq ft retail building is also planned at the station entrance on Route 140.</li>
+      <li><strong>Published budget:</strong> $100 million (Taunton Daily Gazette, April 17, 2025).</li>
+    </ul>
+    <h3>Station-area housing projects</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Station</th><th>Project</th><th>Developer</th><th class="num">Units</th><th>Status</th><th>Published budget</th></tr></thead>
+        <tbody>
+          <tr><td><strong>East Taunton</strong></td><td><a href="https://www.tauntongazette.com/story/news/local/2025/04/17/hanover-company-takes-over-housing-project-next-to-taunton-train-station/83100262007/" target="_blank" rel="noopener">Taunton Crossing</a>, 1141 County St</td><td>The Hanover Company / Honeycomb</td><td class="num">275</td><td>Under construction</td><td>$100 million</td></tr>
+          <tr><td><strong>Middleborough</strong></td><td><a href="https://sebhousing.com/property/middleborough-station-apartments/" target="_blank" rel="noopener">Middleborough Station Apartments</a>, 114 West Grove St, about 0.2 mi from the station</td><td>A.R. Building Company</td><td class="num">135</td><td>Built; occupancy from May 2026 (34 affordable at 80% AMI)</td><td>Not publicly disclosed</td></tr>
+          <tr><td><strong>Fall River Depot</strong></td><td><a href="https://www.mass.gov/news/healey-driscoll-administration-advances-fall-river-waterfront-redevelopment-with-plans-for-more-than-1100-new-homes" target="_blank" rel="noopener">Route 79 / Davol Street waterfront</a>, ~20 acres next to the station</td><td>Mark Development and Wood Partners (selected by MassDOT Dec 2, 2026)</td><td class="num">1,164</td><td>Developer selected; not yet built</td><td>Not published (land bid $13.97M is a land price, not a development budget)</td></tr>
+          <tr><td><strong>Freetown</strong></td><td>None found — SRPEDD priority-area report: no development has used the station overlay zoning</td><td>—</td><td class="num">—</td><td>—</td><td>—</td></tr>
+          <tr><td><strong>New Bedford</strong> (Church Street &amp; downtown)</td><td>None found at the stations</td><td>—</td><td class="num">—</td><td>—</td><td>—</td></tr>
+          <tr class="total"><td colspan="3">Total verified station-area units</td><td class="num">1,574</td><td></td><td>$100 million published</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Related, not at a station: <a href="https://www.cityoftauntoninvestorguide.com/city-of-taunton-ma/about/news/i7238?newsId=46373" target="_blank" rel="noopener">Whittenton Mills</a>, 437 Whittenton St, Taunton — Greystar, 390 market-rate units in 10 buildings, $150 million estimated project cost (Sept 2024). It sits in the Whittenton area of the Phase 3 route, so it is listed for context only and not counted in the station total.</p>
+  </section>
+
+  <!-- HISTORIC STATIONS -->
+  <section class="block" id="historic-stations">
+    <h2>Historic 1850–1950 Old Colony / Stoughton Corridor Stations</h2>
+    <p>Original stations and junctions on the Raynham, Phase 2 and Phase 3 corridors. Sources: Wikipedia “List of Old Colony Railroad stations”, Nashua City Station timetable snapshots (1889, 1915, 1921, 1968), USGS GNIS historical station names, OpenStreetMap, and 1940s USGS topographic maps. Coordinates marked “approx.” are placed where the old railbed crosses the village street or at the village center. Each link opens Google Maps at the spot.</p>
+    <p class="small muted"><strong>Raynham:</strong> the historic Raynham station stood where the Dighton &amp; Somerset line (opened through Raynham in 1866) crossed Broadway in North Raynham. The proposed Phase 2 <strong>Raynham Place</strong> station is planned behind the Raynham Park racing center on Route 138, about 2 miles north (41.9800, -71.0754 · <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=41.98,-71.0754" target="_blank" rel="noopener">Google Maps ↗</a>). No station is listed for the village of Prattville. The line crosses the historic Fowling Pond (Pine Swamp) basin, but no station stood at the pond.</p>
+
+    <h3>Phase 2 corridor: Cotley Junction / Weir Junction → Taunton → Fowling Pond → Raynham → Easton → Stoughton → Canton Junction</h3>
+    <div class="table-wrap"><table class="stations"><thead><tr><th>Historic stop</th><th>Notes</th><th>Coordinates</th><th>Map</th></tr></thead><tbody>
+<tr><td><strong>Cotley Junction (Taunton)</strong></td><td>Middleborough–Taunton branch meets the Mansfield–New Bedford / New Bedford Main Line. Junction only, not a station (Wikipedia Old Colony station list). Listed in New Haven timetables by 1968. About 0.27 mi north of East Taunton Station.</td><td class='coord'>41.8725, -71.0638</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.8725,-71.0638' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Weir Junction (Taunton)</strong></td><td>Dighton &amp; Somerset (Mayflower Park–Fall River) line meets the Mansfield–New Bedford line. Junction station, in timetables 1889, 1915, 1921 and 1968. GNIS lists the &quot;Weir Junction Station&quot; building.</td><td class='coord'>41.8901, -71.0856</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.8901,-71.0856' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Taunton – Dean Street (Taunton)</strong></td><td>Dighton &amp; Somerset line. Old Colony Taunton station on Dean Street, in the 1889 timetable. Lost through trains to Taunton Central after the Whittenton Branch opened in 1882; rails between Raynham and Dean Street were removed in 1932. Site of the planned Phase 2 Taunton station.</td><td class='coord'>41.9057, -71.0809</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9057,-71.0809' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Historic Raynham station (North Raynham)</strong></td><td>Dighton &amp; Somerset line, junction with the Whittenton Branch (1882). Dighton &amp; Somerset opened through Raynham in 1866. Station stood where the line crossed Broadway in North Raynham; in timetables 1889, 1915, 1921. Closed between 1930 and 1935; service through Raynham ended 1958. About 2 miles south of the proposed Raynham Place station.</td><td class='coord'>41.9493, -71.0731</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9493,-71.0731' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Easton (Easton Station) (Easton)</strong></td><td>Dighton &amp; Somerset line, junction with the West Bridgewater Branch. In timetables 1889, 1915, 1921 and 1968. GNIS names the village &quot;Easton Station&quot;; 1949 USGS map labels &quot;Easton Sta&quot;.</td><td class='coord'>42.0384, -71.0945</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.0384,-71.0945' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>North Easton (Easton)</strong></td><td>Dighton &amp; Somerset line. H. H. Richardson stone station opened 1881 (Old Colony Railroad). In timetables 1889–1968. Building survives.</td><td class='coord'>42.0693, -71.1033</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.0693,-71.1033' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Stoughton Junction (Stoughton)</strong></td><td>Dighton &amp; Somerset line meets the Boston &amp; Providence Stoughton Branch. Junction station, in timetables 1915 and 1921. GNIS names the place Stoughton Junction.</td><td class='coord'>42.0973, -71.0959</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.0973,-71.0959' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>South Stoughton (Stoughton)</strong></td><td>Dighton &amp; Somerset line. In timetables 1889 (as &quot;Stoughton&quot;), 1915 and 1921. Placed where the old line crossed Sumner Street.</td><td class='coord'>42.1122, -71.0878 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.1122,-71.0878' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Stoughton (Stoughton Central) (Stoughton)</strong></td><td>Boston &amp; Providence Stoughton Branch; today the MBTA Providence/Stoughton Line terminus. Stoughton Branch station; current MBTA station.</td><td class='coord'>42.1239, -71.1032</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.1239,-71.1032' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>West Stoughton (Stoughton)</strong></td><td>Stoughton Branch. Listed on the Old Colony Stoughton Branch station list.</td><td class='coord'>42.1293, -71.1245 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.1293,-71.1245' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Springdale (Canton)</strong></td><td>Stoughton Branch. Listed on the Old Colony Stoughton Branch station list.</td><td class='coord'>42.148, -71.129</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.148,-71.129' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Canton Center</strong></td><td>Stoughton Branch. Listed as &quot;Canton&quot; on the Old Colony Stoughton Branch list; current MBTA station.</td><td class='coord'>42.1571, -71.1463</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.1571,-71.1463' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Canton Junction (Canton)</strong></td><td>Stoughton Branch meets the Boston &amp; Providence main line. Junction station on the Old Colony Stoughton Branch list; current MBTA station and the north end of the Phase 2 corridor.</td><td class='coord'>42.1628, -71.1537</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.1628,-71.1537' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+</tbody></table></div>
+
+    <h3>Phase 3 corridor: Weir Junction → downtown Taunton → Whittenton → Attleboro and Mansfield branches, plus the Raynham connector</h3>
+    <p class="small muted">Raynham connector: the historic Whittenton Branch (opened 1882, 3.0 miles) ran from Whittenton Junction through Whittenton to Raynham station — the historic basis for the Phase 3 northeast branch to Phase 2 near the Raynham Center Post Office. Phase 3 starts at Weir Junction (listed above).</p>
+    <div class="table-wrap"><table class="stations"><thead><tr><th>Historic stop</th><th>Notes</th><th>Coordinates</th><th>Map</th></tr></thead><tbody>
+<tr><td><strong>Weir Village (Taunton)</strong></td><td>Dighton &amp; Somerset line south of Weir Junction (toward Dighton). In timetables 1889, 1915, 1921 and 1968. Just south of Weir Junction, in The Weir.</td><td class='coord'>41.8884, -71.0894 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.8884,-71.0894' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Taunton Central (downtown Taunton)</strong></td><td>Mansfield–New Bedford line. Old Colony station, in timetables 1889 (&quot;Taunton Central&quot;), 1915, 1921, 1968. Site is now a shopping plaza. This is the downtown area of the proposed Phase 3 hub behind the RMV.</td><td class='coord'>41.9011, -71.101</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9011,-71.101' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Whittenton Junction (Taunton)</strong></td><td>Mansfield–New Bedford line meets the Whittenton Branch and the Attleboro branch. Junction station, in timetables 1889–1968.</td><td class='coord'>41.9166, -71.1141</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9166,-71.1141' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Whittenton (Taunton)</strong></td><td>Whittenton Branch (Whittenton Junction to Raynham, opened 1882). In timetables 1889, 1915 and 1921. Served the Whittenton mill village.</td><td class='coord'>41.9289, -71.1001 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9289,-71.1001' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Attleboro Junction (Attleborough Junction) (Taunton)</strong></td><td>Mansfield–New Bedford line meets the Taunton–Attleborough branch. Junction station, in the 1921 timetable.</td><td class='coord'>41.9232, -71.1205</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9232,-71.1205' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Cranes (Crane&#x27;s) (Norton)</strong></td><td>Mansfield–New Bedford line. In timetables 1889, 1915 and 1921. GNIS names the place &quot;Cranes Station&quot;; OpenStreetMap has &quot;Cranes Station&quot; and &quot;Crane Station Lot&quot;.</td><td class='coord'>41.952, -71.1462</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.952,-71.1462' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Norton (East Norton) (Norton)</strong></td><td>Mansfield–New Bedford line. In timetables 1889, 1915 and 1921. Historic depot is now a private residence (Wikipedia).</td><td class='coord'>41.9705, -71.1802 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9705,-71.1802' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Mansfield (Mansfield)</strong></td><td>Mansfield–New Bedford line meets the Boston &amp; Providence main line. Junction station, in timetables 1889–1969; current MBTA station.</td><td class='coord'>42.0325, -71.2201</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=42.0325,-71.2201' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Norton Furnace (later Meadowbrook) (Norton)</strong></td><td>Taunton–Attleborough branch. In the 1889 timetable as Norton Furnace and the 1921 timetable as Meadowbrook. GNIS lists &quot;Norton Furnace Station (historical)&quot;.</td><td class='coord'>41.9382, -71.1564</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9382,-71.1564' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Barrowsville (Norton)</strong></td><td>Taunton–Attleborough branch. In timetables 1889, 1921 and 1968.</td><td class='coord'>41.9452, -71.2038 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9452,-71.2038' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Chartley (Norton)</strong></td><td>Taunton–Attleborough branch. In timetables 1889 and 1921.</td><td class='coord'>41.9457, -71.2259 <span class='approx'>(approx.)</span></td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9457,-71.2259' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Bearcroft (Attleboro)</strong></td><td>Taunton–Attleborough branch. In timetables 1889 and 1921. GNIS lists &quot;Bearcroft Station (historical)&quot;.</td><td class='coord'>41.9465, -71.2478</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9465,-71.2478' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+<tr><td><strong>Attleboro (Attleboro)</strong></td><td>Boston &amp; Providence main line. In timetables 1889–2019; current MBTA station.</td><td class='coord'>41.9418, -71.2843</td><td><a class='maplink' href='https://www.google.com/maps/search/?api=1&amp;query=41.9418,-71.2843' target='_blank' rel='noopener'>Google Maps ↗</a></td></tr>
+</tbody></table></div>
+    <p class="small muted">Historic station count: 13 stops on the Phase 2 corridor list (including Cotley Junction, a junction only) + 14 on the Phase 3 corridor list (Weir Junction appears in both) = 26 distinct historic stops and junctions.</p>
+  </section>
+
+  <!-- MASTER BUDGET -->
+  <section class="block" id="master-budget">
+    <h2>All-In Master Budget (2026 dollars unless noted)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Line</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Phase 1</strong> — built (about $1.1B reported at opening)</td><td class="num">$1.1B</td><td class="num">$1.1B</td><td class="num">$1.1B</td></tr>
+          <tr><td>Phase 2 with tunnel, restoration and overnight parking</td><td class="num">$3,690M</td><td class="num">$4,180M</td><td class="num">$4,790M</td></tr>
+          <tr><td>Electrification of Phase 1 tracks south of Cotley Junction</td><td class="num">$108M</td><td class="num">$162M</td><td class="num">$217M</td></tr>
+          <tr><td>Electric EMU fleet allowance</td><td class="num">$150M</td><td class="num">$216M</td><td class="num">$338M</td></tr>
+          <tr><td>Zoetermeer-style stacked hubs, 5 Phase 2 hubs</td><td class="num">$275M</td><td class="num">$410M</td><td class="num">$590M</td></tr>
+          <tr><td><strong>Phase 2 expanded subtotal</strong></td><td class="num"><strong>$4,223M</strong></td><td class="num"><strong>$4,968M</strong></td><td class="num"><strong>$5,935M</strong></td></tr>
+          <tr><td>Phase 3 base</td><td class="num">$640M</td><td class="num">$1,080M</td><td class="num">$1,600M</td></tr>
+          <tr><td>Phase 3 electrification</td><td class="num">$90M</td><td class="num">$135M</td><td class="num">$180M</td></tr>
+          <tr><td>Phase 3 stacked hubs, including Downtown Taunton RMV hub</td><td class="num">$220M</td><td class="num">$325M</td><td class="num">$460M</td></tr>
+          <tr><td><strong>Phase 3 expanded subtotal</strong></td><td class="num"><strong>$950M</strong></td><td class="num"><strong>$1,540M</strong></td><td class="num"><strong>$2,240M</strong></td></tr>
+          <tr><td>Station-area apartments (private development; published budgets only)</td><td class="num">$100M</td><td class="num">$100M</td><td class="num">$100M</td></tr>
+          <tr class="total"><td>All-in total, Phases 1 + 2 + 3 + published station-area housing</td><td class="num">≈ $6.37B</td><td class="num">≈ $7.71B</td><td class="num">≈ $9.38B</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">For reference, former state Rep. Bill Straus estimated in 2026 that the full build alone would cost at least $6–7 billion today.</p>
+  </section>
+
+  <!-- BENCHMARKS -->
+  <section class="block" id="benchmarks">
+    <h2>Public Program Benchmarks &amp; Civic History</h2>
+    <h3>Program staffing benchmarks (Massachusetts CTHRU public payroll)</h3>
+    <p>Public payroll records list MassDOT’s “South Coast Rail Manager” position, whose annual pay rate rose from $88,500 (2011) to $132,693.82 (2026). MBTA records also list South Coast Rail program roles, such as “Manager, Prog- SCR Program” at $230,403.70 (2023) and “Dir Construction for SCR” at $156,146.36 (2023) to $165,655.67 (2024), and senior rail program roles such as “Dir Sr, Commuter Rail Infra” at $184,905.76 (2026).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Public benchmark role</th><th class="num">Annual salary</th><th class="num">Loaded (+40% benefits &amp; overhead)</th></tr></thead>
+        <tbody>
+          <tr><td>MassDOT South Coast Rail Manager (2026 rate)</td><td class="num">$132,693.82</td><td class="num">$185,771</td></tr>
+          <tr><td>Senior program director level (Dir Sr, Commuter Rail Infra, 2026)</td><td class="num">$184,905.76</td><td class="num">$258,868</td></tr>
+          <tr><td>SCR Program Manager level (2023 rate)</td><td class="num">$230,403.70</td><td class="num">$322,565</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">MassDOT South Coast Rail Manager annual rate by year: 2011 $88,500 · 2013 $94,372.77 · 2015 $97,704.13 · 2017 $101,153.09 · 2019 $107,354.99 · 2021 $112,239.64 · 2023 $119,063.81 · 2025 $130,091.98 · 2026 $132,693.82. Source: Massachusetts CTHRU public payroll data, MassDOT and MBTA.</p>
+
+    <h3>Civic engagement since 2008</h3>
+    <ul>
+      <li><strong>2008:</strong> Josh Freeman began following South Coast Rail and asking the state project team for information as planning advanced under the Executive Office of Transportation.</li>
+      <li><strong>2008–2011:</strong> followed public project updates and the Southeastern Massachusetts Commuter Rail Task Force convened by SRPEDD, the regional planning agency.</li>
+      <li><strong>2017:</strong> MassDOT announced Phase 1 through Middleborough while remaining “committed to the full build, known as the Stoughton Electric Route.”</li>
+      <li><strong>2019–2024:</strong> construction of Phase 1, from early-action track, culvert and bridge contracts through test trains.</li>
+      <li><strong>March 24, 2025:</strong> Phase 1 opened, with the launch event at East Taunton Station.</li>
+      <li><strong>2026:</strong> Phase 2 (the Stoughton Full Build) remains unfunded; this study sets out a Phase 2 plan centered on Raynham and Taunton, the Fowling Pond tunnel and full pond restoration.</li>
+    </ul>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="block" id="sources">
+    <h2>Sources &amp; Limits</h2>
+    <ul class="sources">
+      <li>MassDOT / Army Corps Final EIS/EIR Executive Summary (2013): <a href="https://www.mass.gov/doc/south-coast-rail-feisr-executive-summary/download" target="_blank" rel="noopener">mass.gov</a></li>
+      <li>Wicked Local / State House News, Mar 27, 2017: <a href="https://www.wickedlocal.com/story/journal-news-independent/2017/03/27/cost-rail-service-through-middleboro/21862555007/" target="_blank" rel="noopener">Cost of rail service through Middleboro</a></li>
+      <li>WPRI, 2019: <a href="https://www.wpri.com/news/local-news/south-coast-rail-delayed-to-2023-as-cost-rises-past-1-billion/1945106070" target="_blank" rel="noopener">South Coast Rail delayed as cost rises past $1 billion</a></li>
+      <li>Trains, Mar 2025: <a href="https://www.trains.com/pro/passenger/commuter-regional/mbta-launches-south-coast-rail-service/" target="_blank" rel="noopener">MBTA launches South Coast Rail service</a></li>
+      <li>South Coast Rail route and history: <a href="https://en.wikipedia.org/wiki/South_Coast_Rail" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/East_Taunton_station" target="_blank" rel="noopener">East Taunton station</a></li>
+      <li>New Bedford Light: <a href="https://newbedfordlight.org/will-south-coast-rails-full-build-ever-happen/" target="_blank" rel="noopener">Will South Coast Rail’s full build ever happen?</a> · Boston Newsroom, 2026: <a href="https://bostonnewsroom.com/2026/02/19/south-coast-rail-full-build-lacks-funding-faces-environmental-obstacles/" target="_blank" rel="noopener">Full build lacks funding</a> · <a href="https://bostonnewsroom.com/2026/04/09/mbta-allocates-35-3m-for-south-coast-rail-in-five-year-spending-plan/" target="_blank" rel="noopener">MBTA five-year plan</a></li>
+      <li>MBTA overnight parking: <a href="https://www.mbta.com/parking/overnight-parking" target="_blank" rel="noopener">mbta.com</a></li>
+      <li>Maryland Purple Line capital cost methodology (2007): <a href="https://www.purplelinemd.com/media/yxbpihoa/capital-cost-tech-rpt-09-2008.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li>Miacomet Pond dredging: <a href="https://dredgewire.com/nantucket-receives-1-million-grant-for-4-million-miacomet-dredge-project/" target="_blank" rel="noopener">DredgeWire</a></li>
+      <li>WGI 2026 Parking Structure Cost Outlook: <a href="https://www.parking-mobility.org/news/wgi-releases-2026-parking-structure-cost-outlook/" target="_blank" rel="noopener">IPMI</a> · Salem MBTA garage: <a href="https://nerej.com/summit-metal-fabrication-provides-services-for-44-5-million-mbta-parking-garage" target="_blank" rel="noopener">NEREJ</a></li>
+      <li>TransitMatters electrification estimate: <a href="https://www.masstransitmag.com/rail/infrastructure/article/21243102/mbta-commuter-rail-could-be-electrified-for-between-800-million-and-15-billion-according-to-new-report" target="_blank" rel="noopener">Mass Transit</a></li>
+      <li>Stadhuis (Zoetermeer) RandstadRail station: <a href="https://en.wikipedia.org/wiki/Stadhuis_(Zoetermeer)_RandstadRail_station" target="_blank" rel="noopener">Wikipedia</a></li>
+      <li>Historic stations: <a href="https://en.wikipedia.org/wiki/List_of_Old_Colony_Railroad_stations" target="_blank" rel="noopener">List of Old Colony Railroad stations</a> · <a href="https://en.wikipedia.org/wiki/Raynham_Place_station" target="_blank" rel="noopener">Raynham Place station</a> · <a href="https://nashuacitystation.org/" target="_blank" rel="noopener">Nashua City Station timetables</a> · USGS GNIS</li>
+      <li>Taunton Crossing: <a href="https://www.tauntongazette.com/story/news/local/2025/09/18/275-new-apartments-are-coming-near-east-taunton-rail-station/86171536007/" target="_blank" rel="noopener">Taunton Daily Gazette, Sept 2025</a></li>
+      <li>Inflation: BLS CPI-U. CPI can rise more slowly than construction costs, so escalated figures may be low.</li>
+    </ul>
+    <p class="small muted"><strong>Limits:</strong> the Phase 2 baseline is derived from published totals, not a published Phase 2-only MassDOT figure. Tunnel, restoration, parking, electrification, hub and Phase 3 costs are parametric planning estimates using published unit-cost benchmarks, not engineering estimates. Apartment budgets include only publicly reported figures.</p>
+  </section>
+
+  <section class="block" id="explore">
+    <h2>Keep Exploring</h2>
+    <div class="cta-row" style="margin-top:0.4rem">
+      <a class="btn btn-primary" href="/" style="background:#d4aa37;color:#13294b">← Home</a>
+      <a class="btn" href="/vr/?spot=world" style="background:#13294b;color:#fff">Unified World Map →</a>
+      <a class="btn" href="/map/" style="background:#13294b;color:#fff">Capital Map →</a>
+      <a class="btn" href="/vr/?spot=fowling" style="background:#9e1b32;color:#fff">Fowling Pond 3D/VR →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Work:</strong> <a href="https://wampumworld.com">Wampum World</a> — quahog wampum jewelry and craft in Massachusetts.</div>
+    <div><strong>Contact:</strong> <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+  </footer>
+
+</div>
+<script src="/search.js" defer></script>
+</body>
+</html>
