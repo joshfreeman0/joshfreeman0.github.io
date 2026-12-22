@@ -7,7 +7,14 @@ import * as THREE from 'three';
 // ============================================================================
 
 // Deterministic hash & 2D value/FBM noise for organic stone, marble, grass, water
+const _hash2Cache = new Map();
 function hash2(x, y, seed = 1) {
+  if (Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(seed) && x >= 0 && x < 4096 && y >= 0 && y < 4096 && seed >= 0 && seed < 256) {
+    const k = ((seed * 4096 + x) * 4096) + y;
+    let v = _hash2Cache.get(k);
+    if (v === undefined) { const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123; v = n - Math.floor(n); _hash2Cache.set(k, v); }
+    return v;
+  }
   let n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
   return n - Math.floor(n);
 }

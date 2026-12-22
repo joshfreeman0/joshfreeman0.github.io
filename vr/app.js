@@ -10,7 +10,7 @@ import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicCo
 import { buildAlbion } from './albion.js?v=real1';
 import { buildNL3 } from './nl3.js?v=real1';
 import { buildWorldMap } from './world-map.js?v=worldpan1';
-import { updateFloatingLabels } from './realism-round2.js?v=real2';
+import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
 import { buildLugdunum } from './lugdunum.js?v=world3';
@@ -1165,7 +1165,7 @@ renderer.setAnimationLoop(() => {
   for (const S of smokeSets) { const a = S.pts.geometry.attributes.position; for (let i = 0; i < S.smoke.length; i++) { const p = S.smoke[i]; const k = (p.t + t * 0.06) % 1; a.setXYZ(i, p.x + Math.sin(t * 0.4 + p.s * 6) * k * 2.5 + k * 3, p.y + k * 14, p.z + Math.cos(t * 0.3 + p.s * 6) * k * 2); } a.needsUpdate = true; }
   for (const f of fires) { const s = 0.85 + Math.sin(t * 13 + f.position.x) * 0.1 + Math.random() * 0.08; f.scale.set(1, s, 1); }
   if (night) for (const fl of fireLights) fl.intensity = 2.6 + Math.random() * 0.8;
-  if (!renderer.xr.isPresenting) updateFloatingLabels(scene, camera, renderer);
+  if (!renderer.xr.isPresenting) updateFloatingLabels(scene, camera, renderer, activeWorld === 'world'); // world map keeps its own labels (publish fix)
   renderer.render(scene, camera);
 });
 if (innerWidth >= 960 && !_urlSpot) $('info').classList.remove('hide');

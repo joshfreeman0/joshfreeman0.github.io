@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeVrPortal } from './danubia.js?v=danubia4';
-import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL } from './realism-round2.js?v=real2b';
+import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL } from './realism-round2.js?v=realpub2b';
 import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials, createRealisticWaterMaterial } from './pbr-realism.js?v=real1';
 
 // ============================================================================

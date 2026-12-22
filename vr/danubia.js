@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
 import { loadDanubiaRealGround, makeRealGroundMaterial, buildRealTerrainMesh, blendSatelliteInto, RG_CENTRE_ELEV, RG_UNITS_PER_M } from './danubia-real-ground.js?v=rg1';
-import { GeoBatch, BuildingBatch, trs, hipRoofGeo, gableRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, LIGHT_DETAIL, placeTreesLOD, placePhotoTrees, addMacroVariation, surfaceTexture } from './realism-round2.js?v=real2';
+import { GeoBatch, BuildingBatch, trs, hipRoofGeo, gableRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, LIGHT_DETAIL, placeTreesLOD, placePhotoTrees, addMacroVariation, surfaceTexture } from './realism-round2.js?v=realpub2';
 
 const S = 120; // 1 km = 120 Three.js units (16 × 16 km diamond half-diagonal ~1358 units)
 const toX = (kx) => kx * S;
@@ -1511,7 +1511,8 @@ export async function buildDanubia(waterMat, renderer) {
   // courtyard blocks, gardens, trees and stone river/canal edges.
   // ==========================================================================
   {
-    const inPoly = (x, y, pts) => { let ins = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; };
+    const _bbCache = new WeakMap(); // publish speed fix: skip the edge walk when the point is outside the polygon box
+    const inPoly = (x, y, pts) => { let bb = _bbCache.get(pts); if (!bb) { let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity; for (const q of pts) { if (q[0] < a) a = q[0]; if (q[0] > b) b = q[0]; if (q[1] < c) c = q[1]; if (q[1] > d) d = q[1]; } bb = [a, b, c, d]; _bbCache.set(pts, bb); } if (x < bb[0] || x > bb[1] || y < bb[2] || y > bb[3]) return false; let ins = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; };
     const diamond = geo.plinth.find((f) => f.name.includes('Boundary')) || geo.plinth[0];
     const plinthPoly = geo.plinth.find((f) => f.name.includes('Civic Plinth'));
     const capitolPoly = geo.plinth.find((f) => f.name.includes('Capitol Hill'));
@@ -1597,7 +1598,9 @@ export async function buildDanubia(waterMat, renderer) {
     const park = (name) => /Reserve|Agricultural|Mall/.test(name);
 
     // a grid cell is built-up when it carries courtyard blocks (same test as the block loop below)
-    const builtCell = (i, j) => {
+    const _bcCache = new Map(); // publish speed fix: same inputs, same answer; computed once per cell
+    const builtCell = (i, j) => { const _k = i + ',' + j; if (_bcCache.has(_k)) return _bcCache.get(_k); const _v = builtCellRaw(i, j); _bcCache.set(_k, _v); return _v; };
+    const builtCellRaw = (i, j) => {
       const kx0 = i * PITCH + ROAD / 2, kx1 = (i + 1) * PITCH - ROAD / 2;
       const ky0 = j * PITCH + ROAD / 2, ky1 = (j + 1) * PITCH - ROAD / 2;
       const cx = (kx0 + kx1) / 2, cy = (ky0 + ky1) / 2;

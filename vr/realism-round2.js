@@ -13,7 +13,16 @@ export const IS_PHONE = (typeof innerWidth !== 'undefined') && Math.min(innerWid
 export const IS_QUEST = typeof navigator !== 'undefined' && /OculusBrowser|Quest/i.test(navigator.userAgent || '');
 export const LIGHT_DETAIL = IS_PHONE || IS_QUEST;
 
-function h2(x, y, s = 1) { let n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123; return n - Math.floor(n); }
+const _h2Cache = new Map(); // publish speed fix: same value, computed once for whole-number inputs
+function h2(x, y, s = 1) {
+  if (Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(s) && x >= 0 && x < 4096 && y >= 0 && y < 4096 && s >= 0 && s < 256) {
+    const k = ((s * 4096 + x) * 4096) + y;
+    let v = _h2Cache.get(k);
+    if (v === undefined) { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123; v = n - Math.floor(n); _h2Cache.set(k, v); }
+    return v;
+  }
+  let n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453123; return n - Math.floor(n);
+}
 function fbmT(u, v, p, oct, s) {
   let val = 0, amp = 0.5, per = p, norm = 0;
   for (let o = 0; o < oct; o++) {
@@ -439,7 +448,18 @@ export function blobShadows(items, { spread = 1.45, opacity = 0.8 } = {}) {
 // ---------------------------------------------------------------- floating labels
 const labelState = new WeakMap();
 const _size = new THREE.Vector2();
-export function updateFloatingLabels(scene, camera, renderer) {
+const touchedLabels = new Set();
+export function updateFloatingLabels(scene, camera, renderer, skip = false) {
+  if (skip) {
+    // world map: undo anything this pass changed, so every map label shows as on live
+    for (const o of touchedLabels) {
+      const st = labelState.get(o); if (!st) continue;
+      o.visible = true; o.position.copy(st.pos); o.scale.set(st.sx, st.sy, 1);
+      if (st.opacity !== undefined) o.material.opacity = st.opacity;
+    }
+    touchedLabels.clear();
+    return;
+  }
   renderer.getSize(_size);
   const W = _size.x, H = _size.y;
   if (!W || !H) return;
@@ -453,7 +473,7 @@ export function updateFloatingLabels(scene, camera, renderer) {
     for (let p = o.parent; p; p = p.parent) if (!p.visible) return;
     let st = labelState.get(o);
     if (!st) {
-      st = { sx: o.scale.x, sy: o.scale.y, atten: mt.sizeAttenuation !== false, pos: o.position.clone() };
+      st = { sx: o.scale.x, sy: o.scale.y, atten: mt.sizeAttenuation !== false, pos: o.position.clone(), opacity: mt.opacity };
       labelState.set(o, st);
       mt.transparent = true;
       mt.depthTest = false;
@@ -462,6 +482,7 @@ export function updateFloatingLabels(scene, camera, renderer) {
     }
     o.position.copy(st.pos);
     o.visible = true;
+    touchedLabels.add(o);
     const wp = new THREE.Vector3(); o.getWorldPosition(wp);
     const dist = wp.distanceTo(cam);
     const p = wp.clone().project(camera);

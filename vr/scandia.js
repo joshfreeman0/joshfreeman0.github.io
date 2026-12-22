@@ -3,7 +3,7 @@ import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, creat
 // Scandia — Norway–Sweden Peninsula Administrative Capital at Svinesund / Iddefjord (59.0975° N, 11.2706° E).
 // Restored from the original Svinesund Nordic capital build; Nordia now stands at the Øresund chokepoint.
 import { makeVrPortal } from './danubia.js?v=danubia4';
-import { GeoBatch, BuildingBatch, trs, hipRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, placeTreesLOD, LIGHT_DETAIL, addMacroVariation, surfaceTexture } from './realism-round2.js?v=real2';
+import { GeoBatch, BuildingBatch, trs, hipRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, placeTreesLOD, LIGHT_DETAIL, addMacroVariation, surfaceTexture } from './realism-round2.js?v=realpub2';
 
 export const SCANDIA_CENTER = { lat: 59.0975, lon: 11.2706, name: 'Svinesund / Iddefjord · Norway–Sweden' };
 
