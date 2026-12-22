@@ -477,7 +477,8 @@ export function updateFloatingLabels(scene, camera, renderer) {
   for (const c of cands) {
     const { o, st, dist, p } = c;
     let fade = 1;
-    if (hideAll) { o.visible = false; continue; }
+    if (hideAll && !(o.userData.danLabel && o.userData.wideHideAbove === undefined && o.userData.danMainLabel)) { o.visible = false; continue; }
+    if (o.userData.wideHideAbove && cam.y > o.userData.wideHideAbove) { o.visible = false; continue; }
     const shrink = st.atten ? (phone ? 0.78 : 0.88) : (phone ? 0.62 : 0.74);
     o.scale.set(st.sx * shrink, st.sy * shrink, 1);
     fade = st.atten ? 1 - THREE.MathUtils.smoothstep(dist, 320, 1700) : 1 - THREE.MathUtils.smoothstep(dist, 1400, 4200);
@@ -758,9 +759,11 @@ function treeAtlas() {
 function photoTreeGeometry(planes = 3, topQuad = true) {
   const parts = [];
   for (let i = 0; i < planes; i++) {
-    const p = new THREE.PlaneGeometry(1, 1);
+    const p = new THREE.PlaneGeometry(1, 1, 2, 2);
     p.translate(0, 0.5, 0);
     p.rotateY((i * Math.PI) / planes);
+    const pp = p.attributes.position, nn = p.attributes.normal;
+    for (let v = 0; v < pp.count; v++) { const nx = pp.getX(v), nz = pp.getZ(v), ny = 0.9 + (pp.getY(v) - 0.55) * 0.8; const L = Math.hypot(nx, ny, nz) || 1; nn.setXYZ(v, nx / L, ny / L, nz / L); }
     parts.push(p);
   }
   if (topQuad) {
@@ -775,20 +778,24 @@ function photoTreeMaterial() {
   const m = new THREE.MeshStandardMaterial({ map: treeAtlas(), alphaTest: 0.3, side: THREE.DoubleSide, roughness: 0.92, metalness: 0 });
   m.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aTile; varying float vTile;')
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvTile = aTile;');
+      .replace('#include <common>', '#include <common>\nattribute float aTile; varying float vTile; varying float vTreeD;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvTile = aTile;\n{ vec4 twp = vec4(position, 1.0);\n#ifdef USE_INSTANCING\ntwp = instanceMatrix * twp;\n#endif\ntwp = modelMatrix * twp; vTreeD = distance(twp.xyz, cameraPosition); }');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vTile;')
+      .replace('#include <common>', '#include <common>\nvarying float vTile; varying float vTreeD;')
       .replace('#include <map_fragment>', `
 {
-  float col = mod(vTile, 4.0);
-  float row = floor(vTile / 4.0);
+  float vt = vTile;
+  if (vTreeD < 18.0) vt = (mod(floor(vTile), 2.0) < 0.5) ? 0.0 : 2.0; // within 150 m: leafier dark-green types
+  float col = mod(vt, 4.0);
+  float row = floor(vt / 4.0);
   vec2 tuv = vec2((vMapUv.x * 0.96 + 0.02 + col) / 4.0, (vMapUv.y * 0.96 + 0.02 + (1.0 - row)) / 2.0);
-  vec4 sampledDiffuseColor = texture2D(map, tuv);
+  vec4 sampledDiffuseColor = texture2D(map, tuv, -0.5);
+  sampledDiffuseColor.a = clamp((sampledDiffuseColor.a - 0.5) * 2.2 + 0.5, 0.0, 1.0);
   diffuseColor *= sampledDiffuseColor;
 }`);
   };
-  m.customProgramCacheKey = () => 'r2photoTree';
+  { const prev = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => { prev(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', '')); }; }
+  m.customProgramCacheKey = () => 'r2photoTree2';
   return m;
 }
 // list: [x, y, z, scale, rotY?, species?]  species: indices into tiles
@@ -810,7 +817,7 @@ export function placePhotoTrees(list, { tiles = [0, 1, 2, 3, 7], height = 11, wi
     dm.updateMatrix();
     mesh.setMatrixAt(k, dm.matrix);
     const tone = h2(t[0], t[2], 21);
-    cc.setRGB(1.55 + tone * 0.6, 1.6 + tone * 0.5, 1.35 + tone * 0.5);
+    cc.setRGB(1.08 + tone * 0.24, 1.14 + tone * 0.2, 0.98 + tone * 0.18);
     mesh.setColorAt(k, cc);
   });
   geo.setAttribute('aTile', new THREE.InstancedBufferAttribute(tilesArr, 1));

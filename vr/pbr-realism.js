@@ -1121,7 +1121,7 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
 
     if (active) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = (currentMode === 'dusk' && activeOpts.duskExposure) ? activeOpts.duskExposure : p.exposure;
+      renderer.toneMappingExposure = (currentMode === 'dusk' && activeOpts.duskExposure) ? activeOpts.duskExposure : p.exposure * ((currentMode === 'noon' && activeOpts.daylightExposure) ? activeOpts.daylightExposure : 1);
       scene.environment = getEnvTexture(currentMode);
       const effFog = p.fogDensity * (activeOpts.fogScale ?? 1.0);
       scene.fog = new THREE.FogExp2(p.fogColor, effFog);
