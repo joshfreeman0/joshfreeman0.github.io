@@ -4,7 +4,8 @@ import { VRButton } from './lib/VRButton.js';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=danubia4';
 import { buildNordia } from './nordia.js?v=magdeburg1';
 import { buildScandia } from './scandia.js?v=magdeburg1';
-import { buildMagdeburg } from './magdeburg.js?v=magdeburg1';
+import { buildMagdeburg } from './magdeburg.js?v=magdeburg2';
+import { createRealismEnvironment } from './pbr-realism.js?v=1';
 import { buildAlbion } from './albion.js?v=magdeburg1';
 import { buildNL3 } from './nl3.js?v=magdeburg1';
 import { buildWorldMap } from './world-map.js?v=magdeburg1';
@@ -89,6 +90,7 @@ scene.add(worldMap.group);
 const starG = new THREE.BufferGeometry(); { const p = []; for (let i = 0; i < 2500; i++) { const t = Math.random() * Math.PI * 2, u = Math.random() * 0.9 + 0.08; const r = 11000; p.push(r * Math.cos(t) * Math.sqrt(1 - u * u), r * u, r * Math.sin(t) * Math.sqrt(1 - u * u)); } starG.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); }
 const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, fog: false }));
 stars.visible = false; scene.add(stars);
+const realismEnv = createRealismEnvironment(scene, renderer, { sky, sun, hemi, stars });
 
 const fpGroup = new THREE.Group(); scene.add(fpGroup);
 
@@ -341,8 +343,20 @@ label('Fowling Pond, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,1
 
 // ---------- day / night ----------
 let night = false;
+function setMagdeburgLight(mode) {
+  const applied = realismEnv.setMode(mode);
+  if (magdeburg && magdeburg.setLightMode) magdeburg.setLightMode(applied);
+  const btn = $('light-mode-btn');
+  if (btn) btn.textContent = 'Light: ' + realismEnv.getLabel();
+  return applied;
+}
 function setNight(v) {
   night = v;
+  if (activeWorld === 'magdeburg' && realismEnv.isActive()) {
+    setMagdeburgLight(v ? 'dusk' : 'golden');
+    $('night').textContent = v ? 'Day' : 'Night';
+    return;
+  }
   skyU.top.value.set(v ? 0x05080f : 0x6a95c8); skyU.bot.value.set(v ? 0x141c2c : 0xe2e4d6);
   scene.fog.color.set(v ? FOG_NIGHT : FOG_DAY);
   hemi.intensity = v ? 0.2 : 1.05; hemi.color.set(v ? 0x8aa0d0 : 0xe8efe0);
@@ -382,7 +396,7 @@ scandia = await buildScandia(waterMat);
 scandia.group.visible = false;
 scene.add(scandia.group);
 Object.assign(views, scandia.views);
-magdeburg = await buildMagdeburg(waterMat);
+magdeburg = await buildMagdeburg(waterMat, renderer);
 magdeburg.group.visible = false;
 scene.add(magdeburg.group);
 Object.assign(views, magdeburg.views);
@@ -578,8 +592,14 @@ async function switchWorld(name, opts = {}) {
   if (albion) albion.group.visible = (name === 'albion');
   if (nl3) nl3.group.visible = (name === 'tristate');
   for (const [id, w] of Object.entries(romanWorlds())) if (w) w.group.visible = (name === id);
-  const clearAir = (name === 'albion' || name === 'tristate' || isRomanWorld(name)); // clear long-range fog for Albion, Rhenania & the Roman cities
-  if (scene.fog) { scene.fog.near = clearAir ? 3200 : 700; scene.fog.far = clearAir ? 22000 : 6000; } // Albion: clear Midlands air so the 12 km parkland reads from the air
+  if (name === 'magdeburg') {
+    realismEnv.activate();
+    setMagdeburgLight(realismEnv.getMode());
+  } else {
+    realismEnv.deactivate();
+    const clearAir = (name === 'albion' || name === 'tristate' || isRomanWorld(name));
+    if (scene.fog && 'near' in scene.fog) { scene.fog.near = clearAir ? 3200 : 700; scene.fog.far = clearAir ? 22000 : 6000; }
+  }
   if (palaces) palaces.group.visible = (name === 'palaces');
   document.body.classList.toggle('world-world', name === 'world');
   document.body.classList.toggle('world-danubia', name === 'danubia');
@@ -807,6 +827,7 @@ async function flyBetweenWorlds(targetWorld) {
 }
 document.querySelectorAll('[data-fly-world]').forEach(b => b.addEventListener('click', () => flyBetweenWorlds(b.dataset.flyWorld)));
 $('night').addEventListener('click', () => setNight(!night));
+if ($('light-mode-btn')) $('light-mode-btn').addEventListener('click', () => setMagdeburgLight(realismEnv.cycleMode()));
 $('info-toggle').addEventListener('click', () => $('info').classList.toggle('hide'));
 const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
 renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
@@ -994,7 +1015,7 @@ renderer.setAnimationLoop(() => {
     sky.scale.set(skyScale, skyScale, skyScale);
 
     // Scale fog smoothly with altitude so zooming out never hits a grey fog wall
-    if (scene.fog) {
+    if (scene.fog && 'near' in scene.fog) {
       if (activeWorld === 'world') {
         scene.fog.near = camera.far * 2;
         scene.fog.far = camera.far * 3;
@@ -1043,6 +1064,7 @@ renderer.setAnimationLoop(() => {
   if (activeWorld === 'palaces' && palaces) palaces.tick(t);
   else {
     if (activeWorld === 'tristate' && nl3 && nl3.tick) nl3.tick(t);
+    if (activeWorld === 'magdeburg') { if (magdeburg && magdeburg.tick) magdeburg.tick(t); realismEnv.updateCamera(camera, t); }
     if (isRomanWorld(activeWorld) && romanOf(activeWorld) && romanOf(activeWorld).tick) romanOf(activeWorld).tick(t); // Rhenania train/windmill animation must not replace XR controller locomotion
     xrWalk(dt);
   }
@@ -1066,4 +1088,4 @@ else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion'
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'vesta' || initSpot === 'vestals' || initSpot === 'house-of-the-vestals') { await switchWorld('roma', { instant: true, keepUrl: true }); await (roma && roma.group.userData.modelsReady); goTo(initSpot === 'house-of-the-vestals' ? 'roma:t-atrium-close' : 'roma:t-vesta-close'); status(''); } // ?spot=vesta -> Temple of Vesta & House of the Vestals close-up
 else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); status(''); }
-window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
+window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
