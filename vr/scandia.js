@@ -120,7 +120,7 @@ export async function buildScandia(waterMat, renderer) {
   const col = new Float32Array(pos.count * 3);
   const cRock = new THREE.Color(0x8a877c);
   const cGrass = new THREE.Color(0x6f8449);
-  const cForest = new THREE.Color(0x53683a); // round 2: lit forest floor (was 0x2a4530, nearly black)
+  const cForest = new THREE.Color(0x6d7f48); // round 2: lit forest floor (was 0x2a4530, nearly black)
   const cSand = new THREE.Color(0xb8af9c);
   const cTmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
@@ -140,9 +140,10 @@ export async function buildScandia(waterMat, renderer) {
   }
   tGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   tGeo.computeVertexNormals();
-  const terrainMesh = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, normalMap: pbr.grassTerrainNrm, normalScale: new THREE.Vector2(0.45, 0.45), vertexColors: true, roughness: 0.94 }));
-  addMacroVariation(terrainMesh.material, { macro: 0.14, macroScale: 0.02, detail: surfaceTexture('forest'), detailScale: 0.06, detailMix: 0.45 });
-  terrainMesh.receiveShadow = true;
+  const terrainMesh = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ normalMap: pbr.grassTerrainNrm, // round 2: grass albedo map was very dark and turned the forest floor near black; normal map keeps the grain
+    normalScale: new THREE.Vector2(0.45, 0.45), vertexColors: true, roughness: 0.94 }));
+  addMacroVariation(terrainMesh.material, { macro: 0.14, macroScale: 0.02, detail: surfaceTexture('forest'), detailScale: 0.06, detailMix: 0.22 });
+  terrainMesh.receiveShadow = false;
   group.add(terrainMesh);
   groundMeshes.push(terrainMesh);
 
@@ -580,7 +581,7 @@ export async function buildScandia(waterMat, renderer) {
   {
     for (let i = r2Before; i < group.children.length; i++) group.children[i].visible = false; // round-1 town blocks kept, hidden
     const facMat = facadeMaterial({ floorH: 3.4, bayW: 3.0, palette: 'nordic' });
-    const roofs = [roofMaterial(0x8b4a34), roofMaterial(0x3f4750), roofMaterial(0x74402f), roofMaterial(0x4a6a66)];
+    const roofs = [roofMaterial(0x8a5642), roofMaterial(0x4f5459), roofMaterial(0x74503f), roofMaterial(0x5d746c)];
     const bb = new BuildingBatch();
     const rb = roofs.map(() => new GeoBatch());
     const unit = new THREE.BoxGeometry(1, 1, 1); unit.translate(0, 0.5, 0);
@@ -601,6 +602,9 @@ export async function buildScandia(waterMat, renderer) {
       }
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      const uv = [];
+      for (let k = 0; k < pos.length; k += 3) uv.push(pos[k], pos[k + 2]);   // world-metre UVs so the paving texture shows
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       g.setIndex(idx); g.computeVertexNormals();
       return g;
     };
@@ -629,13 +633,13 @@ export async function buildScandia(waterMat, renderer) {
       [-56, 56, 59, 101],       // high court wings
     ];
     const paveTown = surfaceMaterial('street', { tile: 3.0, macro: 0.10, macroScale: 0.015, color: 0xcfc8ba });
-    const roadMat = surfaceMaterial('street', { tile: 2.4, macro: 0.08, macroScale: 0.02, color: 0xaaa59b });
+    const roadMat = surfaceMaterial('street', { tile: 2.4, macro: 0.08, macroScale: 0.02, color: 0x8f8a80 });
     const paveBatch = new GeoBatch(), roadBatch = new GeoBatch();
     for (const [x0, x1, z0, z1] of quarters) {
-      paveBatch.add(patch(x0, x1, z0, z1, 0.10, 4));
+      paveBatch.add(patch(x0, x1, z0, z1, 0.45, 4));
       // streets between the block rows (blocks are spaced 22 in x, 19 in z)
-      for (let gx = x0 + 11; gx < x1; gx += 22) roadBatch.add(patch(gx - 2.6, gx + 2.6, z0, z1, 0.16, 4));
-      for (let gz = z0 + 9.5; gz < z1; gz += 19) roadBatch.add(patch(x0, x1, gz - 2.4, gz + 2.4, 0.17, 4));
+      for (let gx = x0 + 11; gx < x1; gx += 22) roadBatch.add(patch(gx - 2.6, gx + 2.6, z0, z1, 0.52, 4));
+      for (let gz = z0 + 9.5; gz < z1; gz += 19) roadBatch.add(patch(x0, x1, gz - 2.4, gz + 2.4, 0.53, 4));
     }
     if (!paveBatch.empty) { const m = new THREE.Mesh(paveBatch.build(), paveTown); m.receiveShadow = true; group.add(m); }
     if (!roadBatch.empty) { const m = new THREE.Mesh(roadBatch.build(), roadMat); m.receiveShadow = true; group.add(m); }
@@ -731,5 +735,7 @@ export async function buildScandia(waterMat, renderer) {
   ];
 
   enablePbrShadows(group);
+  terrainMesh.receiveShadow = false; // round 2: enablePbrShadows re-enabled it; tree shadows turned the forest floor near black
+  terrainMesh.material.color.set(0xd8dcc4); // round 2: lift the daylight ground colour
   return { group, groundMeshes, portals, xrSpots, views, groundAt, pbr, tick: (t) => pbr.tick(t), setLightMode: (m) => pbr.setEmissiveForMode(m) };
 }

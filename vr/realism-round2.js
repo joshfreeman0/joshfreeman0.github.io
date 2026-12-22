@@ -248,7 +248,7 @@ export function surfaceMaterial(kind, { tile = 6, roughness = 0.92, macro = 0.16
 // ---------------------------------------------------------------- world-space facades
 const PALETTES = {
   baroque: [[0.74, 0.66, 0.50], [0.64, 0.47, 0.25], [0.50, 0.50, 0.48], [0.64, 0.42, 0.37], [0.70, 0.60, 0.40], [0.55, 0.47, 0.39], [0.68, 0.54, 0.33]],
-  nordic: [[0.84, 0.79, 0.69], [0.78, 0.67, 0.52], [0.72, 0.54, 0.44], [0.87, 0.84, 0.77], [0.68, 0.70, 0.64]],
+  nordic: [[0.76, 0.68, 0.54], [0.66, 0.52, 0.36], [0.62, 0.42, 0.32], [0.74, 0.70, 0.62], [0.54, 0.57, 0.52], [0.70, 0.60, 0.42]],
   magdeburg: [[0.87, 0.83, 0.75], [0.82, 0.73, 0.58], [0.80, 0.70, 0.64], [0.89, 0.86, 0.79], [0.76, 0.72, 0.64]],
 };
 function paletteCode(p) {
@@ -542,33 +542,98 @@ export function lightBroadleafGeometry({ height = 9.5, radius = 3.6, seed = 5 } 
   });
   return { trunkGeo: trunk, foliageGeo: mergeNonIndexed(parts) };
 }
-// Light conifer: trunk + 3 open cones with 6 sides (~ 40 triangles)
+// Previous light conifer (trunk + 4 stacked skirts) kept below, unused. Round 2b: spruce built from irregular needle clumps.
+const _prevLightConiferGeometry = null;
+// Spruce: trunk + 6 whorls of drooping needle clumps (octahedra, flattened) + tip (~ 230 triangles)
+export function lightConiferGeometry({ height = 11.5, radius = 2.8, seed = 9 } = {}) {
+  const trunk = new THREE.CylinderGeometry(radius * 0.06, radius * 0.13, height * 0.6, 5, 1, true);
+  trunk.translate(0, height * 0.3, 0);
+  const parts = [];
+  const WH = 6;
+  for (let t = 0; t < WH; t++) {
+    const f = t / (WH - 1);
+    const yW = height * (0.20 + f * 0.66);
+    const reach = radius * (1.08 - f * 0.82);
+    const nCl = t < 2 ? 6 : t < 4 ? 5 : 4;
+    const rot0 = h2(t, 3, seed) * Math.PI * 2;
+    for (let k = 0; k < nCl; k++) {
+      const a = rot0 + (k / nCl) * Math.PI * 2 + (h2(k, t, seed + 2) - 0.5) * 0.5;
+      const rr = reach * (0.42 + 0.16 * h2(k, t, seed + 5));
+      const g = new THREE.OctahedronGeometry(1, 0);
+      const sx = reach * (0.62 + 0.2 * h2(k, t, seed + 7));
+      const sy = height * (0.075 + 0.02 * h2(k, t, seed + 9));
+      const sz = reach * (0.40 + 0.12 * h2(k, t, seed + 11));
+      g.scale(sx, sy, sz);
+      // droop: outer end lower
+      g.rotateZ(-0.28);
+      g.rotateY(-a);
+      g.translate(Math.cos(a) * rr, yW, Math.sin(a) * rr);
+      const pos = g.attributes.position;
+      const col = new Float32Array(pos.count * 3);
+      for (let q = 0; q < pos.count; q++) {
+        const y = pos.getY(q);
+        const ao = 0.55 + 0.45 * Math.max(0, Math.min(1, (y - (yW - sy)) / (sy * 2.2)));
+        const tint = 0.9 + 0.2 * h2(k, t, seed + 13);
+        col[q * 3] = ao * 0.94 * tint; col[q * 3 + 1] = ao * 1.04 * tint; col[q * 3 + 2] = ao * 0.88 * tint;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      g.computeVertexNormals();
+      parts.push(g.index ? g.toNonIndexed() : g);
+    }
+    // inner core so gaps between clumps stay dark foliage, not sky
+    const core = new THREE.OctahedronGeometry(1, 0);
+    core.scale(reach * 0.55, height * 0.09, reach * 0.55);
+    core.translate(0, yW, 0);
+    const cp = core.attributes.position; const cc = new Float32Array(cp.count * 3);
+    for (let q = 0; q < cp.count; q++) { cc[q * 3] = 0.42; cc[q * 3 + 1] = 0.48; cc[q * 3 + 2] = 0.38; }
+    core.setAttribute('color', new THREE.BufferAttribute(cc, 3));
+    parts.push(core.index ? core.toNonIndexed() : core);
+  }
+  const tip = new THREE.ConeGeometry(radius * 0.22, height * 0.16, 6, 1, false);
+  tip.translate(0, height * 0.92, 0);
+  const tp = tip.index ? tip.toNonIndexed() : tip;
+  const tpn = tp.attributes.position.count; const tc = new Float32Array(tpn * 3);
+  for (let q = 0; q < tpn; q++) { tc[q * 3] = 0.95; tc[q * 3 + 1] = 1.05; tc[q * 3 + 2] = 0.85; }
+  tp.setAttribute('color', new THREE.BufferAttribute(tc, 3));
+  parts.push(tp);
+  return { trunkGeo: trunk, foliageGeo: mergeNonIndexed(parts) };
+}
+/* kept earlier conifer:
+// Light conifer: trunk + 4 stacked irregular needle skirts (8 sides, drooping, jagged edge) (~ 70 triangles)
 export function lightConiferGeometry({ height = 11.5, radius = 2.8, seed = 9 } = {}) {
   const trunk = new THREE.CylinderGeometry(radius * 0.07, radius * 0.15, height * 0.5, 5, 1, true);
   trunk.translate(0, height * 0.25, 0);
   const parts = [];
-  for (let t = 0; t < 3; t++) {
-    const f = t / 2;
-    const tierH = height * 0.42 * (1 - f * 0.3);
-    const tierR = radius * (1.0 - f * 0.55);
-    const g = new THREE.ConeGeometry(tierR, tierH, 6, 1, true);
-    g.translate(0, height * (0.22 + f * 0.27) + tierH * 0.5, 0);
-    const pos = g.attributes.position;
-    const col = new Float32Array(pos.count * 3);
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), z = pos.getZ(i);
-      const ang = Math.atan2(z, x);
-      const w = 0.86 + 0.2 * Math.sin(ang * 3 + t * 1.3 + seed);
-      pos.setXYZ(i, x * w, pos.getY(i), z * w);
-      const ao = 0.66 + 0.12 * t + 0.2 * Math.min(1, Math.hypot(x, z) / Math.max(0.1, tierR));
-      col[i * 3] = ao * 0.96; col[i * 3 + 1] = ao * 1.04; col[i * 3 + 2] = ao * 0.92;
+  const SEG = 8;
+  for (let t = 0; t < 4; t++) {
+    const f = t / 3;
+    const tierR = radius * (1.05 - f * 0.62);
+    const yBase = height * (0.16 + f * 0.22);
+    const tierH = height * (0.30 - f * 0.04);
+    const pos = [], col = [];
+    const ring = [];
+    for (let k = 0; k < SEG; k++) {
+      const a = (k / SEG) * Math.PI * 2;
+      const jag = 0.72 + 0.4 * h2(k, t, seed);
+      ring.push([Math.cos(a) * tierR * jag, yBase - tierH * 0.18 * (k % 2 ? 1.0 : 0.35), Math.sin(a) * tierR * jag]);
     }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const apex = [0, yBase + tierH, 0];
+    const mid = [0, yBase + tierH * 0.25, 0];
+    for (let k = 0; k < SEG; k++) {
+      const p0 = ring[k], p1 = ring[(k + 1) % SEG];
+      pos.push(...apex, ...p0, ...p1);
+      pos.push(...mid, ...p1, ...p0);
+      for (let q = 0; q < 6; q++) { const ao = q === 0 ? 1.0 : 0.72; col.push(ao * 0.95, ao * 1.05, ao * 0.9); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     g.computeVertexNormals();
-    parts.push(g.index ? g.toNonIndexed() : g);
+    parts.push(g);
   }
   return { trunkGeo: trunk, foliageGeo: mergeNonIndexed(parts) };
 }
+*/
 function mergeNonIndexed(geos) {
   let n = 0; for (const g of geos) n += g.attributes.position.count;
   const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3);
@@ -596,7 +661,7 @@ export function impostorTexture(kind = 'broadleaf') {
     g.fillStyle = '#5a4230'; g.fillRect(60, 96, 8, 30);
     for (let t = 0; t < 5; t++) {
       const y0 = 8 + t * 19, w = 14 + t * 9;
-      g.fillStyle = t % 2 ? '#2f5232' : '#365c37';
+      g.fillStyle = t % 2 ? '#4a6b3c' : '#557a42';
       g.beginPath(); g.moveTo(64, y0); g.lineTo(64 + w, y0 + 30); g.lineTo(64 - w, y0 + 30); g.closePath(); g.fill();
     }
   } else {
@@ -634,7 +699,7 @@ export function placeTreesLOD(list, { kind = 'broadleaf', focus = [0, 0], nearDi
   }
   const tm = createTreeMaterialsLazy();
   const dm = new THREE.Object3D(), cc = new THREE.Color();
-  const pal = kind === 'conifer' ? [0x3d5e3c, 0x476a40, 0x355436, 0x527545] : [0x5d7d3c, 0x6b8a42, 0x527238, 0x78934a, 0x63813c];
+  const pal = kind === 'conifer' ? [0x5a7a42, 0x66864a, 0x4f7040, 0x72914f] : [0x5d7d3c, 0x6b8a42, 0x527238, 0x78934a, 0x63813c];
   if (near.length) {
     const tg = kind === 'conifer' ? lightConiferGeometry({ height, radius }) : lightBroadleafGeometry({ height, radius });
     const crown = tm.crown.clone(); crown.color.set(0xffffff);

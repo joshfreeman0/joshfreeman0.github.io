@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeVrPortal } from './danubia.js?v=danubia4';
-import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
+import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials, createRealisticWaterMaterial } from './pbr-realism.js?v=real1';
 
 // ============================================================================
 // MAGDEBURG — NORTH-CENTRAL EUROPEAN / GERMAN IMPERIAL ADMINISTRATIVE CAPITAL
@@ -94,7 +94,12 @@ export async function buildMagdeburg(waterMat, renderer) {
   const mRoad = pbr.cobble;
   const mWindowDark = pbr.windowGlass;
   const mFacadePalace = pbr.facadePalace;
-  const riverWaterMat = pbr.water;
+  // round 2: calmer river water. The shared water's finest wave bands (d4, d5) break into
+  // diagonal light/dark streaks at this camera height, so drop them for Magdeburg only.
+  const riverWaterMat = createRealisticWaterMaterial();
+  riverWaterMat.fragmentShader = pbr.water.fragmentShader
+    .replace(/vec2 d4 = .*?;/, 'vec2 d4 = vec2(0.0);')
+    .replace(/vec2 d5 = .*?;/, 'vec2 d5 = vec2(0.0);');
 
   const box = (w, h, d, mat, x, y, z, parent = group, cast = true, recv = true) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -127,7 +132,7 @@ export async function buildMagdeburg(waterMat, renderer) {
   // ==========================================================================
   // 1. TERRAIN, REFLECTIVE ELBE RIVER & GRANITIC EMBANKMENT QUAYS
   // ==========================================================================
-  const tSize = 760, tSeg = 140;
+  const tSize = 5200, tSeg = 200; // round 2: terrain runs past the horizon, no hard square corner
   const tGeo = new THREE.PlaneGeometry(tSize, tSize, tSeg, tSeg);
   tGeo.rotateX(-Math.PI / 2);
   const pos = tGeo.attributes.position;
@@ -173,13 +178,14 @@ export async function buildMagdeburg(waterMat, renderer) {
   }));
   skirt.position.y = 3.2;
   skirt.receiveShadow = true;
+  skirt.visible = false; // round 2: kept, hidden; the enlarged terrain now covers the horizon
   group.add(skirt);
 
   // Reflective animated Elbe River water surface
   const waterPlane = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), riverWaterMat);
   waterPlane.rotation.x = -Math.PI / 2;
   waterPlane.position.y = 0.08;
-  waterPlane.receiveShadow = true;
+  waterPlane.receiveShadow = false; // round 2: shadow-map streaks on the river
   group.add(waterPlane);
 
   // Dressed granitic Elbe embankment quays + stone balustrade posts along the imperial corridor
@@ -365,11 +371,34 @@ export async function buildMagdeburg(waterMat, renderer) {
     box(1.7, 0.8, 1.7, mGold, 18.5, 21.2, pz, chanGroup);
   }
   box(11, 2.4, 28, mCream, 15, 22.8, 0, chanGroup);
+  // round 2: proper triangular pediment (the old 3-sided cylinder lay on its side and stuck out as a spike). Old mesh kept, hidden.
   const ped = shadow(new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 9, 3), mSand));
   ped.rotation.z = Math.PI / 2;
   ped.scale.set(0.42, 1, 1.0);
   ped.position.set(15, 27.2, 0);
+  ped.visible = false;
   chanGroup.add(ped);
+  const pedGeo = (() => {
+    const hw = 14, h = 7.2, hd = 1.6; // spans the 28-wide portico entablature, projects 3.2 toward the river
+    const A = [-hw, 0], B = [hw, 0], C = [0, h];
+    const v = [];
+    const P = (p, x) => v.push(x, p[1], p[0]);
+    // front (+x) and back (-x) triangles
+    P(A, hd); P(B, hd); P(C, hd);
+    P(B, -hd); P(A, -hd); P(C, -hd);
+    const quad = (p, q) => { P(p, hd); P(q, -hd); P(q, hd); P(p, hd); P(p, -hd); P(q, -hd); };
+    quad(A, B); quad(B, C); quad(C, A);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    const uv = [];
+    for (let k = 0; k < v.length; k += 3) uv.push((v[k + 2] + v[k]) * 0.08, v[k + 1] * 0.08);
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.computeVertexNormals();
+    return g;
+  })();
+  const pediment = shadow(new THREE.Mesh(pedGeo, mSand));
+  pediment.position.set(15.2, 24.0, 0);
+  chanGroup.add(pediment);
 
   // Monumental Central Imperial Baroque Dome & Gold Lantern
   cyl(13.5, 14.5, 10, 24, mCream, -3, 28, 0, chanGroup);
