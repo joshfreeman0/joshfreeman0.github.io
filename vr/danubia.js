@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
 import { loadDanubiaRealGround, makeRealGroundMaterial, buildRealTerrainMesh, blendSatelliteInto, RG_CENTRE_ELEV, RG_UNITS_PER_M } from './danubia-real-ground.js?v=rg1';
-import { GeoBatch, BuildingBatch, trs, hipRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, LIGHT_DETAIL, placeTreesLOD, placePhotoTrees, addMacroVariation, surfaceTexture } from './realism-round2.js?v=real2';
+import { GeoBatch, BuildingBatch, trs, hipRoofGeo, gableRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, LIGHT_DETAIL, placeTreesLOD, placePhotoTrees, addMacroVariation, surfaceTexture } from './realism-round2.js?v=real2';
 
 const S = 120; // 1 km = 120 Three.js units (16 × 16 km diamond half-diagonal ~1358 units)
 const toX = (kx) => kx * S;
@@ -430,7 +430,7 @@ function addBronzeLantern(parent, x, y, z, bronzeMat, glowMat) {
   parent.add(g);
 }
 
-function buildDanubeBastion(group, waterMat, groundMeshes) {
+function buildDanubeBastion(group, waterMat, groundMeshes, realGround = false) {
   // The Danube Bastion — Monumental Central European / Danube ashlar stonework
   // Positioned along the Danube riverfront approach at km (4.65, 1.42) overlooking Federal Harbor & Naval Basin.
   const cx = toX(4.65), cz = toZ(1.42);
@@ -601,6 +601,7 @@ function buildDanubeBastion(group, waterMat, groundMeshes) {
   }
 
   // Landscaped Linden & Cypress Promenade Terraces (stone planters + Central European trees)
+  const planterLeaf = { linden: [], cypress: [] };
   for (const [tx, tz, isCypress] of [
     [-12, -9.8, false], [0, -9.8, false], [12, -9.8, false],
     [-12, 9.8, false], [0, 9.8, false], [12, 9.8, false],
@@ -609,6 +610,14 @@ function buildDanubeBastion(group, waterMat, groundMeshes) {
     const planter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 3.2), trimStoneMat);
     planter.position.set(tx, 2.85, tz);
     bastion.add(planter);
+    if (realGround) {
+      // final round: bastion planter trees use the same leaf-atlas cards as the rest of Danubia
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.2, 6), trunkMat);
+      trunk.position.set(tx, 3.3 + 1.1, tz);
+      bastion.add(trunk);
+      planterLeaf[isCypress ? 'cypress' : 'linden'].push([tx, 3.3, tz, 1]);
+      continue;
+    }
     const tOrg = isCypress
       ? createOrganicConiferGeometry({ height: 7.4, radius: 1.45, tiers: 5, seed: tx + tz })
       : createOrganicBroadleafGeometry({ height: 6.4, radius: 2.4, seed: tx + tz });
@@ -621,6 +630,8 @@ function buildDanubeBastion(group, waterMat, groundMeshes) {
     canopy.position.set(tx, 3.3, tz);
     bastion.add(canopy);
   }
+  if (planterLeaf.linden.length) { const m = makeLeafCardTrees(planterLeaf.linden, { height: 6.6, width: 5.2, planes: 4 }); m.name = 'danubia-leaf-trees-planters'; bastion.add(m); }
+  if (planterLeaf.cypress.length) { const m = makeLeafCardTrees(planterLeaf.cypress, { height: 7.6, width: 3.0, planes: 4 }); m.name = 'danubia-leaf-trees-planters'; bastion.add(m); }
 
   // Ceremonial Stone Approach Promenade linking The Danube Bastion west-southwest to Capitol Island & Grand Mall
   const promX0 = cx - Math.cos(0.28) * 32, promZ0 = cz + Math.sin(0.28) * 32;
@@ -783,7 +794,7 @@ export async function buildDanubia(waterMat, renderer) {
     let mat = mWard, y = 2.15;
     if (f.name.includes('Grand European Mall')) { mat = mMall; y = 6.12; }
     else if (f.name.includes('Reserve') || f.name.includes('Agricultural')) { mat = mPark; y = 2.1; }
-    else if (f.name.includes('Quarter') || f.name.includes('Financial') || f.name.includes('Innovation')) { mat = surfaceMaterial('paving', { tile: realGround ? 0.38 : 4.2, macro: 0.10, macroScale: 0.006 }); y = 6.08; }
+    else if (f.name.includes('Quarter') || f.name.includes('Financial') || f.name.includes('Innovation')) { mat = surfaceMaterial('paving', { tile: realGround ? 0.38 : 4.2, macro: 0.10, macroScale: 0.006 }); y = 6.08; if (realGround) blendSatelliteInto(mat, realGround, { keep: 0.5, tint: [0.86, 0.84, 0.78], key: 'quarter' }); }
     const m = flatPoly(f.pts, y, mat);
     group.add(m); groundMeshes.push(m);
   }
@@ -829,6 +840,15 @@ export async function buildDanubia(waterMat, renderer) {
         group.add(pRoof);
         const tag = f.name.match(/P\d/) ? f.name.match(/P\d/)[0] : 'Pump';
         makeLabel(group, 'Pump Station ' + tag, px, 20, pz, 0.72, 'rgba(158,27,50,0.85)');
+        if (realGround) {
+          // final round: pump house reads as a small stone building: pitched slate roof, door and windows
+          const pr = new THREE.Mesh(gableRoofGeo(15.6, 11.6, 3.4, 0.6), roofMaterial(0x55595e));
+          pr.position.set(px, 12.25, pz); pr.castShadow = true; group.add(pr);
+          pBox.material = new THREE.MeshStandardMaterial({ color: 0xcfc3aa, roughness: 0.88 });
+          const door = new THREE.Mesh(new THREE.BoxGeometry(2.6, 4.2, 0.3), new THREE.MeshLambertMaterial({ color: 0x2a211b }));
+          door.position.set(px, 4.1, pz + 5.1); group.add(door);
+          for (const wx of [-4.4, 4.4]) { const wn = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.2, 0.3), new THREE.MeshLambertMaterial({ color: 0x1d2630 })); wn.position.set(px + wx, 7.2, pz + 5.1); group.add(wn); }
+        }
       } else if (f.name.includes('Sluice Gate')) {
         const sGate = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 4), mSteel);
         sGate.position.set(px, 5.0, pz);
@@ -861,6 +881,15 @@ export async function buildDanubia(waterMat, renderer) {
       group.add(gateArch);
       const id = f.name.includes('L1') ? 'Harbor Lock L1' : 'Naval Basin Lock L2';
       makeLabel(group, id, px, 24, pz, 0.82, 'rgba(19,41,75,0.88)');
+      if (realGround) {
+        // final round: lock-keeper house with a hipped tile roof, chimney and windows, so the lock reads as a building
+        lockHouse.material = new THREE.MeshStandardMaterial({ color: 0xd9cdb4, roughness: 0.85 });
+        const lr = new THREE.Mesh(hipRoofGeo(18, 12, 4.0, 0.7), roofMaterial(0x8a4632));
+        lr.position.set(px, 12.0, pz); lr.castShadow = true; group.add(lr);
+        const ch = new THREE.Mesh(new THREE.BoxGeometry(1.4, 3.2, 1.4), new THREE.MeshLambertMaterial({ color: 0xb9a58a }));
+        ch.position.set(px + 5.5, 15.2, pz); group.add(ch);
+        for (const wx of [-5.5, -1.8, 1.8, 5.5]) { const wn = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.4, 0.3), new THREE.MeshLambertMaterial({ color: 0x1d2630 })); wn.position.set(px + wx, 7.6, pz + 6.1); group.add(wn); }
+      }
     } else if (f.kind === 'line' && f.name.includes('Bridge')) {
       const b = ribbonLine(f.pts, 8.5, 6.45, mMarble);
       group.add(b); groundMeshes.push(b);
@@ -870,7 +899,8 @@ export async function buildDanubia(waterMat, renderer) {
   // 4b. REAL GROUND: natural shores — a sandy/reed bank and a stone lip around the basin lakes and wetlands,
   // plus a soft bank along the Danube and bypass channel, so the water no longer ends in a hard flat edge.
   if (realGround) {
-    const shoreSand = new THREE.MeshStandardMaterial({ color: 0x9a8f72, roughness: 0.95 });
+    const shoreSand = new THREE.MeshStandardMaterial({ color: 0x8d8468, roughness: 0.95 });
+    blendSatelliteInto(shoreSand, realGround, { keep: 0.3, tint: [0.95, 0.95, 0.88], key: 'shore' });
     const shoreReed = new THREE.MeshStandardMaterial({ color: 0x5f6b3c, roughness: 0.95 });
     const shoreStone = surfaceMaterial('paving', { tile: 0.38, macro: 0.1, macroScale: 0.01, color: 0xcfc6b2 });
     const closed = (pts) => [...pts, pts[0]];
@@ -1034,6 +1064,22 @@ export async function buildDanubia(waterMat, renderer) {
       { const bm = extrudePoly(f.pts, h, y, mat); if (realGround) facadeUVs(bm.geometry, 3.4, 3.8, y); bm.castShadow = true; group.add(bm); }
       const rim = ribbonLine([...f.pts, f.pts[0]], 3.2, y + h + 0.6, mGold);
       group.add(rim);
+      if (realGround) {
+        // final round: roof detail — slate mansard ring inside the gold parapet, inner courtyard with a lawn and a central pavilion
+        const cxk = f.pts.reduce((t, q) => t + q[0], 0) / f.pts.length, cyk = f.pts.reduce((t, q) => t + q[1], 0) / f.pts.length;
+        const shrink = (k) => f.pts.map(([a, bq]) => [cxk + (a - cxk) * k, cyk + (bq - cyk) * k]);
+        // (a solid mansard here covered the courtyard, so the roof stays flat: slate deck, lawn courtyard, pavilion)
+        const deck = flatPoly(f.pts, y + h + 0.06, mSlateMansard);
+        group.add(deck);
+        const court = flatPoly(shrink(0.46), y + h + 0.12, pbr.grass);
+        group.add(court);
+        const courtRim = ribbonLine([...shrink(0.47), shrink(0.47)[0]], 2.2, y + h + 0.5, mMarble);
+        group.add(courtRim);
+        const pav = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.6, 4.2, 8), mCreamPalace);
+        pav.position.set(b.cx, y + h + 2.2, b.cz); pav.castShadow = true; group.add(pav);
+        const pavRoof = new THREE.Mesh(new THREE.ConeGeometry(6.4, 3.6, 8), mCopperDome);
+        pavRoof.position.set(b.cx, y + h + 6.1, b.cz); group.add(pavRoof);
+      }
       continue;
     } else if (n.includes('Euro-Rail Terminal')) {
       // Beaux-Arts & Classical Baroque Limestone Rail Palace with vaulted copper-and-stone barrel roof (ZERO glass box)
@@ -1322,7 +1368,7 @@ export async function buildDanubia(waterMat, renderer) {
   }
 
   // 7. The Danube Bastion — Monumental Central European Danube Ashlar Stonework
-  buildDanubeBastion(group, waterMat, groundMeshes);
+  buildDanubeBastion(group, waterMat, groundMeshes, !!realGround);
 
   // 8. Instanced Garden Ward European Perimeter Blocks (4 wards, fast single draw call)
   {
@@ -1531,7 +1577,7 @@ export async function buildDanubia(waterMat, renderer) {
     // 2) Street grid + blocks
     const PITCH = 0.135;          // km between street centre lines (~135 m blocks)
     const ROAD = 0.017;           // km road width (~17 m incl. pavements)
-    const facMat = facadeMaterial({ floorH: 3.6, bayW: 3.2, palette: 'baroque' });
+    const facMat = facadeMaterial({ floorH: 3.6, bayW: 3.2, palette: realGround ? 'danubia' : 'baroque' });
     const roofTiles = [roofMaterial(0x8a5a44), roofMaterial(0x74503f), roofMaterial(0x565b60), roofMaterial(0x5f7a6e), roofMaterial(0x7d5646), roofMaterial(0x4d5258)];
     const bBatch = new BuildingBatch();
     const rBatches = roofTiles.map(() => new GeoBatch());
@@ -1566,31 +1612,42 @@ export async function buildDanubia(waterMat, renderer) {
     // streets: draw road strips along grid lines, only where both sides are inside the diamond
     const streetSideMat = surfaceMaterial('sidewalk', { tile: 3.0, macro: 0.06, macroScale: 0.01, color: 0xd6d0c4 });
     const streetMat = surfaceMaterial('street', { tile: 2.6, macro: 0.08, macroScale: 0.01, color: 0xd8d2c6 });
+    const builtNow = new Set();
+    const drawStreets = () => {
+    const nearNowV = (i, j) => !realGround || builtNow.has((i - 1) + ',' + j) || builtNow.has(i + ',' + j);
+    const nearNowH = (i, j) => !realGround || builtNow.has(i + ',' + (j - 1)) || builtNow.has(i + ',' + j);
     for (let i = -N; i <= N; i++) {
       const c = i * PITCH;
       for (let j = -N * 4; j < N * 4; j++) {
         const a0 = j * PITCH / 4, a1 = (j + 1) * PITCH / 4;
         const am = (a0 + a1) / 2;
         // vertical streets (constant kx = c)
-        if (inPoly(c, am, diamond.pts) && !inWater(c, am, 0.01) && !(mall && inPoly(c, am, mall.pts)) && urban(districtAt(c, am)) && nearBuiltV(i, Math.floor(am / PITCH))) {
+        if (inPoly(c, am, diamond.pts) && !inWater(c, am, 0.01) && !(mall && inPoly(c, am, mall.pts)) && urban(districtAt(c, am)) && nearBuiltV(i, Math.floor(am / PITCH)) && nearNowV(i, Math.floor(am / PITCH))) {
           const y = groundKm(c, am) + 0.10;
           streetSideBatch.add(plane, trs(toX(c), y - 0.02, toZ(am), 0, ROAD * S * (realGround && i % 6 === 0 ? 2.3 : 1.25), 1, (a1 - a0) * S + 0.2));
           streetBatch.add(plane, trs(toX(c), y, toZ(am), 0, ROAD * S * (realGround && i % 6 === 0 ? 1.7 : 0.8), 1, (a1 - a0) * S + 0.2));
         }
         // horizontal streets (constant ky = c)
-        if (inPoly(am, c, diamond.pts) && !inWater(am, c, 0.01) && !(mall && inPoly(am, c, mall.pts)) && urban(districtAt(am, c)) && nearBuiltH(Math.floor(am / PITCH), i)) {
+        if (inPoly(am, c, diamond.pts) && !inWater(am, c, 0.01) && !(mall && inPoly(am, c, mall.pts)) && urban(districtAt(am, c)) && nearBuiltH(Math.floor(am / PITCH), i) && nearNowH(Math.floor(am / PITCH), i)) {
           const y = groundKm(am, c) + 0.10;
           streetSideBatch.add(plane, trs(toX(am), y - 0.02, toZ(c), 0, (a1 - a0) * S + 0.2, 1, ROAD * S * (realGround && i % 6 === 3 ? 2.3 : 1.25)));
           streetBatch.add(plane, trs(toX(am), y, toZ(c), 0, (a1 - a0) * S + 0.2, 1, ROAD * S * (realGround && i % 6 === 3 ? 1.7 : 0.8)));
         }
       }
     }
+    };
 
+    // final round: roof style / pitch chosen per block so the wings of one block read as one terrace
+    let blkGable = false, blkRR = 0.5, wingCut = [0, 0];
     const addBlockWing = (cx, cz, w, d, h, baseY, ri) => {
       const org = [cx, baseY, cz];
       bBatch.add(unitBox, trs(cx, baseY, cz, 0, w, h, d), [w, h, d], org);
-      const rh = Math.min(3.6 + ((Math.abs(Math.sin(cx * 12.9898 + cz * 78.233)) * 43758.5453) % 1) * 4.2, Math.min(w, d) * 0.55);
-      rBatches[ri].add(hipRoofGeo(w, d, rh, 0.5), trs(cx, baseY + h, cz));
+      const rr = realGround ? blkRR : (Math.abs(Math.sin(cx * 12.9898 + cz * 78.233)) * 43758.5453) % 1;
+      const rh = Math.min(3.6 + rr * 4.2, Math.min(w, d) * 0.55);
+      // final round: about a quarter of the blocks get a steeper gable roof instead of the hip roof
+      const gable = realGround ? blkGable : false;
+      const rw = w - wingCut[0], rd = d - wingCut[1];
+      rBatches[ri].add(gable ? gableRoofGeo(rw, rd, rh * 1.25, 0.3) : hipRoofGeo(rw, rd, rh, 0.3), trs(cx, baseY + h, cz));
     };
 
     for (let i = -N; i < N; i++) {
@@ -1612,6 +1669,8 @@ export async function buildDanubia(waterMat, renderer) {
         const edgeKm = 11.3137 - (Math.abs(cx) + Math.abs(cy));
         const hsh = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
         let skipBlock = realGround && urban(name) && rnd() < 0.06;
+        let avenueCell = false, parkCell = false;
+        const outerNb = /Garden Ward/.test(name);
         if (realGround && urban(name) && !res) {
           // thin and stagger the outer 2-3 rows so the neighbourhood edge is ragged, not a razor-straight carpet edge
           const urb = (ii, jj) => urban(districtAt((ii + 0.5) * PITCH, (jj + 0.5) * PITCH));
@@ -1625,6 +1684,17 @@ export async function buildDanubia(waterMat, renderer) {
           else if (edgeKm < 0.44) skipBlock = skipBlock || hsh(i * 1.7, j * 2.3) < 0.48;
           // small green squares: occasional 2x2 clearings inside the neighbourhoods
           const sq = hsh(Math.floor(i / 7) * 3.1 + 0.5, Math.floor(j / 7) * 5.7 + 0.5);
+          if (realGround && outerNb) {
+            // clear avenues every 6th street line (aligned with the wider paved streets): the block row beside it becomes a tree-lined green strip
+            const m6 = (v) => ((v % 6) + 6) % 6;
+            if (m6(i) === 1 || m6(j) === 4) { skipBlock = true; avenueCell = true; }
+            // larger parks: one 3x3 park in about half of the 9x9 cell groups
+            const gi = Math.floor(i / 9), gj = Math.floor(j / 9);
+            if (hsh(gi * 4.7 + 1.9, gj * 2.9 + 8.1) < 0.5) {
+              const pi = gi * 9 + 3 + Math.floor(hsh(gi + 3.3, gj * 1.7) * 3), pj = gj * 9 + 3 + Math.floor(hsh(gi * 2.3, gj + 5.1) * 3);
+              if (Math.abs(i - pi) <= 1 && Math.abs(j - pj) <= 1) { skipBlock = true; parkCell = true; }
+            }
+          }
           if (sq < 0.55) {
             const oi = Math.floor(hsh(Math.floor(i / 7) + 9.3, Math.floor(j / 7) * 1.3) * 5) + 1, oj = Math.floor(hsh(Math.floor(i / 7) * 2.1, Math.floor(j / 7) + 4.7) * 5) + 1;
             const di = i - (Math.floor(i / 7) * 7 + oi), dj = j - (Math.floor(j / 7) * 7 + oj);
@@ -1632,24 +1702,50 @@ export async function buildDanubia(waterMat, renderer) {
           }
         }
         if (urban(name) && !res && !skipBlock) {
+          builtNow.add(i + ',' + j);
           // Classical Baroque perimeter block with inner courtyard
-          const depth = 13 + rnd() * 7;          // wing depth in metres (varied courtyards)
+          let depth = realGround ? 4.3 + rnd() * 1.1 : 13 + rnd() * 7;          // scene units (block ~14): leaves a courtyard and keeps opposite wings' roofs apart          // wing depth in metres (varied courtyards)
           let h = (baseY > 5 ? 15 : 10) + rnd() * 19 + (rnd() < 0.08 ? 8 : 0);
           const edgeD = 11.3137 - (Math.abs(cx) + Math.abs(cy));
           if (realGround) { const grp = 0.78 + 0.44 * woodNoise(cx * 2.3 + 7.1, cy * 2.3 - 3.7); h *= grp; if (rnd() < 0.12) h *= 0.62; else if (rnd() < 0.08) h *= 1.35; }
+          let tower = false;
+          if (realGround) {
+            // final round: mostly 4 to 6 storeys (3.6 m floors), grouped in neighbourhood patches, few Baroque towers
+            const q = 0.5 * rnd() + 0.5 * woodNoise(cx * 1.6 - 2.2, cy * 1.6 + 4.4);
+            const storeys = q < 0.14 ? 4 : q < 0.50 ? 5 : q < 0.86 ? 6 : 7;
+            h = storeys * 3.6 * (0.97 + rnd() * 0.06);
+            if (edgeD < 0.6) h = Math.min(h, 4 * 3.6);
+            tower = rnd() < 0.025 && edgeD > 0.8;
+            if (tower) h = (9 + Math.floor(rnd() * 3)) * 3.6;
+          }
           const ri = Math.floor(rnd() * roofTiles.length);
           const riOf = () => (rnd() < 0.45 ? Math.floor(rnd() * roofTiles.length) : ri);
           // small squares / gaps: a few blocks leave one side open to a garden
           const openSide = rnd() < (realGround ? 0.2 : 0.10) ? Math.floor(rnd() * 4) : -1;
-          const X0 = toX(kx0), X1 = toX(kx1), Z0 = toZ(ky1), Z1 = toZ(ky0);
+          let X0 = toX(kx0), X1 = toX(kx1), Z0 = toZ(ky1), Z1 = toZ(ky0);
+          if (realGround) {
+            const inx = rnd() * 1.6, inz = rnd() * 1.6;
+            X0 += inx; X1 -= inx; Z0 += inz; Z1 -= inz;
+            if (rnd() < 0.18) { const cut = 2 + rnd() * 3; if (rnd() < 0.5) X1 -= cut; else Z0 += cut; }
+          }
           const mx = (X0 + X1) / 2, mz = (Z0 + Z1) / 2;
           const W = X1 - X0, D = Z1 - Z0;
+          // blocks narrowed by setbacks/cuts: keep opposite wings (and their 0.3 eaves) apart
+          if (realGround) depth = Math.max(2.6, Math.min(depth, (Math.min(W, D) - 1.6) / 2));
+          if (realGround) {
+            blkRR = (Math.abs(Math.sin(mx * 12.9898 + mz * 78.233)) * 43758.5453) % 1;
+            blkGable = ((Math.abs(Math.sin(mx * 39.346 + mz * 11.135)) * 24634.6345) % 1) < 0.26;
+          }
+          wingCut = [0, 0];
           if (openSide !== 0) addBlockWing(mx, Z0 + depth / 2, W, depth, h, baseY, riOf());
-          if (openSide !== 1) addBlockWing(mx, Z1 - depth / 2, W, depth, h * (0.8 + rnd() * 0.32), baseY, riOf());
+          if (openSide !== 1) addBlockWing(mx, Z1 - depth / 2, W, depth, realGround ? h : h * (0.8 + rnd() * 0.32), baseY, riOf());
           const innerD = D - depth * 2;
           if (innerD > 4) {
-            if (openSide !== 2) addBlockWing(X0 + depth / 2, mz, depth, innerD, h * (0.78 + rnd() * 0.34), baseY, riOf());
-            if (openSide !== 3) addBlockWing(X1 - depth / 2, mz, depth, innerD, h * (0.78 + rnd() * 0.34), baseY, riOf());
+            // side-wing roofs stop short of the front/back roofs so no roof cuts through another at the corners
+            wingCut = realGround ? [0, 2.4] : [0, 0];
+            if (openSide !== 2) addBlockWing(X0 + depth / 2, mz, depth, innerD, realGround ? h : h * (0.78 + rnd() * 0.34), baseY, riOf());
+            if (openSide !== 3) addBlockWing(X1 - depth / 2, mz, depth, innerD, realGround ? h : h * (0.78 + rnd() * 0.34), baseY, riOf());
+            wingCut = [0, 0];
             // courtyard garden
             courtBatch.add(plane, trs(mx, baseY + 0.12, mz, 0, W - depth * 2, 1, innerD));
             if (innerD > 14 && W - depth * 2 > 14) treePos.push([mx, baseY + 0.1, mz, 0.8 + rnd() * 0.4]);
@@ -1674,6 +1770,17 @@ export async function buildDanubia(waterMat, renderer) {
           else if (wood > 0.47) nt = LIGHT_DETAIL ? 3 : 6;      // loose grove
           else nt = rnd() < 0.35 ? 1 : 0;                        // meadow with the odd tree
           if (park(name) && wood <= 0.47 && rnd() < 0.5) nt = 2;
+          if (parkCell) nt = Math.max(nt, 5);
+          if (avenueCell) {
+            // tree-lined avenue: a row of trees along the avenue side of the strip
+            const m6 = (v) => ((v % 6) + 6) % 6;
+            for (let t = 0; t < 3; t++) {
+              const f = (t + 0.5) / 3;
+              if (m6(i) === 1) { treePos.push([X0 + 4, baseY + 0.1, Z0 + f * (Z1 - Z0), 0.8 + rnd() * 0.3]); treePos.push([X1 - 4, baseY + 0.1, Z0 + f * (Z1 - Z0), 0.8 + rnd() * 0.3]); }
+              else { treePos.push([X0 + f * (X1 - X0), baseY + 0.1, Z0 + 4, 0.8 + rnd() * 0.3]); treePos.push([X0 + f * (X1 - X0), baseY + 0.1, Z1 - 4, 0.8 + rnd() * 0.3]); }
+            }
+            nt = 0;
+          }
           for (let t = 0; t < nt; t++) {
             const tx = X0 + 2 + rnd() * (X1 - X0 - 4), tz = Z0 + 2 + rnd() * (Z1 - Z0 - 4);
             treePos.push([tx, baseY + 0.05, tz, 0.7 + rnd() * 0.8]);
@@ -1691,6 +1798,7 @@ export async function buildDanubia(waterMat, renderer) {
         treePos.push([toX(kx), groundKm(kx, ky) + 0.05, toZ(ky), 0.8 + rnd() * 0.6]);
       }
     }
+    drawStreets();
     if (!streetSideBatch.empty) { const m = new THREE.Mesh(streetSideBatch.build(), streetSideMat); m.receiveShadow = false; group.add(m); }
     if (!streetBatch.empty) { const m = new THREE.Mesh(streetBatch.build(), streetMat); m.receiveShadow = false; group.add(m); }
     if (!gardenBatch.empty) {
@@ -1708,6 +1816,29 @@ export async function buildDanubia(waterMat, renderer) {
     const bs = blobShadows(blobs, { spread: 1.12, opacity: 0.55 });
     if (bs) group.add(bs);
 
+    // final round: cull every tree whose trunk stands on a water surface (river, bypass, branches, canals, basins, moat, wetlands)
+    if (realGround && treePos.length) {
+      const wetPolys = [], wetLines = [];
+      for (const f of geo.flood) {
+        if (f.kind === 'poly' && /Danube River|Bypass Channel|Wetland/.test(f.name)) wetPolys.push(f.pts);
+        if (f.kind === 'line' && /Old Danube|Mosoni-Duna/.test(f.name)) wetLines.push(f.pts);
+      }
+      for (const f of geo.waterways) if (f.kind === 'poly') wetPolys.push(f.pts);
+      for (const f of geo.buildings) if (/Moat/.test(f.name) && f.pts) wetPolys.push(f.pts);
+      const dSeg = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; const t = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L)) : 0; return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+      const onWater = (kx, ky, pad) => {
+        for (const pts of wetPolys) {
+          if (inPoly(kx, ky, pts)) return true;
+          for (let i = 0; i < pts.length; i++) { const a1 = pts[i], b1 = pts[(i + 1) % pts.length]; if (dSeg(kx, ky, a1[0], a1[1], b1[0], b1[1]) < pad) return true; }
+        }
+        for (const pts of wetLines) for (let i = 0; i < pts.length - 1; i++) if (dSeg(kx, ky, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]) < 8 / S + pad) return true;
+        return false;
+      };
+      const before = treePos.length;
+      const kept = treePos.filter((t) => !onWater(t[0] / S, -t[2] / S, 0.012));
+      treePos.length = 0; treePos.push(...kept);
+      group.userData.treesCulledFromWater = before - kept.length;
+    }
     // trees: light 3D trees near the civic core, crossed-quad impostors farther out
     if (treePos.length) {
       if (realGround) {
