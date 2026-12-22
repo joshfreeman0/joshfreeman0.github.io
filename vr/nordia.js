@@ -769,7 +769,7 @@ export async function buildNordia(waterMat, renderer) {
   const addPortal = (p) => { group.add(p.group); portals.push(p.hitMesh); };
   // Danish Royal Esplanade portal court
   addPortal(makeVrPortal('danubia', 'Danubia', 'European Federal Capital', ESP.x - 18, ESP.y, ESP.z + 8, faceTo(ESP.x - 18, ESP.z + 8, ESP.x, ESP.z)));
-  addPortal(makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', ESP.x - 18, ESP.y, ESP.z - 8, faceTo(ESP.x - 18, ESP.z - 8, ESP.x, ESP.z)));
+  addPortal(makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', ESP.x - 18, ESP.y, ESP.z - 8, faceTo(ESP.x - 18, ESP.z - 8, ESP.x, ESP.z)));
   addPortal(makeVrPortal('fowling', 'Fowling Pond', 'Raynham 1600 VR', ESP.x + 20, ESP.y, ESP.z - 18, faceTo(ESP.x + 20, ESP.z - 18, ESP.x, ESP.z)));
   // HSR Grand Central forecourt: Rhenania, Albion, Unified World Map
   addPortal(makeVrPortal('tristate', 'Rhenania', 'North Sea–Baltic HSR · via Copenhagen & Hamburg', HSR.x - 18, HSR.y, HSR.z + 26, faceTo(HSR.x - 18, HSR.z + 26, HSR.x, HSR.z + 14)));

@@ -3,23 +3,23 @@ import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { installAlwaysVrButton } from './vr-button.js?v=vrbtn2';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=pbr-capitals1';
-import { buildNordia } from './nordia.js?v=pbr-capitals1';
-import { buildScandia } from './scandia.js?v=pbr-capitals1';
+import { buildNordia } from './nordia.js?v=p17';
+import { buildScandia } from './scandia.js?v=p17';
 import { buildMagdeburg } from './magdeburg.js?v=pbr-capitals1';
 import { createRealismEnvironment } from './pbr-realism.js?v=duskdan1';
-import { buildAlbion } from './albion.js?v=pbr-capitals1';
+import { buildAlbion } from './albion.js?v=p17';
 import { buildNL3 } from './nl3.js?v=pbr-capitals1';
-import { buildWorldMap } from './world-map.js?v=magdeburg1';
+import { buildWorldMap } from './world-map.js?v=p17';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
 import { buildLugdunum } from './lugdunum.js?v=world3';
 import { buildMogontiacum } from './mogontiacum.js?v=world3';
 import { buildFlorentia } from './florentia.js?v=imp1';
 import { buildFortressWorld } from './fortresses.js?v=imp1';
-import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=imp1';
+import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=p17';
 
 const $ = (id) => document.getElementById(id);
-const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
+const status = (t) => { const s = $('status'); if (s) { s.textContent = t; s.classList.toggle('loading', /^(Loading|Building)\b/.test(t || '')); } };
 
 
 // Fowling Pond, about the year 1600: no landfills, no roads, no bridges. Footpaths, old-growth woods and Wampanoag villages.
@@ -423,42 +423,56 @@ const views = {
   river: { p: [RV.V.x - 70, RV.V.y + 40, RV.V.z - 80], t: [RV.V.x, RV.V.y, RV.V.z] },
   fowling: { p: [FV.V.x + 60, FV.V.y + 35, FV.V.z - 70], t: [FV.V.x, FV.V.y, FV.V.z] },
 };
+const step = async (name) => { status('Building ' + name + '…'); await new Promise((r) => setTimeout(r)); };
+await step('Danubia');
 danubia = await buildDanubia(waterMat, renderer);
 danubia.group.visible = false;
 scene.add(danubia.group);
 Object.assign(views, danubia.views);
+await step('Nordia');
 nordia = await buildNordia(waterMat, renderer);
 nordia.group.visible = false;
 scene.add(nordia.group);
 Object.assign(views, nordia.views);
+await step('Scandia');
 scandia = await buildScandia(waterMat, renderer);
 scandia.group.visible = false;
 scene.add(scandia.group);
 Object.assign(views, scandia.views);
+await step('Magdeburg');
 magdeburg = await buildMagdeburg(waterMat, renderer);
 magdeburg.group.visible = false;
 scene.add(magdeburg.group);
 Object.assign(views, magdeburg.views);
+await step('Albion');
 albion = await buildAlbion(waterMat, renderer);
 albion.group.visible = false;
 scene.add(albion.group);
 Object.assign(views, albion.views);
+await step('Rhenania');
 nl3 = await buildNL3(renderer);
 nl3.group.visible = false;
 scene.add(nl3.group);
 Object.assign(views, nl3.views);
 // world3: Imperial Rome, Carthage, Lugdunum, Mogontiacum (lazy-safe: built up front like the other capitals)
+await step('Rome');
 roma = await buildRoma();
+await step('Carthage');
 carthage = await buildCarthage();
+await step('Lyon');
 lugdunum = await buildLugdunum();
+await step('Mainz');
 mogontiacum = await buildMogontiacum();
+await step('Florence');
 florentia = await buildFlorentia();
+await step('the fortress cities');
 constantinople = await buildFortressWorld('constantinople');
 prague = await buildFortressWorld('prague');
 warsaw = await buildFortressWorld('warsaw');
 olomouc = await buildFortressWorld('olomouc');
 wroclaw = await buildFortressWorld('wroclaw');
 regensburg = await buildFortressWorld('regensburg');
+status('');
 for (const [id, w] of Object.entries(romanWorlds())) {
   w.group.visible = false;
   scene.add(w.group);
@@ -472,7 +486,7 @@ const fpPortal = makeVrPortal(
   faceTo(SV.V.x - 14, SV.V.z + 5, SV.V.x - 6, SV.V.z + 9)
 );
 const fpPalacePortal = makeVrPortal(
-  'palaces', 'Palaces', '14 Palaces & Conservatory',
+  'palaces', 'Palaces', '17 Palaces & Conservatory',
   SV.V.x - 12, fpGroundAt(SV.V.x - 12, SV.V.z + 13), SV.V.z + 13,
   faceTo(SV.V.x - 12, SV.V.z + 13, SV.V.x - 6, SV.V.z + 9)
 );
@@ -480,7 +494,7 @@ fpGroup.add(fpPortal.group, fpPalacePortal.group);
 
 // VR Portal inside Danubia (Grand Mall) to enter Palaces without leaving VR
 const danPalacePortal = makeVrPortal(
-  'palaces', 'Palaces', '14 Palaces & Conservatory',
+  'palaces', 'Palaces', '17 Palaces & Conservatory',
   22, danubia.groundAt(22, 18), 18,
   faceTo(22, 18, 0, 26)
 );
@@ -510,7 +524,7 @@ fpGroup.add(fpNl3Portal.group);
 async function ensurePalaces() {
   if (palaces) return palaces;
   if (!palacesLoading) {
-    status('Loading 14 Palaces & Botanical Conservatory…');
+    status('Loading 17 Palaces & Botanical Conservatory…');
     palacesLoading = buildPalacesShowcase().then((p) => {
       palaces = p;
       palaces.group.visible = (activeWorld === 'palaces');

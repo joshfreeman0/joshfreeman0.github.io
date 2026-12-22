@@ -9,7 +9,7 @@ import { buildProvincesLayer } from './provinces-layer.js?v=world3';
 //   - Nordia (10 km Circular Northern Capital, Øresund chokepoint, DK/SE)
 //   - Scandia (10 km Circular Norway–Sweden Peninsula Administrative Capital, Svinesund / Iddefjord, NO/SE)
 //   - Albion (12 km Federal Octagon, Venonis Core, UK)
-//   - Palaces & Conservatory (14 Walkable Classical Palaces)
+//   - Palaces & Conservatory (17 Walkable Classical Palaces)
 //   - Fowling Pond (~1600 Historic Landscape, Raynham, MA)
 //   - Washington, D.C. (Restored 10 x 10-mile Federal Diamond & White House)
 // ============================================================================
@@ -121,7 +121,7 @@ export const WORLD_BUILDS = [
     unitsPerKm: 1000,
     spot: 'palaces',
     name: 'Palaces',
-    subtitle: '14 Palaces & Conservatory',
+    subtitle: '17 Palaces & Conservatory',
     lat: 51.8419,
     lon: -1.3614,
     color: 0xD9B33C,

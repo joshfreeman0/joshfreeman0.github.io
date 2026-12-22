@@ -2775,7 +2775,7 @@ export async function buildAlbion(waterMat, renderer) {
   const pFp  = makeVrPortal('fowling', 'Fowling Pond', 'Fly Back to Raynham 1600', -24, 0.16, 74, faceTo(-24, 74, 0, 58));
   const pDan = makeVrPortal('danubia', 'Danubia', 'European Federal Capital', 24, 0.16, 74, faceTo(24, 74, 0, 58));
   const pNor = makeVrPortal('nordia',  'Nordia',  'Nordic Federal Capital',  -36, 0.16, 66, faceTo(-36, 66, 0, 58));
-  const pPal = makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', 36, 0.16, 66, faceTo(36, 66, 0, 58));
+  const pPal = makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', 36, 0.16, 66, faceTo(36, 66, 0, 58));
   group.add(pFp.group, pDan.group, pNor.group, pPal.group);
   portals.push(pFp.hitMesh, pDan.hitMesh, pNor.hitMesh, pPal.hitMesh);
   // Albion Central Rail Terminus forecourt → NL3 Groene Hart Oval (Tristate City Capital) via the Continental Express HSR
