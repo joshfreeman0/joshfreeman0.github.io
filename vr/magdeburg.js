@@ -185,6 +185,7 @@ export async function buildMagdeburg(waterMat, renderer) {
       },
       uvAt: (x, z) => [x / tSize + 0.5, -z / tSize + 0.5],
       material: terrain.material,
+      overlap: 14, drop: 0.35, // seam fix: lip tucked under the old rim
     });
     group.add(outer);
   }

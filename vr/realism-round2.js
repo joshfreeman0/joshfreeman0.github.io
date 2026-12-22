@@ -1048,24 +1048,26 @@ export function applySatelliteGround(mesh, url, { extentM, unitsPerM = 1, center
 // Edges fix (Dec 22, 2026): continue a finite rectangular terrain outward from its rim to the far
 // horizon, so a city no longer ends in a straight cut or sits on a visible slab. Heights and colours
 // come from the city's own functions, so the join at the rim is seamless. Low-res, one draw call.
-export function buildOuterLand({ x0, x1, z0, z1, heightAt, colorAt, uvAt, radius = 40000, segs = 160, rings = 40, material }) {
+export function buildOuterLand({ x0, x1, z0, z1, heightAt, colorAt, uvAt, radius = 40000, segs = 160, rings = 40, material, overlap = 0, drop = 0 }) {
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2;
   const pos = [], col = [], uv = [], idx = [];
   const c = new THREE.Color();
   for (let s = 0; s <= segs; s++) {
     const a = (s / segs) * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a);
     const rb = 1 / Math.max(Math.abs(dx) / hx, Math.abs(dz) / hz);
-    for (let k = 0; k <= rings; k++) {
+    // optional lip: start inside the rim, slightly lower, so hairline cracks at the join show land, not water
+    const k0 = overlap > 0 ? -1 : 0;
+    for (let k = k0; k <= rings; k++) {
       const t = k / rings;
-      const r = k === 0 ? rb : rb + (radius - rb) * Math.pow(t, 2.2);
+      const r = k < 0 ? rb - overlap : (k === 0 ? rb : rb + (radius - rb) * Math.pow(t, 2.2));
       const x = cx + dx * r, z = cz + dz * r;
-      const y = heightAt(x, z);
+      const y = heightAt(x, z) - (k < 0 ? drop : 0);
       pos.push(x, y, z);
       colorAt(x, z, y, c); col.push(c.r, c.g, c.b);
       const u = uvAt ? uvAt(x, z) : [x / 100, z / 100]; uv.push(u[0], u[1]);
     }
   }
-  const W = rings + 1;
+  const W = rings + 1 + (overlap > 0 ? 1 : 0);
   for (let s = 0; s < segs; s++) for (let k = 0; k < rings; k++) {
     const a = s * W + k, b = (s + 1) * W + k;
     idx.push(a, b, a + 1, b, b + 1, a + 1); // front faces up
