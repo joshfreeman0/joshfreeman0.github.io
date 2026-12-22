@@ -57,6 +57,7 @@ function title(html) { const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
 const PAGE_INFO = {
   '/': { title: 'Home — Josh Freeman · 3D Architecture, Palaces & Worldbuilding', category: 'Page', keywords: 'home homepage josh freeman portfolio projects' },
   '/gallery/': { category: 'Page', keywords: 'art gallery paintings artwork' },
+  '/shop/': { title: 'Shop — Art Prints & Merch · Josh Freeman', category: 'Page', keywords: 'shop art prints canvas paintings photographs merch tees hoodies mugs buy' },
   '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation federal capital europe 16 x 16 km' },
   '/danubia/parliament/': { category: 'Slides/PDF', keywords: 'danubia parliament 92 + 1 nuts 1 observer parliaments chamber vote' },
   '/albion/': { category: 'Slides/PDF', keywords: 'albion slides venonis uk united kingdom federal capital octagon white stone' },
@@ -134,6 +135,16 @@ if (fs.existsSync(path.join(ROOT, 'gallery/index.html'))) {
   const g = fs.readFileSync(path.join(ROOT, 'gallery/index.html'), 'utf8');
   const re = /<strong>([^<]+)<\/strong>/g; let m; const seen = new Set();
   while ((m = re.exec(g))) { const name = textOf(m[1]); if (seen.has(name)) continue; seen.add(name); add({ title: name, url: '/gallery/', category: 'Page', excerpt: 'Painting in the Art Gallery by Josh Freeman.', keywords: 'art gallery painting artwork ' + name }); }
+}
+
+// Shop prints and merch (linked to the shop page)
+if (fs.existsSync(path.join(ROOT, 'shop/catalog.json'))) {
+  const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'shop/catalog.json'), 'utf8'));
+  for (const p of products) {
+    const stripped = String(p.title || '').replace(/\s*\|\s*Artist:\s*Josh Freeman\s*$/i, '').trim();
+    if (!stripped) continue;
+    add({ title: stripped, url: '/shop/#' + p.handle, category: 'Page', excerpt: stripped + ' by Josh Freeman, available in the shop.', keywords: 'shop buy print canvas merch ' + stripped });
+  }
 }
 
 // PDFs

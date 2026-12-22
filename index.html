@@ -27,9 +27,20 @@
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     line-height: 1.55;
-    padding: clamp(1rem, 3.5vw, 2.5rem);
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
+  .wrap {
+    width: min(980px, calc(100% - 2 * clamp(1rem, 3.5vw, 2.5rem)));
+    margin: 0 auto;
+    padding: clamp(1rem, 3.5vw, 2.5rem) 0;
+  }
+  nav.topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.97); color: #fff; border-bottom: 2px solid #c59b27; backdrop-filter: blur(6px); }
+  .topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0.55rem clamp(1rem, 3.5vw, 2rem); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+  .brand .diamond { width: 11px; height: 11px; background: #d4aa37; transform: rotate(45deg); display: inline-block; flex: none; }
+  .navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-left: auto; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); min-height: 40px; display: inline-flex; align-items: center; }
+  .navlinks a:hover { background: rgba(255,255,255,0.14); }
+  .navlinks a.gold { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
 
   /* Header & Plain-English Hero */
   header.hero {
@@ -241,6 +252,17 @@
 </style>
 </head>
 <body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/gallery/">Gallery</a>
+      <a class="gold" href="/shop/">Shop</a>
+      <a href="/vr/?spot=world">World Map</a>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
 
   <header class="hero">
@@ -416,6 +438,11 @@
         <div class="card-top"><h3>Art Gallery &amp; Fowling Pond (1600)</h3><span class="tag">Art &amp; History</span></div>
         <p>Browse my original paintings and visual artwork, or walk through a historic 1600 reconstruction of Fowling Pond in Massachusetts (<a href="/vr/?spot=fowling" style="color:inherit">3D/VR ↗</a>).</p>
         <span class="go">Open Art Gallery →</span>
+      </a>
+      <a class="card" href="/shop/">
+        <div class="card-top"><h3>Art Prints &amp; Merch</h3><span class="tag">Shop</span></div>
+        <p>Canvas prints of original paintings and photographs, plus tees, hoodies, and mugs. Printed to order and shipped in the United States.</p>
+        <span class="go">Open the Shop →</span>
       </a>
     </div>
   </section>
