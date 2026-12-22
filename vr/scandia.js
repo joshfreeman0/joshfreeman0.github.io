@@ -4,6 +4,7 @@ import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, creat
 // Restored from the original Svinesund Nordic capital build; Nordia now stands at the Øresund chokepoint.
 import { makeVrPortal } from './danubia.js?v=danubia4';
 import { GeoBatch, BuildingBatch, trs, hipRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, placeTreesLOD, LIGHT_DETAIL, addMacroVariation, surfaceTexture } from './realism-round2.js?v=realpub2';
+import { buildOuterLand } from './realism-round2.js?v=realpub2';
 
 export const SCANDIA_CENTER = { lat: 59.0975, lon: 11.2706, name: 'Svinesund / Iddefjord · Norway–Sweden' };
 
@@ -146,9 +147,25 @@ export async function buildScandia(waterMat, renderer) {
   terrainMesh.receiveShadow = false;
   group.add(terrainMesh);
   groundMeshes.push(terrainMesh);
+  // edges fix: carry the fjord hills on past the square rim to the horizon (same height + colour rules)
+  {
+    const outer = buildOuterLand({
+      x0: -SIZE / 2, x1: SIZE / 2, z0: -SIZE / 2, z1: SIZE / 2,
+      heightAt: (x, z) => rawTerrainY(x, z),
+      colorAt: (x, z, vy, c) => {
+        if (vy < 0.6) c.copy(cSand);
+        else if (vy < 5.5) c.copy(cRock).lerp(cGrass, (vy - 0.6) / 5);
+        else if (vy < 14.5) c.copy(cGrass).lerp(cForest, (vy - 5.5) / 9);
+        else c.copy(cForest).lerp(cRock, Math.min(0.45, (vy - 14.5) / 14));
+      },
+      uvAt: (x, z) => [x / SIZE + 0.5, -z / SIZE + 0.5],
+      material: terrainMesh.material,
+    });
+    group.add(outer);
+  }
 
   // 2. Deep-Water Svinesund / Iddefjord / Singlefjord Surface
-  const fjordWater = new THREE.Mesh(new THREE.PlaneGeometry(560, 560), waterMat);
+  const fjordWater = new THREE.Mesh(new THREE.PlaneGeometry(80000, 80000), waterMat /* edges fix: water to the horizon */);
   fjordWater.rotation.x = -Math.PI / 2;
   fjordWater.position.y = 0.0;
   group.add(fjordWater);

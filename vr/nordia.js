@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createTreeMaterials, buildClassicalTownBlock } from './pbr-realism.js?v=real1';
 import { makeVrPortal } from './danubia.js?v=danubia3';
+import { buildOuterLand } from './realism-round2.js?v=realpub2';
 
 // ============================================================================
 // NORDIA — Nordic Federal Capital at the ØRESUND CHOKEPOINT (relocated Dec 21, 2026)
@@ -211,9 +212,28 @@ export async function buildNordia(waterMat, renderer) {
   terrainMesh.receiveShadow = true;
   group.add(terrainMesh);
   groundMeshes.push(terrainMesh);
+  // edges fix: carry both shores on past the rectangular rim to the horizon (same height + colour rules)
+  {
+    const outer = buildOuterLand({
+      x0: TX0, x1: TX1, z0: TZ0, z1: TZ1,
+      heightAt: (x, z) => rawTerrainY(x, z),
+      colorAt: (vx, vz, vy, cTmp) => {
+        const vr = venR(vx, vz);
+        if (vy < 0.7) cTmp.copy(cSand);
+        else if (vr < 1.1 && vy < 4) cTmp.copy(cCliff);
+        else if (vy < 4) cTmp.copy(cSand).lerp(cGrass, (vy - 0.7) / 3.3);
+        else if (vx < westShoreX(vz)) cTmp.copy(cField).lerp(cForest, Math.min(0.35, (vy - 4) / 8));
+        else if (vy < 20) cTmp.copy(cGrass).lerp(cForest, (vy - 4) / 16);
+        else cTmp.copy(cGrass).lerp(cRock, Math.min(0.25, (vy - 20) / 10));
+      },
+      uvAt: (x, z) => [(x - (TX0 + TX1) / 2) / (TX1 - TX0) + 0.5, -(z - (TZ0 + TZ1) / 2) / (TZ1 - TZ0) + 0.5],
+      material: terrainMesh.material,
+    });
+    group.add(outer);
+  }
 
   // ---------------------------------------------------------------- 2. ØRESUND STRAIT WATER
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(1100, 1500), waterMat);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(80000, 80000), waterMat /* edges fix: strait to the horizon */);
   sea.rotation.x = -Math.PI / 2;
   sea.position.set(0, 0.0, 180);
   group.add(sea);

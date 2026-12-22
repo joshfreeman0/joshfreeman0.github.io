@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeVrPortal } from './danubia.js?v=danubia4';
-import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL } from './realism-round2.js?v=realpub2b';
+import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL, buildOuterLand } from './realism-round2.js?v=realpub2b';
 import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials, createRealisticWaterMaterial } from './pbr-realism.js?v=real1';
 
 // ============================================================================
@@ -170,6 +170,24 @@ export async function buildMagdeburg(waterMat, renderer) {
   terrain.receiveShadow = true;
   group.add(terrain);
   groundMeshes.push(terrain);
+  // edges fix: carry the Elbe plain and river valley on past the square rim to the horizon
+  {
+    const outer = buildOuterLand({
+      x0: -tSize / 2, x1: tSize / 2, z0: -tSize / 2, z1: tSize / 2,
+      // the plain's slow rise with distance would become mountains far out, so hold it at its rim value
+      heightAt: (x, z) => { const r = Math.hypot(x, z); if (r <= 380) return rawTerrainY(x, z); const k = 380 / r; return rawTerrainY(x * k, z * k) + Math.sin(x * 0.004) * Math.cos(z * 0.0035) * 1.2 * Math.min(1, (r - 380) / 300); },
+      colorAt: (vx, vz, vy, tmpC) => {
+        const r = Math.hypot(vx, vz);
+        if (vy < 0) tmpC.copy(cBed);
+        else if (Math.abs(vx - elbeCenterX(vz)) < elbeHalfWidth(vz) + 8) tmpC.copy(cBank);
+        else if (r < 205) tmpC.copy(cUrban).lerp(cGrass, Math.max(0, (r - 120) / 85));
+        else tmpC.copy(cGrass).lerp(cPlains, (Math.sin(vx * 0.025) * Math.cos(vz * 0.025) + 1) * 0.35);
+      },
+      uvAt: (x, z) => [x / tSize + 0.5, -z / tSize + 0.5],
+      material: terrain.material,
+    });
+    group.add(outer);
+  }
 
   // Seamless distant Elbe-plain horizon skirt so the world never ends at a square edge
   const skirtGeo = new THREE.RingGeometry(365, 5200, 64);
@@ -179,11 +197,11 @@ export async function buildMagdeburg(waterMat, renderer) {
   }));
   skirt.position.y = 3.2;
   skirt.receiveShadow = true;
-  skirt.visible = true; // publish fix: original horizon skirt back
+  skirt.visible = false; // edges fix: outer land now carries the horizon and lets the river run on
   group.add(skirt);
 
   // Reflective animated Elbe River water surface
-  const waterPlane = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), riverWaterMat);
+  const waterPlane = new THREE.Mesh(new THREE.PlaneGeometry(80000, 80000), riverWaterMat /* edges fix: river to the horizon */);
   waterPlane.rotation.x = -Math.PI / 2;
   waterPlane.position.y = 0.08;
   waterPlane.receiveShadow = false; // round 2: shadow-map streaks on the river
