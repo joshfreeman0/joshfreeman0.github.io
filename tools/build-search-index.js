@@ -8,7 +8,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'lib', 'models']);
-const SKIP_PAGES = new Set(['404.html', 'venonis/index.html']); // error page + noindex redirect
+const SKIP_PAGES = new Set(['404.html', 'venonis/index.html', 'shop.html']); // error page + noindex redirects
 
 const PRIVATE_RE = new RegExp(['purple\\s*shore','ast'+'rid','nic'+'ole','pon'+'tus','car'+'la','han'+'nah','vero'+'nika?','mike\\s+mar'+'tin'].join('|'), 'i');
 
@@ -89,6 +89,7 @@ for (const rel of htmlFiles) {
   const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   if (/noindex/i.test(meta(html, 'robots'))) continue;
   const url = urlFor(rel);
+  if (/^\/shop\/[^/]+\/$/.test(url)) continue; // product pages are indexed from catalog.json
   const info = PAGE_INFO[url] || {};
   const t = info.title || title(html) || url;
   const desc = meta(html, 'description');
@@ -143,7 +144,7 @@ if (fs.existsSync(path.join(ROOT, 'shop/catalog.json'))) {
   for (const p of products) {
     const stripped = String(p.title || '').replace(/\s*\|\s*Artist:\s*Josh Freeman\s*$/i, '').trim();
     if (!stripped) continue;
-    add({ title: stripped, url: '/shop/#' + p.handle, category: 'Page', excerpt: stripped + ' by Josh Freeman, available in the shop.', keywords: 'shop buy print canvas merch ' + stripped });
+    add({ title: stripped, url: '/shop/' + p.handle + '/', category: 'Page', excerpt: stripped + ' by Josh Freeman, available in the shop.', keywords: 'shop buy print canvas merch ' + stripped });
   }
 }
 
