@@ -8,8 +8,26 @@ li img{width:100%;aspect-ratio:1;object-fit:contain;background:#1b1b1b;display:b
 a:focus-visible{outline:3px solid #0a5bd8;outline-offset:3px}
 dialog{background:#000;border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}dialog img{width:100%;height:calc(100% - 48px);object-fit:contain}
 dialog .bar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px}dialog button{background:#333;color:#fff;border:0;padding:8px 14px;font-size:1rem;cursor:pointer}
-.links{display:flex;gap:14px;align-items:center}.links a.shop{color:#f0d078;font-weight:600}</style></head><body>
+.links{display:flex;gap:14px;align-items:center}.links a.shop{color:#f0d078;font-weight:600}</style>
+<link rel="stylesheet" href="/audio/listen-to-josh.css">
+</head><body>
 <header><h1>Art Gallery · 99 works of art</h1><div class="links"><a class="shop" href="/shop/">Shop</a><a href="/">← Josh Freeman</a></div><div data-site-search="nav" style="flex:1 1 220px;max-width:360px"></div></header>
+<div class="jf-listen" data-theme="gallery" data-duration="15.24">
+<audio preload="metadata" src="/audio/gallery-intro.mp3" playsinline></audio>
+<button type="button" class="jf-listen-btn" aria-pressed="false" aria-label="Listen to Josh · 0:15">
+<span class="jf-listen-icon" aria-hidden="true">
+<svg class="jf-listen-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.8-3.05v6.1A3.5 3.5 0 0 0 16.5 12zM14.7 4.1v2.06A6 6 0 0 1 18.5 12a6 6 0 0 1-3.8 5.84v2.06A8 8 0 0 0 20.5 12a8 8 0 0 0-5.8-7.9z"/></svg>
+<svg class="jf-listen-icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+</span>
+<span class="jf-listen-label">Listen to Josh · 0:15</span>
+</button>
+<div class="jf-listen-meta">
+<div class="jf-listen-progress" role="progressbar" aria-label="Narration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="jf-listen-bar"></span></div>
+<span class="jf-listen-time">0:00 / 0:15</span>
+</div>
+<p class="jf-listen-fallback" hidden>This introduction could not be loaded. Please try again later.</p>
+</div>
+<noscript><div class="jf-listen-noscript" style="padding:0 12px 8px"><audio controls preload="metadata" src="/audio/gallery-intro.mp3">Listen to Josh</audio></div></noscript>
 <main><ul>
 <li><a href="images/painting-80.jpg" data-i="0"><img src="images/painting-80.jpg" alt="Rooster Pulling the Fruit Cart, Acrylic, 2026, by Josh Freeman" loading="lazy" decoding="async"></a><p><strong>Rooster Pulling the Fruit Cart</strong><br>Acrylic, 2026</p></li>
 <li><a href="images/painting-81.jpg" data-i="1"><img src="images/painting-81.jpg" alt="Palm Tree in Stripes, Acrylic, 2026, by Josh Freeman" loading="lazy" decoding="async"></a><p><strong>Palm Tree in Stripes</strong><br>Acrylic, 2026</p></li>
@@ -118,4 +136,5 @@ L.forEach((a,i)=>a.addEventListener('click',e=>{if(!d.showModal)return;e.prevent
 pv.onclick=()=>show(c-1);nx.onclick=()=>show(c+1);cl.onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(c-1);if(e.key==='ArrowRight')show(c+1);});</script>
 <script src="/search.js" defer></script>
+<script src="/audio/listen-to-josh.js" defer></script>
 </body></html>
