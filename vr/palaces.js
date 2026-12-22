@@ -44,7 +44,7 @@ function yawTo(x, z, tx, tz) {
   return Math.atan2(-(tx - x), -(tz - z));
 }
 
-// All 17 walkable palaces + Botanical Conservatory
+// All 14 walkable palaces + Botanical Conservatory
 export const PALACE_SPOTS = [
   // Part 1 — 4 Palaces
   { id: 'blenheim-palace',        label: 'Blenheim Palace',                  site: 'blenheim',   dx: 14, dy: 0.15, dz: 48, lx:  0, ly: 8,  lz: -18, camH: 10,  banner: 'BLENHEIM PALACE',        highlight: true },
