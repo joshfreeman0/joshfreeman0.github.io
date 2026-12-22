@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
+import { installAlwaysVrButton } from './vr-button.js?v=vrbtn2';
 import { buildDanubia, makeVrPortal } from './danubia.js?v=pbr-capitals1';
 import { buildNordia } from './nordia.js?v=pbr-capitals1';
 import { buildScandia } from './scandia.js?v=pbr-capitals1';
 import { buildMagdeburg } from './magdeburg.js?v=pbr-capitals1';
-import { createRealismEnvironment } from './pbr-realism.js?v=2';
+import { createRealismEnvironment } from './pbr-realism.js?v=duskdan1';
 import { buildAlbion } from './albion.js?v=pbr-capitals1';
 import { buildNL3 } from './nl3.js?v=pbr-capitals1';
 import { buildWorldMap } from './world-map.js?v=magdeburg1';
@@ -347,7 +348,7 @@ label('Fowling Pond, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,1
 let night = false;
 const PBR_CAPITAL_OPTS = {
   magdeburg: { shadowExtent: 260, fogScale: 1.00, sunDistance: 480, shadowCenter: [0, 0, -10] },
-  danubia:   { shadowExtent: 950, fogScale: 0.22, sunDistance: 1650, shadowCenter: [120, 0, -40] },
+  danubia:   { shadowExtent: 950, fogScale: 0.22, sunDistance: 1650, shadowCenter: [120, 0, -40], duskExposure: 1.6, duskHemi: 1.7, duskSun: 1.9 },
   nordia:    { shadowExtent: 420, fogScale: 0.55, sunDistance: 760, shadowCenter: [0, 0, 20] },
   scandia:   { shadowExtent: 380, fogScale: 0.60, sunDistance: 700, shadowCenter: [0, 0, -10] },
   albion:    { shadowExtent: 420, fogScale: 0.25, sunDistance: 850, shadowCenter: [0, 0, 0] },
@@ -875,7 +876,7 @@ const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
 renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
 
 // ---------- WebXR ----------
-if (navigator.xr && navigator.xr.isSessionSupported) { navigator.xr.isSessionSupported('immersive-vr').then((ok) => { if (ok) document.body.appendChild(VRButton.createButton(renderer)); }).catch(() => {}); }
+installAlwaysVrButton(renderer); // always-visible VR button (note on browsers without WebXR)
 const xrSpots = [
   () => ({ x: SV.V.x - 6, z: SV.V.z + 9, face: [SV.V.x, SV.V.z] }),
   () => ({ x: SV.shore.x - Math.sin(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, z: SV.shore.z - Math.cos(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, face: [SV.shore.x, SV.shore.z] }),

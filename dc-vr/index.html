@@ -38,13 +38,26 @@ canvas{display:block}
 #status:empty{display:none}
 #flyhint{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,63,.9);color:#fff;border-radius:12px;padding:7px 14px;font-size:12.5px;max-width:84%;text-align:center;z-index:6}
 #flyhint.show{display:block}
-#VRButton{bottom:auto!important;top:12px!important;right:12px!important;left:auto!important;transform:none!important;width:auto!important;padding:10px 14px!important;border-radius:10px!important;z-index:7}
+#spot-select{display:none;pointer-events:auto;border:1.5px solid rgba(197,155,39,.75);border-radius:18px;padding:7px 10px;font-size:12.5px;font-weight:600;background:rgba(20,38,63,.92);color:#f5e6be;max-width:170px;font-family:inherit}
+#flyui{display:none;position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));padding:0 14px;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5}
+body.flying #flyui{display:flex}
+body.in-xr #flyui{display:none}
+#joy{position:relative;width:120px;height:120px;border-radius:50%;background:rgba(20,38,63,.35);border:2px solid rgba(255,255,255,.75);pointer-events:auto;touch-action:none}
+#joyk{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:rgba(20,38,63,.85);pointer-events:none}
+#flyr{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#flyr button{width:64px;height:48px;border:0;border-radius:14px;font-size:20px;font-weight:700;color:#fff;background:rgba(20,38,63,.82);touch-action:none;user-select:none;-webkit-user-select:none}
+#flyr button.on{background:#e07a2c}#ffast{font-size:13px!important}
+@media (max-width:768px){#hud{flex-wrap:nowrap;justify-content:center;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}#hud button[data-spot],#hud a.home-btn{display:none!important}#spot-select{display:inline-flex}#hud button{padding:7px 12px;font-size:13px}
+#info.hide{width:38px!important;height:38px!important;max-width:38px!important;padding:0!important;border-radius:50%!important;background:rgba(20,38,63,.88)!important;border:1.5px solid rgba(197,155,39,.75)!important;display:flex;align-items:center;justify-content:center}
+#info.hide h1{display:none!important}#info.hide #info-toggle{position:static;color:#fff;font-size:18px;padding:0}
+#flyui{bottom:calc(58px + env(safe-area-inset-bottom))}#joy{width:108px;height:108px}#joyk{left:30px;top:30px}}
 body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint{display:none}
+@media (min-width:769px) and (pointer:fine){body.flying #flyui{display:none}}
 @media (max-width:640px){#info{max-width:calc(100% - 24px);font-size:12px}#hud button,#hud a.hud-link{padding:6px 9px;font-size:11.5px}}
 </style>
 </head>
 <body>
-<div id="info">
+<div id="info" class="hide">
 <button id="info-toggle" aria-label="Toggle architectural info">ⓘ</button>
 <h1>Washington, D.C. &amp; White House</h1>
 <div id="info-body">
@@ -60,7 +73,8 @@ body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint{display:none}
 <p style="margin:6px 0 0"><a href="/">← joshfreeman.org</a> · <a href="/vr/">Other 3D/VR Worlds</a></p>
 </div>
 </div>
-<div id="flyhint">Free-Walk / Fly: WASD or Arrows to move · Drag to look · Space/E up · Shift/Q down · Press F to exit</div>
+<div id="flyhint">Fly: drag to look · stick or WASD to move · ▲▼ or Space/Shift up/down · tap Land to stop</div>
+<div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Fly up">▲</button><button id="fdown" aria-label="Fly down">▼</button><button id="ffast">Fast</button></div></div>
 <div id="status">Building Washington, D.C. Architectural Model…</div>
 <div id="hud">
 <a class="hud-link home-btn" href="/">← Home</a>
@@ -76,9 +90,10 @@ body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint{display:none}
 <button data-spot="diamond">10×10 Diamond</button>
 <button data-spot="aerial">Aerial DC</button>
 <button id="lightbtn">☀ Day</button>
-<button id="flybtn">Walk / Fly</button>
+<select id="spot-select" aria-label="Choose a Washington, D.C. landmark"></select>
+<button id="flybtn" aria-pressed="false">Fly</button>
 </div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=dcfly3"></script>
 <script src="/search.js" defer></script>
 </body>
 </html>

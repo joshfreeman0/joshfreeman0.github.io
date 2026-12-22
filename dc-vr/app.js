@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../vr/lib/OrbitControls.js';
 import { VRButton } from '../vr/lib/VRButton.js';
+import { installAlwaysVrButton } from '../vr/vr-button.js?v=vrbtn2';
 import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum } from './expansion.js';
 
 const statusEl = document.getElementById('status');
@@ -12,6 +13,7 @@ const flyHint = document.getElementById('flyhint');
 document.getElementById('info-toggle').addEventListener('click', () => {
   infoEl.classList.toggle('hide');
 });
+if (window.innerWidth > 768) infoEl.classList.remove('hide');
 
 // ---------------------------------------------------------------------------
 // Scene, Camera, Renderer
@@ -36,15 +38,7 @@ renderer.xr.enabled = true;
 document.body.appendChild(renderer.domElement);
 
 // Show WebXR Enter VR button only when immersive-vr is supported (keeps desktop/mobile clean)
-if (navigator.xr && typeof navigator.xr.isSessionSupported === 'function') {
-  navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
-    if (supported) {
-      const btn = VRButton.createButton(renderer);
-      btn.id = 'VRButton';
-      document.body.appendChild(btn);
-    }
-  }).catch(() => {});
-}
+installAlwaysVrButton(renderer); // always-visible VR button (note on browsers without WebXR)
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -1356,11 +1350,25 @@ function goToSpot(key) {
   document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
     b.classList.toggle('active', b.dataset.spot === currentSpot);
   });
+  const ss = document.getElementById('spot-select');
+  if (ss) ss.value = currentSpot;
 }
 
 document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
   b.addEventListener('click', () => goToSpot(b.dataset.spot));
 });
+{
+  const ss = document.getElementById('spot-select');
+  if (ss) {
+    document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
+      const o = document.createElement('option');
+      o.value = b.dataset.spot;
+      o.textContent = b.textContent.trim();
+      ss.appendChild(o);
+    });
+    ss.addEventListener('change', () => goToSpot(ss.value));
+  }
+}
 
 // ---------------------------------------------------------------------------
 // 10. LIGHTING MODES (Day / Dusk / Night)
@@ -1416,11 +1424,84 @@ lightBtn.addEventListener('click', () => applyLightMode(lightIdx + 1));
 // ---------------------------------------------------------------------------
 const keys = new Set();
 let flyMode = false;
+let flyYaw = 0, flyPitch = 0;
+const flyJoy = { x: 0, y: 0 };
+const flyTouch = { up: false, down: false, fast: false };
+const _flyE = new THREE.Euler();
 
 function setFlyMode(on) {
-  flyMode = !!on;
+  on = !!on;
+  if (on === flyMode) return;
+  flyMode = on;
   flyBtn.classList.toggle('on', flyMode);
+  flyBtn.textContent = flyMode ? 'Land' : 'Fly';
+  flyBtn.setAttribute('aria-pressed', flyMode ? 'true' : 'false');
   flyHint.classList.toggle('show', flyMode);
+  document.body.classList.toggle('flying', flyMode);
+  // keep keyboard focus off the Fly/Land button so Space (fly up) doesn't re-click it and land
+  if (document.activeElement === flyBtn) flyBtn.blur();
+  if (renderer.xr.isPresenting) return;
+  if (flyMode) {
+    controls.enabled = false;
+    _flyE.setFromQuaternion(camera.quaternion, 'YXZ');
+    flyYaw = _flyE.y; flyPitch = _flyE.x;
+    setTimeout(() => flyHint.classList.remove('show'), 6000);
+  } else {
+    flyJoy.x = flyJoy.y = 0;
+    flyTouch.up = flyTouch.down = flyTouch.fast = false;
+    for (const id of ['fup', 'fdown', 'ffast']) { const b = document.getElementById(id); if (b) b.classList.remove('on'); }
+    const kn = document.getElementById('joyk'); if (kn) kn.style.transform = '';
+    // hand back to orbit: keep looking the same way, target ahead of the camera
+    const d = new THREE.Vector3(); camera.getWorldDirection(d);
+    controls.target.copy(camera.position).addScaledVector(d, 40);
+    if (controls.target.y < 0) controls.target.y = 0;
+    controls.enabled = true;
+    controls.update();
+  }
+}
+
+// Drag to look while flying (mouse or one finger)
+let dcLookId = null, dcLx = 0, dcLy = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (!flyMode || renderer.xr.isPresenting || dcLookId !== null) return;
+  dcLookId = e.pointerId; dcLx = e.clientX; dcLy = e.clientY;
+  try { renderer.domElement.setPointerCapture(e.pointerId); } catch (x) {}
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== dcLookId) return;
+  flyYaw -= (e.clientX - dcLx) * 0.005;
+  flyPitch = Math.max(-1.45, Math.min(1.45, flyPitch - (e.clientY - dcLy) * 0.005));
+  dcLx = e.clientX; dcLy = e.clientY;
+});
+for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, (e) => { if (e.pointerId === dcLookId) dcLookId = null; });
+
+// On-screen move stick + hold up/down + Fast (phones)
+{
+  const el = document.getElementById('joy'), kn = document.getElementById('joyk');
+  let id = null;
+  const mv = (e) => {
+    const r = el.getBoundingClientRect();
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+    flyJoy.x = dx; flyJoy.y = dy;
+    kn.style.transform = 'translate(' + dx * 34 + 'px,' + dy * 34 + 'px)';
+  };
+  if (el) {
+    el.addEventListener('pointerdown', (e) => { id = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (x) {} mv(e); e.preventDefault(); });
+    el.addEventListener('pointermove', (e) => { if (e.pointerId === id) mv(e); });
+    for (const ev of ['pointerup', 'pointercancel']) el.addEventListener(ev, (e) => { if (e.pointerId === id) { id = null; flyJoy.x = flyJoy.y = 0; kn.style.transform = ''; } });
+  }
+  for (const [bid, key] of [['fup', 'up'], ['fdown', 'down'], ['ffast', 'fast']]) {
+    const b = document.getElementById(bid);
+    if (!b) continue;
+    b.addEventListener('pointerdown', (e) => {
+      try { b.setPointerCapture(e.pointerId); } catch (x) {}
+      if (key === 'fast') { flyTouch.fast = !flyTouch.fast; b.classList.toggle('on', flyTouch.fast); }
+      else { flyTouch[key] = true; b.classList.add('on'); }
+      e.preventDefault();
+    });
+    if (key !== 'fast') for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => { flyTouch[key] = false; b.classList.remove('on'); });
+  }
 }
 flyBtn.addEventListener('click', () => setFlyMode(!flyMode));
 
@@ -1535,6 +1616,7 @@ renderer.xr.addEventListener('sessionend', () => {
 
 // XR thumbstick movement & button polling
 let prevB = false, prevA = false, prevSnap = 0;
+const prevStick = {};
 function updateXR(dt) {
   const session = renderer.xr.getSession();
   if (!session) return;
@@ -1544,11 +1626,20 @@ function updateXR(dt) {
     const ax = gp.axes || [];
     const xAxis = ax.length >= 4 ? ax[2] : (ax[0] || 0);
     const yAxis = ax.length >= 4 ? ax[3] : (ax[1] || 0);
+    const stickClick = !!(gp.buttons[3] && gp.buttons[3].pressed);
+    const stickKey = 'stick_' + (src.handedness || 'none');
+    if (stickClick && !prevStick[stickKey]) setFlyMode(!flyMode);
+    prevStick[stickKey] = stickClick;
+    if (flyMode && src.handedness === 'right' && Math.abs(yAxis) > 0.14) {
+      rig.position.y += -yAxis * 12 * dt;
+      if (rig.position.y < 0) rig.position.y = 0;
+    }
     if (src.handedness === 'left') {
       if (Math.abs(xAxis) > 0.14 || Math.abs(yAxis) > 0.14) {
         const fwd = new THREE.Vector3();
         camera.getWorldDirection(fwd);
-        fwd.y = 0; fwd.normalize();
+        if (!flyMode) fwd.y = 0;
+        fwd.normalize();
         const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
         const speed = 10 * dt;
         rig.position.addScaledVector(fwd, -yAxis * speed);
@@ -1624,32 +1715,53 @@ renderer.setAnimationLoop(() => {
   if (renderer.xr.isPresenting) {
     updateXR(dt);
   } else {
-    // Desktop WASD / Arrow movement
-    const moveSpeed = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 32 : 14) * dt;
-    let moved = false;
-    camera.getWorldDirection(_fwd);
-    if (!flyMode) _fwd.y = 0;
-    if (_fwd.lengthSq() > 0.0001) _fwd.normalize();
-    _right.crossVectors(_fwd, camera.up).normalize();
+    if (flyMode) {
+      // Fly: look direction from drag; keyboard + on-screen stick move; Space/E/▲ up, Shift/Q/▼ down
+      camera.rotation.set(flyPitch, flyYaw, 0, 'YXZ');
+      camera.updateMatrixWorld(true);
+      camera.getWorldDirection(_fwd);
+      const flat = _fwd.clone(); flat.y = 0;
+      if (flat.lengthSq() < 0.0001) flat.set(0, 0, -1);
+      flat.normalize();
+      _right.crossVectors(flat, new THREE.Vector3(0, 1, 0)).normalize();
+      const fast = flyTouch.fast;
+      const sp = (fast ? 70 : 26) * dt;
+      let mz = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - flyJoy.y;
+      let mx = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + flyJoy.x;
+      const ml = Math.hypot(mx, mz); if (ml > 1) { mx /= ml; mz /= ml; }
+      const vy = (keys.has('KeyE') || keys.has('Space') || flyTouch.up ? 1 : 0) - (keys.has('KeyQ') || keys.has('ShiftLeft') || keys.has('ShiftRight') || flyTouch.down ? 1 : 0);
+      // forward follows where you look (including up/down pitch) so flying toward a landmark feels natural
+      camera.position.addScaledVector(_fwd, mz * sp);
+      camera.position.addScaledVector(_right, mx * sp);
+      camera.position.y += vy * (fast ? 40 : 16) * dt;
+      if (camera.position.y < 1.2) camera.position.y = 1.2;
+      if (camera.position.y > 1800) camera.position.y = 1800;
+    } else {
+      // Desktop WASD / Arrow walk
+      const moveSpeed = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 32 : 14) * dt;
+      let moved = false;
+      camera.getWorldDirection(_fwd);
+      _fwd.y = 0;
+      if (_fwd.lengthSq() > 0.0001) _fwd.normalize();
+      _right.crossVectors(_fwd, camera.up).normalize();
 
-    const delta = new THREE.Vector3();
-    if (keys.has('KeyW') || keys.has('ArrowUp')) { delta.addScaledVector(_fwd, moveSpeed); moved = true; }
-    if (keys.has('KeyS') || keys.has('ArrowDown')) { delta.addScaledVector(_fwd, -moveSpeed); moved = true; }
-    if (keys.has('KeyD') || keys.has('ArrowRight')) { delta.addScaledVector(_right, moveSpeed); moved = true; }
-    if (keys.has('KeyA') || keys.has('ArrowLeft')) { delta.addScaledVector(_right, -moveSpeed); moved = true; }
-    if (keys.has('KeyE') || keys.has('Space')) { delta.y += moveSpeed * 0.7; moved = true; }
-    if (keys.has('KeyQ')) { delta.y -= moveSpeed * 0.7; moved = true; }
+      const delta = new THREE.Vector3();
+      if (keys.has('KeyW') || keys.has('ArrowUp')) { delta.addScaledVector(_fwd, moveSpeed); moved = true; }
+      if (keys.has('KeyS') || keys.has('ArrowDown')) { delta.addScaledVector(_fwd, -moveSpeed); moved = true; }
+      if (keys.has('KeyD') || keys.has('ArrowRight')) { delta.addScaledVector(_right, moveSpeed); moved = true; }
+      if (keys.has('KeyA') || keys.has('ArrowLeft')) { delta.addScaledVector(_right, -moveSpeed); moved = true; }
 
-    if (moved) {
-      camera.position.add(delta);
-      controls.target.add(delta);
-      if (camera.position.y < 1.35) camera.position.y = 1.35;
+      if (moved) {
+        camera.position.add(delta);
+        controls.target.add(delta);
+        if (camera.position.y < 1.35) camera.position.y = 1.35;
+      }
+      controls.update();
     }
-    controls.update();
   }
 
   renderer.render(scene, camera);
 });
 
 // Expose simple debug handle for automated verification
-window.__DC_VR__ = { goToSpot, applyLightMode, SPOTS, markerCount: diamondData.markers.length, markers: diamondData.markers };
+window.__DC_VR__ = { goToSpot, applyLightMode, setFlyMode, isFlying: () => flyMode, camPos: () => camera.getWorldPosition(new THREE.Vector3()).toArray(), camDir: () => camera.getWorldDirection(new THREE.Vector3()).toArray(), rigPos: () => rig.position.toArray(), SPOTS, markerCount: diamondData.markers.length, markers: diamondData.markers };

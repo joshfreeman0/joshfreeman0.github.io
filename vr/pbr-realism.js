@@ -1101,7 +1101,7 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
     skyMat.uniforms.uCloudOpacity.value = p.cloudOpacity;
 
     sunLight.color.set(p.sunColor);
-    sunLight.intensity = p.sunIntensity;
+    sunLight.intensity = (currentMode === 'dusk' && activeOpts.duskSun) ? activeOpts.duskSun : p.sunIntensity;
     const sc = activeOpts.shadowCenter || [0, 0, -10];
     const sDist = activeOpts.sunDistance || 480;
     const sExt = activeOpts.shadowExtent || 260;
@@ -1117,14 +1117,14 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
 
     hemiLight.color.set(p.hemiSky);
     hemiLight.groundColor.set(p.hemiGround);
-    hemiLight.intensity = p.hemiIntensity;
+    hemiLight.intensity = (currentMode === 'dusk' && activeOpts.duskHemi) ? activeOpts.duskHemi : p.hemiIntensity;
 
     rimLight.color.set(p.rimColor);
     rimLight.intensity = p.rimIntensity;
 
     if (active) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = p.exposure;
+      renderer.toneMappingExposure = (currentMode === 'dusk' && activeOpts.duskExposure) ? activeOpts.duskExposure : p.exposure;
       scene.environment = getEnvTexture(currentMode);
       scene.fog = new THREE.FogExp2(p.fogColor, p.fogDensity * (activeOpts.fogScale ?? 1.0));
       if (appHooks.stars) appHooks.stars.visible = p.stars;
