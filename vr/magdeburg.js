@@ -133,7 +133,7 @@ export async function buildMagdeburg(waterMat, renderer) {
   // ==========================================================================
   // 1. TERRAIN, REFLECTIVE ELBE RIVER & GRANITIC EMBANKMENT QUAYS
   // ==========================================================================
-  const tSize = 5200, tSeg = 200; // round 2: terrain runs past the horizon, no hard square corner
+  const tSize = 760, tSeg = 140; // publish fix: original ground size, the skirt carries the horizon like live
   const tGeo = new THREE.PlaneGeometry(tSize, tSize, tSeg, tSeg);
   tGeo.rotateX(-Math.PI / 2);
   const pos = tGeo.attributes.position;
@@ -179,7 +179,7 @@ export async function buildMagdeburg(waterMat, renderer) {
   }));
   skirt.position.y = 3.2;
   skirt.receiveShadow = true;
-  skirt.visible = false; // round 2: kept, hidden; the enlarged terrain now covers the horizon
+  skirt.visible = true; // publish fix: original horizon skirt back
   group.add(skirt);
 
   // Reflective animated Elbe River water surface
@@ -875,12 +875,11 @@ export async function buildMagdeburg(waterMat, renderer) {
   // ROUND 2b: satellite countryside, townhouse perimeter blocks, photo trees
   // ==========================================================================
   {
-    group.traverse((o) => { if (o.name === 'legacy-town-blocks' || o.name === 'legacy-trees') o.visible = false; });
+    // publish fix: keep the original town blocks and street trees visible (round 2b hid them and left gaps)
+    group.traverse((o) => { if (o.name === 'legacy-town-blocks' || o.name === 'legacy-trees') o.visible = true; });
     // real ESRI World Imagery of the Magdeburg plain, 24 x 24 km, 1 unit = 1 m
-    applySatelliteGround(terrain, new URL('./realism-assets/magdeburg-sat24.jpg', import.meta.url).href, {
-      extentM: 24000, unitsPerM: 1, inner: [250, 470], haze: [900, 5200], hazeColor: [0.76, 0.82, 0.88], tint: [1.02, 1.02, 0.98],
-    });
-    terrain.material.color.set(0xffffff);
+    // publish fix: satellite ground left out (it rendered as dark ground and a striped brown smear); original grass + skirt kept
+    
 
     let sd = 5150;
     const rr = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
