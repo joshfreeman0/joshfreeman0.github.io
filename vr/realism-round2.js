@@ -469,12 +469,15 @@ export function updateFloatingLabels(scene, camera, renderer) {
   });
   cands.sort((a, b) => a.dist - b.dist);
   const maxLabels = phone ? 5 : 11;
+  // round 2b: on the phone, hide floating labels at city-view distance (camera well above the streets)
+  const hideAll = phone && cam.y > 75;
   const placed = [];
   let shown = 0;
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   for (const c of cands) {
     const { o, st, dist, p } = c;
     let fade = 1;
+    if (hideAll) { o.visible = false; continue; }
     const shrink = st.atten ? (phone ? 0.78 : 0.88) : (phone ? 0.62 : 0.74);
     o.scale.set(st.sx * shrink, st.sy * shrink, 1);
     fade = st.atten ? 1 - THREE.MathUtils.smoothstep(dist, 320, 1700) : 1 - THREE.MathUtils.smoothstep(dist, 1400, 4200);
@@ -736,4 +739,277 @@ function createTreeMaterialsLazy() {
     crown: new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.88 }),
   };
   return _tm;
+}
+
+// =============================================================================
+// ROUND 2b (Dec 22, 2026): photo-based trees, townhouses, satellite countryside
+// ============================================================================
+
+// ---- photo tree atlas (Poly Haven leaf / twig scans, CC0, composed into 8 trees) ----
+let _atlasTex = null;
+function treeAtlas() {
+  if (_atlasTex) return _atlasTex;
+  _atlasTex = new THREE.TextureLoader().load(new URL('./realism-assets/tree-atlas.webp', import.meta.url).href);
+  _atlasTex.colorSpace = THREE.SRGBColorSpace;
+  _atlasTex.anisotropy = 4;
+  return _atlasTex;
+}
+// Three crossed vertical quads + one horizontal crown quad (reads from the air).
+function photoTreeGeometry(planes = 3, topQuad = true) {
+  const parts = [];
+  for (let i = 0; i < planes; i++) {
+    const p = new THREE.PlaneGeometry(1, 1);
+    p.translate(0, 0.5, 0);
+    p.rotateY((i * Math.PI) / planes);
+    parts.push(p);
+  }
+  if (topQuad) {
+    const q = new THREE.PlaneGeometry(0.92, 0.92);
+    q.rotateX(-Math.PI / 2);
+    q.translate(0, 0.62, 0);
+    parts.push(q);
+  }
+  return mergeNonIndexed(parts);
+}
+function photoTreeMaterial() {
+  const m = new THREE.MeshStandardMaterial({ map: treeAtlas(), alphaTest: 0.3, side: THREE.DoubleSide, roughness: 0.92, metalness: 0 });
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aTile; varying float vTile;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvTile = aTile;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vTile;')
+      .replace('#include <map_fragment>', `
+{
+  float col = mod(vTile, 4.0);
+  float row = floor(vTile / 4.0);
+  vec2 tuv = vec2((vMapUv.x * 0.96 + 0.02 + col) / 4.0, (vMapUv.y * 0.96 + 0.02 + (1.0 - row)) / 2.0);
+  vec4 sampledDiffuseColor = texture2D(map, tuv);
+  diffuseColor *= sampledDiffuseColor;
+}`);
+  };
+  m.customProgramCacheKey = () => 'r2photoTree';
+  return m;
+}
+// list: [x, y, z, scale, rotY?, species?]  species: indices into tiles
+// tiles: 0 round broadleaf, 1 tall lime, 2 round darker, 3 tall yellow-green, 4-6 conifers, 7 tall broadleaf
+export function placePhotoTrees(list, { tiles = [0, 1, 2, 3, 7], height = 11, width = 8.5, castShadow = false, planes = 3, topQuad = true } = {}) {
+  if (!list.length) return null;
+  const geo = photoTreeGeometry(planes, topQuad);
+  const tilesArr = new Float32Array(list.length);
+  const mesh = new THREE.InstancedMesh(geo, photoTreeMaterial(), list.length);
+  const dm = new THREE.Object3D(), cc = new THREE.Color();
+  list.forEach((t, k) => {
+    const s = t[3] || 1;
+    const sp = t[5] !== undefined ? t[5] : tiles[(k * 7 + Math.floor(Math.abs(t[0] * 3.1 + t[2] * 1.7))) % tiles.length];
+    tilesArr[k] = sp;
+    const wj = 0.85 + h2(t[0], t[2], 3) * 0.3;
+    dm.position.set(t[0], t[1] - 0.15, t[2]);
+    dm.rotation.set(0, t[4] !== undefined ? t[4] : h2(t[2], t[0], 9) * Math.PI, 0);
+    dm.scale.set(width * s * wj, height * s * (t[6] || 1), width * s * wj);
+    dm.updateMatrix();
+    mesh.setMatrixAt(k, dm.matrix);
+    const tone = h2(t[0], t[2], 21);
+    cc.setRGB(1.55 + tone * 0.6, 1.6 + tone * 0.5, 1.35 + tone * 0.5);
+    mesh.setColorAt(k, cc);
+  });
+  geo.setAttribute('aTile', new THREE.InstancedBufferAttribute(tilesArr, 1));
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = false;
+  mesh.name = 'photo-trees';
+  return mesh;
+}
+
+// ---- roof shapes (origin at base centre) ----
+export function gableRoofGeo(w, d, h, overhang = 0.4) {
+  const hw = w / 2 + overhang, hd = d / 2 + overhang;
+  const tri = [];
+  const T = (a, b, c) => tri.push(...a, ...b, ...c);
+  const Q = (a, b, c, d2) => { T(a, b, c); T(a, c, d2); };
+  if (w >= d) {
+    const r0 = [-hw, h, 0], r1 = [hw, h, 0];
+    Q([-hw, 0, hd], [hw, 0, hd], r1, r0);
+    Q([hw, 0, -hd], [-hw, 0, -hd], r0, r1);
+    T([hw, 0, hd], [hw, 0, -hd], r1);
+    T([-hw, 0, -hd], [-hw, 0, hd], r0);
+  } else {
+    const r0 = [0, h, -hd], r1 = [0, h, hd];
+    Q([hw, 0, hd], [hw, 0, -hd], r0, r1);
+    Q([-hw, 0, -hd], [-hw, 0, hd], r1, r0);
+    T([-hw, 0, hd], [hw, 0, hd], r1);
+    T([hw, 0, -hd], [-hw, 0, -hd], r0);
+  }
+  // underside so eaves are not see-through
+  Q([-hw, 0, -hd], [hw, 0, -hd], [hw, 0, hd], [-hw, 0, hd]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(tri, 3));
+  g.computeVertexNormals();
+  return g;
+}
+export function mansardRoofGeo(w, d, h, overhang = 0.35) {
+  const hw = w / 2 + overhang, hd = d / 2 + overhang;
+  const iw = Math.max(0.3, hw - Math.min(hw, hd) * 0.42), id = Math.max(0.3, hd - Math.min(hw, hd) * 0.42);
+  const k = h * 0.72, top = h;
+  const tri = [];
+  const T = (a, b, c) => tri.push(...a, ...b, ...c);
+  const Q = (a, b, c, d2) => { T(a, b, c); T(a, c, d2); };
+  const B = [[-hw, 0, hd], [hw, 0, hd], [hw, 0, -hd], [-hw, 0, -hd]];
+  const M = [[-iw, k, id], [iw, k, id], [iw, k, -id], [-iw, k, -id]];
+  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; Q(B[i], B[j], M[j], M[i]); }
+  // shallow top
+  const cx = iw * 0.5, cz = id * 0.5;
+  Q(M[0], M[1], [cx, top, -cz], [-cx, top, -cz]);
+  Q(M[2], M[3], [-cx, top, cz], [cx, top, cz]);
+  Q(M[1], M[2], [cx, top, -cz], [cx, top, cz]);
+  Q(M[3], M[0], [-cx, top, cz], [-cx, top, -cz]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(tri, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+// ---- townhouse row along a street frontage ----
+// Builds continuous rows of attached houses with party walls, varied widths/heights/roofs,
+// cornices, chimneys, dormers, and a ground-floor shop/plinth band.
+// frontages: list of { x0, z0, x1, z1, nx, nz, depth }  (start/end of the frontage line, outward normal)
+export function buildTownhouseRows(frontages, {
+  baseY = () => 0, seed = 1, palette = 'baroque', floorH = 3.5, bayW = 3.0,
+  minW = 7, maxW = 15, minH = 11, maxH = 19, roofTiles = null, detail = true,
+  groundBand = 0x6e655a, corniceCol = 0xd8d0c0,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'townhouse-rows';
+  let s = seed;
+  const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  const bBatch = new BuildingBatch();
+  const roofs = roofTiles || [roofMaterial(0x8a5a44), roofMaterial(0x6e4a3a), roofMaterial(0x55595e), roofMaterial(0x5d7468), roofMaterial(0x4a4e53)];
+  const rBatches = roofs.map(() => new GeoBatch());
+  const trim = new GeoBatch();
+  const chim = new GeoBatch();
+  const dorm = new GeoBatch();
+  const unitBox = new THREE.BoxGeometry(1, 1, 1); unitBox.translate(0, 0.5, 0);
+  const blobs = [];
+  let houses = 0;
+  const _groundC = new THREE.Color(groundBand), _corniceC = new THREE.Color(corniceCol);
+  for (const f of frontages) {
+    const dx = f.x1 - f.x0, dz = f.z1 - f.z0;
+    const len = Math.hypot(dx, dz);
+    if (len < minW) continue;
+    const ux = dx / len, uz = dz / len;
+    const ry = Math.atan2(ux, uz) + Math.PI / 2; // local x along the frontage
+    const n = Math.max(1, Math.round(len / ((minW + maxW) / 2)));
+    const cuts = [0];
+    for (let i = 1; i < n; i++) cuts.push(i / n + (rnd() - 0.5) * 0.45 / n);
+    cuts.push(1);
+    const depth = f.depth || 13;
+    for (let i = 0; i < n; i++) {
+      const a = cuts[i] * len, b = cuts[i + 1] * len;
+      const w = b - a;
+      const mid = (a + b) / 2;
+      const cx = f.x0 + ux * mid - f.nx * depth / 2;
+      const cz = f.z0 + uz * mid - f.nz * depth / 2;
+      const by = typeof baseY === 'function' ? baseY(cx, cz) : baseY;
+      let h = minH + rnd() * (maxH - minH);
+      h = Math.round(h / floorH) * floorH + 0.6;
+      const dep = depth * (0.92 + rnd() * 0.12);
+      // local axes: width along frontage, depth inward
+      const alongX = Math.abs(ux) > Math.abs(uz);
+      const bw = alongX ? w : dep, bd = alongX ? dep : w;
+      bBatch.add(unitBox, trs(cx, by, cz, 0, bw + 0.05, h, bd + 0.05), [bw, h, bd], [cx, by, cz]);
+      const ri = Math.floor(rnd() * roofs.length);
+      const roll = rnd();
+      const rh = 3.2 + rnd() * 2.4;
+      if (roll < 0.42) rBatches[ri].add(gableRoofGeo(bw, bd, rh, 0.35), trs(cx, by + h, cz));
+      else if (roll < 0.72) rBatches[ri].add(hipRoofGeo(bw, bd, rh, 0.35), trs(cx, by + h, cz));
+      else rBatches[ri].add(mansardRoofGeo(bw, bd, rh + 0.8, 0.25), trs(cx, by + h, cz));
+      // cornice band just under the eaves
+      trim.add(unitBox, trs(cx, by + h - 0.55, cz, 0, bw + 0.5, 0.55, bd + 0.5), _corniceC);
+      // ground-floor band (shopfront / rusticated stone), slightly proud on the street side
+      trim.add(unitBox, trs(cx + f.nx * 0.08, by, cz + f.nz * 0.08, 0, alongX ? bw + 0.02 : bd + 0.2, floorH * 0.95, alongX ? bd + 0.2 : bw + 0.02), _groundC);
+      if (detail) {
+        const nc = 1 + (rnd() < 0.4 ? 1 : 0);
+        for (let c = 0; c < nc; c++) {
+          const off = (rnd() - 0.5) * w * 0.6;
+          const px = cx + ux * off, pz = cz + uz * off;
+          chim.add(unitBox, trs(px, by + h + rh * 0.45, pz, 0, 0.9, rh * 0.9 + 1.0, 0.7));
+        }
+        if (rnd() < 0.6 && w > 7) {
+          const nd = Math.max(1, Math.floor(w / 4.5));
+          for (let q = 0; q < nd; q++) {
+            const off = ((q + 0.5) / nd - 0.5) * w * 0.8;
+            const px = cx + ux * off + f.nx * (dep / 2 - 1.2), pz = cz + uz * off + f.nz * (dep / 2 - 1.2);
+            dorm.add(unitBox, trs(px, by + h + 0.5, pz, ry, 1.5, 1.7, 1.4));
+          }
+        }
+      }
+      blobs.push([cx, by + 0.05, cz, bw, bd, 0]);
+      houses++;
+    }
+  }
+  if (!bBatch.empty) {
+    const m = new THREE.Mesh(bBatch.build(), facadeMaterial({ floorH, bayW, palette }));
+    m.castShadow = true; m.receiveShadow = true; grp.add(m);
+  }
+  rBatches.forEach((rb, k) => { if (!rb.empty) { const m = new THREE.Mesh(rb.build(), roofs[k]); m.castShadow = true; m.receiveShadow = true; grp.add(m); } });
+  if (trim.count) {
+    // vertex colours: cornices light, ground bands darker
+    const g = trim.build();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86 }));
+    m.castShadow = true; m.receiveShadow = true; grp.add(m);
+  }
+  if (chim.count) { const m = new THREE.Mesh(chim.build(), new THREE.MeshStandardMaterial({ color: 0x8d7a68, roughness: 0.9 })); m.castShadow = true; grp.add(m); }
+  if (dorm.count) { const m = new THREE.Mesh(dorm.build(), new THREE.MeshStandardMaterial({ color: 0xcfc6b6, roughness: 0.85 })); m.castShadow = true; grp.add(m); }
+  grp.userData.houses = houses;
+  grp.userData.blobs = blobs;
+  return grp;
+}
+
+// ---- satellite countryside on a terrain mesh ----
+// mix(innerRadius..outerRadius): inside inner keep the existing look, outside show the photo.
+export function applySatelliteGround(mesh, url, { extentM, unitsPerM = 1, center = [0, 0], inner = [300, 520], haze = [1500, 9000], hazeColor = [0.74, 0.80, 0.86], tint = [1, 1, 1], satMix = 1.0 } = {}) {
+  const tex = new THREE.TextureLoader().load(url);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  const mat = mesh.material;
+  const ext = extentM * unitsPerM;
+  // bake satellite uv into the geometry (world xz -> image), keep the old detail map as a tint
+  {
+    const g = mesh.geometry; g.computeBoundingBox();
+    const pos = g.attributes.position; const uv = g.attributes.uv;
+    mesh.updateWorldMatrix(true, false);
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mesh.matrixWorld);
+      uv.setXY(i, (v.x - center[0]) / ext + 0.5, 0.5 - (v.z - center[1]) / ext);
+    }
+    uv.needsUpdate = true;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    mat.userData.detailMap = mat.map;
+    mat.map = tex;
+    tex.repeat.set(1, 1); tex.offset.set(0, 0);
+  }
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uSat = { value: tex };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vSatPos;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvSatPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vSatPos; uniform sampler2D uSat;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  vec2 suv = vec2((vSatPos.x - ${center[0].toFixed(2)}) / ${ext.toFixed(2)} + 0.5, 0.5 - (vSatPos.z - ${center[1].toFixed(2)}) / ${ext.toFixed(2)});
+  vec3 sat = texture2D(map, vMapUv).rgb * vec3(${tint.map((v) => v.toFixed(3)).join(', ')});
+  float rr = length(vSatPos.xz);
+  float k = smoothstep(${inner[0].toFixed(1)}, ${inner[1].toFixed(1)}, rr) * ${satMix.toFixed(3)};
+  // outside the photo, continue with its edge colour softened
+  diffuseColor.rgb = mix(diffuseColor.rgb, sat, k);
+}`);
+    if (haze) shader.fragmentShader = shader.fragmentShader
+      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+{ float hd = length(vSatPos.xz - cameraPosition.xz); float hz = smoothstep(${haze[0].toFixed(1)}, ${haze[1].toFixed(1)}, hd); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(${hazeColor.map((v) => v.toFixed(3)).join(', ')}), hz * 0.85); }`);
+  };
+  mat.customProgramCacheKey = () => 'r2sat' + url + ext + inner.join(',');
+  mat.needsUpdate = true;
+  return tex;
 }

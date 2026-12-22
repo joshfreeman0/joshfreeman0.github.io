@@ -352,8 +352,8 @@ label('Fowling Pond, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,1
 let night = false;
 const PBR_CAPITAL_OPTS = {
   fowling:   { shadowExtent: 900, fogScale: 0.24, sunDistance: 1650, shadowCenter: [0, 0, 0] },
-  magdeburg: { shadowExtent: 260, fogScale: 1.00, sunDistance: 480, shadowCenter: [0, 0, -10] },
-  danubia:   { shadowExtent: 950, fogScale: 0.22, sunDistance: 1650, shadowCenter: [120, 0, -40], duskExposure: 1.6, duskHemi: 1.7, duskSun: 1.9 },
+  magdeburg: { lowSun: true, shadowExtent: 260, fogScale: 1.00, sunDistance: 480, shadowCenter: [0, 0, -10] },
+  danubia:   { lowSun: true, shadowExtent: 950, fogScale: 0.22, sunDistance: 1650, shadowCenter: [120, 0, -40], duskExposure: 1.6, duskHemi: 1.7, duskSun: 1.9 },
   nordia:    { shadowExtent: 420, fogScale: 0.55, sunDistance: 760, shadowCenter: [0, 0, 20] },
   scandia:   { shadowExtent: 380, fogScale: 0.60, sunDistance: 700, shadowCenter: [0, 0, -10] },
   albion:    { shadowExtent: 420, fogScale: 0.25, sunDistance: 850, shadowCenter: [0, 0, 0] },

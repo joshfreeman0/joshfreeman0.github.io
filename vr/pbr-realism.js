@@ -1092,12 +1092,18 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
     skyMat.uniforms.uCloudOpacity.value = p.cloudOpacity;
 
     sunLight.color.set(p.sunColor);
+    // round 2b: warm, lower sun with less flat fill for Magdeburg / Danubia daylight
+    let sunDirUse = p.sunDir;
+    if (activeOpts.lowSun && currentMode === 'noon') {
+      sunDirUse = new THREE.Vector3(p.sunDir.x * 1.25, p.sunDir.y * 0.58, p.sunDir.z * 1.25).normalize();
+      sunLight.color.set(0xFFD2A0);
+    }
     sunLight.intensity = (currentMode === 'dusk' && activeOpts.duskSun) ? activeOpts.duskSun : p.sunIntensity;
     const sc = activeOpts.shadowCenter || [0, 0, -10];
     const sDist = activeOpts.sunDistance || 480;
     const sExt = activeOpts.shadowExtent || 260;
     sunLight.target.position.set(sc[0], sc[1], sc[2]);
-    sunLight.position.set(sc[0], sc[1], sc[2]).addScaledVector(p.sunDir, sDist);
+    sunLight.position.set(sc[0], sc[1], sc[2]).addScaledVector(sunDirUse, sDist);
     sunLight.shadow.camera.left = -sExt;
     sunLight.shadow.camera.right = sExt;
     sunLight.shadow.camera.top = sExt;
@@ -1108,7 +1114,7 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
 
     hemiLight.color.set(p.hemiSky);
     hemiLight.groundColor.set(p.hemiGround);
-    hemiLight.intensity = (currentMode === 'dusk' && activeOpts.duskHemi) ? activeOpts.duskHemi : p.hemiIntensity;
+    hemiLight.intensity = (currentMode === 'dusk' && activeOpts.duskHemi) ? activeOpts.duskHemi : p.hemiIntensity * (activeOpts.lowSun && currentMode === 'noon' ? 0.72 : 1);
 
     rimLight.color.set(p.rimColor);
     rimLight.intensity = p.rimIntensity;

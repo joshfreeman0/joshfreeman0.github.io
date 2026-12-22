@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeVrPortal } from './danubia.js?v=danubia4';
+import { placePhotoTrees, buildTownhouseRows, applySatelliteGround, blobShadows, surfaceMaterial, LIGHT_DETAIL } from './realism-round2.js?v=real2b';
 import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials, createRealisticWaterMaterial } from './pbr-realism.js?v=real1';
 
 // ============================================================================
@@ -682,6 +683,7 @@ export async function buildMagdeburg(waterMat, renderer) {
       dummy.updateMatrix();
       inst.setMatrixAt(i, dummy.matrix);
     });
+    inst.name = 'legacy-town-blocks';
     group.add(inst);
   });
 
@@ -695,6 +697,7 @@ export async function buildMagdeburg(waterMat, renderer) {
       dummy.updateMatrix();
       inst.setMatrixAt(i, dummy.matrix);
     });
+    inst.name = 'legacy-town-blocks';
     group.add(inst);
   });
 
@@ -707,6 +710,7 @@ export async function buildMagdeburg(waterMat, renderer) {
       dummy.updateMatrix();
       cInst.setMatrixAt(i, dummy.matrix);
     });
+    cInst.name = 'legacy-town-blocks';
     group.add(cInst);
   }
 
@@ -755,6 +759,7 @@ export async function buildMagdeburg(waterMat, renderer) {
     crownInst.setColorAt(i, leafCol);
   });
   crownInst.instanceColor.needsUpdate = true;
+  trunkInst.name = crownInst.name = 'legacy-trees';
   group.add(trunkInst, crownInst);
 
   // Instanced Ornate Wrought-Iron & Glowing Warm-Amber Streetlamps
@@ -864,6 +869,89 @@ export async function buildMagdeburg(waterMat, renderer) {
     () => ({ x: hsrX + 28, z: hsrZ, y: hsrY + 0.5, face: [hsrX, hsrZ], banner: 'MAGDEBURG · GRAND CENTRAL HSR TERMINAL' }),
     () => ({ x: gX - 18, z: gZ, y: gY + 0.4, face: [gX, gZ], banner: 'MAGDEBURG · EAST ELBE FORMAL GARDENS' }),
   ];
+
+
+  // ==========================================================================
+  // ROUND 2b: satellite countryside, townhouse perimeter blocks, photo trees
+  // ==========================================================================
+  {
+    group.traverse((o) => { if (o.name === 'legacy-town-blocks' || o.name === 'legacy-trees') o.visible = false; });
+    // real ESRI World Imagery of the Magdeburg plain, 24 x 24 km, 1 unit = 1 m
+    applySatelliteGround(terrain, new URL('./realism-assets/magdeburg-sat24.jpg', import.meta.url).href, {
+      extentM: 24000, unitsPerM: 1, inner: [250, 470], haze: [900, 5200], hazeColor: [0.76, 0.82, 0.88], tint: [1.02, 1.02, 0.98],
+    });
+    terrain.material.color.set(0xffffff);
+
+    let sd = 5150;
+    const rr = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+    const frontages = [];
+    const courtItems = [];
+    const streetTrees = [];
+    const PX = 48, PZ = 44, ST = 13; // block pitch and street width (m)
+    for (let bx = -240; bx < 240; bx += PX) {
+      for (let bz = -240; bz < 240; bz += PZ) {
+        const x0 = bx + ST / 2, x1 = bx + PX - ST / 2, z0 = bz + ST / 2, z1 = bz + PZ - ST / 2;
+        const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+        const corners = [[x0, z0], [x1, z0], [x0, z1], [x1, z1], [cx, cz]];
+        if (!corners.every(([x, z]) => isClearForBuilding(x, z) && rawTerrainY(x, z) > 1.2)) continue;
+        const depth = 12.5;
+        frontages.push({ x0, z0, x1, z1: z0, nx: 0, nz: -1, depth });
+        frontages.push({ x0, z0: z1, x1, z1, nx: 0, nz: 1, depth });
+        frontages.push({ x0, z0: z0 + depth, x1: x0, z1: z1 - depth, nx: -1, nz: 0, depth });
+        frontages.push({ x0: x1, z0: z0 + depth, x1: x1, z1: z1 - depth, nx: 1, nz: 0, depth });
+        courtItems.push([cx, cz, x1 - x0 - depth * 2, z1 - z0 - depth * 2]);
+        for (let t = 0; t < 3; t++) {
+          const tx = x0 + (t + 0.5) * (x1 - x0) / 3;
+          streetTrees.push([tx, rawTerrainY(tx, z0 - ST / 2 - 2.2), z0 - ST / 2 - 2.2, 0.75 + rr() * 0.35]);
+          if (rr() < 0.6) streetTrees.push([tx + 3, rawTerrainY(tx, z1 + ST / 2 + 2.2), z1 + ST / 2 + 2.2, 0.75 + rr() * 0.35]);
+        }
+      }
+    }
+    const rows = buildTownhouseRows(frontages, {
+      baseY: (x, z) => rawTerrainY(x, z), seed: 77, palette: 'magdeburg', floorH: 3.6, bayW: 3.0,
+      minW: 8, maxW: 16, minH: 12, maxH: 20,
+      groundBand: 0x5f584e, corniceCol: 0xd9d2c2,
+    });
+    group.add(rows);
+    const bs = blobShadows(rows.userData.blobs, { spread: 1.25, opacity: 0.5 });
+    if (bs) group.add(bs);
+    // courtyards: gardens behind the frontages
+    const courtTrees = [];
+    {
+      const plane = new THREE.PlaneGeometry(1, 1); plane.rotateX(-Math.PI / 2);
+      const cb = [];
+      courtItems.forEach(([cx, cz, w, d]) => {
+        if (w > 3 && d > 3) { cb.push([cx, rawTerrainY(cx, cz) + 0.08, cz, w, d]); if (rr() < 0.8) courtTrees.push([cx + (rr() - 0.5) * w * 0.4, rawTerrainY(cx, cz), cz + (rr() - 0.5) * d * 0.4, 0.7 + rr() * 0.4]); }
+      });
+      if (cb.length) {
+        const cm = new THREE.InstancedMesh(plane, surfaceMaterial('gravel', { tile: 3.0, color: 0x8f9a72 }), cb.length);
+        const dm = new THREE.Object3D();
+        cb.forEach(([x, y, z, w, d], i) => { dm.position.set(x, y, z); dm.rotation.set(0, 0, 0); dm.scale.set(w, 1, d); dm.updateMatrix(); cm.setMatrixAt(i, dm.matrix); });
+        cm.receiveShadow = true; group.add(cm);
+      }
+    }
+    // trees: photo billboards, several species and sizes
+    const trees = [];
+    treeCoords.forEach(([x, y, z, sc]) => trees.push([x, y, z, sc * 1.05]));
+    streetTrees.forEach((t) => trees.push(t));
+    courtTrees.forEach((t) => trees.push(t));
+    // outer woodland belts and field-edge rows on the plain
+    for (let i = 0; i < 2600; i++) {
+      const px = (rr() - 0.5) * 2400, pz = (rr() - 0.5) * 2400;
+      const r = Math.hypot(px, pz);
+      if (r < 236) continue;
+      if (inElbe(px, pz) || Math.abs(px - elbeCenterX(pz)) < elbeHalfWidth(pz) + 14) continue;
+      if (inCanal(px, pz)) continue;
+      const clump = Math.sin(px * 0.011 + 1.3) * Math.cos(pz * 0.013) + 0.5 * Math.sin(px * 0.031 - pz * 0.027);
+      if (clump < 0.35 && rr() < 0.85) continue;
+      const py = rawTerrainY(px, pz);
+      if (py < 1.0) continue;
+      trees.push([px, py, pz, 0.9 + rr() * 0.9]);
+    }
+    const pt = placePhotoTrees(trees, { tiles: [0, 1, 2, 3, 7], height: 12, width: 9, castShadow: false });
+    if (pt) group.add(pt);
+    group.userData.round2b = { houses: rows.userData.houses, trees: trees.length };
+  }
 
   const tick = (t) => pbr.tick(t);
   const setLightMode = (mode) => pbr.setEmissiveForMode(mode);
