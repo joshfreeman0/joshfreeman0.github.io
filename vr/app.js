@@ -10,6 +10,7 @@ import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicCo
 import { buildAlbion } from './albion.js?v=real1';
 import { buildNL3 } from './nl3.js?v=real1';
 import { buildWorldMap } from './world-map.js?v=worldpan1';
+import { updateFloatingLabels } from './realism-round2.js?v=real2';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
 import { buildLugdunum } from './lugdunum.js?v=world3';
@@ -709,8 +710,8 @@ async function switchWorld(name, opts = {}) {
     if (!opts.skipDefaultCamera) focusWorldRegion(opts.region || 'all', { instant: !!opts.instant });
   } else {
     const viewKey = opts.fromWorldMap
-      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'magdeburg' ? 'm-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview')
-      : (name === 'danubia' ? 'd-overview' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'magdeburg' ? 'm-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview');
+      ? (name === 'tristate' ? 't-oval-high' : name === 'danubia' ? 'd-city' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'magdeburg' ? 'm-overview' : name === 'albion' ? 'a-overview' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview')
+      : (name === 'danubia' ? 'd-city' : name === 'nordia' ? 'n-overview' : name === 'scandia' ? 's-overview' : name === 'magdeburg' ? 'm-overview' : name === 'albion' ? 'a-overview' : name === 'tristate' ? 't-arrival' : name === 'palaces' ? targetPalaceSpot : isRomanWorld(name) ? name + ':t-overview' : 'overview');
     const v = views[viewKey];
     if (v) {
       if (opts.instant) {
@@ -902,7 +903,7 @@ async function flyBetweenWorlds(targetWorld) {
     await switchWorld(targetWorld);
     return;
   }
-  const destViewKey = targetWorld === 'albion' ? 'a-overview' : targetWorld === 'tristate' ? 't-arrival' : targetWorld === 'danubia' ? 'd-overview' : targetWorld === 'nordia' ? 'n-overview' : targetWorld === 'scandia' ? 's-overview' : 'overview';
+  const destViewKey = targetWorld === 'albion' ? 'a-overview' : targetWorld === 'tristate' ? 't-arrival' : targetWorld === 'danubia' ? 'd-city' : targetWorld === 'nordia' ? 'n-overview' : targetWorld === 'scandia' ? 's-overview' : 'overview';
   const startP = camera.position.clone();
   const startT = controls.target.clone();
   const climbP = startP.clone().add(new THREE.Vector3(0, 680, -320));
@@ -1164,6 +1165,7 @@ renderer.setAnimationLoop(() => {
   for (const S of smokeSets) { const a = S.pts.geometry.attributes.position; for (let i = 0; i < S.smoke.length; i++) { const p = S.smoke[i]; const k = (p.t + t * 0.06) % 1; a.setXYZ(i, p.x + Math.sin(t * 0.4 + p.s * 6) * k * 2.5 + k * 3, p.y + k * 14, p.z + Math.cos(t * 0.3 + p.s * 6) * k * 2); } a.needsUpdate = true; }
   for (const f of fires) { const s = 0.85 + Math.sin(t * 13 + f.position.x) * 0.1 + Math.random() * 0.08; f.scale.set(1, s, 1); }
   if (night) for (const fl of fireLights) fl.intensity = 2.6 + Math.random() * 0.8;
+  if (!renderer.xr.isPresenting) updateFloatingLabels(scene, camera, renderer);
   renderer.render(scene, camera);
 });
 if (innerWidth >= 960 && !_urlSpot) $('info').classList.remove('hide');
@@ -1182,4 +1184,4 @@ else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant:
 else if (initSpot === 'vesta' || initSpot === 'vestals' || initSpot === 'house-of-the-vestals') { await switchWorld('roma', { instant: true, keepUrl: true }); await (roma && roma.group.userData.modelsReady); goTo(initSpot === 'house-of-the-vestals' ? 'roma:t-atrium-close' : 'roma:t-vesta-close'); status(''); } // ?spot=vesta -> Temple of Vesta & House of the Vestals close-up
 else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); status(''); }
 else { document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); }
-window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
+window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, sceneRef: () => scene, camRef: () => camera, perf: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }), albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };

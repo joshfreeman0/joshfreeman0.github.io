@@ -3,6 +3,7 @@ import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, creat
 // Scandia — Norway–Sweden Peninsula Administrative Capital at Svinesund / Iddefjord (59.0975° N, 11.2706° E).
 // Restored from the original Svinesund Nordic capital build; Nordia now stands at the Øresund chokepoint.
 import { makeVrPortal } from './danubia.js?v=danubia4';
+import { GeoBatch, BuildingBatch, trs, hipRoofGeo, surfaceMaterial, facadeMaterial, roofMaterial, blobShadows, placeTreesLOD, LIGHT_DETAIL, addMacroVariation, surfaceTexture } from './realism-round2.js?v=real2';
 
 export const SCANDIA_CENTER = { lat: 59.0975, lon: 11.2706, name: 'Svinesund / Iddefjord · Norway–Sweden' };
 
@@ -117,9 +118,9 @@ export async function buildScandia(waterMat, renderer) {
   tGeo.rotateX(-Math.PI / 2);
   const pos = tGeo.attributes.position;
   const col = new Float32Array(pos.count * 3);
-  const cRock = new THREE.Color(0x6e706e);
-  const cGrass = new THREE.Color(0x3f633e);
-  const cForest = new THREE.Color(0x2a4530);
+  const cRock = new THREE.Color(0x8a877c);
+  const cGrass = new THREE.Color(0x6f8449);
+  const cForest = new THREE.Color(0x53683a); // round 2: lit forest floor (was 0x2a4530, nearly black)
   const cSand = new THREE.Color(0xb8af9c);
   const cTmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
@@ -140,6 +141,7 @@ export async function buildScandia(waterMat, renderer) {
   tGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   tGeo.computeVertexNormals();
   const terrainMesh = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, normalMap: pbr.grassTerrainNrm, normalScale: new THREE.Vector2(0.45, 0.45), vertexColors: true, roughness: 0.94 }));
+  addMacroVariation(terrainMesh.material, { macro: 0.14, macroScale: 0.02, detail: surfaceTexture('forest'), detailScale: 0.06, detailMix: 0.45 });
   terrainMesh.receiveShadow = true;
   group.add(terrainMesh);
   groundMeshes.push(terrainMesh);
@@ -500,7 +502,9 @@ export async function buildScandia(waterMat, renderer) {
   group.userData.ringStones = ringStones.map((s) => ({ id: 'S-' + String(s.k + 1).padStart(2, '0'), deg: s.deg, witness: s.witness }));
 
   // 9B. NORWEGIAN–SWEDISH WATERFRONT & HILLSIDE NEOCLASSICAL TOWN QUARTERS
+  const r2Before = group.children.length;
   const townZones = [];
+  const r2Blocks = [];
   const placeScandiaBlock = (cx, cz, w, d, h, ry = 0, idx = 1) => {
     const y0 = rawTerrainY(cx, cz);
     const yMin = Math.min(
@@ -526,6 +530,7 @@ export async function buildScandia(waterMat, renderer) {
       seed: idx * 1.37 + cx * 0.19
     });
     townZones.push([cx, cz, Math.max(w, d) * 0.72 + 4]);
+    r2Blocks.push([cx, cz, w, d, h, ry, y0, yMin, idx]);
   };
 
   // Norway Bank — West Quarter (Oslo / Karl Johans style terraced town blocks)
@@ -568,6 +573,93 @@ export async function buildScandia(waterMat, renderer) {
     placeScandiaBlock(ex, ez, 15, 11, 9.6, 0, bIdx++);
   }
 
+
+  // ==========================================================================
+  // ROUND 2: streets, quays and round-2 facades for the town quarters
+  // ==========================================================================
+  {
+    for (let i = r2Before; i < group.children.length; i++) group.children[i].visible = false; // round-1 town blocks kept, hidden
+    const facMat = facadeMaterial({ floorH: 3.4, bayW: 3.0, palette: 'nordic' });
+    const roofs = [roofMaterial(0x8b4a34), roofMaterial(0x3f4750), roofMaterial(0x74402f), roofMaterial(0x4a6a66)];
+    const bb = new BuildingBatch();
+    const rb = roofs.map(() => new GeoBatch());
+    const unit = new THREE.BoxGeometry(1, 1, 1); unit.translate(0, 0.5, 0);
+    const blobs = [];
+    const groundBatch = new GeoBatch();
+    const plane = new THREE.PlaneGeometry(1, 1); plane.rotateX(-Math.PI / 2);
+    // terrain-following patch
+    const patch = (x0, x1, z0, z1, lift, step = 3) => {
+      const nx = Math.max(1, Math.ceil((x1 - x0) / step)), nz = Math.max(1, Math.ceil((z1 - z0) / step));
+      const pos = [], idx = [];
+      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+        const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz;
+        pos.push(x, rawTerrainY(x, z) + lift, z);
+      }
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+        const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx); g.computeVertexNormals();
+      return g;
+    };
+    r2Blocks.forEach(([cx, cz, w, d, h, ry, y0, yMin, idx]) => {
+      const sink = Math.max(1.8, (y0 - yMin) + 1.6);
+      const base = y0 - sink;
+      const H = h + sink;
+      const k = idx % roofs.length;
+      bb.add(unit, trs(cx, base, cz, ry, w, H, d), [w, H, d], [cx, base, cz]);
+      const rh = Math.min(4.2, Math.min(w, d) * 0.34);
+      rb[k].add(hipRoofGeo(w, d, rh, 0.5), trs(cx, base + H, cz, ry));
+      blobs.push([cx, y0 + 0.08, cz, w + 1, d + 1, ry]);
+    });
+    if (!bb.empty) { const m = new THREE.Mesh(bb.build(), facMat); m.castShadow = true; m.receiveShadow = true; group.add(m); }
+    rb.forEach((b, k) => { if (!b.empty) { const m = new THREE.Mesh(b.build(), roofs[k]); m.castShadow = true; m.receiveShadow = true; group.add(m); } });
+    const bs = blobShadows(blobs, { spread: 1.25, opacity: 0.5 });
+    if (bs) group.add(bs);
+
+    // paved town ground + street grid through each quarter
+    const quarters = [
+      [-139, -71, -131, -37],   // Norway west quarter
+      [69, 111, -131, -41],     // Norway east quarter
+      [65, 145, 39, 123],       // Sweden east quarter
+      [-131, -67, 63, 123],     // Sweden west quarter
+      [-62, 62, -115, -75],     // parliament esplanade wings
+      [-56, 56, 59, 101],       // high court wings
+    ];
+    const paveTown = surfaceMaterial('street', { tile: 3.0, macro: 0.10, macroScale: 0.015, color: 0xcfc8ba });
+    const roadMat = surfaceMaterial('street', { tile: 2.4, macro: 0.08, macroScale: 0.02, color: 0xaaa59b });
+    const paveBatch = new GeoBatch(), roadBatch = new GeoBatch();
+    for (const [x0, x1, z0, z1] of quarters) {
+      paveBatch.add(patch(x0, x1, z0, z1, 0.10, 4));
+      // streets between the block rows (blocks are spaced 22 in x, 19 in z)
+      for (let gx = x0 + 11; gx < x1; gx += 22) roadBatch.add(patch(gx - 2.6, gx + 2.6, z0, z1, 0.16, 4));
+      for (let gz = z0 + 9.5; gz < z1; gz += 19) roadBatch.add(patch(x0, x1, gz - 2.4, gz + 2.4, 0.17, 4));
+    }
+    if (!paveBatch.empty) { const m = new THREE.Mesh(paveBatch.build(), paveTown); m.receiveShadow = true; group.add(m); }
+    if (!roadBatch.empty) { const m = new THREE.Mesh(roadBatch.build(), roadMat); m.receiveShadow = true; group.add(m); }
+
+    // granite quays along both fjord banks near the town
+    const quayMat = pbr.quayStone;
+    const quayBatch = new GeoBatch();
+    const quayTop = surfaceMaterial('paving', { tile: 3.2, macro: 0.08, macroScale: 0.02 });
+    const quayTopBatch = new GeoBatch();
+    for (const side of [-1, 1]) {
+      for (let x = -120; x <= 120; x += 4) {
+        const czf = fjordCenterZ(x), hw = fjordHalfW(x);
+        const zEdge = czf + side * (hw - 1.0);
+        const yTop = Math.max(rawTerrainY(x, czf + side * (hw + 6)), 1.2);
+        const wall = new THREE.BoxGeometry(4.05, yTop + 4.6, 1.6);
+        quayBatch.add(wall, trs(x, (yTop - 4.6) / 2, zEdge));
+        quayTopBatch.add(plane, trs(x, yTop + 0.05, zEdge + side * 3.2, 0, 4.05, 1, 5.2));
+      }
+    }
+    { const m = new THREE.Mesh(quayBatch.build(), quayMat); m.castShadow = true; m.receiveShadow = true; group.add(m); }
+    { const m = new THREE.Mesh(quayTopBatch.build(), quayTop); m.receiveShadow = true; group.add(m); }
+    group.userData.r2Blocks = r2Blocks.length;
+  }
+
   // 10. INSTANCED ORGANIC NORDIC SPRUCE FORESTS FRAMING THE GRANITE CLIFFS
   const pineCoords = [];
   let seed = 1337;
@@ -601,7 +693,9 @@ export async function buildScandia(waterMat, renderer) {
     fc.setHex(scaPal[i % scaPal.length]);
     folInst.setColorAt(i, fc);
   });
+  trunkInst.visible = false; folInst.visible = false; // round 1 spruce kept, hidden
   group.add(trunkInst, folInst);
+  group.add(placeTreesLOD(pineCoords.map(([px, py, pz, sc]) => [px, py - 0.15, pz, sc]), { kind: 'conifer', focus: [0, -10], nearDist: LIGHT_DETAIL ? 420 : 800, height: 11.6, radius: 2.8 }));
 
   // 11. IN-VR WORLD PORTALS (All clicks keep Josh inside VR)
   const addPortal = (p) => { group.add(p.group); portals.push(p.hitMesh); };
