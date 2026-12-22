@@ -415,9 +415,43 @@ function setNight(v) {
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.82; controls.minDistance = 8; controls.maxDistance = 16000;
 controls.screenSpacePanning = false;
-// Desktop world map: left-drag pans (right-drag rotates); every other world keeps the default buttons. Touch is unaffected.
-const syncDesktopMouseButtons = () => { const onMap = activeWorld === 'world'; controls.mouseButtons.LEFT = onMap ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.mouseButtons.RIGHT = onMap ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN; };
+// Desktop (every city and the world map): left-drag pans across the ground like Google Maps; right-drag, or Shift/Ctrl/Cmd + left-drag, rotates. Touch is unaffected.
+const syncDesktopMouseButtons = () => { controls.mouseButtons.LEFT = THREE.MOUSE.PAN; controls.mouseButtons.RIGHT = THREE.MOUSE.ROTATE; };
 syncDesktopMouseButtons();
+// Mouse drags follow the pointer 1:1 like Google Maps: each mouse press drops any leftover glide from the
+// previous drag (damping keeps it moving for many frames when rendering is slow), and damping stays off
+// until the mouse button is released. Touch and VR are unaffected.
+{
+  let mouseDragging = false;
+  const dropLeftoverGlide = () => {
+    if (!controls.enableDamping) return;
+    const p = camera.position.clone(), t = controls.target.clone();
+    controls.enableDamping = false; controls.update();
+    camera.position.copy(p); controls.target.copy(t); camera.lookAt(t);
+  };
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || renderer.xr.isPresenting) return;
+    dropLeftoverGlide();
+    mouseDragging = true;
+  }, { capture: true });
+  const endMouseDrag = (e) => {
+    if (!mouseDragging || (e && e.pointerType && e.pointerType !== 'mouse')) return;
+    mouseDragging = false;
+    controls.enableDamping = true;
+  };
+  addEventListener('pointerup', endMouseDrag);
+  addEventListener('pointercancel', endMouseDrag);
+}
+// Desktop-only, unobtrusive hint for the map-style mouse controls (never shown on touch screens or in VR).
+if (typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth > 768) {
+  const hint = document.createElement('div');
+  hint.id = 'draghint';
+  hint.textContent = 'Drag to move \u00b7 Shift-drag to turn';
+  hint.style.cssText = 'position:fixed;left:10px;bottom:58px;z-index:5;pointer-events:none;font:12px system-ui,-apple-system,Segoe UI,sans-serif;color:rgba(255,255,255,.86);background:rgba(19,41,75,.55);padding:3px 9px;border-radius:9px;letter-spacing:.1px';
+  document.body.appendChild(hint);
+  // flyOn is declared later (let), so only read it once the app has started.
+  setInterval(() => { if (!(window.__fp && window.__fp.ready)) return; hint.style.display = (flyOn || renderer.xr.isPresenting) ? 'none' : 'block'; }, 500);
+}
 const views = {
   southfill: { p: [-1289, groundAt(-1029, 463) + 220, 723], t: [-1029, groundAt(-1029, 463), 463] },
   eastfill: { p: [511, groundAt(771, 13) + 220, 273], t: [771, groundAt(771, 13), 13] },
@@ -857,7 +891,7 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
     }
   });
 }
-// Desktop world map: horizontal wheel / trackpad swipe and Shift+wheel pan sideways; arrow keys pan (scaled to zoom distance).
+// Desktop: horizontal wheel / trackpad swipe and Shift+wheel pan sideways (world map); arrow keys / WASD pan (scaled to zoom distance) in every city and the world map.
 {
   const panByPixels = (dx, dy) => {
     const el = renderer.domElement;
@@ -871,6 +905,7 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
   };
   const cancelFlights = () => { fly = null; worldFlight = null; };
   const desktopWorldMap = () => activeWorld === 'world' && controls.enabled && !flyOn && !renderer.xr.isPresenting;
+  const desktopNav = () => controls.enabled && !flyOn && !renderer.xr.isPresenting;
   renderer.domElement.addEventListener('wheel', (e) => {
     if (!desktopWorldMap() || !controls.enablePan || e.ctrlKey || e.metaKey) return;
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? (renderer.domElement.clientHeight || 1) : 1;
@@ -882,14 +917,16 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
     panByPixels(-dx, 0); // swipe/scroll right shows what is to the right
   }, { capture: true, passive: false });
   addEventListener('keydown', (e) => {
-    if (!desktopWorldMap() || !controls.enablePan || !/^Arrow(Left|Right|Up|Down)$/.test(e.code)) return;
+    if (!desktopNav() || !controls.enablePan) return;
+    const keyPan = { ArrowLeft: [1, 0], KeyA: [1, 0], ArrowRight: [-1, 0], KeyD: [-1, 0], ArrowUp: [0, 1], KeyW: [0, 1], ArrowDown: [0, -1], KeyS: [0, -1] }[e.code];
+    if (!keyPan) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
     e.preventDefault();
     cancelFlights();
     const step = Math.max(24, (renderer.domElement.clientHeight || 1) * 0.06);
-    panByPixels(e.code === 'ArrowLeft' ? step : e.code === 'ArrowRight' ? -step : 0, e.code === 'ArrowUp' ? step : e.code === 'ArrowDown' ? -step : 0);
+    panByPixels(keyPan[0] * step, keyPan[1] * step);
   });
   controls.addEventListener('start', () => { if (activeWorld === 'world') cancelFlights(); });
 }
