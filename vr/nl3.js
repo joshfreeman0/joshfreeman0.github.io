@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
 import { makeVrPortal } from './danubia.js?v=danubia3';
 
 // ============================================================================
@@ -169,7 +170,8 @@ function makeRibbon(pts, halfW, y, mat) {
   return m;
 }
 
-export async function buildNL3() {
+export async function buildNL3(renderer) {
+  const pbr = createPbrLibrary(renderer);
   const group = new THREE.Group();
   group.name = 'rhenania-nl3-capital';
   const groundMeshes = [];
@@ -189,22 +191,22 @@ export async function buildNL3() {
   // Realistic Classical Baroque / Dutch Beaux-Arts PBR Materials
   const ashlar = makeAshlarPBR('#f0e9da', '#c8beaa', 8, 5, 4, 3);
   const brickPBR = makeAshlarPBR('#8f4c36', '#cbbda8', 14, 7, 5, 4);
-  const mLimestone = new THREE.MeshStandardMaterial({ ...ashlar, roughness: 0.72, metalness: 0.03 });
-  const mMarble = new THREE.MeshStandardMaterial({ color: 0xf7f3ea, roughness: 0.34, metalness: 0.05 });
-  const mTrim = new THREE.MeshStandardMaterial({ color: 0xe3dac7, roughness: 0.68, metalness: 0.04 });
-  const mBrick = new THREE.MeshStandardMaterial({ ...brickPBR, roughness: 0.84, metalness: 0.02 });
-  const mSlate = new THREE.MeshStandardMaterial({ color: 0x1b304f, roughness: 0.52, metalness: 0.18 });
-  const mNavy = new THREE.MeshStandardMaterial({ color: 0x13294b, roughness: 0.45, metalness: 0.16 });
-  const mGold = new THREE.MeshStandardMaterial({ color: 0xd4ad3c, roughness: 0.28, metalness: 0.82 });
-  const mCrimson = new THREE.MeshStandardMaterial({ color: 0x9e1b32, roughness: 0.55, metalness: 0.08 });
+  const mLimestone = pbr.cream;
+  const mMarble = pbr.marble;
+  const mTrim = pbr.sandstone;
+  const mBrick = pbr.dutchBrick;
+  const mSlate = pbr.roofSlate;
+  const mNavy = pbr.navy;
+  const mGold = pbr.gold;
+  const mCrimson = pbr.crimson;
   const mMahogany = new THREE.MeshStandardMaterial({ color: 0x4b281a, roughness: 0.52, metalness: 0.06 });
   const mPaving = new THREE.MeshStandardMaterial({ color: 0xd8d0be, roughness: 0.84, metalness: 0.02, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const mAsphalt = new THREE.MeshStandardMaterial({ color: 0x4d5359, roughness: 0.88, metalness: 0.04, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const mHwyRoad = new THREE.MeshStandardMaterial({ color: 0x3f454c, roughness: 0.9, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const mLawn = new THREE.MeshStandardMaterial({ color: 0x3c6b36, roughness: 0.93, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
   const mParterre = new THREE.MeshStandardMaterial({ color: 0x4a7b3f, roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const mWater = new THREE.MeshStandardMaterial({ color: 0x265e7a, roughness: 0.14, metalness: 0.32, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const mWindow = new THREE.MeshStandardMaterial({ color: 0x2b3e52, emissive: 0xffd28a, emissiveIntensity: 0.22, roughness: 0.18, metalness: 0.45 });
+  const mWater = pbr.water;
+  const mWindow = pbr.windowGlass;
   const mGlass = new THREE.MeshStandardMaterial({ color: 0xa4becb, roughness: 0.15, metalness: 0.35, transparent: true, opacity: 0.36, side: THREE.DoubleSide });
   const mTrunk = new THREE.MeshStandardMaterial({ color: 0x543b2a, roughness: 0.92 });
   const mLeaf1 = new THREE.MeshStandardMaterial({ color: 0x2f5a2b, roughness: 0.88 });
@@ -1112,7 +1114,7 @@ export async function buildNL3() {
       const courtGeo = new THREE.PlaneGeometry(1, 1); courtGeo.rotateX(-Math.PI / 2);
       const cornGeo = courtyardGeo(0.222, 0.955, 1.0);
       const mCourt = new THREE.MeshStandardMaterial({ color: 0x4f7f41, roughness: 0.92 });
-      const mMansard = new THREE.MeshStandardMaterial({ color: 0x24395c, roughness: 0.5, metalness: 0.18 });
+      const mMansard = pbr.roofSlate;
       const cream = [0xf3ecdd, 0xeee5d2, 0xe9dfc9, 0xf6f0e4, 0xe6dcc6];
       const place = (list, bodyMat) => {
         if (!list.length) return;
@@ -1315,6 +1317,7 @@ export async function buildNL3() {
   };
 
   function tick(t) {
+    pbr.tick(t);
     // Smoothly glide the Direct Rhenania ↔ Albion North Sea Express train along the corridor
     const cycle = ((t * 58) % 9200) - 4600;
     expressTrain.position.x = TX + cycle;
@@ -1327,5 +1330,6 @@ export async function buildNL3() {
   group.userData.trains = [expressTrain];
   group.userData.rhenaniaGrid = gridStats;
   gridStats.trees = treeCoords.length;
-  return { group, groundMeshes, portals, xrSpots, views, groundAt, tick };
+  enablePbrShadows(group);
+  return { group, groundMeshes, portals, xrSpots, views, groundAt, pbr, tick, setLightMode: (m) => pbr.setEmissiveForMode(m) };
 }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
 
 const S = 120; // 1 km = 120 Three.js units (16 × 16 km diamond half-diagonal ~1358 units)
 const toX = (kx) => kx * S;
@@ -516,24 +517,26 @@ function buildDanubeBastion(group, waterMat, groundMeshes) {
   makeLabel(group, 'The Danube Bastion', cx, 26, cz, 0.95, 'rgba(30,45,70,0.90)');
 }
 
-export async function buildDanubia(waterMat) {
+export async function buildDanubia(waterMat, renderer) {
+  const pbr = createPbrLibrary(renderer);
+  waterMat = pbr.water;
   const geo = await (await fetch('danubia-geo.json?v=danubia1')).json();
   const group = new THREE.Group();
   const groundMeshes = [];
 
   // Materials — Navy, Antique Gold, Warm Limestone, Crimson, River Blue, Park Green
-  const mOuter = new THREE.MeshLambertMaterial({ color: 0x7a9668 });      // Alluvial Pannonian plain
-  const mDiamond = new THREE.MeshLambertMaterial({ color: 0x8fb076 });    // 16 × 16 km Federal District
-  const mPlinth = new THREE.MeshLambertMaterial({ color: 0xe6e0d2 });     // +6m Elevated Civic Plinth
-  const mCapitol = new THREE.MeshLambertMaterial({ color: 0xf0eadb });    // +9m Capitol Hill Terrace
-  const mMall = new THREE.MeshLambertMaterial({ color: 0x6ba05c });       // Grand European Mall lawn
-  const mWetland = new THREE.MeshLambertMaterial({ color: 0x4b7d63 });    // Eastern Retention Wetlands S1-S4
-  const mPark = new THREE.MeshLambertMaterial({ color: 0x679458 });       // Greenbelts & Donauinsel Park
-  const mWard = new THREE.MeshLambertMaterial({ color: 0xd9d2c0 });       // Four Garden Wards
-  const mRoad = new THREE.MeshLambertMaterial({ color: 0x4f5866 });       // Avenues & Ring Road
-  const mRail = new THREE.MeshLambertMaterial({ color: 0x2a3545 });       // High-speed Euro-Rail
-  const mTram = new THREE.MeshLambertMaterial({ color: 0xc59b27 });       // Federal Tram Loop
-  const mFloodwall = new THREE.MeshLambertMaterial({ color: 0x9e1b32 });  // Demountable Floodwall Levee
+  const mOuter = new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, normalMap: pbr.grassTerrainNrm, normalScale: new THREE.Vector2(0.4, 0.4), color: 0x96a384, roughness: 0.94 });
+  const mDiamond = new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, normalMap: pbr.grassTerrainNrm, normalScale: new THREE.Vector2(0.45, 0.45), color: 0xa2ae8e, roughness: 0.92 });
+  const mPlinth = pbr.cream;
+  const mCapitol = pbr.marble;
+  const mMall = pbr.grass;
+  const mWetland = new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, color: 0x5c7c68, roughness: 0.88 });
+  const mPark = pbr.grass;
+  const mWard = pbr.pavePlaza;
+  const mRoad = pbr.cobble;
+  const mRail = pbr.wroughtIron;
+  const mTram = pbr.gold;
+  const mFloodwall = pbr.crimson;
   // Classical Baroque & Neoclassical Palace Materials (ZERO modern steel-and-glass towers)
   function createBaroqueFacadeMat(baseHex, trimHex, winHex) {
     const c = document.createElement('canvas'); c.width = 256; c.height = 256;
@@ -572,13 +575,13 @@ export async function buildDanubia(waterMat) {
     tex.repeat.set(0.08, 0.08);
     return new THREE.MeshLambertMaterial({ map: tex, color: 0xffffff });
   }
-  const mMarble = new THREE.MeshLambertMaterial({ color: 0xf4efe3 });     // Classical Danube limestone/marble
-  const mLimestoneBaroque = createBaroqueFacadeMat('#efe7d6', '#fbf8f0', '#2b3a4f'); // Arched-window Baroque ashlar
-  const mCreamPalace = createBaroqueFacadeMat('#e8dcc6', '#f7f1e3', '#303f52');      // Warm cream palace ashlar
-  const mSlateMansard = new THREE.MeshLambertMaterial({ color: 0x334155 }); // French slate mansard roofs
-  const mCopperDome = new THREE.MeshLambertMaterial({ color: 0x4b8577 });   // Patinated Baroque copper domes
-  const mNavy = new THREE.MeshLambertMaterial({ color: 0x13294b });       // Federal Navy accents
-  const mGold = new THREE.MeshLambertMaterial({ color: 0xd4af37 });       // Antique Gold pediments & cupolas
+  const mMarble = pbr.marble;
+  const mLimestoneBaroque = pbr.facadePalace;
+  const mCreamPalace = pbr.facadeTownhouseCream;
+  const mSlateMansard = pbr.roofSlate;
+  const mCopperDome = pbr.roofCopper;
+  const mNavy = pbr.navy;
+  const mGold = pbr.gold;
   const mCrimson = new THREE.MeshLambertMaterial({ color: 0x9e1b32 });    // Ceremonial banners / accents
   const mSteel = new THREE.MeshLambertMaterial({ color: 0x475569 });      // Sector Locks L1/L2 & Pumps P1-P3 (hydraulic infra only)
   const mGranite = new THREE.MeshLambertMaterial({ color: 0x6b7280 });    // 64 Civic Granite Stones

@@ -37,38 +37,24 @@ canvas{display:block}
 #hud button.world-btn{background:rgba(19,41,75,.72);border:1.5px solid rgba(197,155,39,.55)}
 #hud button.world-btn.active{background:#C59B27;color:#13294B;border-color:#C59B27}
 #hud a.hud-link.slides-btn{background:#9E1B32;color:#fff}
-#hud .fp-only{display:inline-flex}
-#hud .danubia-only,#hud .nordia-only,#hud .scandia-only,#hud .magdeburg-only,#hud .albion-only,#hud .palaces-only,#hud .tristate-only{display:none}
-body.world-danubia #hud .tristate-only,body.world-nordia #hud .tristate-only,body.world-albion #hud .tristate-only,body.world-palaces #hud .tristate-only{display:none}
-body.world-tristate #hud .fp-only,body.world-tristate #hud .danubia-only,body.world-tristate #hud .nordia-only,body.world-tristate #hud .albion-only,body.world-tristate #hud .palaces-only,body.world-tristate #hud .fp-only,body.world-tristate #hud .danubia-only,body.world-tristate #hud .scandia-only,body.world-tristate #hud .albion-only,body.world-tristate #hud .palaces-only{display:none}
-body.world-tristate #hud .tristate-only{display:inline-flex}
-body.world-danubia #hud .fp-only,body.world-danubia #hud .nordia-only,body.world-danubia #hud .albion-only,body.world-danubia #hud .palaces-only,body.world-danubia #hud .fp-only,body.world-danubia #hud .scandia-only,body.world-danubia #hud .albion-only,body.world-danubia #hud .palaces-only{display:none}
-body.world-danubia #hud .danubia-only{display:inline-flex}
-#hud .world-only{display:none}
-#hud #provinces-toggle.on{background:#C59B27;color:#13294B}
-#hud .roma-only{display:none}
-body.world-roma #hud .roma-only{display:inline-flex}
-body.world-roman #hud .fp-only,body.world-roman #hud .danubia-only,body.world-roman #hud .nordia-only,body.world-roman #hud .albion-only,body.world-roman #hud .palaces-only,body.world-roman #hud .tristate-only,body.world-roman #hud .fp-only,body.world-roman #hud .danubia-only,body.world-roman #hud .scandia-only,body.world-roman #hud .albion-only,body.world-roman #hud .palaces-only,body.world-roman #hud .tristate-only{display:none}
-body.world-world #hud .fp-only,body.world-world #hud .danubia-only,body.world-world #hud .nordia-only,body.world-world #hud .albion-only,body.world-world #hud .palaces-only,body.world-world #hud .tristate-only,body.world-world #hud .fp-only,body.world-world #hud .danubia-only,body.world-world #hud .scandia-only,body.world-world #hud .albion-only,body.world-world #hud .palaces-only,body.world-world #hud .tristate-only{display:none}
-body.world-world #hud .world-only{display:inline-flex}
-body.world-danubia #hud .world-only,body.world-nordia #hud .world-only,body.world-albion #hud .world-only,body.world-tristate #hud .world-only,body.world-palaces #hud .world-only{display:none}
+#hud .world-only,#hud .palaces-only,#hud .pbr-only{display:none!important}
+body.world-world #hud .world-only{display:inline-flex!important}
+body.world-world #hud #view-select{display:none!important}
+body.world-palaces #hud .palaces-only{display:inline-flex!important}
+body.world-palaces #hud #view-select{display:none!important}
+body.pbr-capital #hud .pbr-only{display:inline-flex!important}
+body.pbr-capital #hud #night{display:none!important}
 body:not(.world-world) #hud #dc-jump-btn{display:none!important}
+#hud #provinces-toggle.on,#hud #roads-toggle.on,#hud #hsr-toggle.on,#hud #legions-toggle.on{background:#C59B27;color:#13294B}
+#hud{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100vw;box-sizing:border-box}
+#hud::-webkit-scrollbar{display:none}
+#hud>*{flex:0 0 auto}
+@media (max-width:768px){#hud{justify-content:flex-start;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px}#hud button,#hud a.hud-link,#hud select{padding:7px 11px;font-size:13px;border-radius:16px}#explore-select{max-width:165px!important}#view-select{max-width:135px!important}#zoom-ctrl{right:8px;top:calc(48px + env(safe-area-inset-top))}#zoom-ctrl button{width:36px;height:36px;font-size:18px}}
 #zoom-ctrl{position:fixed;right:10px;top:calc(54px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:5;align-items:flex-end}
 #zoom-ctrl button{width:40px;height:40px;border:1.5px solid rgba(197,155,39,.75);border-radius:12px;background:rgba(19,41,75,.88);color:#fff;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
 #zoom-ctrl button:active{background:#C59B27;color:#13294B}
 #alt-badge{background:rgba(19,41,75,.86);border:1px solid rgba(197,155,39,.55);color:#f4e3a8;font-size:11px;font-weight:600;padding:4px 8px;border-radius:10px;white-space:nowrap;pointer-events:none}
 #dc-jump-btn{display:none;background:#9E1B32!important;border:1.5px solid #C59B27!important;color:#fff!important}
-@media (max-width:600px){#hud{padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:4px}#hud button,#hud a.hud-link,#hud select{padding:7px 10px;font-size:12.5px}#zoom-ctrl{right:8px;top:calc(48px + env(safe-area-inset-top))}#zoom-ctrl button{width:36px;height:36px;font-size:18px}}
-body.world-nordia #hud .fp-only,body.world-nordia #hud .danubia-only,body.world-nordia #hud .scandia-only,body.world-nordia #hud .albion-only,body.world-nordia #hud .palaces-only{display:none}
-body.world-nordia #hud .nordia-only{display:inline-flex}
-body.world-scandia #hud .fp-only,body.world-scandia #hud .danubia-only,body.world-scandia #hud .nordia-only,body.world-scandia #hud .albion-only,body.world-scandia #hud .palaces-only,body.world-scandia #hud .tristate-only,body.world-scandia #hud .world-only{display:none}
-body.world-scandia #hud .scandia-only{display:inline-flex}
-body.world-magdeburg #hud .fp-only,body.world-magdeburg #hud .danubia-only,body.world-magdeburg #hud .nordia-only,body.world-magdeburg #hud .scandia-only,body.world-magdeburg #hud .albion-only,body.world-magdeburg #hud .palaces-only,body.world-magdeburg #hud .tristate-only,body.world-magdeburg #hud .world-only{display:none}
-body.world-magdeburg #hud .magdeburg-only{display:inline-flex}
-body.world-albion #hud .fp-only,body.world-albion #hud .danubia-only,body.world-albion #hud .nordia-only,body.world-albion #hud .palaces-only,body.world-albion #hud .fp-only,body.world-albion #hud .danubia-only,body.world-albion #hud .scandia-only,body.world-albion #hud .palaces-only{display:none}
-body.world-albion #hud .albion-only{display:inline-flex}
-body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only,body.world-palaces #hud .nordia-only,body.world-palaces #hud .albion-only,body.world-palaces #hud .fp-only,body.world-palaces #hud .danubia-only,body.world-palaces #hud .scandia-only,body.world-palaces #hud .albion-only{display:none}
-body.world-palaces #hud .palaces-only{display:inline-flex}
 #info{position:fixed;top:10px;left:10px;max-width:355px;box-sizing:border-box;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.92);border-radius:12px;padding:12px 14px 14px;font-size:13px;line-height:1.42;color:#1d2a38;box-shadow:0 2px 12px rgba(0,0,0,.22);z-index:4}
 #info-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:24px}#info-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 42px;border:1.5px solid #C59B27;box-shadow:0 1px 6px rgba(19,41,75,.28)}#info h1{font-size:18px;margin:0;color:#13294B;line-height:1.15}
 #info.hide #info-fp,#info.hide #info-danubia,#info.hide #info-nordia,#info.hide #info-scandia,#info.hide #info-albion,#info.hide #info-tristate,#info.hide #info-palaces,#info.hide #info-more{display:none}
@@ -93,10 +79,13 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 #flyhint.show{display:block}
 @media (max-width:700px){#info{max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}}
 @media (max-width:600px){#info{max-width:calc(100% - 40px);font-size:12px}#hud button,#hud a.hud-link,#hud select{padding:7px 10px;font-size:12px}#hud select{max-width:190px}}
+#info.hide>*:not(#info-toggle):not(#info-head){display:none!important}
+#info.hide{width:auto!important;max-width:none!important;padding:6px 10px!important}
+@media (max-width:768px){#info.hide #info-head{display:none!important}#info.hide{padding:4px!important;background:rgba(19,41,75,.88)!important;border:1.5px solid rgba(197,155,39,.75)!important;border-radius:50%!important;width:36px!important;height:36px!important;display:flex!important;align-items:center!important;justify-content:center!important}#info.hide #info-toggle{position:static!important;color:#fff!important;font-size:18px!important;margin:0!important;padding:0!important}#hud{justify-content:center!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:5px!important}#hud button,#hud a.hud-link,#hud select{padding:6px 9px!important;font-size:12.5px!important;border-radius:15px!important}#explore-select{max-width:118px!important}#view-select{max-width:86px!important}}
 </style>
 </head>
 <body>
-<div id="info" class="collapsed"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
+<div id="info" class="hide"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
 <div id="info-head"><img id="info-logo" src="logo.jpg" alt="VR logo"><h1 id="info-title">VR</h1></div>
 <div id="info-fp">
 <p>Pine Swamp, Raynham / Taunton MA, as it may have looked about 1600: the pond open again, no landfills, no roads and no bridges. Ground shape is USGS 3DEP elevation (heights ×2) with every landfill, gravel pit, fill pad, highway, road bed and rail bed rebuilt as natural ground.</p>
@@ -154,142 +143,62 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 <div id="flyhint">Flying: drag to look, stick to move, ▲▼ to climb (desktop: WASD, Space up, Shift down, B boost, F to land)</div>
 <div id="status">Loading 3D VR World…</div>
 <div id="hud">
-<button class="world-btn" data-world="world">World Map</button>
-<button class="world-btn" data-world="danubia">Danubia</button>
-<button class="world-btn" data-world="roma">Rome</button>
-<button class="roma-only" data-view="roma:t-vesta-close">Temple of Vesta</button>
-<button class="roma-only" data-view="roma:t-atrium-close">House of the Vestals</button>
-<button class="roma-only" data-view="roma:t-overview">Rome Overview</button>
-<button class="world-btn" data-world="palaces">Palaces</button>
-<select id="explore-select" aria-label="Jump to any city or palace" style="background:rgba(19,41,75,0.92);color:#f5e6be;border:1px solid rgba(197,155,39,0.65);border-radius:18px;padding:6px 12px;font-size:13px;font-weight:600;max-width:210px">
+<select id="explore-select" aria-label="Choose city or palace" style="background:rgba(19,41,75,0.92);color:#f5e6be;border:1.5px solid rgba(197,155,39,0.75);border-radius:18px;padding:7px 12px;font-size:13.5px;font-weight:600;max-width:210px">
   <option value="">All Cities &amp; Palaces ▾</option>
-  <optgroup label="Tier 1 · Imperial Capitals">
-    <option value="danubia">Danubia (Admin Palace &amp; Mall)</option>
+  <option value="world">World Map (All Builds)</option>
+  <optgroup label="Photorealistic European Capitals">
+    <option value="magdeburg">Magdeburg (Elbe · DE)</option>
+    <option value="danubia">Danubia (Danube · 16×16 km)</option>
+    <option value="nordia">Nordia (Øresund · DK/SE)</option>
+    <option value="scandia">Scandia (Svinesund · NO/SE)</option>
+    <option value="albion">Albion (Venonis · UK)</option>
+    <option value="tristate">Rhenania (Groene Hart · NL)</option>
+  </optgroup>
+  <optgroup label="Imperial Rome &amp; Regional Hubs">
     <option value="roma">Rome (Supreme HQ &amp; Vatican)</option>
     <option value="constantinople">Constantinople (Eastern Capital)</option>
-    <option value="palace:hofburg-palace">Hofburg Palace (Vienna)</option>
-    <option value="palace:laxenburg-palaces">Laxenburg &amp; Franzensburg</option>
-    <option value="palace:papal-residence">Papal Residence (St. Peter’s)</option>
-  </optgroup>
-  <optgroup label="Tier 2 · Regional Power Hubs">
     <option value="florentia">Florence (Florentia · Duomo)</option>
     <option value="prague">Prague (Bohemian Citadel)</option>
     <option value="mogontiacum">Mainz / Frankfurt (Mogontiacum)</option>
     <option value="warsaw">Warsaw (Vistula Citadel)</option>
     <option value="lugdunum">Lyon (Lugdunum)</option>
-  </optgroup>
-  <optgroup label="Tier 3 · Chokepoint Fortresses">
+    <option value="carthage">Carthage</option>
     <option value="olomouc">Olomouc (Moravian Gate)</option>
     <option value="wroclaw">Wrocław (Oder Crossing)</option>
     <option value="regensburg">Regensburg (Castra Regina)</option>
   </optgroup>
-  <optgroup label="Other 3D Worlds">
-    <option value="tristate">Rhenania (Tristate Capital)</option>
-    <option value="albion">Albion (Venonis Core)</option>
-    <option value="nordia">Nordia (Øresund)</option>
-    <option value="scandia">Scandia (Svinesund · NO/SE)</option>
-    <option value="magdeburg">Magdeburg (Elbe · DE)</option>
-    <option value="carthage">Carthage</option>
+  <optgroup label="Palaces &amp; Americas">
+    <option value="palace:hofburg-palace">Hofburg Palace (Vienna)</option>
+    <option value="palace:laxenburg-palaces">Laxenburg &amp; Franzensburg</option>
+    <option value="palace:papal-residence">Papal Residence (St. Peter’s)</option>
+    <option value="palaces">All 17 Palaces &amp; Conservatory</option>
     <option value="fowling">Fowling Pond (1600)</option>
     <option value="href:/dc-vr/">Washington, D.C. &amp; White House ↗</option>
   </optgroup>
 </select>
-<a class="hud-link slides-btn danubia-only" href="/danubia/">Danubia Slides ↗</a>
-<a class="hud-link slides-btn nordia-only" href="/nordia/">Nordia Slides ↗</a>
-<a class="hud-link slides-btn scandia-only" href="/scandia/">Scandia Page ↗</a>
-<a class="hud-link slides-btn magdeburg-only" href="/magdeburg/">Magdeburg Page ↗</a>
-<a class="hud-link slides-btn albion-only" href="/albion/">Albion Slides ↗</a>
-<a class="hud-link slides-btn tristate-only" href="/tristate/?view=express">Tristate Map ↗</a>
-<button class="fp-only" data-view="overview">Overview</button>
-<button class="fp-only" data-view="village">Summer village</button>
-<button class="fp-only" data-view="landing">Canoe landing</button>
-<button class="fp-only" data-view="river">River camp</button>
-<button class="fp-only" data-view="fowling">Fowling camp</button>
-<button class="fp-only world-btn" data-fly-world="albion">✈ Fly to Albion</button>
-<button class="fp-only world-btn" data-fly-world="tristate">✈ Fly to Rhenania</button>
-<button class="danubia-only" data-view="d-overview">Diamond</button>
-<button class="danubia-only" data-view="d-mall">Grand Mall</button>
-<button class="danubia-only" data-view="d-bastion">The Danube Bastion</button>
-<button class="danubia-only" data-view="d-admin">Admin Palace</button>
-<button class="danubia-only" data-view="d-parl">Parliament</button>
-<button class="danubia-only" data-view="d-flood">Flood Defense</button>
-<button class="danubia-only" data-view="d-rail">Euro-Rail</button>
-<button class="nordia-only" data-view="n-overview">Strait Overview</button>
-<button class="nordia-only" data-view="n-parliament">Assembly</button>
-<button class="nordia-only" data-view="n-bridges">Imperial Bridge</button>
-<button class="nordia-only" data-view="n-terraces">HSR Terminal</button>
-<button class="nordia-only" data-view="n-fortress">Kronborg</button>
-<button class="nordia-only" data-view="n-court">Ven Island</button>
-<button class="nordia-only" data-view="n-ring">Boundary Ring</button>
-<button class="scandia-only" data-view="s-overview">Fjord Overview</button>
-<button class="scandia-only" data-view="s-parliament">Parliament</button>
-<button class="scandia-only" data-view="s-bridges">Twin Bridges</button>
-<button class="scandia-only" data-view="s-terraces">Fjord Terraces</button>
-<button class="scandia-only" data-view="s-fortress">Fredriksten</button>
-<button class="scandia-only" data-view="s-court">High Court</button>
-<button class="scandia-only" data-view="s-ring">Boundary Ring</button>
-<button class="magdeburg-only" data-view="m-overview">Overview</button>
-<button class="magdeburg-only" data-view="m-aqueduct">Aqueduct</button>
-<button class="magdeburg-only" data-view="m-cathedral">Cathedral &amp; Forum</button>
-<button class="magdeburg-only" data-view="m-chancellery">Chancellery &amp; Diet</button>
-<button class="magdeburg-only" data-view="m-hsr">Grand Central HSR</button>
-<button class="magdeburg-only" data-view="m-ring">Boundary Ring</button>
-<button class="albion-only" data-view="a-overview">Octagon</button>
-<button class="albion-only" data-view="a-plaza">Capitol Plaza</button>
-<button class="albion-only" data-view="a-rotunda">Capitol Rotunda</button>
-<button class="albion-only" data-view="a-parliament">Parliament Hall</button>
-<button class="albion-only" data-view="a-staircase">Grand Staircase</button>
-<button class="albion-only" data-view="a-mirrors">Hall of Mirrors</button>
-<button class="albion-only" data-view="a-court">Supreme Court</button>
-<button class="albion-only" data-view="a-highcross">High Cross 1712</button>
-<button class="albion-only" data-view="a-ring">32 Stones Ring</button>
-<button class="albion-only" data-view="a-grid">Parkland Grid View</button>
-<button class="albion-only" data-view="a-rond">Rond-Point</button>
-<button class="albion-only" data-view="a-parkland">Royal Parkland</button>
-<button class="albion-only" data-view="a-boulevard">Park Boulevard</button>
-<button class="albion-only" data-view="a-station">Rail Terminus</button>
-<button class="albion-only world-btn" data-fly-world="tristate">🚄 Direct to Rhenania</button>
-<button class="albion-only world-btn" data-fly-world="fowling">✈ Fly to Fowling Pond</button>
-<button class="tristate-only" data-view="t-arrival">Arrival</button>
-<button class="tristate-only" data-view="t-pavilion">Grand Palace</button>
-<button class="tristate-only" data-view="t-interior">Palace Interior</button>
-<button class="tristate-only" data-view="t-boulevard">Park Boulevard</button>
-<button class="tristate-only" data-view="t-terminus">HSR Terminus</button>
-<button class="tristate-only" data-view="t-canal">Oude Rijn Canal</button>
-<button class="tristate-only" data-view="t-overview">Oval Overview</button>
-<button class="tristate-only" data-view="t-oval">8 × 5 km Oval</button>
-<button class="tristate-only world-btn" data-fly-world="albion">🚄 Direct to Albion</button>
-<button class="tristate-only world-btn" data-fly-world="fowling">✈ Fly to Fowling Pond</button>
-<button class="tristate-only world-btn" data-fly-world="danubia">✈ Fly to Danubia</button>
+<select id="view-select" aria-label="Camera views" style="background:rgba(19,41,75,0.90);color:#fff;border:1.5px solid rgba(197,155,39,0.55);border-radius:18px;padding:7px 11px;font-size:13.5px;font-weight:600;max-width:175px">
+  <option value="">Views ▾</option>
+</select>
 <button class="palaces-only" id="palace-prev" aria-label="Previous palace">◀</button>
 <select class="palaces-only" id="palace-select" aria-label="Choose a palace or interior"></select>
 <button class="palaces-only" id="palace-next" aria-label="Next palace">▶</button>
-<button class="palaces-only" data-palace="hofburg-palace">Hofburg</button>
-<button class="palaces-only" data-palace="laxenburg-palaces">Laxenburg</button>
-<button class="palaces-only" data-palace="papal-residence">Papal Rome</button>
-<button class="palaces-only" data-palace="blenheim-palace">Blenheim</button>
-<button class="palaces-only" data-palace="chateau-bordeaux">Bordeaux</button>
-<button class="palaces-only" data-palace="biltmore-estate">Biltmore</button>
-<button class="palaces-only" data-palace="imperial-hotel">Imperial</button>
-<button class="palaces-only" data-palace="bank-conservatory">Conservatory</button>
 <button class="world-only" data-world-focus="all">All Builds</button>
-  <button class="world-only" data-world-focus="europe">Europe (4 Capitals)</button>
-  <button class="world-only" data-world-focus="americas">Americas</button>
-  <button class="world-only" id="roads-toggle" aria-pressed="true">Roman Roads: On</button>
-  <button class="world-only" id="hsr-toggle" aria-pressed="true">HSR: On</button>
-  <button class="world-only" id="legions-toggle" aria-pressed="true">Legions: On</button>
-  <button class="world-only" id="provinces-toggle" aria-pressed="true">Provinces: On</button>
-  <a id="dc-jump-btn" class="hud-link world-only" href="/dc-vr/">Open Washington, D.C. 3D/VR →</a>
-  <button class="magdeburg-only" id="light-mode-btn" title="Switch Golden Hour / Noon / Dusk lighting">Light: Golden Hour</button>
-  <button id="night">Night</button>
-<button id="flybtn">Fly</button>
-</div>
+<button class="world-only" data-world-focus="europe">Europe</button>
+<button class="world-only" data-world-focus="americas">Americas</button>
+<button class="world-only" id="roads-toggle" aria-pressed="true">Roads: On</button>
+<button class="world-only" id="hsr-toggle" aria-pressed="true">HSR: On</button>
+<button class="world-only" id="legions-toggle" aria-pressed="true">Legions: On</button>
+<button class="world-only" id="provinces-toggle" aria-pressed="true">Provinces: On</button>
+<a id="dc-jump-btn" class="hud-link world-only" href="/dc-vr/">Open D.C. 3D/VR →</a>
+<button class="pbr-only" id="light-mode-btn" title="Switch Golden Hour / Noon / Dusk lighting">Golden Hour</button>
+<button id="night">Night</button>
+<button id="flybtn">Fly</button></div>
 <div id="zoom-ctrl" aria-label="Zoom controls">
   <button id="zoom-in" type="button" title="Zoom in">+</button>
   <button id="zoom-out" type="button" title="Zoom out">−</button>
   <div id="alt-badge">VR</div>
 </div>
-<script type="module" src="app.js?v=magdeburg2"></script>
+<script type="module" src="app.js?v=pbr-capitals1"></script>
 <script>
 (function(){
   var info=document.getElementById('info'), hud=document.getElementById('hud');

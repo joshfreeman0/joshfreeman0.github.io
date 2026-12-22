@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeVrPortal } from './danubia.js?v=danubia4';
-import { createPbrLibrary } from './pbr-realism.js?v=1';
+import { createPbrLibrary } from './pbr-realism.js?v=2';
 
 // ============================================================================
 // MAGDEBURG — NORTH-CENTRAL EUROPEAN / GERMAN IMPERIAL ADMINISTRATIVE CAPITAL

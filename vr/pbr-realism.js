@@ -573,7 +573,10 @@ function buildHammeredMetalNormalCanvas(w = 256, h = 256, seed = 241) {
 // ============================================================================
 // PUBLIC: CREATE REUSABLE PBR MATERIAL LIBRARY
 // ============================================================================
+let _cachedPbrLib = null;
+
 export function createPbrLibrary(renderer) {
+  if (_cachedPbrLib) return _cachedPbrLib;
   const maxAniso = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
   const opt = (rx, ry, srgb = true) => ({ srgb, repeatX: rx, repeatY: ry, anisotropy: maxAniso });
 
@@ -807,8 +810,58 @@ export function createPbrLibrary(renderer) {
     waterNrmTex.offset.set(t * 0.008, -t * 0.014);
   }
 
-  return {
+  // 13. Pure White Portland Stone (Albion) + Dutch Baroque Brick (Rhenania) + Nordic Coastal Granite (Nordia/Scandia)
+  const portlandMaps = buildAshlarMaps({
+    rows: 8, cols: 4, baseRGB: [246, 244, 238], varRGB: [8, 8, 7], mortarRGB: [204, 200, 192],
+    grainAmp: 8, mortarPx: 2, bevelPx: 3, normalStrength: 2.0, roughBase: 0.64, seed: 257
+  });
+  const portlandWhite = new THREE.MeshStandardMaterial({
+    map: makeTexture(portlandMaps.cAlb, opt(2, 2, true)),
+    normalMap: makeTexture(portlandMaps.cNrm, opt(2, 2, false)),
+    normalScale: new THREE.Vector2(0.55, 0.55),
+    roughnessMap: makeTexture(portlandMaps.cRgh, opt(2, 2, false)),
+    roughness: 1.0, metalness: 0.04, envMapIntensity: 1.15
+  });
+
+  const portlandRustMaps = buildAshlarMaps({
+    rows: 6, cols: 3, baseRGB: [236, 233, 226], varRGB: [10, 10, 9], mortarRGB: [176, 172, 164],
+    grainAmp: 10, mortarPx: 3.5, bevelPx: 5, normalStrength: 3.2, roughBase: 0.72, seed: 263
+  });
+  const portlandRusticated = new THREE.MeshStandardMaterial({
+    map: makeTexture(portlandRustMaps.cAlb, opt(2, 2, true)),
+    normalMap: makeTexture(portlandRustMaps.cNrm, opt(2, 2, false)),
+    normalScale: new THREE.Vector2(0.85, 0.85),
+    roughnessMap: makeTexture(portlandRustMaps.cRgh, opt(2, 2, false)),
+    roughness: 1.0, metalness: 0.04
+  });
+
+  const brickMaps = buildAshlarMaps({
+    rows: 14, cols: 7, baseRGB: [152, 82, 62], varRGB: [22, 14, 10], mortarRGB: [196, 186, 168],
+    grainAmp: 14, mortarPx: 2.2, bevelPx: 2.5, normalStrength: 2.8, roughBase: 0.84, seed: 271
+  });
+  const dutchBrick = new THREE.MeshStandardMaterial({
+    map: makeTexture(brickMaps.cAlb, opt(3, 3, true)),
+    normalMap: makeTexture(brickMaps.cNrm, opt(3, 3, false)),
+    normalScale: new THREE.Vector2(0.85, 0.85),
+    roughnessMap: makeTexture(brickMaps.cRgh, opt(3, 3, false)),
+    roughness: 1.0, metalness: 0.03
+  });
+
+  const nordicMaps = buildAshlarMaps({
+    rows: 6, cols: 3, baseRGB: [132, 134, 138], varRGB: [18, 17, 16], mortarRGB: [78, 80, 86],
+    grainAmp: 18, mortarPx: 3, bevelPx: 4, normalStrength: 3.4, roughBase: 0.82, seed: 277
+  });
+  const nordicGranite = new THREE.MeshStandardMaterial({
+    map: makeTexture(nordicMaps.cAlb, opt(2, 2, true)),
+    normalMap: makeTexture(nordicMaps.cNrm, opt(2, 2, false)),
+    normalScale: new THREE.Vector2(0.9, 0.9),
+    roughnessMap: makeTexture(nordicMaps.cRgh, opt(2, 2, false)),
+    roughness: 1.0, metalness: 0.08
+  });
+
+  _cachedPbrLib = {
     cream, sandstone, stoneDark, quayStone, marble,
+    portlandWhite, portlandRusticated, dutchBrick, nordicGranite,
     gold, goldBright, navy, crimson,
     roofSlate, roofCopper, roofTerracotta,
     facadePalace, facadeTownhouseCream, facadeTownhouseOchre, facadeTownhouseRose, windowGlass,
@@ -816,6 +869,7 @@ export function createPbrLibrary(renderer) {
     water, lanternGlow, wroughtIron,
     setEmissiveForMode, tick
   };
+  return _cachedPbrLib;
 }
 
 // ============================================================================
@@ -1031,6 +1085,7 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
   let active = false;
   let currentMode = 'golden';
   let savedState = null;
+  let activeOpts = { shadowExtent: 260, fogScale: 1.0, sunDistance: 480, shadowCenter: [0, 0, -10] };
 
   function applyMode(mode) {
     const p = SKY_PRESETS[mode] || SKY_PRESETS.golden;
@@ -1047,7 +1102,18 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
 
     sunLight.color.set(p.sunColor);
     sunLight.intensity = p.sunIntensity;
-    sunLight.position.copy(p.sunDir).multiplyScalar(480);
+    const sc = activeOpts.shadowCenter || [0, 0, -10];
+    const sDist = activeOpts.sunDistance || 480;
+    const sExt = activeOpts.shadowExtent || 260;
+    sunLight.target.position.set(sc[0], sc[1], sc[2]);
+    sunLight.position.set(sc[0], sc[1], sc[2]).addScaledVector(p.sunDir, sDist);
+    sunLight.shadow.camera.left = -sExt;
+    sunLight.shadow.camera.right = sExt;
+    sunLight.shadow.camera.top = sExt;
+    sunLight.shadow.camera.bottom = -sExt;
+    sunLight.shadow.camera.near = Math.max(20, sDist * 0.06);
+    sunLight.shadow.camera.far = sDist * 2.6;
+    sunLight.shadow.camera.updateProjectionMatrix();
 
     hemiLight.color.set(p.hemiSky);
     hemiLight.groundColor.set(p.hemiGround);
@@ -1060,13 +1126,14 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = p.exposure;
       scene.environment = getEnvTexture(currentMode);
-      scene.fog = new THREE.FogExp2(p.fogColor, p.fogDensity);
+      scene.fog = new THREE.FogExp2(p.fogColor, p.fogDensity * (activeOpts.fogScale ?? 1.0));
       if (appHooks.stars) appHooks.stars.visible = p.stars;
     }
     return currentMode;
   }
 
-  function activate(mode = currentMode) {
+  function activate(mode = currentMode, opts = null) {
+    if (opts) activeOpts = { shadowExtent: 260, fogScale: 1.0, sunDistance: 480, shadowCenter: [0, 0, -10], ...opts };
     if (!active) {
       savedState = {
         toneMapping: renderer.toneMapping,
@@ -1131,4 +1198,24 @@ export function createRealismEnvironment(scene, renderer, appHooks = {}) {
     isActive: () => active,
     updateCamera
   };
+}
+
+
+// Enable crisp shadows cleanly on a capital's meshes without shadowing sprites/lines/transparent overlays
+export function enablePbrShadows(root) {
+  root.traverse((obj) => {
+    if (!obj.isMesh && !obj.isInstancedMesh) return;
+    const mat = obj.material;
+    if (!mat) return;
+    const mats = Array.isArray(mat) ? mat : [mat];
+    const isBasicOrTransparent = mats.some((m) => m.isMeshBasicMaterial || (m.transparent && m.opacity < 0.7));
+    if (isBasicOrTransparent) return;
+    obj.receiveShadow = true;
+    const geo = obj.geometry;
+    if (geo && geo.type === 'PlaneGeometry') {
+      const p = geo.parameters;
+      if (p && (p.width > 300 || p.height > 300)) return;
+    }
+    obj.castShadow = true;
+  });
 }

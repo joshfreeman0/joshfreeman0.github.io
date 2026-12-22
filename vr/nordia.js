@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
 import { makeVrPortal } from './danubia.js?v=danubia3';
 
 // ============================================================================
@@ -37,29 +38,31 @@ function faceTo(x, z, tx, tz) {
 
 export const NORDIA_CENTER = { lat: 56.040, lon: 12.660, name: 'Øresund Chokepoint · Helsingør–Helsingborg & Ven Island' };
 
-export async function buildNordia(waterMat) {
+export async function buildNordia(waterMat, renderer) {
+  const pbr = createPbrLibrary(renderer);
+  waterMat = pbr.water;
   const group = new THREE.Group();
   const groundMeshes = [];
   const portals = [];
   const U = 40; // units per km
 
   // Shared Classical Nordic Baroque Materials (ZERO modern steel-and-glass)
-  const mGranite = new THREE.MeshStandardMaterial({ color: 0x7b7874, roughness: 0.88, metalness: 0.05 });
-  const mGraniteDark = new THREE.MeshStandardMaterial({ color: 0x57585b, roughness: 0.9, metalness: 0.06 });
-  const mLimestone = new THREE.MeshStandardMaterial({ color: 0xede6d6, roughness: 0.72, metalness: 0.04 });
-  const mCreamPalace = new THREE.MeshStandardMaterial({ color: 0xf4eee0, roughness: 0.68, metalness: 0.04 });
-  const mSandstone = new THREE.MeshStandardMaterial({ color: 0xd9c39a, roughness: 0.78, metalness: 0.03 });
-  const mCopper = new THREE.MeshStandardMaterial({ color: 0x4f8a78, roughness: 0.48, metalness: 0.32 });
-  const mSlate = new THREE.MeshStandardMaterial({ color: 0x2c3645, roughness: 0.7, metalness: 0.14 });
-  const mGold = new THREE.MeshStandardMaterial({ color: 0xd4ad3c, roughness: 0.32, metalness: 0.78 });
-  const mCrimson = new THREE.MeshStandardMaterial({ color: 0x9e1b32, roughness: 0.55, metalness: 0.1 });
-  const mNavy = new THREE.MeshStandardMaterial({ color: 0x13294b, roughness: 0.6, metalness: 0.1 });
-  const mLawn = new THREE.MeshStandardMaterial({ color: 0x3b6b3e, roughness: 0.92 });
-  const mForest = new THREE.MeshStandardMaterial({ color: 0x2c4a34, roughness: 0.95 });
-  const mPaving = new THREE.MeshStandardMaterial({ color: 0xd7cfc0, roughness: 0.82 });
-  const mHedge = new THREE.MeshStandardMaterial({ color: 0x274d2c, roughness: 0.95 });
-  const mWindow = new THREE.MeshStandardMaterial({ color: 0xffe4a8, emissive: 0xffc66d, emissiveIntensity: 0.35, roughness: 0.3 });
-  const mWaterPool = new THREE.MeshStandardMaterial({ color: 0x2b6a8a, roughness: 0.18, metalness: 0.25 });
+  const mGranite = pbr.nordicGranite;
+  const mGraniteDark = pbr.stoneDark;
+  const mLimestone = pbr.cream;
+  const mCreamPalace = pbr.facadePalace;
+  const mSandstone = pbr.sandstone;
+  const mCopper = pbr.roofCopper;
+  const mSlate = pbr.roofSlate;
+  const mGold = pbr.gold;
+  const mCrimson = pbr.crimson;
+  const mNavy = pbr.navy;
+  const mLawn = pbr.grass;
+  const mForest = pbr.hedge;
+  const mPaving = pbr.pavePlaza;
+  const mHedge = pbr.hedge;
+  const mWindow = pbr.windowGlass;
+  const mWaterPool = pbr.water;
   const mRail = new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.5, metalness: 0.6 });
 
   // ---------------------------------------------------------------- GEOGRAPHY
@@ -204,7 +207,7 @@ export async function buildNordia(waterMat) {
   }
   tGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   tGeo.computeVertexNormals();
-  const terrainMesh = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }));
+  const terrainMesh = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ map: pbr.grassTerrainTex, normalMap: pbr.grassTerrainNrm, normalScale: new THREE.Vector2(0.45, 0.45), vertexColors: true, roughness: 0.94 }));
   terrainMesh.receiveShadow = true;
   group.add(terrainMesh);
   groundMeshes.push(terrainMesh);
@@ -804,5 +807,6 @@ export async function buildNordia(waterMat) {
     () => ({ x: HSR.x, z: HSR.z + 30, y: HSR.y, face: [HSR.x, HSR.z + 14], banner: 'NORDIA HSR GRAND CENTRAL TERMINAL' }),
   ];
 
-  return { group, groundMeshes, portals, xrSpots, views, groundAt };
+  enablePbrShadows(group);
+  return { group, groundMeshes, portals, xrSpots, views, groundAt, pbr, tick: (t) => pbr.tick(t), setLightMode: (m) => pbr.setEmissiveForMode(m) };
 }

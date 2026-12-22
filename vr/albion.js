@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
 import { makeVrPortal } from './danubia.js?v=danubia3';
 
 function faceTo(x, z, tx, tz) {
@@ -355,7 +356,9 @@ function makeLabel(group, text, x, y, z, size = 1, bg = 'rgba(19,41,75,0.88)', f
 // ============================================================================
 // MAIN BUILDER: ALBION — BEAUX-ARTS UK FEDERAL CAPITAL ON REAL SATELLITE MAP
 // ============================================================================
-export async function buildAlbion(waterMat) {
+export async function buildAlbion(waterMat, renderer) {
+  const pbr = createPbrLibrary(renderer);
+  waterMat = pbr.water;
   const group = new THREE.Group();
   const groundMeshes = [];
   const portals = [];
@@ -463,17 +466,17 @@ export async function buildAlbion(waterMat) {
   const ashlarPBR = makeLimestonePBR('#eceae4', '#bcb8ae', false, 4, 3); // pure white Portland limestone ashlar
   const trimPBR = makeLimestonePBR('#f1efe9', '#c6c2b8', false, 2, 2);   // white Portland trim / cornices
 
-  const mRusticated = new THREE.MeshStandardMaterial({ ...rustPBR, roughness: 0.82, metalness: 0.04, envMap, envMapIntensity: 0.35 });
-  const mAshlar = new THREE.MeshStandardMaterial({ ...ashlarPBR, roughness: 0.74, metalness: 0.04, envMap, envMapIntensity: 0.42 });
-  const mTrim = new THREE.MeshStandardMaterial({ ...trimPBR, roughness: 0.66, metalness: 0.05, envMap, envMapIntensity: 0.48 });
+  const mRusticated = pbr.portlandRusticated;
+  const mAshlar = pbr.portlandWhite;
+  const mTrim = pbr.portlandWhite;
   const mPlaza = new THREE.MeshStandardMaterial({ map: makePlazaPavingTex(), roughness: 0.78, metalness: 0.03, envMap, envMapIntensity: 0.3 });
   const mGravel = new THREE.MeshStandardMaterial({ color: 0xc5bca6, roughness: 0.92, metalness: 0.0 });
-  const mLawn = new THREE.MeshStandardMaterial({ color: 0x415633, roughness: 0.93, metalness: 0.0 });
-  const mBoxwood = new THREE.MeshStandardMaterial({ color: 0x2f4325, roughness: 0.90, metalness: 0.0 });
-  const mWindowWall = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(3, 1), roughness: 0.55, metalness: 0.12, envMap, envMapIntensity: 0.65 });
-  const mWindowWallSingle = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(1, 1), roughness: 0.55, metalness: 0.12, envMap, envMapIntensity: 0.65 });
-  const mDome = new THREE.MeshStandardMaterial({ map: makeRibbedDomeTex(), roughness: 0.48, metalness: 0.32, envMap, envMapIntensity: 0.85 });
-  const mGold = new THREE.MeshStandardMaterial({ color: 0xc59b27, roughness: 0.22, metalness: 0.86, envMap, envMapIntensity: 1.35 });
+  const mLawn = pbr.grass;
+  const mBoxwood = pbr.hedge;
+  const mWindowWall = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(3, 1), roughness: 0.48, metalness: 0.14, emissive: new THREE.Color(0xFFBE6B), emissiveIntensity: 0.22, envMapIntensity: 1.1 });
+  const mWindowWallSingle = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(1, 1), roughness: 0.48, metalness: 0.14, emissive: new THREE.Color(0xFFBE6B), emissiveIntensity: 0.22, envMapIntensity: 1.1 });
+  const mDome = new THREE.MeshStandardMaterial({ map: makeRibbedDomeTex(), roughness: 0.42, metalness: 0.36, envMapIntensity: 1.25 });
+  const mGold = pbr.gold;
   const mBronze = new THREE.MeshStandardMaterial({ color: 0x4a3d28, roughness: 0.36, metalness: 0.75, envMap, envMapIntensity: 0.95 });
   const mCarrara = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#f1f0ec', '#a3a09a', 0.20, false), roughness: 0.24, metalness: 0.06, envMap, envMapIntensity: 0.75 });
   const mCarraraFluted = new THREE.MeshStandardMaterial({ map: makeMarbleTex('#f1f0ec', '#a3a09a', 0.16, true), roughness: 0.26, metalness: 0.06, envMap, envMapIntensity: 0.72 });
@@ -2851,5 +2854,12 @@ export async function buildAlbion(waterMat) {
     () => ({ x: hc.x + 10, z: hc.z + 12, y: hc.y + 0.35, face: [hc.x, hc.z], banner: 'VENONIS CITADEL · V-01 · 1712 HIGH CROSS & ROMAN VENONIS' })
   ];
 
-  return { group, groundMeshes, portals, xrSpots, views, groundAt };
+  enablePbrShadows(group);
+  const setLightMode = (mode) => {
+    pbr.setEmissiveForMode(mode);
+    const wInt = mode === 'dusk' ? 0.85 : mode === 'golden' ? 0.20 : 0.02;
+    mWindowWall.emissiveIntensity = wInt;
+    mWindowWallSingle.emissiveIntensity = wInt;
+  };
+  return { group, groundMeshes, portals, xrSpots, views, groundAt, pbr, tick: (t) => pbr.tick(t), setLightMode };
 }
