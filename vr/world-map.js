@@ -1129,6 +1129,7 @@ export function buildWorldMap() {
   legionsGroup.name = 'roman-legions-command';
   group.add(legionsGroup);
 
+  const layerRibbons = [];
   function addLayerLine(parent, lonLatPts, colorHex, yLift, widthKm = 4.2, opacity = 0.92) {
     const pts = lonLatPts.map(([lon, lat]) => {
       const [x, z] = latLonToXZ(lat, lon);
@@ -1151,6 +1152,16 @@ export function buildWorldMap() {
     const mesh = new THREE.Mesh(geo, mat);
     mesh.renderOrder = 6;
     parent.add(mesh);
+    // Keep the centre line and unit normals so update() can set a constant screen-pixel width.
+    const base = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      let dx = b.x - a.x, dz = b.z - a.z;
+      const len = Math.hypot(dx, dz) || 1; dx /= len; dz /= len;
+      base.push(pts[i].x, pts[i].z, -dz, dx, pts[i].x, pts[i].z, dz, -dx);
+    }
+    mesh.userData.base = base;
+    layerRibbons.push(mesh);
     return mesh;
   }
 
@@ -1339,6 +1350,13 @@ export function buildWorldMap() {
     }
     for (const rb of railRibbons) {
       if (Math.abs((rb.userData.w || -1) - railW) > railW * 0.03) { setRibbonWidth(rb, railW); rb.userData.w = railW; }
+    }
+    // Roman roads ~2.5 px, planned HSR ~3 px on screen at every zoom (phone and desktop), so the ground stays visible.
+    const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+    for (const rb of layerRibbons) {
+      const px = rb.parent === romanRoadsGroup ? 2.5 : 3.0;
+      const w = Math.max(0.002, pxKm * px * (dpr > 1.5 ? 1.15 : 1));
+      if (Math.abs((rb.userData.w || -1) - w) > w * 0.03) { setRibbonWidth(rb, w); rb.userData.w = w; }
     }
     if (cityPlanGroup) cityPlanGroup.visible = camDistW < 420;
 
