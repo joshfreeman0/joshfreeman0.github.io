@@ -7,6 +7,17 @@
 <meta name="description" content="Canvas prints of paintings and photographs by Josh Freeman, plus tees, hoodies, and mugs. Ships in the United States.">
 <link rel="canonical" href="https://joshfreeman.org/shop/">
 <meta name="theme-color" content="#13294b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Freeman">
+<meta property="og:title" content="Shop — Art Prints &amp; Merch · Josh Freeman">
+<meta property="og:description" content="Canvas prints of paintings and photographs by Josh Freeman, plus tees, hoodies, and mugs. Ships in the United States.">
+<meta property="og:url" content="https://joshfreeman.org/shop/">
+<meta property="og:image" content="https://joshfreeman.org/gallery/images/painting-79.jpg">
+<meta property="og:image:alt" content="Teal Butterfly, acrylic painting by Josh Freeman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shop — Art Prints &amp; Merch · Josh Freeman">
+<meta name="twitter:description" content="Canvas prints of paintings and photographs by Josh Freeman, plus tees, hoodies, and mugs.">
+<meta name="twitter:image" content="https://joshfreeman.org/gallery/images/painting-79.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -140,7 +151,7 @@
   .product:hover { border-color: var(--gold); box-shadow: 0 8px 20px rgba(19, 41, 75, 0.08); }
   .product.target { outline: 3px solid var(--gold); outline-offset: 2px; }
   .media { position: relative; aspect-ratio: 1; background: var(--media); }
-  .media img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+  .media img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; }
   .badge {
     position: absolute; top: 0.6rem; left: 0.6rem;
     font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
@@ -157,6 +168,15 @@
   .img-nav:hover { background: #13294b; }
   .body { padding: 0.85rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
   .product h2 { font-size: 1.02rem; line-height: 1.3; color: var(--navy); font-weight: 700; }
+  .product h2 a, .media a.photo { color: inherit; text-decoration: none; display: block; }
+  .product h2 a:hover { text-decoration: underline; }
+  .media a.photo { width: 100%; height: 100%; }
+  .share {
+    width: 100%; min-height: 40px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--navy); font-weight: 700; cursor: pointer;
+  }
+  .share:hover { border-color: var(--navy); }
+  .share.copied { background: #e7f4ea; border-color: #b7e0c2; color: #14532d; }
   .type-line { font-size: 0.82rem; color: var(--muted); }
   .variant, .only-variant { width: 100%; }
   .variant {
@@ -211,6 +231,8 @@
   }
   .cart-line img { width: 72px; height: 72px; object-fit: contain; background: var(--media); border-radius: 8px; }
   .cart-info h3 { font-size: 0.95rem; color: var(--navy); line-height: 1.3; }
+  .cart-info h3 a { color: inherit; text-decoration: none; }
+  .cart-info h3 a:hover { text-decoration: underline; }
   .cart-meta, .cart-each { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
   .qty { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.45rem; }
   .qty button, .qty input {
@@ -238,16 +260,6 @@
   }
   .checkout:hover:not(:disabled) { background: #e3bc4f; }
   .checkout:disabled { opacity: 0.55; cursor: not-allowed; }
-
-  dialog.lightbox {
-    border: 0; padding: 0; background: transparent; max-width: min(920px, 94vw); width: min(920px, 94vw);
-  }
-  dialog.lightbox::backdrop { background: rgba(10, 16, 28, 0.82); }
-  .lightbox-inner { position: relative; }
-  .lightbox-inner img { width: 100%; max-height: 86dvh; object-fit: contain; background: #111; border-radius: 12px; }
-  .lightbox .icon-btn {
-    position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(0,0,0,0.65); border-color: transparent;
-  }
 
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
@@ -277,6 +289,8 @@
     .badge.merch { background: #451c24; color: #f2a7b3; }
     .add { background: #d4aa37; color: #13294b; }
     .add:hover { background: #e3bc4f; }
+    .share { background: #151921; }
+    .share.copied { background: #163324; color: #c8edd4; border-color: #245c3a; }
     .banner.success { background: #163324; color: #c8edd4; border-color: #245c3a; }
     .banner.cancelled { background: #3a3014; color: #f4d275; border-color: #6a5420; }
     .cart-error { background: #3a1c22; color: #f2a7b3; border-color: #6a3038; }
@@ -352,16 +366,9 @@
   </div>
 </dialog>
 
-<dialog class="lightbox" id="lightbox" aria-label="Larger product photo">
-  <div class="lightbox-inner">
-    <button type="button" class="icon-btn" id="close-light" aria-label="Close preview">✕</button>
-    <img id="light-img" alt="">
-  </div>
-</dialog>
-
 <div id="live" class="sr-only" aria-live="polite"></div>
 
-<noscript><p class="note">The shop needs JavaScript to show the catalog, cart, and checkout.</p></noscript>
+<noscript><p class="note">The shop needs JavaScript to show the catalog, cart, and checkout. Individual prints are also available as shareable pages under <a href="/shop/">/shop/</a>.</p></noscript>
 
 <script src="/search.js" defer></script>
 <script>
@@ -466,6 +473,33 @@
     el.textContent = msg;
   }
   function say(text) { document.getElementById('live').textContent = text; }
+  function productPath(handle) { return '/shop/' + encodeURIComponent(handle) + '/'; }
+  function productUrl(handle) { return 'https://joshfreeman.org' + productPath(handle); }
+  async function shareProduct(p, btn) {
+    var url = productUrl(p.handle);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: p.name + ' · Josh Freeman', text: p.name, url: url });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      document.body.removeChild(ta);
+    }
+    btn.classList.add('copied');
+    btn.textContent = 'Copied';
+    say('Copied link for ' + p.name);
+    setTimeout(function () { btn.classList.remove('copied'); btn.textContent = 'Copy link'; }, 1400);
+  }
 
   function renderGrid() {
     var html = state.products.map(function (p) {
@@ -488,17 +522,19 @@
         ? '<button type="button" class="img-nav prev" data-act="prev" aria-label="Previous photo of ' + esc(p.name) + '">‹</button>' +
           '<button type="button" class="img-nav next" data-act="next" aria-label="Next photo of ' + esc(p.name) + '">›</button>'
         : '';
+      var href = productPath(p.handle);
       return '<article class="product" data-index="' + p.index + '" data-cat="' + p.category + '" data-handle="' + esc(p.handle) + '" data-img="0">' +
         '<div class="media">' +
-          '<img src="' + esc(img) + '" alt="' + esc(p.name + ', ' + p.typeLine) + '" ' + (p.index < 8 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">' +
+          '<a class="photo" href="' + esc(href) + '"><img src="' + esc(img) + '" alt="' + esc(p.name + ', ' + p.typeLine) + '" ' + (p.index < 8 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async"></a>' +
           '<span class="badge ' + p.category + '">' + esc(p.badge) + '</span>' + nav +
         '</div>' +
         '<div class="body">' +
-          '<h2>' + esc(p.name) + '</h2>' +
+          '<h2><a href="' + esc(href) + '">' + esc(p.name) + '</a></h2>' +
           '<p class="type-line">' + esc(p.typeLine) + '</p>' +
           variantControl +
           '<div class="buyrow"><span class="price">' + money(v0.cents) + '</span><span class="sku">SKU ' + esc(v0.sku) + '</span></div>' +
           '<button type="button" class="add">Add to cart</button>' +
+          '<button type="button" class="share">Copy link</button>' +
         '</div></article>';
     }).join('');
     document.getElementById('grid').innerHTML = html;
@@ -570,7 +606,7 @@
       var thumb = (p.images && p.images[0]) || '';
       blocks.push('<article class="cart-line" data-handle="' + esc(line.handle) + '" data-sku="' + esc(line.sku) + '">' +
         '<img src="' + esc(thumb) + '" alt="">' +
-        '<div class="cart-info"><h3>' + esc(p.name) + '</h3>' +
+        '<div class="cart-info"><h3><a href="' + esc(productPath(p.handle)) + '">' + esc(p.name) + '</a></h3>' +
         '<p class="cart-meta">' + esc(p.badge) + ' · ' + esc(v.title) + '</p>' +
         '<p class="cart-each">' + money(v.cents) + ' each · SKU ' + esc(v.sku) + '</p>' +
         '<div class="qty">' +
@@ -704,12 +740,9 @@
       if (btn && btn.getAttribute('data-act') === 'prev') { stepImage(card, -1); return; }
       if (btn && btn.getAttribute('data-act') === 'next') { stepImage(card, 1); return; }
       if (btn && btn.classList.contains('add')) { addFromCard(card); return; }
-      if (e.target.closest('.media img')) {
-        var light = document.getElementById('lightbox');
-        var img = document.getElementById('light-img');
-        img.src = e.target.currentSrc || e.target.src;
-        img.alt = e.target.alt || '';
-        if (!light.open) light.showModal();
+      if (btn && btn.classList.contains('share')) {
+        shareProduct(state.products[Number(card.getAttribute('data-index'))], btn);
+        return;
       }
     });
     document.querySelectorAll('.filters button').forEach(function (b) {
@@ -761,12 +794,6 @@
       setQty(line.getAttribute('data-handle'), line.getAttribute('data-sku'), e.target.value);
     });
     document.getElementById('checkout').addEventListener('click', checkout);
-    document.getElementById('close-light').addEventListener('click', function () {
-      document.getElementById('lightbox').close();
-    });
-    document.getElementById('lightbox').addEventListener('click', function (e) {
-      if (e.target.id === 'lightbox') e.target.close();
-    });
   }
 
   function focusHash() {
