@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
+import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
 
 const S = 120; // 1 km = 120 Three.js units (16 × 16 km diamond half-diagonal ~1358 units)
 const toX = (kx) => kx * S;
@@ -492,13 +492,16 @@ function buildDanubeBastion(group, waterMat, groundMeshes) {
     const planter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 3.2), trimStoneMat);
     planter.position.set(tx, 2.85, tz);
     bastion.add(planter);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 2.6, 7), trunkMat);
-    trunk.position.set(tx, 4.4, tz);
+    const tOrg = isCypress
+      ? createOrganicConiferGeometry({ height: 7.4, radius: 1.45, tiers: 5, seed: tx + tz })
+      : createOrganicBroadleafGeometry({ height: 6.4, radius: 2.4, seed: tx + tz });
+    const trunk = new THREE.Mesh(tOrg.trunkGeo, trunkMat);
+    trunk.position.set(tx, 3.3, tz);
     bastion.add(trunk);
-    const canopy = isCypress
-      ? new THREE.Mesh(new THREE.ConeGeometry(1.4, 5.8, 9), cypressMat)
-      : new THREE.Mesh(new THREE.SphereGeometry(2.35, 10, 8), lindenMat);
-    canopy.position.set(tx, isCypress ? 7.6 : 6.6, tz);
+    const cMat = isCypress ? cypressMat.clone() : lindenMat.clone();
+    cMat.vertexColors = true;
+    const canopy = new THREE.Mesh(tOrg.foliageGeo, cMat);
+    canopy.position.set(tx, 3.3, tz);
     bastion.add(canopy);
   }
 

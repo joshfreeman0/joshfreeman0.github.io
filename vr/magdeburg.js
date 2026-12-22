@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { makeVrPortal } from './danubia.js?v=danubia4';
-import { createPbrLibrary } from './pbr-realism.js?v=2';
+import { createPbrLibrary, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
 
 // ============================================================================
 // MAGDEBURG — NORTH-CENTRAL EUROPEAN / GERMAN IMPERIAL ADMINISTRATIVE CAPITAL
@@ -706,39 +706,24 @@ export async function buildMagdeburg(waterMat, renderer) {
     treeCoords.push([px, py, pz, 0.8 + rnd() * 0.85]);
   }
 
-  const trunkGeo = new THREE.CylinderGeometry(0.24, 0.42, 3.8, 6);
-  const crownGeo = new THREE.DodecahedronGeometry(2.3, 1);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4A3A2B, roughness: 0.96, metalness: 0.0 });
-  const crownMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.88, metalness: 0.0 });
-
-  const trunkInst = shadow(new THREE.InstancedMesh(trunkGeo, trunkMat, treeCoords.length), true, true);
-  // 3 organic offset foliage clusters per tree so crowns never look like cartoon lollipops
-  const crownInst = shadow(new THREE.InstancedMesh(crownGeo, crownMat, treeCoords.length * 3), true, true);
+  const magTree = createOrganicBroadleafGeometry({ height: 8.6, radius: 3.3, seed: 61 });
+  const magTreeMats = createTreeMaterials(renderer);
+  const crownMat = magTreeMats.broadleafMat.clone(); crownMat.color.set(0xffffff);
+  const trunkInst = shadow(new THREE.InstancedMesh(magTree.trunkGeo, magTreeMats.trunkMat, treeCoords.length), true, true);
+  const crownInst = shadow(new THREE.InstancedMesh(magTree.foliageGeo, crownMat, treeCoords.length), true, true);
   const leafPalette = [0x3E5936, 0x4A633C, 0x556B41, 0x354B2F, 0x5E7146];
   const leafCol = new THREE.Color();
 
   treeCoords.forEach(([px, py, pz, sc], i) => {
-    dummy.position.set(px, py + 1.8 * sc, pz);
-    dummy.rotation.set(0, rnd() * Math.PI * 2, 0);
-    dummy.scale.set(sc, sc, sc);
+    const ry = rnd() * Math.PI * 2;
+    dummy.position.set(px, py - 0.1, pz);
+    dummy.rotation.set(0, ry, 0);
+    dummy.scale.set(sc, sc * (0.9 + rnd() * 0.25), sc);
     dummy.updateMatrix();
     trunkInst.setMatrixAt(i, dummy.matrix);
-
-    const offsets = [
-      [0, 4.9, 0, 1.05, 0.88, 1.05],
-      [1.1, 4.3, 0.7, 0.78, 0.72, 0.82],
-      [-1.0, 4.4, -0.6, 0.82, 0.75, 0.78]
-    ];
-    offsets.forEach(([ox, oy, oz, sx, sy, sz], k) => {
-      dummy.position.set(px + ox * sc, py + oy * sc, pz + oz * sc);
-      dummy.rotation.set(rnd() * 0.4, rnd() * Math.PI, rnd() * 0.4);
-      dummy.scale.set(sc * sx, sc * sy, sc * sz);
-      dummy.updateMatrix();
-      const idx = i * 3 + k;
-      crownInst.setMatrixAt(idx, dummy.matrix);
-      leafCol.setHex(leafPalette[(i + k) % leafPalette.length]);
-      crownInst.setColorAt(idx, leafCol);
-    });
+    crownInst.setMatrixAt(i, dummy.matrix);
+    leafCol.setHex(leafPalette[i % leafPalette.length]);
+    crownInst.setColorAt(i, leafCol);
   });
   crownInst.instanceColor.needsUpdate = true;
   group.add(trunkInst, crownInst);

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
+import { createPbrLibrary, enablePbrShadows, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
 import { makeVrPortal } from './danubia.js?v=danubia3';
 
 // ============================================================================
@@ -1238,24 +1238,24 @@ export async function buildNL3(renderer) {
   }
   {
     const n = treeCoords.length;
-    const trunkGeo = new THREE.CylinderGeometry(0.42, 0.68, 5.5, 6);
-    const crownGeo = new THREE.DodecahedronGeometry(4.4, 1);
-    const crownTopGeo = new THREE.DodecahedronGeometry(3.2, 1);
-    const ti = new THREE.InstancedMesh(trunkGeo, mTrunk, n);
-    const ci1 = new THREE.InstancedMesh(crownGeo, mLeaf1, n);
-    const ci2 = new THREE.InstancedMesh(crownTopGeo, mLeaf2, n);
+    const nlTree = createOrganicBroadleafGeometry({ height: 12.8, radius: 5.0, seed: 53 });
+    const nlTreeMats = createTreeMaterials(renderer);
+    const nlLeafMat = nlTreeMats.broadleafMat.clone(); nlLeafMat.color.set(0xffffff);
+    const ti = new THREE.InstancedMesh(nlTree.trunkGeo, nlTreeMats.trunkMat, n);
+    const ci = new THREE.InstancedMesh(nlTree.foliageGeo, nlLeafMat, n);
     const d = new THREE.Object3D();
+    const lc = new THREE.Color();
+    const nlPal = [0x35582e, 0x426635, 0x2c4b27, 0x4e6e3c];
     for (let i = 0; i < n; i++) {
       const [tx, tz] = treeCoords[i];
       const sc = 0.85 + rand(i * 11) * 0.55;
-      d.position.set(tx, 2.75 * sc, tz); d.scale.set(sc, sc, sc); d.rotation.set(0, rand(i * 7) * 6.28, 0); d.updateMatrix();
+      d.position.set(tx, -0.1, tz); d.scale.set(sc, sc * (0.9 + rand(i * 13) * 0.25), sc); d.rotation.set(0, rand(i * 7) * 6.28, 0); d.updateMatrix();
       ti.setMatrixAt(i, d.matrix);
-      d.position.set(tx, 7.6 * sc, tz); d.scale.set(sc * 1.15, sc * 0.9, sc * 1.15); d.updateMatrix();
-      ci1.setMatrixAt(i, d.matrix);
-      d.position.set(tx + 0.6 * sc, 10.6 * sc, tz - 0.5 * sc); d.scale.set(sc, sc * 0.92, sc); d.updateMatrix();
-      ci2.setMatrixAt(i, d.matrix);
+      ci.setMatrixAt(i, d.matrix);
+      lc.setHex(nlPal[i % nlPal.length]);
+      ci.setColorAt(i, lc);
     }
-    group.add(ti, ci1, ci2);
+    group.add(ti, ci);
   }
 
   // ==========================================================================

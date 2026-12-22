@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
+import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createTreeMaterials, buildClassicalTownBlock } from './pbr-realism.js?v=real1';
 import { makeVrPortal } from './danubia.js?v=danubia3';
 
 // ============================================================================
@@ -308,14 +308,25 @@ export async function buildNordia(waterMat, renderer) {
     cyl(0.45, 0.6, 2.6, mGold, x, y + 3.7, z, 8);
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), mGold); head.position.set(x, y + 5.3, z); group.add(head);
   }
-  // Classical stone city-grid block (Beaux-Arts perimeter block, copper/slate roof)
-  function cityBlock(cx, cz, w, d, h, roof = mCopper) {
+  // Classical Nordic neoclassical / Baroque town block (varied heights, palettes, roofs, dormers & courtyards)
+  function cityBlock(cx, cz, w, d, h, roof = null) {
     const y = groundAt(cx, cz);
     if (y < 1.0) return;
-    box(w, h, d, (Math.abs(Math.round(cx + cz)) % 3 === 0) ? mSandstone : mLimestone, cx, y + h / 2, cz);
-    addMansard(cx, y + h, cz, w + 0.6, d + 0.6, 2.4, roof);
-    const rows = Math.max(1, Math.floor((h - 2) / 3.6));
-    addWindows(cx, y - 0.4, cz, w, d, rows, Math.max(2, Math.round(w / 4)));
+    const hHash = Math.abs(Math.sin(cx * 12.9898 + cz * 78.233) * 43758.5453) % 1;
+    const hVar = h * (0.86 + hHash * 0.34);
+    const roofChoices = [pbr.roofSlate, pbr.roofTerracotta, pbr.roofSlate, pbr.roofCopper, pbr.roofTerracotta];
+    const pickedRoof = roofChoices[Math.floor(hHash * roofChoices.length)] || roof || pbr.roofSlate;
+    const facChoices = [pbr.facadeTownhouseCream, pbr.facadeTownhouseOchre, pbr.facadeTownhouseRose, pbr.facadePalace];
+    const pickedFac = facChoices[Math.floor((hHash * 17) % facChoices.length)];
+    buildClassicalTownBlock(group, pbr, {
+      x: cx, y: y - 0.6, z: cz, w, d, h: hVar + 0.6,
+      facadeMat: pickedFac,
+      roofMat: pickedRoof,
+      plinthMat: pbr.nordicGranite,
+      courtyard: (w >= 12 && d >= 10 && hHash > 0.58),
+      dormers: true,
+      seed: cx * 0.31 + cz * 0.17
+    });
   }
 
   // ---------------------------------------------------------------- 3. WEST BANK: KRONBORG STAR-FORT & WESTERN IMPERIAL BASTION
@@ -749,19 +760,23 @@ export async function buildNordia(waterMat, renderer) {
     if (py < 2.0) continue;
     pineCoords.push([px, py, pz, 0.75 + rnd() * 0.75]);
   }
-  const trunkGeo = new THREE.CylinderGeometry(0.28, 0.42, 3.2, 6);
-  const foliageGeo = new THREE.ConeGeometry(2.3, 8.8, 7);
-  const trunkInst = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ color: 0x4b3523, roughness: 0.95 }), pineCoords.length);
-  const folInst = new THREE.InstancedMesh(foliageGeo, mForest, pineCoords.length);
+  const norSpruce = createOrganicConiferGeometry({ height: 11.4, radius: 2.75, tiers: 5, seed: 71 });
+  const norTreeMats = createTreeMaterials(renderer);
+  const norFolMat = norTreeMats.coniferMat.clone(); norFolMat.color.set(0xffffff);
+  const trunkInst = new THREE.InstancedMesh(norSpruce.trunkGeo, norTreeMats.trunkMat, pineCoords.length);
+  const folInst = new THREE.InstancedMesh(norSpruce.foliageGeo, norFolMat, pineCoords.length);
   const dummy = new THREE.Object3D();
+  const fc = new THREE.Color();
+  const norPal = [0x294630, 0x335338, 0x243e2b, 0x3b5b3c];
   pineCoords.forEach(([px, py, pz, sc], i) => {
-    dummy.position.set(px, py + 1.5 * sc, pz);
-    dummy.scale.set(sc, sc, sc);
+    dummy.position.set(px, py - 0.15, pz);
+    dummy.rotation.set(0, rnd() * Math.PI * 2, 0);
+    dummy.scale.set(sc, sc * (0.9 + rnd() * 0.25), sc);
     dummy.updateMatrix();
     trunkInst.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(px, py + 6.4 * sc, pz);
-    dummy.updateMatrix();
     folInst.setMatrixAt(i, dummy.matrix);
+    fc.setHex(norPal[i % norPal.length]);
+    folInst.setColorAt(i, fc);
   });
   group.add(trunkInst, folInst);
 
@@ -769,7 +784,7 @@ export async function buildNordia(waterMat, renderer) {
   const addPortal = (p) => { group.add(p.group); portals.push(p.hitMesh); };
   // Danish Royal Esplanade portal court
   addPortal(makeVrPortal('danubia', 'Danubia', 'European Federal Capital', ESP.x - 18, ESP.y, ESP.z + 8, faceTo(ESP.x - 18, ESP.z + 8, ESP.x, ESP.z)));
-  addPortal(makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', ESP.x - 18, ESP.y, ESP.z - 8, faceTo(ESP.x - 18, ESP.z - 8, ESP.x, ESP.z)));
+  addPortal(makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', ESP.x - 18, ESP.y, ESP.z - 8, faceTo(ESP.x - 18, ESP.z - 8, ESP.x, ESP.z)));
   addPortal(makeVrPortal('fowling', 'Fowling Pond', 'Raynham 1600 VR', ESP.x + 20, ESP.y, ESP.z - 18, faceTo(ESP.x + 20, ESP.z - 18, ESP.x, ESP.z)));
   // HSR Grand Central forecourt: Rhenania, Albion, Unified World Map
   addPortal(makeVrPortal('tristate', 'Rhenania', 'North Sea–Baltic HSR · via Copenhagen & Hamburg', HSR.x - 18, HSR.y, HSR.z + 26, faceTo(HSR.x - 18, HSR.z + 26, HSR.x, HSR.z + 14)));

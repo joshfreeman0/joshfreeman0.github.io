@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
+import { createPbrLibrary, enablePbrShadows, createOrganicBroadleafGeometry, createTreeMaterials } from './pbr-realism.js?v=real1';
 import { makeVrPortal } from './danubia.js?v=danubia3';
 
 function faceTo(x, z, tx, tz) {
@@ -473,8 +473,8 @@ export async function buildAlbion(waterMat, renderer) {
   const mGravel = new THREE.MeshStandardMaterial({ color: 0xc5bca6, roughness: 0.92, metalness: 0.0 });
   const mLawn = pbr.grass;
   const mBoxwood = pbr.hedge;
-  const mWindowWall = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(3, 1), roughness: 0.48, metalness: 0.14, emissive: new THREE.Color(0xFFBE6B), emissiveIntensity: 0.22, envMapIntensity: 1.1 });
-  const mWindowWallSingle = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(1, 1), roughness: 0.48, metalness: 0.14, emissive: new THREE.Color(0xFFBE6B), emissiveIntensity: 0.22, envMapIntensity: 1.1 });
+  const mWindowWall = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(3, 1), roughness: 0.42, metalness: 0.18, emissive: new THREE.Color(0xFFBE6B), emissiveIntensity: 0.0, envMapIntensity: 1.3 });
+  const mWindowWallSingle = new THREE.MeshStandardMaterial({ map: makePalladianWindowTex(1, 1), roughness: 0.42, metalness: 0.18, emissive: new THREE.Color(0xFFBE6B), emissiveIntensity: 0.0, envMapIntensity: 1.3 });
   const mDome = new THREE.MeshStandardMaterial({ map: makeRibbedDomeTex(), roughness: 0.42, metalness: 0.36, envMapIntensity: 1.25 });
   const mGold = pbr.gold;
   const mBronze = new THREE.MeshStandardMaterial({ color: 0x4a3d28, roughness: 0.36, metalness: 0.75, envMap, envMapIntensity: 0.95 });
@@ -2709,50 +2709,23 @@ export async function buildAlbion(waterMat, renderer) {
   }
 
   // 7B. Natural Muted English Oak/Beech Trees (multi-puff organic canopies — ZERO cartoon cones!)
-  const trunkGeo = new THREE.CylinderGeometry(0.28, 0.45, 3.6, 7);
-  const canopyGeo = new THREE.DodecahedronGeometry(2.6, 1);
-  const mTrunk = new THREE.MeshStandardMaterial({ color: 0x4b3a2b, roughness: 0.95 });
-  const leafMats = [
-    new THREE.MeshStandardMaterial({ color: 0x35492a, roughness: 0.92 }),
-    new THREE.MeshStandardMaterial({ color: 0x435734, roughness: 0.92 }),
-    new THREE.MeshStandardMaterial({ color: 0x2b3c22, roughness: 0.93 })
-  ];
+  const albTree = createOrganicBroadleafGeometry({ height: 8.8, radius: 3.6, seed: 43 });
+  const albTreeMats = createTreeMaterials(renderer);
+  const albLeafMat = albTreeMats.broadleafMat.clone(); albLeafMat.color.set(0xffffff);
+  const albTones = [new THREE.Color(0x374f2c), new THREE.Color(0x465e36), new THREE.Color(0x2d4124)];
   if (instTreePos.length) {
-    const trunks = new THREE.InstancedMesh(trunkGeo, mTrunk, instTreePos.length);
+    const trunks = new THREE.InstancedMesh(albTree.trunkGeo, albTreeMats.trunkMat, instTreePos.length);
+    const crowns = new THREE.InstancedMesh(albTree.foliageGeo, albLeafMat, instTreePos.length);
     instTreePos.forEach((tr, i) => {
-      dummy.position.set(tr.x, tr.y + 1.7 * tr.s, tr.z);
+      dummy.position.set(tr.x, tr.y - 0.1, tr.z);
       dummy.rotation.set(0, (i * 1.7) % 6.28, 0);
-      dummy.scale.set(tr.s, tr.s, tr.s);
+      dummy.scale.set(tr.s, tr.s * (0.92 + (i % 5) * 0.05), tr.s);
       dummy.updateMatrix();
       trunks.setMatrixAt(i, dummy.matrix);
+      crowns.setMatrixAt(i, dummy.matrix);
+      crowns.setColorAt(i, albTones[tr.tone % 3]);
     });
-    group.add(trunks);
-
-    for (let t = 0; t < 3; t++) {
-      const sub = instTreePos.filter(tr => tr.tone === t);
-      if (!sub.length) continue;
-      // 3 overlapping organic foliage puffs per tree for natural English oak silhouette
-      const puffs = new THREE.InstancedMesh(canopyGeo, leafMats[t], sub.length * 3);
-      let k = 0;
-      sub.forEach((tr, idx) => {
-        const offsets = [
-          [0, 5.2, 0, 1.15, 0.92, 1.15],
-          [1.2, 4.5, 0.7, 0.85, 0.78, 0.88],
-          [-1.1, 4.6, -0.8, 0.88, 0.75, 0.85]
-        ];
-        const a = (idx * 2.3) % 6.28;
-        for (const [ox, oy, oz, sx, sy, sz] of offsets) {
-          const rx = ox * Math.cos(a) - oz * Math.sin(a);
-          const rz = ox * Math.sin(a) + oz * Math.cos(a);
-          dummy.position.set(tr.x + rx * tr.s, tr.y + oy * tr.s, tr.z + rz * tr.s);
-          dummy.rotation.set(0, a + k, 0);
-          dummy.scale.set(sx * tr.s, sy * tr.s, sz * tr.s);
-          dummy.updateMatrix();
-          puffs.setMatrixAt(k++, dummy.matrix);
-        }
-      });
-      group.add(puffs);
-    }
+    group.add(trunks, crowns);
   }
 
   // 7C. Trimmed Versailles Boxwood Hedges
@@ -2775,7 +2748,7 @@ export async function buildAlbion(waterMat, renderer) {
   const pFp  = makeVrPortal('fowling', 'Fowling Pond', 'Fly Back to Raynham 1600', -24, 0.16, 74, faceTo(-24, 74, 0, 58));
   const pDan = makeVrPortal('danubia', 'Danubia', 'European Federal Capital', 24, 0.16, 74, faceTo(24, 74, 0, 58));
   const pNor = makeVrPortal('nordia',  'Nordia',  'Nordic Federal Capital',  -36, 0.16, 66, faceTo(-36, 66, 0, 58));
-  const pPal = makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', 36, 0.16, 66, faceTo(36, 66, 0, 58));
+  const pPal = makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', 36, 0.16, 66, faceTo(36, 66, 0, 58));
   group.add(pFp.group, pDan.group, pNor.group, pPal.group);
   portals.push(pFp.hitMesh, pDan.hitMesh, pNor.hitMesh, pPal.hitMesh);
   // Albion Central Rail Terminus forecourt → NL3 Groene Hart Oval (Tristate City Capital) via the Continental Express HSR
@@ -2857,7 +2830,7 @@ export async function buildAlbion(waterMat, renderer) {
   enablePbrShadows(group);
   const setLightMode = (mode) => {
     pbr.setEmissiveForMode(mode);
-    const wInt = mode === 'dusk' ? 0.85 : mode === 'golden' ? 0.20 : 0.02;
+    const wInt = mode === 'dusk' ? 0.85 : mode === 'golden' ? 0.10 : 0.0;
     mWindowWall.emissiveIntensity = wInt;
     mWindowWallSingle.emissiveIntensity = wInt;
   };

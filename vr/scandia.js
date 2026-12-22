@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createPbrLibrary, enablePbrShadows } from './pbr-realism.js?v=2';
+import { createPbrLibrary, enablePbrShadows, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, buildClassicalTownBlock } from './pbr-realism.js?v=real1';
 // Scandia — Norway–Sweden Peninsula Administrative Capital at Svinesund / Iddefjord (59.0975° N, 11.2706° E).
 // Restored from the original Svinesund Nordic capital build; Nordia now stands at the Øresund chokepoint.
 import { makeVrPortal } from './danubia.js?v=danubia4';
@@ -499,34 +499,107 @@ export async function buildScandia(waterMat, renderer) {
   makeLabel(group, 'SCANDIA · NORWAY–SWEDEN PENINSULA ADMINISTRATIVE CAPITAL · SVINESUND / IDDEFJORD · 59.0975° N, 11.2706° E · 10 KM CIRCLE · 32 STONES', 0, 62, -150, 1.25);
   group.userData.ringStones = ringStones.map((s) => ({ id: 'S-' + String(s.k + 1).padStart(2, '0'), deg: s.deg, witness: s.witness }));
 
-  // 10. INSTANCED NORDIC PINE FORESTS FRAMING THE GRANITE CLIFFS
+  // 9B. NORWEGIAN–SWEDISH WATERFRONT & HILLSIDE NEOCLASSICAL TOWN QUARTERS
+  const townZones = [];
+  const placeScandiaBlock = (cx, cz, w, d, h, ry = 0, idx = 1) => {
+    const y0 = rawTerrainY(cx, cz);
+    const yMin = Math.min(
+      y0,
+      rawTerrainY(cx - w * 0.45, cz - d * 0.45),
+      rawTerrainY(cx + w * 0.45, cz + d * 0.45),
+      rawTerrainY(cx - w * 0.45, cz + d * 0.45),
+      rawTerrainY(cx + w * 0.45, cz - d * 0.45)
+    );
+    if (yMin < 3.0) return;
+    if (Math.hypot(cx - fX, cz - fZ) < 42) return;
+    const hHash = Math.abs(Math.sin(cx * 11.73 + cz * 41.29 + idx) * 43758.5453) % 1;
+    const roofs = [pbr.roofSlate, pbr.roofTerracotta, pbr.roofSlate, pbr.roofCopper];
+    const facs = [pbr.facadeTownhouseCream, pbr.facadeTownhouseOchre, pbr.facadeTownhouseRose, pbr.facadePalace];
+    const sink = Math.max(1.8, (y0 - yMin) + 1.6);
+    buildClassicalTownBlock(group, pbr, {
+      x: cx, y: y0 - sink, z: cz, w, d, h: h + sink, ry,
+      facadeMat: facs[Math.floor(hHash * facs.length)],
+      roofMat: roofs[Math.floor((hHash * 13) % roofs.length)],
+      plinthMat: pbr.nordicGranite,
+      courtyard: (w >= 14 && d >= 11 && hHash > 0.55),
+      dormers: true,
+      seed: idx * 1.37 + cx * 0.19
+    });
+    townZones.push([cx, cz, Math.max(w, d) * 0.72 + 4]);
+  };
+
+  // Norway Bank — West Quarter (Oslo / Karl Johans style terraced town blocks)
+  let bIdx = 1;
+  for (let gx = -132; gx <= -78; gx += 22) {
+    for (let gz = -124; gz <= -44; gz += 19) {
+      const w = 13 + ((bIdx * 3) % 4);
+      const d = 10 + ((bIdx * 5) % 4);
+      const h = 7.5 + ((bIdx * 7) % 5) * 1.1;
+      placeScandiaBlock(gx, gz, w, d, h, 0, bIdx++);
+    }
+  }
+  // Norway Bank — East Quarter (stepping up toward Fredriksten Star Fortress)
+  for (let gx = 76; gx <= 104; gx += 22) {
+    for (let gz = -124; gz <= -48; gz += 19) {
+      placeScandiaBlock(gx, gz, 14, 11, 8.2 + (bIdx % 3) * 1.3, 0, bIdx++);
+    }
+  }
+  // Parliament Flanking Chancellery / Embassy Pavilions (Norway Bank Esplanade wings)
+  for (const [ex, ez] of [[-54, -108], [54, -108], [-54, -82], [54, -82]]) {
+    placeScandiaBlock(ex, ez, 16, 12, 10.5, 0, bIdx++);
+  }
+  // Sweden Bank — East Quarter (Stockholm / Gothenburg waterfront neoclassical blocks)
+  for (let gx = 72; gx <= 138; gx += 22) {
+    for (let gz = 46; gz <= 116; gz += 19) {
+      const w = 13 + ((bIdx * 3) % 4);
+      const d = 10 + ((bIdx * 5) % 4);
+      const h = 7.8 + ((bIdx * 5) % 4) * 1.2;
+      placeScandiaBlock(gx, gz, w, d, h, 0, bIdx++);
+    }
+  }
+  // Sweden Bank — West Quarter (above the Royal Maritime Admiralty)
+  for (let gx = -124; gx <= -74; gx += 22) {
+    for (let gz = 70; gz <= 116; gz += 19) {
+      placeScandiaBlock(gx, gz, 14, 11, 8.0 + (bIdx % 3) * 1.2, 0, bIdx++);
+    }
+  }
+  // High Court Flanking Civic Ministries (Sweden Bank Esplanade)
+  for (const [ex, ez] of [[-48, 66], [48, 66], [-48, 94], [48, 94]]) {
+    placeScandiaBlock(ex, ez, 15, 11, 9.6, 0, bIdx++);
+  }
+
+  // 10. INSTANCED ORGANIC NORDIC SPRUCE FORESTS FRAMING THE GRANITE CLIFFS
   const pineCoords = [];
   let seed = 1337;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  for (let i = 0; i < 650; i++) {
-    const px = (rnd() - 0.5) * 440;
-    const pz = (rnd() - 0.5) * 440;
-    // Keep plazas, palaces, bridges, terraces, fortress clear
+  for (let i = 0; i < 1100; i++) {
+    const px = (rnd() - 0.5) * 450;
+    const pz = (rnd() - 0.5) * 450;
     if (Math.abs(px) < 68 && pz > -148 && pz < 116) continue;
     if (Math.hypot(px - fX, pz - fZ) < 40) continue;
     if (px > -136 && px < -76 && pz > 14 && pz < 62) continue;
+    if (townZones.some(([tx, tz, r]) => Math.hypot(px - tx, pz - tz) < r)) continue;
     const py = rawTerrainY(px, pz);
     if (py < 2.2) continue;
-    pineCoords.push([px, py, pz, 0.75 + rnd() * 0.75]);
+    pineCoords.push([px, py, pz, 0.78 + rnd() * 0.85]);
   }
-  const trunkGeo = new THREE.CylinderGeometry(0.28, 0.42, 3.2, 6);
-  const foliageGeo = new THREE.ConeGeometry(2.3, 8.8, 7);
-  const trunkInst = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ color: 0x4b3523, roughness: 0.95 }), pineCoords.length);
-  const folInst = new THREE.InstancedMesh(foliageGeo, mForest, pineCoords.length);
+  const scaSpruce = createOrganicConiferGeometry({ height: 11.6, radius: 2.8, tiers: 5, seed: 83 });
+  const scaTreeMats = createTreeMaterials(renderer);
+  const scaFolMat = scaTreeMats.coniferMat.clone(); scaFolMat.color.set(0xffffff);
+  const trunkInst = new THREE.InstancedMesh(scaSpruce.trunkGeo, scaTreeMats.trunkMat, pineCoords.length);
+  const folInst = new THREE.InstancedMesh(scaSpruce.foliageGeo, scaFolMat, pineCoords.length);
   const dummy = new THREE.Object3D();
+  const fc = new THREE.Color();
+  const scaPal = [0x26442d, 0x315236, 0x223b28, 0x3a5a3b];
   pineCoords.forEach(([px, py, pz, sc], i) => {
-    dummy.position.set(px, py + 1.5 * sc, pz);
-    dummy.scale.set(sc, sc, sc);
+    dummy.position.set(px, py - 0.15, pz);
+    dummy.rotation.set(0, rnd() * Math.PI * 2, 0);
+    dummy.scale.set(sc, sc * (0.9 + rnd() * 0.28), sc);
     dummy.updateMatrix();
     trunkInst.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(px, py + 6.4 * sc, pz);
-    dummy.updateMatrix();
     folInst.setMatrixAt(i, dummy.matrix);
+    fc.setHex(scaPal[i % scaPal.length]);
+    folInst.setColorAt(i, fc);
   });
   group.add(trunkInst, folInst);
 
@@ -534,7 +607,7 @@ export async function buildScandia(waterMat, renderer) {
   const addPortal = (p) => { group.add(p.group); portals.push(p.hitMesh); };
   // Parliament plaza court (Norway bank): Danubia, Palaces, Fowling Pond
   addPortal(makeVrPortal('danubia', 'Danubia', 'European Federal Capital', -34, pY, -66, faceTo(-34, -66, 0, -66)));
-  addPortal(makeVrPortal('palaces', 'Palaces', '14 Palaces & Conservatory', 34, pY, -66, faceTo(34, -66, 0, -66)));
+  addPortal(makeVrPortal('palaces', 'Palaces', '17 Palaces & Conservatory', 34, pY, -66, faceTo(34, -66, 0, -66)));
   addPortal(makeVrPortal('fowling', 'Fowling Pond', 'Raynham 1600 VR', 0, 1.5, -21, faceTo(0, -21, 0, -35)));
   // Sweden bank court by the High Court: Nordia (Øresund), Albion, Rhenania, Unified World Map
   addPortal(makeVrPortal('nordia', 'Nordia', 'Øresund · Nordic Federal Capital', -27, cY, 44, faceTo(-27, 44, 0, 44)));

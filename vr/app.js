@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
 import { installAlwaysVrButton } from './vr-button.js?v=vrbtn2';
-import { buildDanubia, makeVrPortal } from './danubia.js?v=pbr-capitals1';
-import { buildNordia } from './nordia.js?v=pbr-capitals1';
-import { buildScandia } from './scandia.js?v=pbr-capitals1';
-import { buildMagdeburg } from './magdeburg.js?v=pbr-capitals1';
-import { createRealismEnvironment } from './pbr-realism.js?v=duskdan1';
-import { buildAlbion } from './albion.js?v=pbr-capitals1';
-import { buildNL3 } from './nl3.js?v=pbr-capitals1';
+import { buildDanubia, makeVrPortal } from './danubia.js?v=real1';
+import { buildNordia } from './nordia.js?v=real1';
+import { buildScandia } from './scandia.js?v=real1';
+import { buildMagdeburg } from './magdeburg.js?v=real1';
+import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
+import { buildAlbion } from './albion.js?v=real1';
+import { buildNL3 } from './nl3.js?v=real1';
 import { buildWorldMap } from './world-map.js?v=worldpan1';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
@@ -19,7 +19,7 @@ import { buildFortressWorld } from './fortresses.js?v=imp1';
 import { buildPalacesShowcase, PALACE_SPOTS, resolvePalaceSpot } from './palaces.js?v=imp1';
 
 const $ = (id) => document.getElementById(id);
-const status = (t) => { const s = $('status'); if (s) s.textContent = t; };
+const status = (t) => { const s = $('status'); if (s) { s.textContent = t; s.classList.toggle('loading', /^(Loading|Building)\b/.test(t || '')); } };
 
 
 // Fowling Pond, about the year 1600: no landfills, no roads, no bridges. Footpaths, old-growth woods and Wampanoag villages.
@@ -112,7 +112,7 @@ const ground = [terrain];
 function shapeFrom(p) { const s = new THREE.Shape(p.outer.map(([x, z]) => new THREE.Vector2(x, -z))); for (const h of p.holes) s.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z)))); return s; }
 const ripC = document.createElement('canvas'); ripC.width = ripC.height = 128; { const g = ripC.getContext('2d'); const id = g.createImageData(128, 128); for (let i = 0; i < id.data.length; i += 4) { const v = 110 + Math.random() * 40; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
 const ripT = new THREE.CanvasTexture(ripC); ripT.wrapS = ripT.wrapT = THREE.RepeatWrapping; ripT.repeat.set(0.02, 0.02);
-const waterMat = new THREE.MeshPhongMaterial({ color: 0x2c5f78, specular: 0x9ab8c8, shininess: 80, transparent: true, opacity: 0.92, bumpMap: ripT, bumpScale: 0.6 });
+const waterMat = createRealisticWaterMaterial({ waveScale: 0.42, opacity: 0.96 });
 const wg = new THREE.ShapeGeometry(world.water.map(shapeFrom)); wg.rotateX(-Math.PI / 2);
 const water = new THREE.Mesh(wg, waterMat); water.position.y = 0.05; fpGroup.add(water); ground.push(water);
 if (world.river.length) { const rg = new THREE.ShapeGeometry(world.river.map(shapeFrom)); rg.rotateX(-Math.PI / 2); const river = new THREE.Mesh(rg, waterMat); river.position.y = M.riverY + 0.05; fpGroup.add(river); ground.push(river); }
@@ -168,18 +168,21 @@ const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return
 // ---------- old-growth forest: white pine, oak and chestnut, Atlantic white cedar ----------
 {
   const T = world.trees; const pine = T.filter(t => t[3] === 0), hard = T.filter(t => t[3] === 1), cedar = T.filter(t => t[3] === 2);
-  const pineG = new THREE.ConeGeometry(3.4, 11, 6); pineG.translate(0, 13, 0);
-  const pineG2 = new THREE.ConeGeometry(4.6, 9, 6); pineG2.translate(0, 7.5, 0);
-  const crownG = new THREE.IcosahedronGeometry(6, 0); crownG.scale(1.15, 0.85, 1.15); crownG.translate(0, 11, 0);
-  const cedarG = new THREE.ConeGeometry(1.7, 12, 5); cedarG.translate(0, 7, 0);
-  const trunkG = new THREE.CylinderGeometry(0.35, 0.6, 7, 5); trunkG.translate(0, 3.5, 0);
+  const treeMats = createTreeMaterials(renderer);
+  const pineOrg = createOrganicConiferGeometry({ height: 18.5, radius: 4.5, tiers: 5, seed: 11 });
+  const cedarOrg = createOrganicConiferGeometry({ height: 14.5, radius: 2.3, tiers: 6, seed: 29 });
+  const hardOrg = createOrganicBroadleafGeometry({ height: 15.5, radius: 5.8, seed: 47, detail: 0 });
+  const pineFMat = treeMats.coniferMat.clone(); pineFMat.color.set(0xffffff);
+  const hardFMat = treeMats.broadleafMat.clone(); hardFMat.color.set(0xffffff);
+  const trunkFMat = treeMats.trunkMat.clone(); trunkFMat.color.set(0xffffff);
   const place = (t, i) => [t[0], t[2] - 0.3, t[1], i, 0.8 + hash(i) * 0.55, 0.9 + hash(i + 3) * 0.35];
   const vary = (base, amt) => (c, i) => { c.set(base); c.offsetHSL((hash(i + 7) - 0.5) * 0.03 * amt, 0, (hash(i + 11) - 0.5) * 0.1 * amt); };
   const pl = pine.map(place), hl = hard.map(place), cl = cedar.map(place);
-  instances(pineG, mat(0xffffff), pl, vary(0x2c5230, 1)); instances(pineG2, mat(0xffffff), pl, vary(0x274a2b, 1));
-  instances(crownG, mat(0xffffff), hl, (c, i) => { c.set(hash(i + 5) < 0.35 ? 0x5a7c34 : 0x46702f); c.offsetHSL((hash(i + 7) - 0.5) * 0.05, 0, (hash(i + 11) - 0.5) * 0.12); });
-  instances(cedarG, mat(0xffffff), cl, vary(0x23402c, 1));
-  instances(trunkG, mat(0xffffff), [...pl, ...hl, ...cl], vary(0x55412c, 0.6));
+  instances(pineOrg.foliageGeo, pineFMat, pl, vary(0x2e5034, 1.1));
+  instances(hardOrg.foliageGeo, hardFMat, hl, (c, i) => { c.set(hash(i + 5) < 0.35 ? 0x587638 : 0x456832); c.offsetHSL((hash(i + 7) - 0.5) * 0.05, 0, (hash(i + 11) - 0.5) * 0.12); });
+  instances(cedarOrg.foliageGeo, pineFMat, cl, vary(0x25422e, 1.0));
+  instances(pineOrg.trunkGeo, trunkFMat, [...pl, ...cl], vary(0x55412c, 0.6));
+  instances(hardOrg.trunkGeo, trunkFMat, hl, vary(0x523e2a, 0.6));
 }
 
 // ---------- reeds and cattails along the marsh and shore ----------
@@ -347,6 +350,7 @@ label('Fowling Pond, about 1600 (estimated)', 0, 40, 0, 1.4, { bg: 'rgba(20,60,1
 // ---------- day / night ----------
 let night = false;
 const PBR_CAPITAL_OPTS = {
+  fowling:   { shadowExtent: 900, fogScale: 0.24, sunDistance: 1650, shadowCenter: [0, 0, 0] },
   magdeburg: { shadowExtent: 260, fogScale: 1.00, sunDistance: 480, shadowCenter: [0, 0, -10] },
   danubia:   { shadowExtent: 950, fogScale: 0.22, sunDistance: 1650, shadowCenter: [120, 0, -40], duskExposure: 1.6, duskHemi: 1.7, duskSun: 1.9 },
   nordia:    { shadowExtent: 420, fogScale: 0.55, sunDistance: 760, shadowCenter: [0, 0, 20] },
@@ -392,7 +396,7 @@ function setMagdeburgLight(mode) {
 function setNight(v) {
   night = v;
   if (activeWorld in PBR_CAPITAL_OPTS && realismEnv.isActive()) {
-    setMagdeburgLight(v ? 'dusk' : 'golden');
+    setMagdeburgLight(v ? 'dusk' : 'noon');
     $('night').textContent = v ? 'Day' : 'Night';
     return;
   }
@@ -402,7 +406,7 @@ function setNight(v) {
   sun.intensity = v ? 0.3 : 1.55; sun.color.set(v ? 0xa8b8ff : 0xffeccc);
   stars.visible = v;
   for (const L of fireLights) L.intensity = v ? 3 : 0;
-  waterMat.color.set(v ? 0x0f2633 : 0x2c5f78); streamMat.color.set(v ? 0x0f2633 : 0x2c5f78);
+  if (waterMat.color) waterMat.color.set(v ? 0x0f2633 : 0x2c5f78); streamMat.color.set(v ? 0x0f2633 : 0x2c5f78);
   $('night').textContent = v ? 'Day' : 'Night';
 }
 
@@ -475,7 +479,7 @@ const fpPortal = makeVrPortal(
   faceTo(SV.V.x - 14, SV.V.z + 5, SV.V.x - 6, SV.V.z + 9)
 );
 const fpPalacePortal = makeVrPortal(
-  'palaces', 'Palaces', '14 Palaces & Conservatory',
+  'palaces', 'Palaces', '17 Palaces & Conservatory',
   SV.V.x - 12, fpGroundAt(SV.V.x - 12, SV.V.z + 13), SV.V.z + 13,
   faceTo(SV.V.x - 12, SV.V.z + 13, SV.V.x - 6, SV.V.z + 9)
 );
@@ -483,7 +487,7 @@ fpGroup.add(fpPortal.group, fpPalacePortal.group);
 
 // VR Portal inside Danubia (Grand Mall) to enter Palaces without leaving VR
 const danPalacePortal = makeVrPortal(
-  'palaces', 'Palaces', '14 Palaces & Conservatory',
+  'palaces', 'Palaces', '17 Palaces & Conservatory',
   22, danubia.groundAt(22, 18), 18,
   faceTo(22, 18, 0, 26)
 );
@@ -513,7 +517,7 @@ fpGroup.add(fpNl3Portal.group);
 async function ensurePalaces() {
   if (palaces) return palaces;
   if (!palacesLoading) {
-    status('Loading 14 Palaces & Botanical Conservatory…');
+    status('Loading 17 Palaces & Botanical Conservatory…');
     palacesLoading = buildPalacesShowcase().then((p) => {
       palaces = p;
       palaces.group.visible = (activeWorld === 'palaces');
@@ -1177,4 +1181,5 @@ else if (initSpot === 'venonis' || initSpot === 'albion') { switchWorld('albion'
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'vesta' || initSpot === 'vestals' || initSpot === 'house-of-the-vestals') { await switchWorld('roma', { instant: true, keepUrl: true }); await (roma && roma.group.userData.modelsReady); goTo(initSpot === 'house-of-the-vestals' ? 'roma:t-atrium-close' : 'roma:t-vesta-close'); status(''); } // ?spot=vesta -> Temple of Vesta & House of the Vestals close-up
 else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); status(''); }
+else { document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); }
 window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
