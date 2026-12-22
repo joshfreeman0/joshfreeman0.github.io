@@ -217,7 +217,7 @@ export async function buildProvincesLayer(opts = {}) {
     const p = f.properties || {};
     if (!Number.isFinite(p.labelLat) || !Number.isFinite(p.labelLon)) return;
     const st = STYLE[p.category] || STYLE.roman;
-    const text = p.latinName || p.name || '';
+    const text = p.id === 'ludoviciana' ? 'United States' : (p.latinName || p.name || '');
     let obj = null;
     if (typeof makeLabel === 'function') {
       try { obj = makeLabel(text, p); } catch (e) { obj = null; }

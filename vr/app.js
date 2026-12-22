@@ -9,7 +9,7 @@ import { buildMagdeburg } from './magdeburg.js?v=pbr-capitals1';
 import { createRealismEnvironment } from './pbr-realism.js?v=duskdan1';
 import { buildAlbion } from './albion.js?v=pbr-capitals1';
 import { buildNL3 } from './nl3.js?v=pbr-capitals1';
-import { buildWorldMap } from './world-map.js?v=magdeburg1';
+import { buildWorldMap } from './world-map.js?v=worldpan1';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
 import { buildLugdunum } from './lugdunum.js?v=world3';
@@ -410,6 +410,9 @@ function setNight(v) {
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.82; controls.minDistance = 8; controls.maxDistance = 16000;
 controls.screenSpacePanning = false;
+// Desktop world map: left-drag pans (right-drag rotates); every other world keeps the default buttons. Touch is unaffected.
+const syncDesktopMouseButtons = () => { const onMap = activeWorld === 'world'; controls.mouseButtons.LEFT = onMap ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.mouseButtons.RIGHT = onMap ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN; };
+syncDesktopMouseButtons();
 const views = {
   southfill: { p: [-1289, groundAt(-1029, 463) + 220, 723], t: [-1029, groundAt(-1029, 463), 463] },
   eastfill: { p: [511, groundAt(771, 13) + 220, 273], t: [771, groundAt(771, 13), 13] },
@@ -623,6 +626,7 @@ async function switchWorld(name, opts = {}) {
   if (name === 'palaces') await ensurePalaces();
   activeWorld = name;
   worldMap.group.visible = (name === 'world');
+  syncDesktopMouseButtons();
   fpGroup.visible = (name === 'fowling');
   danubia.group.visible = (name === 'danubia');
   if (nordia) nordia.group.visible = (name === 'nordia');
@@ -847,6 +851,42 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
       switchWorld(hitBuild.id);
     }
   });
+}
+// Desktop world map: horizontal wheel / trackpad swipe and Shift+wheel pan sideways; arrow keys pan (scaled to zoom distance).
+{
+  const panByPixels = (dx, dy) => {
+    const el = renderer.domElement;
+    const dist = camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const h = el.clientHeight || 1;
+    camera.updateMatrixWorld();
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const up = controls.screenSpacePanning ? new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1) : new THREE.Vector3().crossVectors(camera.up, right.clone());
+    const move = right.multiplyScalar(-2 * dx * dist / h * controls.panSpeed).add(up.multiplyScalar(2 * dy * dist / h * controls.panSpeed));
+    camera.position.add(move); controls.target.add(move); controls.update();
+  };
+  const cancelFlights = () => { fly = null; worldFlight = null; };
+  const desktopWorldMap = () => activeWorld === 'world' && controls.enabled && !flyOn && !renderer.xr.isPresenting;
+  renderer.domElement.addEventListener('wheel', (e) => {
+    if (!desktopWorldMap() || !controls.enablePan || e.ctrlKey || e.metaKey) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? (renderer.domElement.clientHeight || 1) : 1;
+    let dx = e.deltaX * unit, dy = e.deltaY * unit;
+    if (e.shiftKey && dx === 0) { dx = dy; dy = 0; }
+    if (dx === 0 || Math.abs(dx) <= Math.abs(dy)) return; // vertical wheel keeps zooming
+    e.preventDefault(); e.stopImmediatePropagation();
+    cancelFlights();
+    panByPixels(-dx, 0); // swipe/scroll right shows what is to the right
+  }, { capture: true, passive: false });
+  addEventListener('keydown', (e) => {
+    if (!desktopWorldMap() || !controls.enablePan || !/^Arrow(Left|Right|Up|Down)$/.test(e.code)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
+    e.preventDefault();
+    cancelFlights();
+    const step = Math.max(24, (renderer.domElement.clientHeight || 1) * 0.06);
+    panByPixels(e.code === 'ArrowLeft' ? step : e.code === 'ArrowRight' ? -step : 0, e.code === 'ArrowUp' ? step : e.code === 'ArrowDown' ? -step : 0);
+  });
+  controls.addEventListener('start', () => { if (activeWorld === 'world') cancelFlights(); });
 }
 let worldFlight = null;
 async function flyBetweenWorlds(targetWorld) {

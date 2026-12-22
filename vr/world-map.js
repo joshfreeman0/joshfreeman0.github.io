@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildProvincesLayer } from './provinces-layer.js?v=world3';
+import { buildProvincesLayer } from './provinces-layer.js?v=worldpan1';
 
 // ============================================================================
 // UNIFIED WORLD MAP (1 unit = 1 km in Web Mercator, centered near Atlantic/Europe)
