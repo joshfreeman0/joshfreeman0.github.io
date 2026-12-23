@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { buildProvincesLayer } from './provinces-layer.js?v=worldpan1';
-import { installRealisticFootprints, scaleLegionNodes } from './city-footprints.js?v=franconia1';
+import { installRealisticFootprints, scaleLegionNodes } from './city-footprints.js?v=ksiaz1';
+import { buildKsiaz } from './ksiaz.js?v=ksiaz1';
 
 // ============================================================================
 // UNIFIED WORLD MAP (1 unit = 1 km in Web Mercator, centered near Atlantic/Europe)
@@ -331,6 +332,21 @@ export const WORLD_BUILDS = [
     enterView: null,
     localScaleKm: 16,
     mapOnly: true, // lives on the unified world map (no separate local 3D world)
+  },
+  {
+    id: 'ksiaz',
+    unitsPerKm: 1000,
+    spot: 'ksiaz',
+    name: 'Ksi\u0105\u017c Castle',
+    subtitle: 'Lower Silesia Underground Network \u00b7 Wa\u0142brzych',
+    lat: 50.8422,
+    lon: 16.2917,
+    color: 0xC59B27,
+    accent: 0x13294B,
+    enterView: null,
+    localScaleKm: 2,
+    mapOnly: true, // lives on the unified world map (no separate local 3D world)
+    closeView: true,
   },
 ].map((b) => {
   const [x, z] = latLonToXZ(b.lat, b.lon);
@@ -1124,6 +1140,16 @@ export function buildWorldMap() {
   // ---- Franconia: 16-pointed radial star German-EU administrative capital (Gerolzhofen plain, Unterfranken) ----
   planGroupFor(byId('franconia'));
 
+  // ---- Ksiaz Castle + Lower Silesia Underground Network (Owl Mountains tunnel complexes) ----
+  // Europe network links to Franconia and Danubia (same thin planned-link ribbons)
+  const KSIAZ_LINKS = [
+    { name: 'Ksiaz - Franconia', pts: [[16.2917, 50.8422], [15.6, 50.95], [14.8, 50.75], [13.9, 50.3], [12.9, 50.05], [11.9, 49.95], [11.0767, 49.4521], [10.6, 49.65], [10.3483, 49.9003]] },
+    { name: 'Ksiaz - Danubia', pts: [[16.2917, 50.8422], [16.9, 50.3], [17.3, 49.8], [17.35, 49.3], [17.25, 48.6], [17.1605, 48.0067]] },
+  ];
+  for (const r of KSIAZ_LINKS) addGeoLine(r.pts, 0xE65066, 3.9, 2);
+  const ksiaz = buildKsiaz({ latLonToXZ, groundY: 3.37 });
+  group.add(ksiaz.root);
+
   // 3c. Realistic satellite-blended city footprints (cityfoot1): hides the flat plan fills above and
   // draws painted aerial footprints with soft edges instead. Plan geometry above is kept, only hidden.
   installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, plans: footprintPlans });
@@ -1393,6 +1419,7 @@ export function buildWorldMap() {
       if (Math.abs((rb.userData.w || -1) - w) > w * 0.03) { setRibbonWidth(rb, w); rb.userData.w = w; }
     }
     if (cityPlanGroup) cityPlanGroup.visible = camDistW < 420;
+    ksiaz.update(camera, target);
     scaleLegionNodes(legionNodes, pxKm); // cityfoot1: small markers, never an 11 km red diamond over Danubia
 
     for (const m of markers) {
@@ -1405,6 +1432,7 @@ export function buildWorldMap() {
       m.label.visible = m.label.visible && true;
       m.label.visible = d > 34 && !(m.build.id === 'palaces' && d >= 1800);
       m.ring.visible = d > 14;
+      if (m.build.closeView) { m.pin.visible = d > 2.2; m.label.visible = d > 2.2 && d < 400; }
     }
 
     let z = 3;
@@ -1502,5 +1530,6 @@ export function buildWorldMap() {
     getLegionsVisible,
     provincesReady,
     railRoutes: RAIL_ROUTES,
+    ksiaz,
   };
 }

@@ -9,7 +9,7 @@ import { buildMagdeburg } from './magdeburg.js?v=real1';
 import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
 import { buildAlbion } from './albion.js?v=real1';
 import { buildNL3 } from './nl3.js?v=real1';
-import { buildWorldMap } from './world-map.js?v=franconia1';
+import { buildWorldMap } from './world-map.js?v=ksiaz1';
 import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
@@ -838,6 +838,7 @@ document.querySelectorAll('[data-world-focus]').forEach(b => b.addEventListener(
       if (val.startsWith('palace:')) goToPalace(val.slice(7));
       else if (val.startsWith('href:')) location.href = val.slice(5);
       else if (val === 'franconia') focusMapOnlyBuild(worldMap.getBuild('franconia'));
+      else if (val === 'ksiaz') focusMapOnlyBuild(worldMap.getBuild('ksiaz'));
       else switchWorld(val);
       expSel.value = '';
     });
@@ -1108,8 +1109,9 @@ renderer.setAnimationLoop(() => {
     else controls.update();
 
     if (activeWorld === 'world') {
-      if (camera.position.y < 3.5) camera.position.y = 3.5;
-      controls.minDistance = 4;
+      const ksiazNear = !!(_ksiazFocus && Math.hypot(controls.target.x - _ksiazFocus.x, controls.target.z - _ksiazFocus.z) < 3);
+      if (camera.position.y < (ksiazNear ? 3.39 : 3.5)) camera.position.y = ksiazNear ? 3.39 : 3.5;
+      controls.minDistance = ksiazNear ? 0.12 : 4;
       controls.maxDistance = 28000;
       controls.maxPolarAngle = Math.PI * 0.48;
       worldMap.update(camera, controls.target);
@@ -1214,6 +1216,7 @@ function focusMapOnlyBuild(b, opts = {}) {
   if (!b) return;
   if (activeWorld !== 'world') switchWorld('world', { instant: true, keepUrl: true, skipDefaultCamera: true });
   // frame the ~14 km star: portrait phones need a bit more height so the full star fits the narrow width
+  if (b.closeView) return focusCloseBuild(b, opts);
   const aspScale = camera.aspect < 1 ? Math.min(1.35, 0.62 / Math.max(0.42, camera.aspect)) : 1.0;
   const tPos = new THREE.Vector3(b.x, 0, b.z);
   const cPos = new THREE.Vector3(b.x, 27 * aspScale, b.z + 15 * aspScale);
@@ -1222,10 +1225,25 @@ function focusMapOnlyBuild(b, opts = {}) {
   try { const u = new URL(location.href); u.searchParams.set('spot', b.spot || b.id); history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
   status(b.name + ' · ' + (b.subtitle || ''));
 }
+const _ksiazFocus = worldMap.getBuild('ksiaz');
+// Ksiaz Castle close view: orbit target on the castle top, camera low and oblique from the south-east
+// so the palace, terraced gardens, gorge and the underground cutaway are all in frame.
+function focusCloseBuild(b, opts = {}) {
+  if (activeWorld !== 'world') switchWorld('world', { instant: true, keepUrl: true, skipDefaultCamera: true });
+  const gy = (worldMap.ksiaz && worldMap.ksiaz.root.userData.groundY) || 3.37;
+  const aspScale = camera.aspect < 1 ? Math.min(1.6, 0.62 / Math.max(0.42, camera.aspect)) : 1.0;
+  const tPos = new THREE.Vector3(b.x, gy - 0.015, b.z);
+  const cPos = new THREE.Vector3(b.x + 0.20 * aspScale, gy + 0.19 * aspScale, b.z + 0.50 * aspScale);
+  controls.minDistance = 0.12;
+  if (opts.instant) { fly = null; camera.position.copy(cPos); controls.target.copy(tPos); controls.update(); }
+  else fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: cPos, q1: tPos };
+  try { const u = new URL(location.href); u.searchParams.set('spot', b.spot || b.id); history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
+}
 const initSpot = _urlSpot || null;
 syncViewSelect('fowling');
 const initPalace = resolvePalaceSpot(initSpot);
-if (initSpot === 'franconia' || initSpot === 'franken') { focusMapOnlyBuild(worldMap.getBuild('franconia'), { instant: true }); status(''); }
+if (initSpot === 'ksiaz') { focusMapOnlyBuild(worldMap.getBuild('ksiaz'), { instant: true }); status(''); }
+else if (initSpot === 'franconia' || initSpot === 'franken') { focusMapOnlyBuild(worldMap.getBuild('franconia'), { instant: true }); status(''); }
 else if (initSpot === 'world' || initSpot === 'map') { switchWorld('world', { instant: true, keepUrl: initSpot === 'world' }); status(''); }
 else if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
