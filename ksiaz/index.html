@@ -4,10 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Książ Castle &amp; the Lower Silesia Underground Network | joshfreeman.org</title>
-<meta name="description" content="Książ Castle (Wałbrzych, Lower Silesia, Poland, 50.8422° N, 16.2917° E): history from 1288 to today, size, and the Lower Silesia Underground Network — restoration, stabilization and modern continuation of the historic tunnels linking Książ Castle with six Owl Mountains sites.">
+<meta name="description" content="Książ Castle (Wałbrzych, Lower Silesia, Poland, 50.8422° N, 16.2917° E): photos, history from 1288 to today, size, the map of the Lower Silesia Underground Network and its Google Maps location — restoration, stabilization and modern continuation of the historic tunnels linking Książ Castle with six Owl Mountains sites.">
 <link rel="canonical" href="https://joshfreeman.org/ksiaz/">
 <meta name="theme-color" content="#13294B">
 <link rel="stylesheet" href="/assets/overview.css">
+<style>
+/* Page-scoped styles for /ksiaz/ */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(240,216,138,.6);color:#F0D88A;text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.06)}
+.jump a:hover{background:rgba(197,155,39,.22)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.photos figure{margin:0;background:#fff;border:1px solid rgba(19,41,75,.15);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(11,25,48,.07)}
+.photos figure.wide{grid-column:1/-1}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#0B1930}
+.photos figcaption{padding:10px 14px 12px;font-size:14px;color:#2E3B4E}
+.photos figcaption strong{display:block;color:#13294B;font-family:Georgia,"Times New Roman",serif;font-size:15px;margin-bottom:2px}
+.credit{display:block;margin-top:4px;font-size:11.5px;color:#6B7788}
+.credit a{color:#4D5B70}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start;margin-top:18px}
+.map-frame{background:#0B1930;border:2px solid #C59B27;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(11,25,48,.18)}
+.map-frame svg{display:block;width:100%;height:auto}
+.site{cursor:pointer;outline:none}
+.site .hit{fill:transparent}
+.site .pin{transition:r .15s}
+.site:hover .pin,.site:focus .pin{stroke:#fff;stroke-width:3}
+.site.active .ring{opacity:1}
+.site text{pointer-events:none}
+.site-panel{background:#fff;border:1px solid rgba(19,41,75,.16);border-top:4px solid #C59B27;border-radius:12px;padding:16px 18px;box-shadow:0 6px 18px rgba(11,25,48,.06)}
+.site-panel h3{font-size:1.3rem;margin-bottom:4px}
+.site-panel .coords{font-variant-numeric:tabular-nums;color:#13294B;font-weight:700}
+.site-panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:14.5px}
+.site-panel dt{color:#4D5B70;font-weight:600}
+.site-panel dd{margin:0}
+.site-panel p{font-size:14.5px;margin:0 0 14px;color:#2E3B4E}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{appearance:none;border:1px solid rgba(19,41,75,.3);background:#fff;color:#13294B;border-radius:999px;padding:8px 13px;font:600 13.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:#13294B;color:#F0D88A;border-color:#C59B27}
+.btn-navy{background:#13294B;color:#fff;border:1px solid #C59B27}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+td .gm,th .gm{white-space:nowrap}
+.gm{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:7px;background:#13294B;color:#F0D88A !important;text-decoration:none;font-weight:700;font-size:13px;border:1px solid #C59B27}
+.gm:hover{filter:brightness(1.15)}
+tr.ks td{background:#FBF6E6}
+.gmap{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:2px solid #C59B27;background:#0B1930;box-shadow:0 10px 26px rgba(11,25,48,.18)}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.loc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:start;margin-top:18px}
+.loc-card{background:#fff;border:1px solid rgba(19,41,75,.16);border-top:4px solid #9E1B32;border-radius:12px;padding:16px 18px}
+.loc-card .cta-row{flex-direction:column;align-items:stretch;margin-top:12px}
+.loc-card .btn{justify-content:center;text-align:center}
+.loc-card p{font-size:14.5px;margin:6px 0}
+@media (max-width:860px){.map-layout,.loc-grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .photos{grid-template-columns:1fr;gap:12px}
+  section{padding:34px 16px}
+  .hero{padding:34px 16px 30px}
+  .gmap{aspect-ratio:4/3}
+  th,td{padding:9px 9px;font-size:13.5px}
+  .site-panel{padding:14px 14px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -25,11 +80,18 @@
     <h1>Książ Castle &amp; the Lower Silesia Underground Network</h1>
     <p class="lead">The largest castle in Silesia, standing on a rocky promontory above the Pełcznica gorge near Wałbrzych, and the anchor of a proposed <strong>restoration, stabilization and modern continuation</strong> of the historic underground tunnels that link the castle with six sites in the Owl Mountains.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="https://www.google.com/maps?q=50.8422,16.2917" target="_blank" rel="noopener">View on Google Maps ↗</a>
-      <a class="btn btn-outline" href="/projects/">All Projects</a>
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/2WpbqaSW1irFi2V26" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      <a class="btn btn-outline" href="#network-map">Tunnel Network Map ↓</a>
       <a class="btn btn-vr" href="/vr/?spot=ksiaz">Open in 3D / VR ↗</a>
     </div>
     <p class="vr-note">The 3D / VR view is optional and loads a heavier interactive model.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#photos">📷 Photos</a>
+      <a href="#network-map">🗺 Tunnel Network Map</a>
+      <a href="#location">📍 Google Maps Location</a>
+      <a href="#history">History</a>
+      <a href="#underground">Underground Levels</a>
+    </nav>
     <div class="stats">
       <div class="stat"><div class="v">50.8422° N, 16.2917° E</div><div class="l">Wałbrzych · Lower Silesia · Poland</div></div>
       <div class="stat"><div class="v">~400 Rooms</div><div class="l">About 11,000 m² of floor area</div></div>
@@ -40,7 +102,220 @@
   </div>
 </div>
 
-<section>
+<section id="photos">
+  <div class="wrap">
+    <h2>Photos of Książ Castle &amp; the Tunnels</h2>
+    <p>Real photographs of the castle, its terraced gardens and the rock-cut tunnels of the Owl Mountains, from Wikimedia Commons.</p>
+    <div class="photos">
+      <figure class="wide">
+        <img src="images/ksiaz-castle-aerial-promontory.jpg" width="1200" height="800" alt="Aerial view of Książ Castle on its wooded promontory, with the terraced gardens below and forest all around" fetchpriority="high" decoding="async">
+        <figcaption><strong>Książ Castle from the air</strong>The castle and its terraced gardens on the wooded promontory above the Pełcznica gorge.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Zamek_Ksi%C4%85%C5%BC_2026_01.jpg" target="_blank" rel="noopener">Szymon Staniec</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/ksiaz-castle-above-pelcznica-gorge.jpg" width="1400" height="890" alt="Książ Castle rising above the forest and the rocky slopes of the Pełcznica gorge, with its stone bridge and tall tower" loading="lazy" decoding="async">
+        <figcaption><strong>Above the Pełcznica gorge</strong>The castle stands on a rocky spur, with the stone bridge and forested gorge below.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ksiaz_-_zamek_01.jpg" target="_blank" rel="noopener">Jar.ciurus</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 PL</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/ksiaz-castle-clock-tower-front.jpg" width="1400" height="930" alt="The main front of Książ Castle with its tall clock tower, seen from the entrance drive and gardens" loading="lazy" decoding="async">
+        <figcaption><strong>Main front &amp; clock tower</strong>The Baroque front wing and the tall clock tower, seen from the entrance drive.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ksiaz_Castle_02.jpg" target="_blank" rel="noopener">Scotch Mist</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/ksiaz-castle-terraced-gardens.jpg" width="1200" height="799" alt="The formal terraced gardens of Książ Castle, with clipped hedges, a fountain and the Powder Tower above" loading="lazy" decoding="async">
+        <figcaption><strong>Terraced gardens</strong>The Terrace of the Goddess Flora and the Powder Tower, on the terraces below the castle.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wa%C5%82brzych_Ksi%C4%85%C5%BC_Taras_Bogini_Flory_i_Baszta_Prochowa.jpg" target="_blank" rel="noopener">ARS</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 PL</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/owl-mountains-osowka-rock-cut-tunnel.jpg" width="1400" height="928" alt="A rock-cut underground tunnel gallery in the Osówka complex in the Owl Mountains" loading="lazy" decoding="async">
+        <figcaption><strong>Rock-cut tunnel, Osówka</strong>An underground gallery cut into the rock of Osówka mountain, one of the six Owl Mountains sites.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Osowka_0001.jpg" target="_blank" rel="noopener">Lilly M</a> · <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/owl-mountains-osowka-timbered-tunnel.jpg" width="1400" height="933" alt="An underground tunnel with timber supports and stairs in the Osówka complex in the Owl Mountains" loading="lazy" decoding="async">
+        <figcaption><strong>Timber-supported tunnel, Osówka</strong>A rock passage with timber supports and steps, part of the historic underground works to be restored and continued.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Komplex_Os%C3%B3wka_in_2014_(4).JPG" target="_blank" rel="noopener">Chmee2</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="network-map">
+  <div class="wrap">
+    <h2>Map of the Lower Silesia Underground Network</h2>
+    <p>Książ Castle lies in the northwest near Wałbrzych. About 16–25 km to the south-southeast, in the Owl Mountains, are the six sister tunnel complexes. The gold lines show the planned <strong>restoration and continuation corridors</strong> linking Książ Castle with the Owl Mountains cluster and connecting the six sites. <strong>Tap any site</strong> on the map or in the list to see its details.</p>
+    <div class="map-layout">
+      <div>
+        <div class="map-frame">
+          <svg id="netmap" viewBox="0 0 640 790" role="img" aria-labelledby="netmap-title netmap-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="netmap-title">Map of the Lower Silesia Underground Network</title>
+            <desc id="netmap-desc">Książ Castle near Wałbrzych in the northwest, linked by gold restoration and continuation corridors to six Owl Mountains tunnel complexes to the south-southeast: Jugowice Górne, Włodarz, Soboń, Rzeczka, Osówka and Gontowa.</desc>
+            <defs>
+              <radialGradient id="bg" cx="40%" cy="25%" r="90%"><stop offset="0" stop-color="#18345E"/><stop offset="1" stop-color="#0B1930"/></radialGradient>
+              <linearGradient id="corr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D88A"/><stop offset="1" stop-color="#C59B27"/></linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="640" height="790" fill="url(#bg)"/>
+            <g fill="none" stroke="#7FA3D1" stroke-opacity=".16" stroke-width="1.4">
+              <path d="M-20 210 C 80 170, 150 250, 250 200 S 430 150, 660 220"/>
+              <path d="M-20 250 C 90 215, 160 290, 260 240 S 440 190, 660 260"/>
+              <path d="M-20 300 C 100 270, 180 330, 290 290 S 470 250, 660 310"/>
+              <path d="M-20 380 C 60 420, 140 360, 220 400"/>
+              <path d="M420 330 C 470 380, 520 340, 560 390 S 620 420, 660 400"/>
+              <path d="M180 470 C 230 430, 300 450, 340 420 S 420 400, 470 440"/>
+              <path d="M170 560 C 220 520, 280 560, 300 640 S 330 720, 300 800"/>
+              <path d="M420 520 C 470 500, 520 540, 560 520 S 630 500, 660 530"/>
+              <path d="M440 600 C 490 580, 540 620, 600 600 S 640 590, 670 610"/>
+              <path d="M430 690 C 480 670, 520 710, 580 690 S 640 680, 670 700"/>
+              <path d="M-20 700 C 40 670, 90 720, 150 700 S 200 690, 230 720"/>
+              <path d="M330 760 C 400 730, 470 770, 540 750 S 620 740, 660 760"/>
+            </g>
+            <g fill="#2E5A3A" fill-opacity=".22">
+              <path d="M200 440 C 260 400, 380 400, 470 450 C 540 490, 560 600, 540 690 C 520 760, 400 790, 320 770 C 230 750, 180 660, 180 570 C 178 510, 180 470, 200 440Z"/>
+              <path d="M20 60 C 70 30, 150 40, 170 90 C 190 140, 140 190, 80 180 C 20 170, -10 110, 20 60Z"/>
+            </g>
+            <path d="M150 150 C 120 200, 90 230, 70 290 S 60 380, 40 440" fill="none" stroke="#6FA8DC" stroke-opacity=".45" stroke-width="3"/>
+            <text x="52" y="330" fill="#9FC3E8" fill-opacity=".8" font-size="13" font-style="italic" transform="rotate(-72 52 330)">Pełcznica valley</text>
+            <g fill="#DCE5F2" fill-opacity=".75" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-style="italic">
+              <text x="30" y="215">Wałbrzych</text>
+              <text x="395" y="470">Góry Sowie · Owl Mountains</text>
+            </g>
+            <circle cx="62" cy="190" r="5" fill="#DCE5F2" fill-opacity=".7"/>
+
+            <g fill="none" stroke="url(#corr)" stroke-linecap="round">
+              <path d="M100.2 123.4 C 170 250, 240 380, 314.1 498.4" stroke-width="6" stroke-opacity=".28"/>
+              <path d="M100.2 123.4 C 170 250, 240 380, 314.1 498.4" stroke-width="3" stroke-dasharray="10 7"/>
+              <path d="M100.2 123.4 C 230 230, 330 330, 353.2 629.2" stroke-width="2" stroke-dasharray="4 7" stroke-opacity=".75"/>
+              <path d="M100.2 123.4 C 260 200, 430 420, 469.7 695.8" stroke-width="2" stroke-dasharray="4 7" stroke-opacity=".75"/>
+              <g stroke-width="3">
+                <line x1="314.1" y1="498.4" x2="337.4" y2="540.7"/>
+                <line x1="314.1" y1="498.4" x2="315.2" y2="571.6"/>
+                <line x1="337.4" y1="540.7" x2="315.2" y2="571.6"/>
+                <line x1="337.4" y1="540.7" x2="395.3" y2="607.6"/>
+                <line x1="315.2" y1="571.6" x2="353.2" y2="629.2"/>
+                <line x1="353.2" y1="629.2" x2="395.3" y2="607.6"/>
+                <line x1="395.3" y1="607.6" x2="469.7" y2="695.8"/>
+                <line x1="353.2" y1="629.2" x2="469.7" y2="695.8"/>
+              </g>
+            </g>
+            <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="700" fill="#F0D88A" font-size="15" text-anchor="end"><text x="612" y="300">Restoration &amp;</text><text x="612" y="320">continuation</text><text x="612" y="340">corridors</text></g>
+
+            <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+              <g class="site" data-site="ksiaz" tabindex="0" role="button" aria-label="Książ Castle">
+                <circle class="hit" cx="100.2" cy="123.4" r="34"/>
+                <circle class="ring" cx="100.2" cy="123.4" r="22" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <path class="pin" d="M100.2 105 l5.6 11.4 12.6 1.8 -9.1 8.9 2.1 12.5 -11.2 -5.9 -11.2 5.9 2.1 -12.5 -9.1 -8.9 12.6 -1.8z" fill="#F0D88A" stroke="#C59B27" stroke-width="1.5" filter="url(#glow)"/>
+                <text x="132" y="118" fill="#fff" font-size="22" font-weight="800">Książ Castle</text>
+                <text x="132" y="140" fill="#F0D88A" font-size="14">Network anchor · Wałbrzych</text>
+              </g>
+              <g class="site" data-site="jugowice" tabindex="0" role="button" aria-label="Jugowice Górne (Jawornik)">
+                <circle class="hit" cx="314.1" cy="498.4" r="28"/>
+                <circle class="ring" cx="314.1" cy="498.4" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="314.1" cy="498.4" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="314.1" y="503" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">1</text>
+                <text x="296" y="504" fill="#fff" font-size="18" font-weight="700" text-anchor="end">Jugowice Górne</text>
+              </g>
+              <g class="site" data-site="wlodarz" tabindex="0" role="button" aria-label="Włodarz">
+                <circle class="hit" cx="337.4" cy="540.7" r="28"/>
+                <circle class="ring" cx="337.4" cy="540.7" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="337.4" cy="540.7" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="337.4" y="545" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">2</text>
+                <text x="355" y="546" fill="#fff" font-size="18" font-weight="700">Włodarz</text>
+              </g>
+              <g class="site" data-site="sobon" tabindex="0" role="button" aria-label="Soboń">
+                <circle class="hit" cx="315.2" cy="571.6" r="28"/>
+                <circle class="ring" cx="315.2" cy="571.6" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="315.2" cy="571.6" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="315.2" y="576" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">3</text>
+                <text x="297" y="577" fill="#fff" font-size="18" font-weight="700" text-anchor="end">Soboń</text>
+              </g>
+              <g class="site" data-site="rzeczka" tabindex="0" role="button" aria-label="Rzeczka">
+                <circle class="hit" cx="395.3" cy="607.6" r="28"/>
+                <circle class="ring" cx="395.3" cy="607.6" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="395.3" cy="607.6" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="395.3" y="612" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">4</text>
+                <text x="413" y="613" fill="#fff" font-size="18" font-weight="700">Rzeczka</text>
+              </g>
+              <g class="site" data-site="osowka" tabindex="0" role="button" aria-label="Osówka">
+                <circle class="hit" cx="353.2" cy="629.2" r="28"/>
+                <circle class="ring" cx="353.2" cy="629.2" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="353.2" cy="629.2" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="353.2" y="634" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">5</text>
+                <text x="335" y="635" fill="#fff" font-size="18" font-weight="700" text-anchor="end">Osówka</text>
+              </g>
+              <g class="site" data-site="gontowa" tabindex="0" role="button" aria-label="Gontowa (Sokolec)">
+                <circle class="hit" cx="469.7" cy="695.8" r="28"/>
+                <circle class="ring" cx="469.7" cy="695.8" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="469.7" cy="695.8" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="469.7" y="700" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">6</text>
+                <text x="469.7" y="730" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">Gontowa (Sokolec)</text>
+              </g>
+            </g>
+
+            <g transform="translate(585 60)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+              <circle r="26" fill="#0B1930" fill-opacity=".6" stroke="#C59B27" stroke-width="1.5"/>
+              <path d="M0 -20 L8 12 L0 6 L-8 12 Z" fill="#F0D88A"/>
+              <text y="-30" fill="#F0D88A" font-size="15" font-weight="800" text-anchor="middle">N</text>
+            </g>
+            <g transform="translate(40 745)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+              <rect x="0" y="0" width="134.9" height="8" fill="#F7F3EA"/>
+              <rect x="67.45" y="0" width="67.45" height="8" fill="#C59B27"/>
+              <rect x="0" y="0" width="134.9" height="8" fill="none" stroke="#F7F3EA" stroke-width="1"/>
+              <text x="0" y="26" fill="#F7F3EA" font-size="13">0</text>
+              <text x="134.9" y="26" fill="#F7F3EA" font-size="13" text-anchor="middle">5 km</text>
+            </g>
+            <g transform="translate(330 740)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#DCE5F2">
+              <path d="M0 4 l5 -9 5 9z" fill="#F0D88A" stroke="#C59B27"/>
+              <text x="16" y="8">Książ Castle (anchor)</text>
+              <circle cx="5" cy="26" r="5" fill="#C59B27" stroke="#F7F3EA" stroke-width="1.5"/>
+              <text x="16" y="30">Owl Mountains tunnel site</text>
+            </g>
+          </svg>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Choose a site"></div>
+      </div>
+
+      <div class="site-panel" id="site-panel" aria-live="polite">
+        <h3 id="sp-name">Książ Castle</h3>
+        <div class="coords" id="sp-coords"></div>
+        <dl>
+          <dt>From Książ</dt><dd id="sp-dist"></dd>
+          <dt>Area</dt><dd id="sp-area"></dd>
+        </dl>
+        <p id="sp-note"></p>
+        <a class="btn btn-navy btn-sm" id="sp-gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.8422,16.2917" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">All Sites &amp; Google Maps Links</h3>
+    <div class="tbl"><table id="sites-table"><thead><tr><th>#</th><th>Site</th><th>Coordinates</th><th>From Książ</th><th>Google Maps</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <h2>Google Maps Location</h2>
+    <p>Książ Castle on Google Maps, satellite view, at <strong>50.8422° N, 16.2917° E</strong>.</p>
+    <div class="loc-grid">
+      <div class="gmap">
+        <iframe src="https://maps.google.com/maps?q=50.84222,16.29167&amp;t=k&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Google Maps satellite view of Książ Castle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="loc-card">
+        <h3>Książ Castle</h3>
+        <p><strong>ul. Piastów Śląskich 1, 58-306 Wałbrzych</strong><br>Lower Silesia, Poland</p>
+        <p>50.8422° N, 16.2917° E</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="https://maps.app.goo.gl/2WpbqaSW1irFi2V26" target="_blank" rel="noopener">Open Książ Castle in Google Maps ↗</a>
+          <a class="btn btn-navy" href="https://www.google.com/maps/@50.73,16.40,11z" target="_blank" rel="noopener">Owl Mountains Tunnel Cluster on Google Maps ↗</a>
+          <a class="btn btn-vr" href="/vr/?spot=ksiaz">Open in 3D / VR ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="history">
   <div class="wrap">
     <h2>History of the Castle</h2>
     <ol class="timeline">
@@ -50,19 +325,19 @@
    <li><strong>1509:</strong> The <strong>von Hochberg</strong> family, later the Princes of Pless, acquire Książ and hold it for more than 400 years, expanding it into a grand Renaissance, Baroque and Rococo residence.</li>
    <li><strong>1944–1945:</strong> The German state seizes the castle. Extensive underground works are driven beneath it and across the Owl Mountains using forced labour.</li>
    <li><strong>1945 onward:</strong> After the war the castle is restored and becomes a museum, set within Książ Landscape Park.</li>
-   <li><strong>July 2025:</strong> Książ Castle is designated a <strong>Historic Monument of Poland</strong>.</li>
+   <li><strong>July 31, 2025:</strong> Książ Castle is designated a <strong>Historic Monument of Poland</strong>.</li>
   </ol>
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Size</h2>
     <p>Książ is the <strong>largest castle in Silesia</strong> and the <strong>third-largest in Poland</strong>, after Malbork and Wawel. It has roughly <strong>400 rooms</strong> across about <strong>11,000 m²</strong> (about 118,000 sq ft) of floor area, surrounded by Książ Landscape Park, and welcomes more than 300,000 visitors a year.</p>
   </div>
 </section>
 
-<section>
+<section class="alt" id="underground">
   <div class="wrap">
     <h2>The Underground Beneath the Castle</h2>
     <p>The unfinished underground complex beneath Książ has two levels:</p>
@@ -73,7 +348,7 @@
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Lower Silesia Underground Network</h2>
     <p>The <strong>Lower Silesia Underground Network</strong> is a plan for the <strong>restoration, stabilization and modern continuation</strong> of the historic tunnels of Lower Silesia: securing and repairing the old passages, making them safe for visitors, research and cultural use, and continuing the tunnel builds to link them into one connected network centred on Książ Castle.</p>
@@ -83,19 +358,19 @@
    <div class="card crimson"><h3>Continuation</h3><p>Continuing the historic tunnel builds with new connecting passages between Książ Castle and the six Owl Mountains sites.</p></div>
   </div>
   <h3 style="margin-top:26px">The Six Owl Mountains Sites</h3>
-  <div class="tbl"><table><thead><tr><th>#</th><th>Site</th><th>Role in the network</th></tr></thead><tbody>
-   <tr><td>1</td><td><strong>Włodarz</strong></td><td>One of the largest Owl Mountains complexes; a main southern anchor of the network.</td></tr>
-   <tr><td>2</td><td><strong>Osówka</strong></td><td>Large complex with long galleries and surface structures; open to visitors today.</td></tr>
-   <tr><td>3</td><td><strong>Rzeczka</strong></td><td>Hillside tunnels and halls in the central Owl Mountains.</td></tr>
-   <tr><td>4</td><td><strong>Soboń</strong></td><td>Smaller tunnel site linking the central and southern complexes.</td></tr>
-   <tr><td>5</td><td><strong>Jugowice Górne</strong></td><td>Tunnel site in the northern Owl Mountains, toward Wałbrzych and Książ.</td></tr>
-   <tr><td>6</td><td><strong>Gontowa</strong></td><td>Tunnel site in the Owl Mountains completing the six-site ring.</td></tr>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Site</th><th>Role in the network</th><th>Google Maps</th></tr></thead><tbody>
+   <tr><td>1</td><td><strong>Jugowice Górne (Jawornik)</strong></td><td>Tunnel site in the northern Owl Mountains, toward Wałbrzych and Książ.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.7172,16.4044" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>2</td><td><strong>Włodarz</strong></td><td>One of the largest Owl Mountains complexes; a main southern anchor of the network.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.7031,16.4167" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>3</td><td><strong>Soboń</strong></td><td>Smaller tunnel site linking the central and southern complexes.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6928,16.4050" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>4</td><td><strong>Rzeczka</strong></td><td>Hillside tunnels and halls in the central Owl Mountains.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6808,16.4472" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>5</td><td><strong>Osówka</strong></td><td>Large complex with long galleries and surface structures; open to visitors today.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6736,16.4250" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>6</td><td><strong>Gontowa (Sokolec)</strong></td><td>Tunnel site in the Owl Mountains completing the six-site ring.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6514,16.4864" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
   </tbody></table></div>
-  <p style="margin-top:14px">Together with the two levels beneath Książ Castle, these six sites form the historic core of the Lower Silesia Underground Network.</p>
+  <p style="margin-top:14px">Together with the two levels beneath Książ Castle, these six sites form the historic core of the Lower Silesia Underground Network. See the <a class="inline" href="#network-map">map of the tunnel network</a> above.</p>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="vr-band">
       <div><h2>See it in 3D</h2><p>Optional: open Książ Castle &amp; the Lower Silesia Underground Network in the interactive 3D / VR world.</p></div>
@@ -113,5 +388,52 @@
 </section>
 
 <footer><div class="wrap"><a href="/">joshfreeman.org</a><a href="/projects/">All Projects</a><a href="/danubia/">Danubia</a><a href="/franconia/">Franconia</a><a href="/ksiaz/">Książ Castle</a><a href="mailto:josh@joshfreeman.org">Contact</a></div></footer>
+
+<script>
+(function(){
+  var SITES = [
+    {id:"ksiaz", n:"★", name:"Książ Castle", lat:50.8422, lon:16.2917, dist:"— (network anchor)", area:"Wałbrzych, Lower Silesia", note:"Anchor of the Lower Silesia Underground Network, on a rocky promontory above the Pełcznica gorge. Two underground levels lie beneath the castle: Level 1 at ~15 m and Level 2 at ~50 m. Restoration, stabilization and continuation corridors run south-southeast from here to the Owl Mountains."},
+    {id:"jugowice", n:"1", name:"Jugowice Górne (Jawornik)", lat:50.7172, lon:16.4044, dist:"16.0 km south-southeast", area:"Northern Owl Mountains", note:"Tunnel site in the northern Owl Mountains, the first of the six sites along the corridor from Książ Castle. Planned restoration of the historic tunnels and continuation of the corridor toward Włodarz and Soboń."},
+    {id:"wlodarz", n:"2", name:"Włodarz", lat:50.7031, lon:16.4167, dist:"17.8 km south-southeast", area:"Owl Mountains", note:"One of the largest Owl Mountains complexes and a main southern anchor of the network. Planned restoration and stabilization of its long galleries, linked to Jugowice Górne, Soboń and Rzeczka."},
+    {id:"sobon", n:"3", name:"Soboń", lat:50.6928, lon:16.4050, dist:"18.4 km south-southeast", area:"Owl Mountains", note:"Smaller tunnel site linking the central and southern complexes. Planned restoration of the historic passages and continuation of the links to Jugowice Górne, Włodarz and Osówka."},
+    {id:"rzeczka", n:"4", name:"Rzeczka", lat:50.6808, lon:16.4472, dist:"21.0 km south-southeast", area:"Central Owl Mountains", note:"Hillside tunnels and halls in the central Owl Mountains. Planned restoration of the entrances and galleries, linked to Włodarz, Osówka and Gontowa."},
+    {id:"osowka", n:"5", name:"Osówka", lat:50.6736, lon:16.4250, dist:"21.0 km south-southeast", area:"Owl Mountains", note:"Large complex with long rock-cut galleries and surface structures, open to visitors today. Planned restoration and stabilization, linked to Soboń, Rzeczka and Gontowa."},
+    {id:"gontowa", n:"6", name:"Gontowa (Sokolec)", lat:50.6514, lon:16.4864, dist:"25.3 km south-southeast", area:"Southern Owl Mountains", note:"Tunnel site in the southern Owl Mountains completing the six-site network. Planned restoration of the historic tunnels and continuation of the links to Rzeczka and Osówka."}
+  ];
+  function gm(s){return "https://www.google.com/maps/search/?api=1&query="+s.lat.toFixed(4)+","+s.lon.toFixed(4);}
+  function fmt(s){return s.lat.toFixed(4)+"° N, "+s.lon.toFixed(4)+"° E";}
+  var byId={}; SITES.forEach(function(s){byId[s.id]=s;});
+  var chips=document.getElementById("chips");
+  SITES.forEach(function(s){
+    var b=document.createElement("button"); b.type="button"; b.className="chip"; b.dataset.site=s.id;
+    b.textContent=(s.id==="ksiaz"?"★ ":"")+s.name; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){select(s.id);});
+    chips.appendChild(b);
+  });
+  var tb=document.querySelector("#sites-table tbody");
+  SITES.forEach(function(s){
+    var tr=document.createElement("tr"); if(s.id==="ksiaz") tr.className="ks";
+    tr.innerHTML="<td>"+s.n+"</td><td><button type='button' class='chip' data-site='"+s.id+"'>"+s.name+"</button></td><td>"+fmt(s)+"</td><td>"+s.dist+"</td><td><a class='gm' target='_blank' rel='noopener' href='"+gm(s)+"'>Google Maps ↗</a></td>";
+    tr.querySelector("button").addEventListener("click",function(){select(s.id); document.getElementById("site-panel").scrollIntoView({behavior:"smooth",block:"nearest"});});
+    tb.appendChild(tr);
+  });
+  function select(id){
+    var s=byId[id]; if(!s) return;
+    document.getElementById("sp-name").textContent=s.name;
+    document.getElementById("sp-coords").textContent=fmt(s);
+    document.getElementById("sp-dist").textContent=s.dist;
+    document.getElementById("sp-area").textContent=s.area;
+    document.getElementById("sp-note").textContent=s.note;
+    var a=document.getElementById("sp-gm"); a.href=gm(s); a.textContent="Open "+s.name+" in Google Maps ↗";
+    document.querySelectorAll(".site").forEach(function(g){g.classList.toggle("active",g.dataset.site===id);});
+    document.querySelectorAll(".chip[data-site]").forEach(function(c){ if(c.parentNode===chips) c.setAttribute("aria-pressed", c.dataset.site===id?"true":"false"); });
+  }
+  document.querySelectorAll(".site").forEach(function(g){
+    g.addEventListener("click",function(){select(g.dataset.site);});
+    g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); select(g.dataset.site);} });
+  });
+  select("ksiaz");
+})();
+</script>
 </body>
 </html>
