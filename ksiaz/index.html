@@ -59,6 +59,13 @@ tr.ks td{background:#FBF6E6}
 .portraits figcaption{padding:10px 14px 12px;font-size:14px;color:#2E3B4E}
 .portraits figcaption strong{color:#13294B;font-family:Georgia,"Times New Roman",serif}
 h3.sub{font-size:1.3rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px solid rgba(197,155,39,.55)}
+.sil-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start;margin-top:18px}
+.sil-map svg{display:block;width:100%;height:auto}
+.duch-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.duch-cols>div{background:#fff;border:1px solid rgba(19,41,75,.15);border-left:4px solid #13294B;border-radius:10px;padding:12px 16px}
+.duch-cols strong{color:#13294B;font-family:Georgia,"Times New Roman",serif}
+.duch-cols p{margin:4px 0 0;font-size:14.5px}
+@media (max-width:860px){.sil-layout{grid-template-columns:1fr}}
 @media (max-width:860px){.map-layout,.loc-grid{grid-template-columns:1fr}}
 @media (max-width:600px){
   .photos{grid-template-columns:1fr;gap:12px}
@@ -99,6 +106,7 @@ h3.sub{font-size:1.3rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px s
       <a href="#location">📍 Google Maps Location</a>
       <a href="#history">History</a>
       <a href="#hochberg">The von Hochberg Family</a>
+      <a href="#silesia">Duchies of Silesia</a>
       <a href="#underground">Underground Levels</a>
     </nav>
     <div class="stats">
@@ -386,6 +394,126 @@ h3.sub{font-size:1.3rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px s
     </div>
     <p style="margin-top:18px">Today the Hochbergs live as private citizens, but they stay closely involved with their former homes. Prince Peter visits Silesia for heritage events. In December 2025 he visited the Peace Church in Świdnica, where the family has had private pews since the 17th century, ahead of his 70th birthday celebrations planned for May 2026. The family says it wants to keep promoting <strong>Polish-German friendship</strong> and supporting community institutions in Wałbrzych and Pszczyna, which have been partner towns since 2013. The <strong>Princess Daisy of Pless Foundation</strong>, founded in Wałbrzych in 2012, organizes yearly Daisy birthday celebrations, and Książ Castle has held exhibitions on the Hochbergs, including "Hochbergowie w Zamku Książ" for the 500th anniversary of the family at Książ in 2009.</p>
     <p class="credit" style="margin-top:10px">Sources: <a href="https://www.almanachdegotha.org/id157.html" target="_blank" rel="noopener">Almanach de Gotha — The Princely House of Hochberg</a> · Wikipedia (English, German and Polish) · <a href="https://www.ksiaz.walbrzych.pl/turystyka/aktualnosci/zmarl-ksiaze-bolko" target="_blank" rel="noopener">Książ Castle</a></p>
+  </div>
+</section>
+
+
+<section class="alt" id="silesia">
+  <div class="wrap">
+    <h2>The Duchies of Silesia</h2>
+    <p>Książ Castle and the von Hochberg family belong to the long story of the <strong>Duchies of Silesia</strong>: more than twenty small duchies that formed between the 12th and 14th centuries as the old Duchy of Silesia broke apart. Książ was built by a duke of <strong>Świdnica-Jawor</strong>, and the Hochbergs later became princes of <strong>Pless</strong>.</p>
+
+    <div class="sil-layout">
+      <div class="map-frame sil-map">
+        <svg viewBox="0 0 560 530" role="img" aria-labelledby="silmap-title silmap-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+          <title id="silmap-title">Map of the historic Duchies of Silesia</title>
+          <desc id="silmap-desc">Schematic map of Lower and Upper Silesia along the Oder River, showing the main historic duchies. The Duchy of Świdnica-Jawor, where Książ Castle stands, is highlighted in gold, and the Duchy of Pless (Pszczyna), later held by the von Hochbergs, is highlighted in crimson.</desc>
+          <defs>
+            <radialGradient id="silbg" cx="40%" cy="30%" r="90%"><stop offset="0" stop-color="#1B3A68"/><stop offset="1" stop-color="#0B1930"/></radialGradient>
+          </defs>
+          <rect width="560" height="530" fill="url(#silbg)"/>
+
+          <g stroke="#F7F3EA" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="5 5" fill-opacity=".16">
+            <path d="M40 60 C 70 40, 120 50, 140 75 C 150 110, 120 140, 80 135 C 45 130, 25 95, 40 60Z" fill="#9DB7DC"/>
+            <path d="M95 50 C 140 35, 200 45, 215 75 C 220 105, 190 125, 150 120 C 125 118, 110 90, 95 50Z" fill="#9DB7DC"/>
+            <path d="M60 140 C 100 125, 140 140, 145 170 C 150 205, 120 235, 85 225 C 50 215, 40 170, 60 140Z" fill="#9DB7DC"/>
+            <path d="M150 125 C 190 115, 225 130, 230 155 C 232 180, 205 195, 175 190 C 150 185, 140 150, 150 125Z" fill="#9DB7DC"/>
+            <path d="M215 110 C 260 95, 300 110, 305 140 C 308 165, 285 185, 250 185 C 220 183, 205 140, 215 110Z" fill="#9DB7DC"/>
+            <path d="M290 115 C 320 105, 345 125, 340 150 C 335 175, 305 180, 290 165 C 278 150, 278 128, 290 115Z" fill="#9DB7DC"/>
+            <path d="M240 190 C 280 180, 320 195, 325 220 C 328 245, 300 260, 265 255 C 238 250, 228 215, 240 190Z" fill="#9DB7DC"/>
+            <path d="M285 260 C 320 250, 345 270, 340 300 C 335 330, 300 345, 275 330 C 258 318, 262 280, 285 260Z" fill="#9DB7DC"/>
+            <path d="M330 215 C 370 205, 400 225, 400 255 C 398 285, 365 300, 335 290 C 315 280, 312 235, 330 215Z" fill="#9DB7DC"/>
+            <path d="M405 275 C 440 265, 475 280, 480 305 C 482 330, 450 345, 420 338 C 398 332, 390 295, 405 275Z" fill="#9DB7DC"/>
+            <path d="M350 320 C 385 310, 415 330, 415 360 C 413 390, 380 405, 355 395 C 335 385, 332 340, 350 320Z" fill="#9DB7DC"/>
+            <path d="M320 355 C 350 345, 375 365, 372 395 C 368 425, 335 440, 312 425 C 298 412, 300 372, 320 355Z" fill="#9DB7DC"/>
+            <path d="M400 380 C 430 370, 460 390, 458 420 C 455 450, 420 465, 398 450 C 382 438, 384 395, 400 380Z" fill="#9DB7DC"/>
+          </g>
+
+          <g stroke-width="2" fill-opacity=".42">
+            <path d="M120 185 C 150 175, 215 185, 230 210 C 240 240, 225 275, 190 280 C 150 285, 115 260, 112 230 C 110 205, 112 192, 120 185Z" fill="#C59B27" stroke="#F0D88A"/>
+            <path d="M432 345 C 460 338, 495 350, 500 372 C 503 395, 480 410, 455 406 C 432 402, 424 375, 432 345Z" fill="#9E1B32" stroke="#F2A3B3"/>
+          </g>
+
+          <path d="M378 436 L391 395 L387 355 L378 319 L358 288 L355 256 L307 224 L260 181 L229 149 L170 132 L157 88 L95 40 L86 20" fill="none" stroke="#6FA8DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+          <text x="236" y="128" fill="#9FC3E8" font-size="13" font-style="italic" transform="rotate(-22 236 128)">Oder River</text>
+
+          <g fill="#E6EDF7" font-size="15" font-weight="600" text-anchor="middle">
+            <text x="75" y="92">Żagań<tspan x="75" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Sagan</tspan></text>
+            <text x="150" y="72">Głogów<tspan x="150" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Glogau</tspan></text>
+            <text x="160" y="158">Legnica<tspan x="160" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Liegnitz</tspan></text>
+            <text x="250" y="172">Wrocław<tspan x="250" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Breslau</tspan></text>
+            <text x="318" y="140">Oleśnica<tspan x="318" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Oels</tspan></text>
+            <text x="292" y="222">Brzeg<tspan x="292" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Brieg</tspan></text>
+            <text x="300" y="300">Nysa<tspan x="300" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Neisse</tspan></text>
+            <text x="362" y="250">Opole<tspan x="362" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Oppeln</tspan></text>
+            <text x="444" y="310">Bytom<tspan x="444" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Beuthen</tspan></text>
+            <text x="384" y="362">Racibórz<tspan x="384" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Ratibor</tspan></text>
+            <text x="340" y="392">Opava<tspan x="340" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Troppau</tspan></text>
+            <text x="428" y="425">Cieszyn<tspan x="428" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Teschen</tspan></text>
+          </g>
+
+          <g text-anchor="middle">
+            <text x="160" y="203" fill="#FFF4CC" font-size="14" font-weight="700">Jawor</text>
+            <text x="222" y="236" fill="#FFF4CC" font-size="14" font-weight="700">Świdnica</text>
+            <text x="172" y="262" fill="#F0D88A" font-size="14" font-weight="800">Świdnica-Jawor</text>
+            <path d="M180 213 l5 10 11 1.5 -8 7.7 1.9 10.9 -9.9 -5.2 -9.9 5.2 1.9 -10.9 -8 -7.7 11 -1.5z" fill="#F0D88A" stroke="#fff" stroke-width="1.5"/>
+            <rect x="118" y="284" width="124" height="20" rx="10" fill="#C59B27"/>
+            <text x="180" y="298" fill="#0B1930" font-size="12.5" font-weight="800">★ Książ Castle</text>
+
+            <text x="466" y="368" fill="#FFD9E0" font-size="14" font-weight="800">Pless</text>
+            <text x="466" y="384" fill="#FFD9E0" font-size="12">Pszczyna</text>
+          </g>
+
+          <text x="150" y="330" fill="#DCE5F2" fill-opacity=".7" font-size="14" font-style="italic" letter-spacing="2">LOWER SILESIA</text>
+          <text x="470" y="250" fill="#DCE5F2" fill-opacity=".7" font-size="14" font-style="italic" letter-spacing="2" text-anchor="middle">UPPER SILESIA</text>
+
+          <g transform="translate(520 50)">
+            <circle r="22" fill="#0B1930" fill-opacity=".6" stroke="#C59B27" stroke-width="1.5"/>
+            <path d="M0 -17 L7 10 L0 5 L-7 10 Z" fill="#F0D88A"/>
+            <text y="-27" fill="#F0D88A" font-size="13" font-weight="800" text-anchor="middle">N</text>
+          </g>
+
+          <g transform="translate(24 470)" font-size="12.5" fill="#DCE5F2">
+            <rect x="0" y="0" width="16" height="12" rx="3" fill="#C59B27" fill-opacity=".7" stroke="#F0D88A"/>
+            <text x="22" y="10">Duchy of Świdnica-Jawor (Książ Castle)</text>
+            <rect x="0" y="20" width="16" height="12" rx="3" fill="#9E1B32" fill-opacity=".8" stroke="#F2A3B3"/>
+            <text x="22" y="30">Duchy of Pless (von Hochberg, from 1847)</text>
+            <line x1="0" y1="46" x2="16" y2="46" stroke="#6FA8DC" stroke-width="4"/>
+            <text x="22" y="50">Oder River · duchy areas are schematic</text>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="sub" style="margin-top:0">From One Duchy to Many</h3>
+        <ol class="timeline">
+          <li><strong>1138:</strong> In his testament, <strong>Bolesław III Wrymouth</strong> divides Poland among his sons. His eldest son, <strong>Władysław II the Exile</strong>, receives the Duchy of Silesia and, as High Duke, the Seniorate Province.</li>
+          <li><strong>1146 &amp; 1163:</strong> Władysław II is driven out in 1146. In 1163 his sons return, backed by Emperor Frederick Barbarossa, and recover their father's Silesian lands.</li>
+          <li><strong>1173–1177:</strong> The brothers divide Silesia: <strong>Bolesław I the Tall</strong> takes the core around Wrocław, Legnica and Opole, and <strong>Mieszko I Tanglefoot</strong> becomes Duke of Racibórz. Over the next two centuries Silesia splinters into <strong>more than twenty duchies</strong> ruled by the Silesian Piasts.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sub">Changing Rulers</h3>
+    <div class="grid">
+      <div class="card"><h3>Bohemian Crown · 1335</h3><p>From 1327 King John of Bohemia accepted the homage of Silesian dukes. Under the <strong>Treaty of Trentschin (1335)</strong> the duchies came under Bohemian rule, though some Piast duchies stayed outside it until 1392.</p></div>
+      <div class="card"><h3>Habsburgs · 1526</h3><p>The Bohemian Crown, and with it Silesia, passed to the <strong>House of Habsburg</strong>. The last Silesian Piast line died out in 1675.</p></div>
+      <div class="card"><h3>Prussia · 1742</h3><p>After the First Silesian War, Frederick the Great's <strong>Prussia</strong> annexed most of Silesia under the Treaty of Berlin (1742). Only Teschen (Cieszyn), Troppau (Opava) and Nysa stayed with the Bohemian Crown, as Austrian Silesia.</p></div>
+    </div>
+    <p style="margin-top:14px">Most of Silesia became part of Poland after the Second World War, in 1945.</p>
+
+    <h3 class="sub">Książ, Świdnica-Jawor &amp; Pless</h3>
+    <div class="grid">
+      <div class="card"><h3>Duchy of Świdnica-Jawor</h3><p><strong>Bolko I the Strict</strong>, Duke of Jawor, gained Świdnica in 1291 and from <strong>1288</strong> built a new residence at <strong>Książ Castle</strong>. His grandson <strong>Bolko II the Small</strong> was the last Piast duke to keep his independence from Bohemia. After Bolko II died in 1368, his widow <strong>Agnes of Habsburg</strong> ruled until her death, and in <strong>1392</strong> the duchy passed to the Bohemian Crown.</p></div>
+      <div class="card crimson"><h3>Duchy of Pless (Pszczyna)</h3><p>An Upper Silesian duchy and later a free state country (<em>Freie Standesherrschaft</em>). In <strong>1847</strong> it passed to the <strong>von Hochberg</strong> family of Książ, who became <strong>Princes of Pless</strong>, joining their Lower Silesian seat at Książ with Upper Silesian Pless.</p></div>
+    </div>
+
+    <h3 class="sub">Other Major Duchies</h3>
+    <div class="duch-cols">
+      <div><strong>Lower Silesia</strong><p>Wrocław (Breslau) · Legnica (Liegnitz) · Brzeg (Brieg) · Głogów (Glogau) · Nysa (Neisse) · Oleśnica (Oels) · Żagań (Sagan) · Jawor (Jauer) · Świdnica (Schweidnitz)</p></div>
+      <div><strong>Upper Silesia</strong><p>Opole (Oppeln) · Racibórz (Ratibor) · Cieszyn (Teschen) · Bytom (Beuthen) · Opava (Troppau) · Pless (Pszczyna)</p></div>
+    </div>
+    <p class="credit" style="margin-top:12px">Sources: <a href="https://en.wikipedia.org/wiki/Duchies_of_Silesia" target="_blank" rel="noopener">Wikipedia — Duchies of Silesia</a> · <a href="https://en.wikipedia.org/wiki/Duchy_of_Jawor" target="_blank" rel="noopener">Duchy of Jawor</a> · <a href="https://en.wikipedia.org/wiki/Duchy_of_Pless" target="_blank" rel="noopener">Duchy of Pless</a></p>
   </div>
 </section>
 
