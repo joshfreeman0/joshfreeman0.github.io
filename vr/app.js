@@ -9,7 +9,7 @@ import { buildMagdeburg } from './magdeburg.js?v=real1';
 import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
 import { buildAlbion } from './albion.js?v=real1';
 import { buildNL3 } from './nl3.js?v=real1';
-import { buildWorldMap } from './world-map.js?v=cityfoot1';
+import { buildWorldMap } from './world-map.js?v=franconia1';
 import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
 import { buildRoma } from './roma.js?v=vesta1';
 import { buildCarthage } from './carthage.js?v=world3';
@@ -837,6 +837,7 @@ document.querySelectorAll('[data-world-focus]').forEach(b => b.addEventListener(
       if (!val) return;
       if (val.startsWith('palace:')) goToPalace(val.slice(7));
       else if (val.startsWith('href:')) location.href = val.slice(5);
+      else if (val === 'franconia') focusMapOnlyBuild(worldMap.getBuild('franconia'));
       else switchWorld(val);
       expSel.value = '';
     });
@@ -878,7 +879,9 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
     mapRay.setFromCamera(tapNdc, camera);
     const hitBuild = worldMap.raycastBuild(mapRay);
     if (!hitBuild) return;
-    if (hitBuild.externalUrl) {
+    if (hitBuild.mapOnly) {
+      focusMapOnlyBuild(hitBuild);
+    } else if (hitBuild.externalUrl) {
       const tPos = new THREE.Vector3(hitBuild.x, 0, hitBuild.z);
       const cPos = new THREE.Vector3(hitBuild.x, 26, hitBuild.z + 18);
       fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: cPos, q1: tPos };
@@ -1165,7 +1168,7 @@ renderer.setAnimationLoop(() => {
         if (dcBtn) {
           dcBtn.style.display = (nearInfo.build && nearInfo.build.id === 'dc' && nearInfo.distKm < 90 && camDist < 120) ? 'inline-flex' : 'none';
         }
-        if (camDist < 25 && nearInfo.build && nearInfo.distKm < Math.max(6, camDist * 0.45) && !nearInfo.build.externalUrl) {
+        if (camDist < 25 && nearInfo.build && nearInfo.distKm < Math.max(6, camDist * 0.45) && !nearInfo.build.externalUrl && !nearInfo.build.mapOnly) {
           handoffCooldownUntil = nowMs + 700;
           enterBuildFromMap(nearInfo.build, camDist);
         }
@@ -1206,10 +1209,24 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 if (innerWidth >= 960 && !_urlSpot) $('info').classList.remove('hide');
+// Franconia (map-only capital on the unified world map): open the world map zoomed straight onto its 16-point star.
+function focusMapOnlyBuild(b, opts = {}) {
+  if (!b) return;
+  if (activeWorld !== 'world') switchWorld('world', { instant: true, keepUrl: true, skipDefaultCamera: true });
+  // frame the ~14 km star: portrait phones need a bit more height so the full star fits the narrow width
+  const aspScale = camera.aspect < 1 ? Math.min(1.35, 0.62 / Math.max(0.42, camera.aspect)) : 1.0;
+  const tPos = new THREE.Vector3(b.x, 0, b.z);
+  const cPos = new THREE.Vector3(b.x, 27 * aspScale, b.z + 15 * aspScale);
+  if (opts.instant) { fly = null; camera.position.copy(cPos); controls.target.copy(tPos); controls.update(); }
+  else fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: cPos, q1: tPos };
+  try { const u = new URL(location.href); u.searchParams.set('spot', b.spot || b.id); history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
+  status(b.name + ' · ' + (b.subtitle || ''));
+}
 const initSpot = _urlSpot || null;
 syncViewSelect('fowling');
 const initPalace = resolvePalaceSpot(initSpot);
-if (initSpot === 'world' || initSpot === 'map') { switchWorld('world', { instant: true, keepUrl: initSpot === 'world' }); status(''); }
+if (initSpot === 'franconia' || initSpot === 'franken') { focusMapOnlyBuild(worldMap.getBuild('franconia'), { instant: true }); status(''); }
+else if (initSpot === 'world' || initSpot === 'map') { switchWorld('world', { instant: true, keepUrl: initSpot === 'world' }); status(''); }
 else if (initSpot === 'danubia') { switchWorld('danubia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'nordia') { switchWorld('nordia', { instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'scandia' || initSpot === 'svinesund') { switchWorld('scandia', { instant: true, keepUrl: initSpot === 'scandia' }); status(''); }

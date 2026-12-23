@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { buildProvincesLayer } from './provinces-layer.js?v=worldpan1';
-import { installRealisticFootprints, scaleLegionNodes } from './city-footprints.js?v=cityfoot1';
+import { installRealisticFootprints, scaleLegionNodes } from './city-footprints.js?v=franconia1';
 
 // ============================================================================
 // UNIFIED WORLD MAP (1 unit = 1 km in Web Mercator, centered near Atlantic/Europe)
@@ -317,6 +317,20 @@ export const WORLD_BUILDS = [
     enterView: 't-overview',
     localScaleKm: 8,
     tier: 3,
+  },
+  {
+    id: 'franconia',
+    unitsPerKm: 1000,
+    spot: 'franconia',
+    name: 'Franconia',
+    subtitle: '16-Point Star · German-EU Capital · Bayern',
+    lat: 49.9003,
+    lon: 10.3483,
+    color: 0xC59B27,
+    accent: 0x9E1B32,
+    enterView: null,
+    localScaleKm: 16,
+    mapOnly: true, // lives on the unified world map (no separate local 3D world)
   },
 ].map((b) => {
   const [x, z] = latLonToXZ(b.lat, b.lon);
@@ -1099,6 +1113,16 @@ export function buildWorldMap() {
     { name: 'Mogontiacum ↔ Rhenania', pts: [[8.2473, 49.9929], [7.59, 50.36], [6.96, 50.94], [6.08, 50.78], [5.69, 50.85], [5.12, 51.0], [4.48, 51.03], [4.30, 51.44], [4.36, 52.01], [4.8000, 52.0850]] },
   ];
   for (const r of RAIL_ROUTES) addGeoLine(r.pts, 0xE65066, 3.9, 2);
+  // Franconia planned HSR links (same thin ~3 px planned-HSR ribbons)
+  const FRANCONIA_HSR = [
+    { name: 'Franconia ↔ Magdeburg', pts: [[10.3483, 49.9003], [10.55, 50.25], [10.95, 50.65], [11.33, 50.98], [11.5892, 51.7563], [11.668, 52.177]] },
+    { name: 'Franconia ↔ Rhenania', pts: [[10.3483, 49.9003], [9.9534, 49.7913], [9.2, 50.0], [8.6821, 50.1109], [8.2473, 49.9929], [7.59, 50.36], [6.96, 50.94], [6.08, 50.78], [5.69, 50.85], [5.12, 51.0], [4.48, 51.03], [4.30, 51.44], [4.36, 52.01], [4.8000, 52.0850]] },
+    { name: 'Franconia ↔ Danubia', pts: [[10.3483, 49.9003], [11.0767, 49.4521], [12.1016, 49.0134], [13.45, 48.5748], [14.29, 48.3069], [15.6, 48.25], [16.9, 48.2], [17.1605, 48.0067]] },
+  ];
+  for (const r of FRANCONIA_HSR) addGeoLine(r.pts, 0xE65066, 3.9, 2);
+
+  // ---- Franconia: 16-pointed radial star German-EU administrative capital (Gerolzhofen plain, Unterfranken) ----
+  planGroupFor(byId('franconia'));
 
   // 3c. Realistic satellite-blended city footprints (cityfoot1): hides the flat plan fills above and
   // draws painted aerial footprints with soft edges instead. Plan geometry above is kept, only hidden.

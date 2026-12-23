@@ -452,6 +452,99 @@ export function paintGenericCity(kind, opt = {}) {
 
 export const _helpers = { Painter, mottledGround, feather, urbanGrid, mulberry32, treeClumps, drawBlock };
 
+// Franconia: 16-pointed radial star (hexadecagram). Tips every 22.5 deg, one tip due north.
+export const FRANCONIA_STATES = [
+  'Bayern', 'Baden-Württemberg', 'Saarland', 'Rheinland-Pfalz', 'Hessen', 'Nordrhein-Westfalen',
+  'Niedersachsen', 'Bremen', 'Hamburg', 'Schleswig-Holstein', 'Mecklenburg-Vorpommern', 'Brandenburg',
+  'Berlin', 'Sachsen-Anhalt', 'Sachsen', 'Thüringen',
+];
+export function star16Pts(outer = 7.0, inner = 5.4) {
+  const pts = [];
+  for (let i = 0; i < 32; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 16;
+    const r = i % 2 === 0 ? outer : inner;
+    pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+  }
+  return pts;
+}
+
+export function paintFranconia(opt = {}) {
+  const outer = opt.outer || 7.0, inner = opt.inner || 5.4, forum = opt.forum || 1.0;
+  const extent = opt.extent || 9.6, size = opt.size || 1100;
+  const P = new Painter(extent, size);
+  const rnd = mulberry32(opt.seed || 83);
+  const shape = star16Pts(outer, inner);
+  const dist = polyDist(shape);
+  const tips = [], valleys = [];
+  for (let i = 0; i < 16; i++) {
+    tips.push(-Math.PI / 2 + (i * Math.PI) / 8);
+    valleys.push(-Math.PI / 2 + Math.PI / 16 + (i * Math.PI) / 8);
+  }
+  const ring = (r, n = 128) => { const o = []; for (let k = 0; k <= n; k++) { const a = (k / n) * Math.PI * 2; o.push([Math.cos(a) * r, Math.sin(a) * r]); } return o; };
+  const sectorOf = (x, z) => { let a = Math.atan2(z, x) + Math.PI / 2; a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); return a / (Math.PI / 8); };
+  const isPark = (x, z) => {
+    const r = Math.hypot(x, z);
+    if (r < 2.75 || r > 4.35) return false;
+    const t = sectorOf(x, z), sec = Math.floor(t), f = t - sec;
+    return sec % 2 === 1 && f > 0.3 && f < 0.7;
+  };
+
+  P.ctx.save(); P.path(shape); P.ctx.clip();
+  mottledGround(P, '#666e49', 88, 0.12);
+  P.ctx.restore();
+  groundAlpha(P, 0.45);
+
+  const cityLand = (x, z) => dist(x, z) < -0.06 && !isPark(x, z) && Math.hypot(x, z) > forum + 0.12;
+  urbanGrid(P, rnd, { pitch: 0.24, rot: 0, range: extent, fill: 1.0, density: 1, blockKind: 'flat', inside: cityLand });
+  urbanGrid(P, rnd, { pitch: 0.24, rot: Math.PI / 16, range: extent, fill: 0.78, density: 0.9, palette: 'mixed',
+    inside: (x, z) => cityLand(x, z) && Math.floor(sectorOf(x, z)) % 2 === 1 });
+  urbanGrid(P, rnd, { pitch: 0.24, rot: 0, range: extent, fill: 0.78, density: 0.9, palette: 'mixed',
+    inside: (x, z) => cityLand(x, z) && Math.floor(sectorOf(x, z)) % 2 === 0 });
+
+  P.ctx.save(); P.path(shape); P.ctx.clip();
+  for (let i = 1; i < 16; i += 2) {
+    const mid = tips[i];
+    const wedge = [];
+    for (let k = 0; k <= 6; k++) { const a = mid + (k / 6 - 0.5) * (Math.PI / 8) * 0.4; wedge.push([Math.cos(a) * 2.75, Math.sin(a) * 2.75]); }
+    for (let k = 6; k >= 0; k--) { const a = mid + (k / 6 - 0.5) * (Math.PI / 8) * 0.4; wedge.push([Math.cos(a) * 4.35, Math.sin(a) * 4.35]); }
+    P.fillPoly(wedge, '#59693d');
+  }
+  // tree clumps only inside parks: redraw parks cleanly then scatter trees clipped to park wedges
+  P.ctx.save();
+  P.ctx.beginPath();
+  for (let i = 1; i < 16; i += 2) {
+    const mid = tips[i];
+    const wedge = [];
+    for (let k = 0; k <= 6; k++) { const a = mid + (k / 6 - 0.5) * (Math.PI / 8) * 0.4; wedge.push([P.X(Math.cos(a) * 2.75), P.Y(Math.sin(a) * 2.75)]); }
+    for (let k = 6; k >= 0; k--) { const a = mid + (k / 6 - 0.5) * (Math.PI / 8) * 0.4; wedge.push([P.X(Math.cos(a) * 4.35), P.Y(Math.sin(a) * 4.35)]); }
+    P.ctx.moveTo(wedge[0][0], wedge[0][1]); wedge.forEach((p) => P.ctx.lineTo(p[0], p[1])); P.ctx.closePath();
+  }
+  P.ctx.clip();
+  treeClumps(P, rnd, 900, [-7, -7, 7, 7], '#46583a');
+  P.ctx.restore();
+  // concentric rings: inner ring avenue, outer ring avenue (wider EU NUTS regions)
+  P.polyline(ring(2.55), AVENUE, 0.06);
+  P.polyline(ring(4.55), AVENUE, 0.08);
+  // 16 radial state boulevards from the Federal Forum to the star tips
+  for (const a of tips) P.polyline([[Math.cos(a) * (forum - 0.05), Math.sin(a) * (forum - 0.05)], [Math.cos(a) * (outer - 0.15), Math.sin(a) * (outer - 0.15)]], '#a39d90', 0.075);
+  // state houses at the star tips (small civic blocks)
+  for (const a of tips) {
+    const r = outer - 0.75;
+    P.rect(Math.cos(a) * r, Math.sin(a) * r, 0.34, 0.22, a + Math.PI / 2, '#b8ae9c');
+  }
+  // Central circular Federal Forum: ring boulevard, lawn, pale civic buildings
+  P.ctx.beginPath(); P.ctx.arc(P.X(0), P.Y(0), forum * P.ppk, 0, Math.PI * 2); P.ctx.fillStyle = '#7a7568'; P.ctx.fill();
+  P.ctx.beginPath(); P.ctx.arc(P.X(0), P.Y(0), (forum - 0.08) * P.ppk, 0, Math.PI * 2); P.ctx.fillStyle = '#5f6d44'; P.ctx.fill();
+  for (let i = 0; i < 16; i++) {
+    const a = valleys[i];
+    P.rect(Math.cos(a) * 0.66, Math.sin(a) * 0.66, 0.3, 0.13, a + Math.PI / 2, i % 2 ? '#c4bba7' : '#bcb2a0');
+  }
+  P.ctx.beginPath(); P.ctx.arc(P.X(0), P.Y(0), 0.2 * P.ppk, 0, Math.PI * 2); P.ctx.fillStyle = '#c9c0ab'; P.ctx.fill();
+  P.ctx.restore();
+  feather(P, dist, 0.3, 1.1, 0.96);
+  return { canvas: P.canvas, extent: P.extent, shape };
+}
+
 // ------------------------------------------------------------- installer --
 function textureFrom(THREE, canvas) {
   const t = new THREE.CanvasTexture(canvas);
@@ -559,5 +652,8 @@ export function installRealisticFootprints({ THREE, cityPlanGroup, planStrokes, 
     landmarks: [[0, 0, 0.4, 0.34]],
   });
   generic('dc', 'square', { radius: 5.6, seed: 59, pitch: 0.26, density: 0.85, rot: 0, extent: 8.4 });
+  // Franconia: German-EU administrative capital, 16-pointed radial star (~14 km across), Unterfranken
+  const fg = prep('franconia');
+  if (fg) addFootprintMesh(THREE, fg, paintFranconia());
   return Promise.all(jobs);
 }
