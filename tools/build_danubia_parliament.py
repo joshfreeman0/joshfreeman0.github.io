@@ -514,9 +514,10 @@ def iter_polys(g):
 
 
 def project_factory(lon0, lat0, lon1, lat1, x0, y0, x1, y1):
+    """Project lon/lat into Matplotlib axes, with north at the top."""
     def proj(lon, lat):
         x = x0 + (lon - lon0) / (lon1 - lon0) * (x1 - x0)
-        y = y1 - (lat - lat0) / (lat1 - lat0) * (y1 - y0)
+        y = y0 + (lat - lat0) / (lat1 - lat0) * (y1 - y0)
         return x, y
     return proj
 
@@ -637,8 +638,9 @@ def render_png(payload, geoms):
             sp.set_color("#13294B")
             sp.set_linewidth(0.8)
         wlon0, wlat0, wlon1, wlat1 = window
-        iax.set_xlim(wlon0, wlon1)
-        iax.set_ylim(wlat0, wlat1)
+        iax.set_xlim(min(wlon0, wlon1), max(wlon0, wlon1))
+        # Keep north at the top of every inset, matching the main map.
+        iax.set_ylim(min(wlat0, wlat1), max(wlat0, wlat1))
         for code in codes:
             g = clip_to_window(geoms[code], wlon0, wlat0, wlon1, wlat1)
             color = BLOC_COLORS[rows[code]["bloc"]]
