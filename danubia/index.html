@@ -97,6 +97,33 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
   display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
   font-size:13px;font-weight:600;border:1px solid rgba(197,155,39,.55);background:rgba(19,41,75,.65);color:#fff;
 }
+button.pill.coord-map,a.coord-map{
+  font:inherit;cursor:pointer;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+button.pill.coord-map{min-height:44px}
+button.pill.coord-map{
+  appearance:none;-webkit-appearance:none;
+}
+button.pill.coord-map:hover,button.pill.coord-map:focus-visible,
+a.coord-map:hover,a.coord-map:focus-visible{
+  border-color:var(--gold);background:rgba(197,155,39,.22);outline:none;
+  box-shadow:0 0 0 3px rgba(197,155,39,.28);
+}
+.coord-map .pin{
+  width:13px;height:13px;flex-shrink:0;display:block;
+}
+.coord-map .map-cue{
+  font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold-light);border:1px solid rgba(229,201,123,.55);border-radius:999px;
+  padding:1px 6px;line-height:1.3;
+}
+a.coord-map{
+  display:inline-flex;align-items:center;gap:5px;color:var(--navy);
+  border-bottom:1px dashed rgba(19,41,75,.45);padding:0 1px;
+}
+a.coord-map .pin{width:12px;height:12px;color:var(--crimson)}
+.slide.hero a.coord-map{color:#fff;border-bottom-color:rgba(229,201,123,.7)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn-gold{
   background:var(--gold);color:var(--navy-deep);border:0;border-radius:10px;padding:12px 22px;
@@ -224,7 +251,66 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
 .community-block{margin:4px 0 14px;padding:12px 14px 2px;border:1px solid var(--line);border-radius:12px;background:rgba(197,155,39,.06)}
 .community-block .links-grid{margin-top:0;margin-bottom:12px}
 .community-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-</style>
+
+/* 2D map overlay — Leaflet loads only after a coordinate click */
+.map-overlay{
+  position:fixed;inset:0;z-index:80;display:none;
+  background:rgba(11,26,50,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  align-items:stretch;justify-content:center;
+}
+.map-overlay.open{display:flex}
+body.map-open .jfs-fab{display:none!important}
+.map-sheet{
+  width:min(1100px,100%);height:100%;max-height:100%;
+  background:var(--navy-deep);border:1px solid rgba(197,155,39,.5);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+.map-sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-bottom:1px solid rgba(197,155,39,.35);flex-shrink:0;
+}
+.map-sheet-head h2{margin:0;color:#fff;font-size:1.05rem;font-family:var(--serif);line-height:1.25}
+.map-sheet-head p{margin:2px 0 0;color:#DCE4F0;font-size:12px}
+.map-close{
+  min-width:44px;min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);
+  font-size:14px;font-weight:700;
+}
+.map-close:hover,.map-close:focus-visible{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);outline:none}
+#danubia2dMap{flex:1;min-height:240px;background:#d9e2ea}
+.map-sheet-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-top:1px solid rgba(197,155,39,.35);flex-shrink:0;background:rgba(19,41,75,.96);
+}
+.map-sheet-foot .map-note{color:#DCE4F0;font-size:12px;line-height:1.4;max-width:38rem}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px}
+.map-actions a,.map-actions button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;
+}
+.map-3d{
+  background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);
+}
+.map-3d:hover,.map-3d:focus-visible{border-color:var(--gold);color:var(--gold-light);outline:none}
+.map-unified{background:var(--gold);color:var(--navy-deep);border:0}
+.map-unified:hover,.map-unified:focus-visible{background:var(--gold-light);outline:none}
+.leaflet-container{font:inherit}
+.danubia-pin{
+  width:18px;height:18px;border-radius:50%;background:var(--crimson);
+  border:3px solid #fff;box-shadow:0 0 0 2px var(--gold),0 4px 12px rgba(0,0,0,.4);
+}
+@media (max-width:700px){
+  .map-overlay{padding:0}
+  .map-sheet{border-radius:0;border:0}
+  .map-sheet-head h2{font-size:.98rem}
+  .map-sheet-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .map-actions{width:100%}
+  .map-actions a{flex:1}
+}
+@media print{
+  .map-overlay{display:none!important}
+}</style>
 </head>
 <body>
 
@@ -249,7 +335,11 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
     <h1>DANUBIA</h1>
     <p class="subtitle">A Purpose-Built, Flood-Resilient Federal Capital for Europe at the Austria–Slovakia–Hungary Danube Tri-Border</p>
     <div class="hero-meta">
-      <span class="pill">48.0067° N, 17.1605° E</span>
+      <button type="button" class="pill coord-map" data-open-2d-map aria-haspopup="dialog" aria-controls="danubiaMapOverlay" title="Open 2D map of Danubia">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+        48.0067° N, 17.1605° E
+        <span class="map-cue">Map</span>
+      </button>
       <span class="pill">16 × 16 km Diamond · 256 km²</span>
       <span class="pill">5-Layer HQ1000+ Flood Defense</span>
       <span class="pill">The Danube Bastion · Refined Riverfront Stonework</span>
@@ -343,7 +433,7 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
     <h2>Master Plan Floor Plan (v2)</h2>
     <div class="plate-full">
       <img class="plate-img" src="assets/danube-capital-floor-plan-v2.png?v=16km" alt="Danubia Federal Capital Master Plan (v2) architectural floor plan">
-      <div class="caption">16×16 km diamond (48.0067° N, 17.1605° E) · Grand European Mall, Parliamentary Triangle, The Danube Bastion, 5-Layer Flood Defense, Four Garden Wards &amp; 64 Quadrilingual Civic Boundary Markers (1 km intervals).</div>
+      <div class="caption">16×16 km diamond (<a class="coord-map" href="#map" data-open-2d-map><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>48.0067° N, 17.1605° E</a>) · Grand European Mall, Parliamentary Triangle, The Danube Bastion, 5-Layer Flood Defense, Four Garden Wards &amp; 64 Quadrilingual Civic Boundary Markers (1 km intervals).</div>
     </div>
   </section>
 
@@ -719,6 +809,26 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
 
 </main>
 
+<div class="map-overlay" id="danubiaMapOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="danubiaMapTitle">
+  <div class="map-sheet">
+    <div class="map-sheet-head">
+      <div>
+        <h2 id="danubiaMapTitle">Danubia · 2D Map</h2>
+        <p>48.0067° N, 17.1605° E · Austria–Slovakia–Hungary Danube tri-border</p>
+      </div>
+      <button type="button" class="map-close" id="danubiaMapClose" aria-label="Close 2D map">Close</button>
+    </div>
+    <div id="danubia2dMap" role="application" aria-label="2D map of Danubia centered at 48.0067° N, 17.1605° E"></div>
+    <div class="map-sheet-foot">
+      <p class="map-note">16 × 16 km diamond on the real Danube. Pan and zoom this 2D map. Open 3D only if you want it.</p>
+      <div class="map-actions">
+        <a class="map-unified" href="/map/?view=danubia">Unified 2D Map ↗</a>
+        <a class="map-3d" id="danubiaOpen3d" href="/vr/?spot=danubia">Open 3D View ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer class="bottombar">
   <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
   <div class="nav-controls">
@@ -744,7 +854,8 @@ slides.forEach((s, i) => {
   b.textContent = (i + 1) + '. ' + s.dataset.title;
   b.addEventListener('click', () => { exitOverview(); go(i); });
   chapNav.appendChild(b);
-  s.addEventListener('click', () => {
+  s.addEventListener('click', (e) => {
+    if (e.target.closest('[data-open-2d-map]')) return;
     if (document.body.classList.contains('overview-mode')) { exitOverview(); go(i); }
   });
 });
@@ -774,7 +885,11 @@ overviewBtn.addEventListener('click', () => {
 });
 
 addEventListener('keydown', (e) => {
-  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (mapOverlayOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDanubiaMap(); }
+    return;
+  }
+  if (e.target && /INPUT|TEXTAREA|BUTTON|A|SELECT/.test(e.target.tagName) && (e.key === ' ' || e.key === 'Enter')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !document.body.classList.contains('overview-mode'))) { e.preventDefault(); go(idx + 1); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
   else if (e.key === 'Home') { e.preventDefault(); go(0); }
@@ -791,7 +906,7 @@ document.getElementById('deck').addEventListener('touchstart', (e) => {
   sx = e.touches[0].clientX; sy = e.touches[0].clientY;
 }, { passive: true });
 document.getElementById('deck').addEventListener('touchend', (e) => {
-  if (document.body.classList.contains('overview-mode') || !e.changedTouches.length) return;
+  if (mapOverlayOpen() || document.body.classList.contains('overview-mode') || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - sx;
   const dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -799,8 +914,125 @@ document.getElementById('deck').addEventListener('touchend', (e) => {
   }
 }, { passive: true });
 
-// Hash routing
+const DANUBIA_CENTER = [48.0067, 17.1605];
+const DANUBIA_DIAMOND = [
+  [48.10845, 17.1605],
+  [48.0066, 17.008874],
+  [47.904948, 17.1605],
+  [48.0066, 17.312126]
+];
+const mapOverlay = document.getElementById('danubiaMapOverlay');
+const mapCloseBtn = document.getElementById('danubiaMapClose');
+let danubiaMap = null;
+let leafletLoading = null;
+let lastMapTrigger = null;
+
+function mapOverlayOpen() {
+  return mapOverlay.classList.contains('open');
+}
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletLoading) return leafletLoading;
+  leafletLoading = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    css.crossOrigin = '';
+    document.head.appendChild(css);
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    script.crossOrigin = '';
+    script.onload = () => resolve(window.L);
+    script.onerror = () => reject(new Error('Leaflet failed to load'));
+    document.head.appendChild(script);
+  });
+  return leafletLoading;
+}
+
+function ensureDanubiaMap() {
+  return loadLeaflet().then((L) => {
+    if (danubiaMap) {
+      danubiaMap.invalidateSize();
+      danubiaMap.fitBounds(DANUBIA_DIAMOND, { padding: [28, 28] });
+      return danubiaMap;
+    }
+    danubiaMap = L.map('danubia2dMap', {
+      zoomControl: true,
+      tap: true,
+      touchZoom: true,
+      dragging: true,
+      scrollWheelZoom: true,
+      bounceAtZoomLimits: false
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(danubiaMap);
+    const diamond = L.polygon(DANUBIA_DIAMOND, {
+      color: '#C59B27',
+      weight: 3,
+      fillColor: '#C59B27',
+      fillOpacity: 0.22
+    }).addTo(danubiaMap);
+    diamond.bindPopup('<b>Danubia</b><br>16 × 16 km diamond · 256 km²');
+    const pin = L.marker(DANUBIA_CENTER, {
+      title: 'Danubia tri-border center',
+      icon: L.divIcon({ className: '', html: '<div class="danubia-pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] })
+    }).addTo(danubiaMap);
+    pin.bindPopup('<b>Danubia</b><br>48.0067° N, 17.1605° E<br>Austria–Slovakia–Hungary tri-border').openPopup();
+    danubiaMap.fitBounds(diamond.getBounds(), { padding: [28, 28] });
+    return danubiaMap;
+  });
+}
+
+function openDanubiaMap(trigger) {
+  lastMapTrigger = trigger || document.activeElement;
+  mapOverlay.hidden = false;
+  mapOverlay.classList.add('open');
+  document.body.classList.add('map-open');
+  document.body.style.overflow = 'hidden';
+  mapCloseBtn.focus();
+  ensureDanubiaMap().then((map) => {
+    requestAnimationFrame(() => map.invalidateSize());
+    setTimeout(() => map.invalidateSize(), 180);
+  }).catch((err) => {
+    console.error(err);
+    const host = document.getElementById('danubia2dMap');
+    host.innerHTML = '<p style="padding:24px;color:#13294B;background:#FAF8F3">The 2D map could not load. <a href="/map/?view=danubia">Open the unified 2D map</a>.</p>';
+  });
+}
+
+function closeDanubiaMap() {
+  if (!mapOverlayOpen()) return;
+  mapOverlay.classList.remove('open');
+  mapOverlay.hidden = true;
+  document.body.classList.remove('map-open');
+  document.body.style.overflow = '';
+  if (location.hash === '#map') history.replaceState(null, '', '#slide-' + (idx + 1));
+  if (lastMapTrigger && typeof lastMapTrigger.focus === 'function') lastMapTrigger.focus();
+}
+
+document.querySelectorAll('[data-open-2d-map]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openDanubiaMap(el);
+  });
+});
+mapCloseBtn.addEventListener('click', closeDanubiaMap);
+mapOverlay.addEventListener('click', (e) => {
+  if (e.target === mapOverlay) closeDanubiaMap();
+});
+
 function syncHash() {
+  if (location.hash === '#map') {
+    go(0, false);
+    openDanubiaMap();
+    return;
+  }
   const m = location.hash.match(/^#slide-(\d+)$/);
   if (m) go(parseInt(m[1], 10) - 1, false);
   else go(0, false);
