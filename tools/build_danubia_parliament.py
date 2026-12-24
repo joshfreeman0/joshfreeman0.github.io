@@ -425,21 +425,22 @@ def main():
     house_total = 5 * n
     house = allocate_house(pops, house_total, 3)
     for r, h in zip(rows, house):
-        r["senate"] = 3
+        r["senate"] = 1 if r["population"] < 100000 else 3
         r["house"] = h
-        r["total_seats"] = 3 + h
+        r["total_seats"] = r["senate"] + h
 
     countries = sorted({r["country"] for r in rows})
+    senate_total = sum(r["senate"] for r in rows)
     totals = {
         "countries": len(countries),
         "constituencies": n,
         "federal_district": "DN0",
         "population": sum(pops),
-        "senate": 3 * n,
+        "senate": senate_total,
         "house": sum(house),
-        "total_seats": 3 * n + sum(house),
+        "total_seats": senate_total + sum(house),
         "house_method": "3-seat floor for every constituency, then Sainte-Laguë for the remaining House seats; House size = 5 × constituencies",
-        "senate_method": "3 senators per NUTS-1 / macroregion constituency",
+        "senate_method": "3 Senate seats per constituency, scaled to 1 Senate seat for constituencies under 100,000 residents",
     }
 
     payload = {

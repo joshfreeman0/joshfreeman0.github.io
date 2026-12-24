@@ -27,6 +27,7 @@
   --crimson:#9E1B32; --cream:#F6F3EC; --marble:#FFFDF9; --ink:#1B2432; --muted:#5A6678; --line:#DCD5C5;
   --green:#1E6B47; --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --nav-offset:96px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -52,9 +53,20 @@ a:hover{color:var(--crimson)}
 .hstat .num{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold-light);line-height:1.1}
 .hstat .lbl{font-size:.78rem;color:#DCE4F0;margin-top:4px}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
-section.block{background:var(--marble);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:24px;margin-bottom:26px;box-shadow:0 8px 26px rgba(19,41,75,.06);scroll-margin-top:84px}
+section.block{background:var(--marble);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:24px;margin-bottom:26px;box-shadow:0 8px 26px rgba(19,41,75,.06);scroll-margin-top:var(--nav-offset)}
+#map,#seats,#directory,#eu-law{scroll-margin-top:var(--nav-offset)}
 section.block.gold-top{border-top-color:var(--gold)}
 section.block.crimson-top{border-top-color:var(--crimson)}
+section.block.nav-flash{animation:navFlash 1s ease-out}
+@keyframes navFlash{
+  0%{box-shadow:0 0 0 3px rgba(197,155,39,.72),0 8px 26px rgba(19,41,75,.06)}
+  100%{box-shadow:0 8px 26px rgba(19,41,75,.06)}
+}
+@media(max-width:860px){:root{--nav-offset:210px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  section.block.nav-flash{animation:none;outline:2px solid var(--gold);outline-offset:2px}
+}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .sec-kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);font-weight:700}
 h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.35rem,2.5vw,1.9rem);line-height:1.2;margin-top:3px}
@@ -153,9 +165,9 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 4
     <div class="hero-stats" id="heroStats">
       <div class="hstat"><div class="num" id="statCountries">50</div><div class="lbl">European countries represented</div></div>
       <div class="hstat"><div class="num" id="statUnits">146</div><div class="lbl">NUTS-1 / macroregion constituencies</div></div>
-      <div class="hstat"><div class="num" id="statSenate">438</div><div class="lbl">Senate of Regions seats · 3 per constituency</div></div>
+      <div class="hstat"><div class="num" id="statSenate">426</div><div class="lbl">Senate of Regions seats · 3 per constituency, 1 if under 100,000</div></div>
       <div class="hstat"><div class="num" id="statHouse">730</div><div class="lbl">House of Citizens seats · population, floor of 3</div></div>
-      <div class="hstat"><div class="num" id="statTotal">1,168</div><div class="lbl">Total bicameral seats, plus DN0 chair</div></div>
+      <div class="hstat"><div class="num" id="statTotal">1,156</div><div class="lbl">Total bicameral seats, plus DN0 chair</div></div>
     </div>
   </div>
 </section>
@@ -185,7 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 4
       <aside class="detail-card" id="detailPanel" aria-live="polite"></aside>
     </div>
     <img class="static-map" src="assets/all-europe-parliament-map.png" width="2600" height="1742" alt="High-resolution static map of the all-Europe Danubia Parliament, color-coded by bloc, with Atlantic and Asian Russia insets">
-    <p class="note">A crisp static version of this map is also saved for sharing. EU members hold full voting seats. Other European constituencies sit as associates: they speak in the continental chamber, and they keep a full regional Senate and House allocation so every country has a voice.</p>
+    <p class="note">A crisp static version of this map is also saved for sharing. EU members hold full voting seats. Other European constituencies sit as associates: they speak in the continental chamber, and they keep a regional Senate and House allocation so every country has a voice.</p>
   </section>
 
   <section class="block gold-top" id="seats">
@@ -193,13 +205,13 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 4
       <div>
         <div class="sec-kicker">Section 02 · Bicameral allocation</div>
         <h2>Senate of Regions and House of Citizens</h2>
-        <p class="sec-sub">Two chambers, one constituency map. Regions stay equal in the Senate. Population scales the House, with a floor so small nations and microstates keep a voice.</p>
+        <p class="sec-sub">Two chambers, one constituency map. Most regions stay equal in the Senate, with 1 Senate seat for constituencies under 100,000 residents. Population scales the House, with a floor so small nations and microstates keep a voice.</p>
       </div>
     </div>
     <div class="cards-3">
       <div class="info-card">
         <h3>Senate of Regions</h3>
-        <p>Every NUTS-1 or equivalent macroregion elects <b>3 senators</b>. Germany’s 16 Länder, Ukraine’s 9 macroregions, and Malta each have the same regional weight per constituency. DN0 does not vote.</p>
+        <p>3 Senate seats per constituency, scaled to 1 Senate seat for constituencies under 100,000 residents (Åland Islands, Andorra, Liechtenstein, Monaco, San Marino, and Vatican City). Germany’s 16 Länder, Ukraine’s 9 macroregions, and Malta each have the same regional weight per constituency. DN0 does not vote.</p>
       </div>
       <div class="info-card gold">
         <h3>House of Citizens</h3>
@@ -207,11 +219,18 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 4
       </div>
       <div class="info-card crimson">
         <h3>Who sits where</h3>
+        <p>All <b>50 European countries</b> and <b>146 constituencies</b> sit on this map, grouped by bloc:</p>
         <ul>
           <li><b>EU-27:</b> 92 NUTS-1 regions, full voting.</li>
-          <li><b>Ukraine:</b> UA2, UA4, UA5, UA7, UA8, UA9, UAA, UAB, UAC.</li>
-          <li><b>Russia:</b> 12 OKER regions, with Asian Russia labeled separately.</li>
-          <li><b>European Turkey:</b> TR1 Istanbul and East Thrace.</li>
+          <li><b>United Kingdom:</b> 12 ITL1 regions.</li>
+          <li><b>EFTA / EEA:</b> Norway, Switzerland, Iceland, Liechtenstein.</li>
+          <li><b>Ukraine:</b> 9 macroregions.</li>
+          <li><b>Russia:</b> 12 economic regions; Asian Russia labeled separately.</li>
+          <li><b>Belarus &amp; Moldova:</b> one constituency each.</li>
+          <li><b>Western Balkans:</b> Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia, Serbia.</li>
+          <li><b>Turkey:</b> TR1 Istanbul and East Thrace.</li>
+          <li><b>Caucasus:</b> Armenia, Azerbaijan, Georgia.</li>
+          <li><b>European microstates:</b> Andorra, Monaco, San Marino, Vatican City.</li>
         </ul>
       </div>
     </div>

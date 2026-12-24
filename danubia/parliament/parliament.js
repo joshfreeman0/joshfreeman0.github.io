@@ -19,6 +19,51 @@
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
+  function syncNavOffset() {
+    var bar = document.querySelector('.topbar');
+    if (!bar) return;
+    var offset = Math.ceil(bar.getBoundingClientRect().height) + 12;
+    document.documentElement.style.setProperty('--nav-offset', offset + 'px');
+  }
+
+  function flashSection(el) {
+    if (!el) return;
+    el.classList.remove('nav-flash');
+    void el.offsetWidth;
+    el.classList.add('nav-flash');
+    window.setTimeout(function () { el.classList.remove('nav-flash'); }, 1000);
+  }
+
+  function bindNavJumps() {
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        var target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        syncNavOffset();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', hash);
+        flashSection(target);
+      });
+    });
+  }
+
+  function watchTopbar() {
+    var bar = document.querySelector('.topbar');
+    syncNavOffset();
+    if (bar && typeof ResizeObserver === 'function') {
+      new ResizeObserver(syncNavOffset).observe(bar);
+    }
+  }
+
+  watchTopbar();
+  bindNavJumps();
+  window.addEventListener('load', syncNavOffset);
+  window.addEventListener('resize', syncNavOffset);
+  window.addEventListener('orientationchange', syncNavOffset);
+
   function blocGroup(bloc) {
     if (EU_ZONES[bloc]) return 'eu';
     if (bloc === 'United Kingdom' || bloc === 'EFTA') return 'uk-efta';
