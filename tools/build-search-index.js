@@ -59,7 +59,7 @@ const PAGE_INFO = {
   '/gallery/': { category: 'Page', keywords: 'art gallery paintings artwork' },
   '/shop/': { title: 'Shop — Art Prints & Merch · Josh Freeman', category: 'Page', keywords: 'shop art prints canvas paintings photographs merch tees hoodies mugs buy' },
   '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation federal capital europe 16 x 16 km' },
-  '/danubia/parliament/': { category: 'Slides/PDF', keywords: 'danubia parliament 92 + 1 nuts 1 observer parliaments chamber vote' },
+  '/danubia/parliament/': { category: 'Slides/PDF', keywords: 'danubia parliament all europe nuts 1 map senate house constituencies' },
   '/albion/': { category: 'Slides/PDF', keywords: 'albion slides venonis uk united kingdom federal capital octagon white stone' },
   '/nordia/': { category: 'Slides/PDF', keywords: 'nordia slides nordic capital oresund øresund helsingor helsingborg ven denmark sweden' },
   '/scandia/': { category: 'Slides/PDF', keywords: 'scandia slides norway sweden peninsula administrative capital svinesund iddefjord halden fredriksten oslo gothenburg' },
