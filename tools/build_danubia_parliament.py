@@ -255,6 +255,15 @@ def allocate_house(populations, house_total, floor=3):
     return [b + e for b, e in zip(base, extra)]
 
 
+def senate_seats(population):
+    """1–2–3 Senate ladder: <100k = 1, 100k–1M = 2, 1M+ = 3."""
+    if population < 100000:
+        return 1
+    if population < 1000000:
+        return 2
+    return 3
+
+
 def extract_eu_meta():
     html_path = os.path.join(OUT_DIR, "index.html")
     html = open(html_path, encoding="utf-8").read()
@@ -425,7 +434,7 @@ def main():
     house_total = 5 * n
     house = allocate_house(pops, house_total, 3)
     for r, h in zip(rows, house):
-        r["senate"] = 1 if r["population"] < 100000 else 3
+        r["senate"] = senate_seats(r["population"])
         r["house"] = h
         r["total_seats"] = r["senate"] + h
 
@@ -440,7 +449,7 @@ def main():
         "house": sum(house),
         "total_seats": senate_total + sum(house),
         "house_method": "3-seat floor for every constituency, then Sainte-Laguë for the remaining House seats; House size = 5 × constituencies",
-        "senate_method": "3 Senate seats per constituency, scaled to 1 Senate seat for constituencies under 100,000 residents",
+        "senate_method": "1–2–3 Senate ladder by population: under 100,000 = 1 seat, 100,000 to 1,000,000 = 2 seats, 1,000,000 or more = 3 seats",
     }
 
     payload = {
@@ -544,21 +553,6 @@ def draw_geom(ax, g, proj, facecolor, edgecolor="#F6F3EC", lw=0.35, z=2, hole_co
                                     edgecolor=edgecolor, linewidth=lw, zorder=z + 0.1))
 
 
-def geom_centroid_in_window(g, lon0, lat0, lon1, lat1):
-    g = polygonal(g)
-    if g.is_empty:
-        return None
-    c = g.representative_point()
-    if lon0 <= c.x <= lon1 and lat0 <= c.y <= lat1:
-        return c.x, c.y
-    # try unwrapped
-    if c.x > 180:
-        x = c.x - 360
-        if lon0 <= x <= lon1 and lat0 <= c.y <= lat1:
-            return x, c.y
-    return None
-
-
 def render_png(payload, geoms):
     rows = {r["code"]: r for r in payload["constituencies"]}
     fig = plt.figure(figsize=(20, 13.4), dpi=130, facecolor="#F6F3EC")
@@ -592,27 +586,14 @@ def render_png(payload, geoms):
     ax.scatter([dx], [dy], s=95, marker="D", c="#C59B27", edgecolors="#0B1A32", linewidths=0.8, zorder=7)
     ax.text(dx + 1.2, dy + 1.2, "DN0 Danubia", fontsize=8, color="#13294B", fontweight="bold", zorder=8)
 
-    label_codes = [
-        "TLM", "IE0", "NO0", "SE3", "FI1", "IS0", "DK0", "DE2", "DEA", "FR1", "FRK",
-        "ES3", "ITC", "ITI", "PL9", "UAC", "BY0", "RO3", "EL3",
-        "TR1", "RU-ER03", "RU-ER02", "RU-ER12", "CH0", "AT1", "HU1", "UA4",
-    ]
-    for code in label_codes:
-        pt = geom_centroid_in_window(clip_to_window(geoms[code], lon0, lat0, lon1, lat1), lon0, lat0, lon1, lat1)
-        if not pt:
-            continue
-        x, y = proj(*pt)
-        ax.text(x, y, code, fontsize=6.1, color="white", ha="center", va="center",
-                fontweight="bold", zorder=5)
-
     fig.text(0.03, 0.955, "DANUBIA PARLIAMENT", fontsize=11, color="#C59B27", fontweight="bold",
              fontfamily="DejaVu Serif")
     fig.text(0.03, 0.915, "All-Europe NUTS-1 Map", fontsize=26, color="#13294B",
              fontfamily="DejaVu Serif", fontweight="bold")
     t = payload["totals"]
     fig.text(0.03, 0.888,
-             f"{t['countries']} European countries  ·  {t['constituencies']} constituencies  ·  "
-             f"Senate {t['senate']}  ·  House {t['house']}  ·  Total seats {t['total_seats']}  ·  DN0 chair",
+             f"{t['countries']} European countries · {t['constituencies']} constituencies · "
+             f"Senate {t['senate']} · House {t['house']} · Total seats {t['total_seats']} · DN0 chair",
              fontsize=10.5, color="#5A6678")
 
     lax = fig.add_axes([0.745, 0.455, 0.23, 0.425])
@@ -648,15 +629,12 @@ def render_png(payload, geoms):
             for poly in iter_polys(g):
                 xs, ys = poly.exterior.xy
                 iax.fill(xs, ys, facecolor=color, edgecolor="#F6F3EC", linewidth=0.35)
-            if not g.is_empty:
-                pt = g.representative_point()
-                iax.text(pt.x, pt.y, code, fontsize=6.2, color="white", ha="center", va="center", fontweight="bold")
         iax.set_title(title, fontsize=8, color="#13294B", pad=3)
 
     inset([0.745, 0.292, 0.072, 0.145], "Azores PT2", (-32.2, 36.6, -24.6, 40.1), ["PT2"])
     inset([0.824, 0.292, 0.072, 0.145], "Madeira PT3", (-17.55, 29.9, -15.55, 33.35), ["PT3"])
     inset([0.903, 0.292, 0.072, 0.145], "Canaries ES7", (-18.4, 27.5, -13.3, 29.5), ["ES7"])
-    inset([0.745, 0.078, 0.23, 0.195], "Asian Russia · ER09 West Siberia · ER10 East Siberia · ER11 Far East",
+    inset([0.745, 0.078, 0.23, 0.195], "Asian Russia — ER09 West Siberia · ER10 East Siberia · ER11 Far East",
           (58, 48, 192, 78.5), ["RU-ER09", "RU-ER10", "RU-ER11"])
 
     fig.text(0.03, 0.038,
