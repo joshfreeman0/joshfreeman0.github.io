@@ -247,7 +247,7 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
   .plate-img{max-height:300px}
   .hero-preview{order:2}
   .hero-copy{order:1}
-  .hero-preview img{aspect-ratio:16/9;max-height:132px}
+  .hero-preview img{aspect-ratio:16/9;max-height:108px}
   .topbar{padding:8px 10px}
   .top-actions{width:100%;justify-content:flex-start;gap:6px}
   .top-btn{padding:6px 9px;font-size:11.5px}
@@ -327,6 +327,103 @@ body.map-open .jfs-fab{display:none!important}
 }
 @media print{
   .map-overlay{display:none!important}
+}
+
+/* Today vs Proposed comparison — 2D only, no WebGL */
+.compare-overlay{
+  position:fixed;inset:0;z-index:82;display:none;
+  background:rgba(11,26,50,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  align-items:stretch;justify-content:center;
+}
+.compare-overlay.open{display:flex}
+body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
+.compare-sheet{
+  width:min(1120px,100%);height:100%;
+  background:var(--navy-deep);border:1px solid rgba(197,155,39,.5);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+.compare-sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-bottom:1px solid rgba(197,155,39,.35);flex-shrink:0;
+}
+.compare-sheet-head h2{margin:0;color:#fff;font-size:1.05rem;font-family:var(--serif);line-height:1.25}
+.compare-sheet-head p{margin:2px 0 0;color:#DCE4F0;font-size:12px}
+.compare-stage-wrap{
+  flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:10px 10px 0;background:#07111f;
+}
+.compare-stage{
+  position:relative;width:min(100%, calc(100dvh - 250px), 860px);aspect-ratio:1/1;
+  max-height:100%;overflow:hidden;border-radius:10px;border:1px solid rgba(197,155,39,.4);
+  touch-action:none;user-select:none;cursor:ew-resize;background:#0b1a32;
+}
+.compare-stage > img,
+.compare-before-clip img{
+  position:absolute;inset:0 auto 0 0;height:100%;object-fit:cover;display:block;pointer-events:none;
+}
+.compare-stage > img{width:100%}
+.compare-before-clip{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden}
+.compare-before-clip img{width:100%;max-width:none}
+.compare-handle{
+  position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;
+  display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3;
+}
+.compare-handle::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;
+  background:var(--gold);box-shadow:0 0 0 1px rgba(11,26,50,.45);
+}
+.compare-grip{
+  position:relative;z-index:1;width:44px;height:44px;border-radius:50%;
+  background:var(--gold);color:var(--navy-deep);border:3px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+.compare-tag{
+  position:absolute;top:10px;z-index:2;padding:5px 9px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(11,26,50,.82);color:#fff;border:1px solid rgba(197,155,39,.55);
+}
+.compare-tag.today{left:10px}
+.compare-tag.proposed{right:10px}
+.compare-controls{padding:10px 12px 4px;flex-shrink:0}
+.compare-range{
+  width:100%;height:44px;accent-color:var(--gold);cursor:pointer;
+}
+.compare-hint{color:#DCE4F0;font-size:12px;text-align:center;margin:0 0 4px}
+.compare-sheet-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-top:1px solid rgba(197,155,39,.35);flex-shrink:0;background:rgba(19,41,75,.96);
+}
+.compare-sheet-foot .map-note{color:#DCE4F0;font-size:12px;line-height:1.4;max-width:36rem}
+.share-status{min-height:1.1em;color:var(--gold-light);font-size:12px;font-weight:700}
+.walk-panel{
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;
+}
+.walk-panel h3{font-family:var(--serif);color:var(--navy);font-size:1.02rem;margin-bottom:6px}
+.walk-panel p{font-size:.86rem;color:var(--muted);line-height:1.45;margin-bottom:10px}
+.walk-links{display:flex;flex-wrap:wrap;gap:8px}
+.walk-links a{
+  display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--ivory);color:var(--navy);text-decoration:none;
+  font-size:12.5px;font-weight:700;
+}
+.walk-links a.primary{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.walk-links a:hover,.walk-links a:focus-visible{border-color:var(--gold);outline:none}
+.hero-share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn-share,.btn-compare{
+  min-height:44px;
+}
+@media (max-width:700px){
+  .compare-overlay{padding:0}
+  .compare-sheet{border-radius:0;border:0}
+  .compare-sheet-head h2{font-size:.98rem}
+  .compare-stage{width:min(100%, calc(100dvh - 280px))}
+  .compare-sheet-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .map-actions,.compare-sheet-foot .map-actions{width:100%}
+}
+@media print{
+  .compare-overlay{display:none!important}
 }</style>
 </head>
 <body>
@@ -336,9 +433,11 @@ body.map-open .jfs-fab{display:none!important}
   <nav class="chapters" id="chapters" aria-label="Slide chapters" hidden></nav>
   <div class="top-actions">
     <button class="top-btn" id="overviewBtn" title="Toggle slide overview (O)">Overview</button>
+    <button type="button" class="top-btn" id="compareBtn" data-open-compare>Compare</button>
+    <button type="button" class="top-btn" id="shareBtn">Copy Share Link</button>
     <a class="top-btn" href="parliament/">All-Europe Parliament</a>
     <a class="top-btn" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF</a>
-    <a class="top-btn vr-cta" href="/vr/?spot=danubia">Enter 3D VR ↗</a>
+    <a class="top-btn vr-cta" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
     <a class="top-btn" href="/">Home</a>
   </div>
 </header>
@@ -354,10 +453,10 @@ body.map-open .jfs-fab{display:none!important}
     <p class="subtitle">A Purpose-Built, Flood-Resilient Federal Capital for Europe at the Austria–Slovakia–Hungary Danube Tri-Border</p>
       </div>
       <figure class="hero-preview">
-        <a href="/vr/?spot=danubia" aria-label="Open Danubia in 3D">
+        <a href="https://vr.joshfreeman.org/?spot=danubia" aria-label="Walk Danubia in 3D">
           <img src="assets/danubia-3d-new-look-20261222.jpg" width="1600" height="900" alt="Danubia in 3D: Capitol Island, the Grand Mall, and the Administrative Palace" decoding="async">
         </a>
-        <figcaption>Danubia in 3D, looking across Capitol Island and the Grand Mall. <a href="/vr/?spot=danubia">Open the 3D view ↗</a></figcaption>
+        <figcaption>Danubia in 3D, looking across Capitol Island and the Grand Mall. Explore in 2D first, then <a href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a></figcaption>
       </figure>
     </div>
     <div class="hero-meta">
@@ -366,6 +465,7 @@ body.map-open .jfs-fab{display:none!important}
         48.0067° N, 17.1605° E
         <span class="map-cue">Map</span>
       </button>
+      <button type="button" class="pill coord-map" data-open-compare title="Compare today with proposed Danubia">Compare Today vs. Danubia</button>
       <span class="pill">16 × 16 km Diamond · 256 km²</span>
       <span class="pill">5-Layer HQ1000+ Flood Defense</span>
       <span class="pill">The Danube Bastion · Refined Riverfront Stonework</span>
@@ -373,9 +473,14 @@ body.map-open .jfs-fab{display:none!important}
     </div>
     <div class="hero-ctas">
       <button class="btn-gold" onclick="go(1)">Start Presentation →</button>
+      <button type="button" class="btn-gold btn-compare" data-open-compare>Compare Today vs. Danubia</button>
       <a class="btn-outline" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF (29 pp) ↗</a>
-      <a class="btn-outline" href="/vr/?spot=danubia">Explore Danubia in 3D &amp; WebXR VR ↗</a>
+      <a class="btn-outline" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
       <a class="btn-outline" href="https://danubia-voice.tesseractprogram.workers.dev/room/developing-danubia" target="_blank" rel="noopener">Join Live Voice Room ↗</a>
+    </div>
+    <div class="hero-share-row">
+      <button type="button" class="btn-outline btn-share" id="heroShareBtn">Copy Share Link</button>
+      <span class="share-status" id="shareStatus" role="status" aria-live="polite"></span>
     </div>
     <p class="founder-credit">Created by Josh Freeman · <a href="https://www.wampumworld.com/" target="_blank" rel="noopener">Wampum World</a></p>
   </section>
@@ -763,11 +868,32 @@ body.map-open .jfs-fab{display:none!important}
   <section class="slide" data-title="Explore" id="slide-15" style="justify-content:flex-start">
     <div class="kicker">13 · Interactive Resources &amp; Full Package</div>
     <h2>Explore Danubia</h2>
-    <p class="lead">Step inside the 3D master plan in WebXR VR, inspect every coordinate on the 7-layer GIS map, or read the full published essays and 12-page institutional charter.</p>
+    <p class="lead">Compare today’s tri-border with the proposed diamond in 2D, copy a share link, then Walk in 3D only when you choose. The page stays light until that click.</p>
+    <div class="hero-ctas" style="margin:0 0 12px">
+      <button type="button" class="btn-gold btn-compare" data-open-compare>Compare Today vs. Danubia</button>
+      <a class="btn-outline" href="https://vr.joshfreeman.org/?spot=danubia" style="color:var(--navy);border-color:var(--navy)">Walk in 3D ↗</a>
+      <button type="button" class="btn-outline btn-share" data-copy-share style="color:var(--navy);border-color:var(--navy)">Copy Share Link</button>
+    </div>
     <figure class="plate-full" style="margin:10px 0 6px;flex-shrink:0">
-      <a href="/vr/?spot=danubia"><img class="plate-img" style="max-height:340px;width:auto;max-width:100%;margin:0 auto;display:block" src="assets/danubia-3d-new-look-20261222.jpg" alt="Danubia in 3D: the Administrative Palace, obelisk and Grand Mall, with the new realistic look blending into the surrounding countryside" loading="lazy"></a>
-      <figcaption class="caption">Danubia in 3D, December 2026: the new realistic look, blending into the surrounding countryside. <a href="/vr/?spot=danubia">Open Danubia in 3D &amp; VR ↗</a></figcaption>
+      <a href="https://vr.joshfreeman.org/?spot=danubia"><img class="plate-img" style="max-height:340px;width:auto;max-width:100%;margin:0 auto;display:block" src="assets/danubia-3d-new-look-20261222.jpg" alt="Danubia in 3D: the Administrative Palace, obelisk and Grand Mall, with the new realistic look blending into the surrounding countryside" loading="lazy"></a>
+      <figcaption class="caption">Danubia in 3D, December 2026: the new realistic look, blending into the surrounding countryside. <a href="https://vr.joshfreeman.org/?spot=danubia">Walk Danubia in 3D ↗</a></figcaption>
     </figure>
+    <div class="walk-panel">
+      <h3>Walk in 3D — opt in when you are ready</h3>
+      <p>These deep-links open the real 3D tour at a named spot. Nothing 3D loads on this 2D page.</p>
+      <div class="walk-links">
+        <a class="primary" href="https://vr.joshfreeman.org/?spot=danubia">Danubia</a>
+        <a href="https://vr.joshfreeman.org/?spot=hofburg-palace">Hofburg · Vienna</a>
+        <a href="https://vr.joshfreeman.org/?spot=laxenburg-palaces">Laxenburg</a>
+        <a href="https://vr.joshfreeman.org/?spot=nordia">Nordia</a>
+        <a href="https://vr.joshfreeman.org/?spot=magdeburg">Magdeburg</a>
+        <a href="https://vr.joshfreeman.org/?spot=regensburg">Regensburg</a>
+        <a href="https://vr.joshfreeman.org/?spot=prague">Prague</a>
+        <a href="https://vr.joshfreeman.org/?spot=roma">Rome</a>
+        <a href="https://vr.joshfreeman.org/?spot=world">World Map</a>
+        <a href="/vr/?spot=danubia">Danubia on this site</a>
+      </div>
+    </div>
     <div class="community-block">
       <div class="community-label">Live Community &amp; Voice</div>
       <div class="links-grid">
@@ -778,10 +904,14 @@ body.map-open .jfs-fab{display:none!important}
       </div>
     </div>
     <div class="links-grid">
-      <a class="res-link primary" href="https://joshfreeman.org/vr/?spot=danubia">
-        <div><div class="r-title">Enter Danubia in 3D &amp; WebXR VR</div><div class="r-sub">Interactive 3D diamond, The Danube Bastion · Refined Riverfront Stonework &amp; Quest 3S VR</div></div>
+      <a class="res-link primary" href="https://vr.joshfreeman.org/?spot=danubia">
+        <div><div class="r-title">Walk Danubia in 3D</div><div class="r-sub">Opt-in 3D / WebXR tour of the diamond, The Danube Bastion, and Quest VR</div></div>
         <span class="arrow">↗</span>
       </a>
+      <button type="button" class="res-link" data-open-compare style="width:100%;text-align:left;cursor:pointer">
+        <div><div class="r-title">Compare Today vs. Danubia</div><div class="r-sub">Drag the divider across today’s tri-border and the proposed 16 × 16 km diamond</div></div>
+        <span class="arrow">↔</span>
+      </button>
       <a class="res-link" href="/magdeburg/">
 <div><div class="r-title">Magdeburg — North-Central European Imperial Capital</div><div class="r-sub">12 km circular Classical Imperial Baroque capital at the Elbe &amp; Mittelland Canal crossroads (52.177° N, 11.668° E), 606 km NW of Danubia on the Keystone HSR spine</div></div>
 <span class="arrow">↗</span>
@@ -853,7 +983,42 @@ body.map-open .jfs-fab{display:none!important}
       <p class="map-note">16 × 16 km diamond on the real Danube. Pan and zoom this 2D map. Open 3D only if you want it.</p>
       <div class="map-actions">
         <a class="map-unified" href="/map/?view=danubia">Unified 2D Map ↗</a>
-        <a class="map-3d" id="danubiaOpen3d" href="/vr/?spot=danubia">Open 3D View ↗</a>
+        <a class="map-3d" id="danubiaOpen3d" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="compare-overlay" id="danubiaCompareOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="danubiaCompareTitle">
+  <div class="compare-sheet">
+    <div class="compare-sheet-head">
+      <div>
+        <h2 id="danubiaCompareTitle">Today vs. Proposed Danubia</h2>
+        <p>Drag the gold divider. Left is today’s tri-border. Right is the 16 × 16 km diamond.</p>
+      </div>
+      <button type="button" class="map-close" id="danubiaCompareClose" aria-label="Close comparison">Close</button>
+    </div>
+    <div class="compare-stage-wrap">
+      <div class="compare-stage" id="compareStage">
+        <img data-compare-src="assets/compare-proposed.jpg" alt="Proposed Danubia: 16 × 16 km federal diamond and district layout on the Danube tri-border" width="1400" height="1400" decoding="async">
+        <div class="compare-before-clip" id="compareClip">
+          <img data-compare-src="assets/compare-today.jpg" alt="Today: Austria–Slovakia–Hungary Danube tri-border geography" width="1400" height="1400" decoding="async">
+        </div>
+        <span class="compare-tag today">Today</span>
+        <span class="compare-tag proposed">Proposed</span>
+        <div class="compare-handle" id="compareHandle" aria-hidden="true"><span class="compare-grip">↔</span></div>
+      </div>
+    </div>
+    <div class="compare-controls">
+      <p class="compare-hint">Slide to compare. Works with mouse, finger, or arrow keys.</p>
+      <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="Compare today versus proposed Danubia">
+    </div>
+    <div class="compare-sheet-foot">
+      <p class="map-note">Same satellite frame on both sides, so the river, fields, and Bratislava stay put while the diamond appears.</p>
+      <div class="map-actions">
+        <button type="button" class="map-unified" data-copy-share>Copy Share Link</button>
+        <a class="map-3d" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
+        <span class="share-status" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -895,7 +1060,7 @@ slides.forEach((s, i) => {
   b.addEventListener('click', () => { exitOverview(); go(i); });
   if (chapNav) chapNav.appendChild(b);
   s.addEventListener('click', (e) => {
-    if (e.target.closest('[data-open-2d-map]')) return;
+    if (e.target.closest('[data-open-2d-map],[data-open-compare],.btn-share,[data-copy-share]')) return;
     if (document.body.classList.contains('overview-mode')) { exitOverview(); go(i); }
   });
 });
@@ -925,6 +1090,12 @@ overviewBtn.addEventListener('click', () => {
 });
 
 addEventListener('keydown', (e) => {
+  if (compareOverlayOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDanubiaCompare(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); setCompareSplit(compareSplit - 4); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); setCompareSplit(compareSplit + 4); }
+    return;
+  }
   if (mapOverlayOpen()) {
     if (e.key === 'Escape') { e.preventDefault(); closeDanubiaMap(); }
     return;
@@ -946,7 +1117,7 @@ document.getElementById('deck').addEventListener('touchstart', (e) => {
   sx = e.touches[0].clientX; sy = e.touches[0].clientY;
 }, { passive: true });
 document.getElementById('deck').addEventListener('touchend', (e) => {
-  if (mapOverlayOpen() || document.body.classList.contains('overview-mode') || !e.changedTouches.length) return;
+  if (mapOverlayOpen() || compareOverlayOpen() || document.body.classList.contains('overview-mode') || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - sx;
   const dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -1029,6 +1200,7 @@ function ensureDanubiaMap() {
 }
 
 function openDanubiaMap(trigger) {
+  if (typeof closeDanubiaCompare === 'function') closeDanubiaCompare();
   lastMapTrigger = trigger || document.activeElement;
   mapOverlay.hidden = false;
   mapOverlay.classList.add('open');
@@ -1067,7 +1239,165 @@ mapOverlay.addEventListener('click', (e) => {
   if (e.target === mapOverlay) closeDanubiaMap();
 });
 
+const compareOverlay = document.getElementById('danubiaCompareOverlay');
+const compareCloseBtn = document.getElementById('danubiaCompareClose');
+const compareStage = document.getElementById('compareStage');
+const compareClip = document.getElementById('compareClip');
+const compareHandle = document.getElementById('compareHandle');
+const compareRange = document.getElementById('compareRange');
+const compareBeforeImg = compareClip ? compareClip.querySelector('img') : null;
+let compareSplit = 50;
+let lastCompareTrigger = null;
+let compareDragging = false;
+
+function compareOverlayOpen() {
+  return !!(compareOverlay && compareOverlay.classList.contains('open'));
+}
+
+function overlayOpen() {
+  return mapOverlayOpen() || compareOverlayOpen();
+}
+
+function loadCompareImages() {
+  document.querySelectorAll('[data-compare-src]').forEach((img) => {
+    if (!img.getAttribute('src')) img.src = img.getAttribute('data-compare-src');
+  });
+}
+
+function syncCompareImageWidth() {
+  if (!compareStage || !compareBeforeImg) return;
+  compareBeforeImg.style.width = compareStage.clientWidth + 'px';
+  compareBeforeImg.style.height = compareStage.clientHeight + 'px';
+}
+
+function setCompareSplit(value) {
+  compareSplit = Math.max(0, Math.min(100, Number(value) || 0));
+  if (compareClip) compareClip.style.width = compareSplit + '%';
+  if (compareHandle) compareHandle.style.left = compareSplit + '%';
+  if (compareRange && Number(compareRange.value) !== compareSplit) compareRange.value = String(Math.round(compareSplit));
+  if (compareRange) compareRange.setAttribute('aria-valuenow', String(Math.round(compareSplit)));
+}
+
+function splitFromClientX(clientX) {
+  const rect = compareStage.getBoundingClientRect();
+  if (!rect.width) return;
+  setCompareSplit(((clientX - rect.left) / rect.width) * 100);
+}
+
+function openDanubiaCompare(trigger) {
+  lastCompareTrigger = trigger || document.activeElement;
+  if (mapOverlayOpen()) closeDanubiaMap();
+  compareOverlay.hidden = false;
+  compareOverlay.classList.add('open');
+  document.body.classList.add('compare-open');
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', '#compare');
+  loadCompareImages();
+  setCompareSplit(compareSplit);
+  requestAnimationFrame(syncCompareImageWidth);
+  setTimeout(syncCompareImageWidth, 180);
+  compareCloseBtn.focus();
+}
+
+function closeDanubiaCompare() {
+  if (!compareOverlayOpen()) return;
+  compareOverlay.classList.remove('open');
+  compareOverlay.hidden = true;
+  document.body.classList.remove('compare-open');
+  document.body.style.overflow = '';
+  if (location.hash === '#compare') history.replaceState(null, '', '#slide-' + (idx + 1));
+  if (lastCompareTrigger && typeof lastCompareTrigger.focus === 'function') lastCompareTrigger.focus();
+}
+
+function shareUrl() {
+  const url = new URL(location.href);
+  if (compareOverlayOpen()) url.hash = 'compare';
+  else if (mapOverlayOpen()) url.hash = 'map';
+  else url.hash = 'slide-' + (idx + 1);
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return url.toString();
+  url.protocol = 'https:';
+  url.host = 'joshfreeman.org';
+  url.pathname = '/danubia/';
+  return url.toString();
+}
+
+function setShareStatus(message) {
+  document.querySelectorAll('.share-status').forEach((el) => { el.textContent = message; });
+  document.querySelectorAll('#shareBtn, #heroShareBtn, [data-copy-share]').forEach((btn) => {
+    btn.textContent = message ? 'Link Copied' : 'Copy Share Link';
+  });
+}
+
+async function copyShareLink() {
+  const url = shareUrl();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = url;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.left = '-9999px';
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+    }
+    setShareStatus('Share link copied');
+    setTimeout(() => setShareStatus(''), 2200);
+  } catch (err) {
+    console.error(err);
+    window.prompt('Copy this Danubia link:', url);
+  }
+}
+
+document.querySelectorAll('[data-open-compare]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openDanubiaCompare(el);
+  });
+});
+document.querySelectorAll('[data-copy-share], #shareBtn, #heroShareBtn').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    copyShareLink();
+  });
+});
+if (compareCloseBtn) compareCloseBtn.addEventListener('click', closeDanubiaCompare);
+if (compareOverlay) {
+  compareOverlay.addEventListener('click', (e) => {
+    if (e.target === compareOverlay) closeDanubiaCompare();
+  });
+}
+if (compareRange) {
+  compareRange.addEventListener('input', () => setCompareSplit(compareRange.value));
+}
+if (compareStage) {
+  compareStage.addEventListener('pointerdown', (e) => {
+    compareDragging = true;
+    compareStage.setPointerCapture(e.pointerId);
+    splitFromClientX(e.clientX);
+  });
+  compareStage.addEventListener('pointermove', (e) => {
+    if (!compareDragging) return;
+    splitFromClientX(e.clientX);
+  });
+  const endDrag = () => { compareDragging = false; };
+  compareStage.addEventListener('pointerup', endDrag);
+  compareStage.addEventListener('pointercancel', endDrag);
+}
+window.addEventListener('resize', syncCompareImageWidth);
+setCompareSplit(50);
+
 function syncHash() {
+  if (location.hash === '#compare') {
+    go(0, false);
+    openDanubiaCompare();
+    return;
+  }
   if (location.hash === '#map') {
     go(0, false);
     openDanubiaMap();
