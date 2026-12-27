@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>United States</title>
+<meta name="description" content="Independent research and outreach page about the expansion and future growth of the United States. Not affiliated with the United States government.">
+<link rel="canonical" href="https://joshfreeman.org/us/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joshfreeman.org">
+<meta property="og:title" content="United States">
+<meta property="og:description" content="Independent research and outreach on the expansion and future growth of the United States. Not affiliated with the United States government.">
+<meta property="og:url" content="https://joshfreeman.org/us/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="United States">
+<meta name="twitter:description" content="Independent research and outreach on the expansion and future growth of the United States.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
+    --navy: #13294b; --gold: #c59b27; --crimson: #9e1b32; --border: #dfd9cc;
+    --pill: #ebe6da; --stripe: #faf8f3; --link: #13294b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6; overflow-x: hidden;
+  }
+  a { color: var(--link); }
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(19,41,75,0.97); color: #fff;
+    border-bottom: 2px solid var(--gold); backdrop-filter: blur(6px);
+  }
+  .topnav-inner {
+    max-width: 1040px; margin: 0 auto;
+    padding: 0.55rem clamp(0.85rem, 3.5vw, 2rem);
+    display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: #fff; text-decoration: none; font-weight: 700;
+    letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .brand .diamond {
+    width: 11px; height: 11px; background: var(--gold);
+    transform: rotate(45deg); display: inline-block;
+  }
+  .navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-left: auto; }
+  .navlinks a {
+    color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600;
+    padding: 0.45rem 0.7rem; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.22); min-height: 40px;
+    display: inline-flex; align-items: center;
+  }
+  .navlinks a:hover { background: rgba(255,255,255,0.14); }
+  .navlinks a[aria-current="page"] { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(1rem, 3.5vw, 2rem); }
+  .backlink {
+    display: inline-block; margin-bottom: 0.75rem;
+    color: var(--navy); font-weight: 600; text-decoration: none; font-size: 0.9rem;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #13294b 0%, #1d3c68 62%, #2b4c77 100%);
+    color: #f7f4ec; border-radius: 18px;
+    padding: clamp(1.25rem, 4vw, 2.2rem);
+    border: 1px solid rgba(197,155,39,0.35);
+    box-shadow: 0 12px 30px rgba(19,41,75,0.14);
+  }
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #f0d078; margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", Palatino, serif;
+    font-size: clamp(1.7rem, 4.6vw, 2.55rem); font-weight: 400;
+    line-height: 1.15; color: #ffffff;
+  }
+  .lead { margin-top: 0.75rem; font-size: clamp(0.98rem, 2.2vw, 1.1rem); color: #e4ebf3; max-width: 68ch; }
+  .hero-note {
+    margin-top: 1rem; padding-top: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    font-size: 0.84rem; color: #cbd7e6;
+  }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.4rem 0 0.4rem; }
+  nav.toc a {
+    border: 1px solid var(--border); background: var(--card); color: var(--navy);
+    padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; min-height: 40px; display: inline-flex; align-items: center;
+  }
+  nav.toc a:hover { background: #13294b; color: #fff; border-color: #13294b; }
+  section.block {
+    margin-top: 1.6rem; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: clamp(1.05rem, 3vw, 1.6rem);
+    box-shadow: 0 4px 14px rgba(19,41,75,0.05);
+  }
+  section.block h2 {
+    font-family: Georgia, serif; font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 400; color: var(--navy);
+    padding-bottom: 0.45rem; border-bottom: 2px solid var(--gold); margin-bottom: 0.85rem;
+  }
+  section.block p { margin: 0.5rem 0; }
+  section.block p + p { margin-top: 0.65rem; }
+  .related {
+    display: inline-flex; align-items: center; margin-top: 0.7rem;
+    font-weight: 700; color: var(--crimson); text-decoration: none;
+  }
+  .related:hover { text-decoration: underline; }
+  footer {
+    margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--muted);
+  }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 700px) {
+    .navlinks { width: 100%; margin-left: 0; }
+    .navlinks a { flex: 1 1 auto; justify-content: center; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be;
+      --navy: #dce8f8; --border: #2c3545; --pill: #283244; --stripe: #202734; --link: #bcd4f5;
+    }
+    .backlink, footer a { color: #dce8f8; }
+    .related { color: #f0c869; }
+    nav.toc a:hover { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/us/" aria-current="page">United States</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <a class="backlink" href="/">← Home</a>
+
+  <header class="hero">
+    <div class="eyebrow">Research and outreach</div>
+    <h1>United States</h1>
+    <p class="lead">This is an independent research and outreach page about the expansion and future growth of the United States.</p>
+    <p class="hero-note">This page is not affiliated with the United States government.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#infrastructure">Infrastructure</a>
+    <a href="#cities">Cities and government</a>
+    <a href="#space">Space</a>
+    <a href="#energy">Energy and propulsion</a>
+    <a href="#ai">AI and digital government</a>
+    <a href="#history">History</a>
+  </nav>
+
+  <section class="block" id="infrastructure">
+    <h2>Infrastructure and transportation</h2>
+    <p>Roads, rail, ports, airports, and other networks shape how people and goods move across the country. This section is reserved for research on how those systems support a growing United States, including connections among cities, regions, and the national capital.</p>
+  </section>
+
+  <section class="block" id="cities">
+    <h2>Cities and government</h2>
+    <p>Cities are where much of public life, work, and civic administration takes place. This section considers how urban growth relates to local, state, and federal government, and to the planning of public institutions.</p>
+    <p>Washington, D.C. is the capital of the United States. A public three-dimensional model of the capital is available on this site.</p>
+    <a class="related" href="/dc-vr/">Washington, D.C. →</a>
+  </section>
+
+  <section class="block" id="space">
+    <h2>Space</h2>
+    <p>Space is part of the long-range future of the United States, from launch and orbital activity to the practical questions of how a nation extends its work beyond Earth. This section is reserved for research on that subject.</p>
+  </section>
+
+  <section class="block" id="energy">
+    <h2>Energy and propulsion</h2>
+    <p>Energy supply and propulsion technology affect transportation, industry, and spaceflight. This section gathers general questions about power, fuel, and the means of moving people and vehicles.</p>
+  </section>
+
+  <section class="block" id="ai">
+    <h2>AI and digital government</h2>
+    <p>Digital systems and artificial intelligence are changing how public services can be delivered and how government offices handle information. This section looks at those tools as they relate to civic administration in the United States.</p>
+  </section>
+
+  <section class="block" id="history">
+    <h2>History of growth</h2>
+    <p>The United States has grown over time, from a smaller union of states into a continental country. That growth included the admission of new states, the organization of territories, and the settlement of land already within the country.</p>
+    <p>The history of that growth is part of the public record and is a subject of this page.</p>
+  </section>
+
+  <footer>
+    <div>Independent research and outreach. Not affiliated with the United States government.</div>
+    <div><a href="/">← Home</a> · <a href="/">joshfreeman.org</a></div>
+  </footer>
+</div>
+</body>
+</html>
