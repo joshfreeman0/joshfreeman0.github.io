@@ -1,9 +1,16 @@
 // Washington, D.C. VR Architectural Expansion Module
 // 1. New Classical White House State Ballroom (East Wing exterior & walkable interior)
-// 2. Restored 10x10-Mile Federal Diamond (Return of the Virginia Portion) + Potomac River
+// 2. The Diamond: the original 10-by-10-mile federal district (100 square miles)
 // 3. All 40 D.C. Boundary Marker Replacements (4 cornerstones + 36 intermediate stones)
 // 4. Planned Reconstruction of Jones Point & South Boundary Marker + Restored Lighthouse
 // 5. Walkable Boundary Marker Museum (Housing the Historic 1791-1792 Originals)
+
+// One scene unit is one meter. The Diamond is a square 10 miles on each side,
+// rotated so its corners point north, south, east, and west. Half the diagonal
+// is therefore 5√2 miles.
+export const DIAMOND_SIDE_MILES = 10;
+export const DIAMOND_HALF_DIAGONAL_M = 5 * Math.SQRT2 * 1609.344;
+export const DIAMOND_SOUTH = { x: 0, z: DIAMOND_HALF_DIAGONAL_M };
 
 function makeCanvasTexture(width, height, drawFn) {
   const c = document.createElement('canvas');
@@ -170,7 +177,7 @@ function makeMuseumPanelTexture(THREE, heading, lines, showDiamondMap = false) {
       g.fillStyle = '#14263f';
       g.font = 'bold 15px system-ui, sans-serif';
       g.fillText('N', cx, cy - r - 12);
-      g.fillText('S (Jones Point)', cx, cy + r + 16);
+      g.fillText('S Jones Point', cx, cy + r + 16);
       g.fillText('W', cx - r - 14, cy + 4);
       g.fillText('E', cx + r + 14, cy + 4);
       g.fillStyle = '#1d3c63';
@@ -452,7 +459,7 @@ export function buildStateBallroom(THREE, whGroup, MAT, helpers) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. RESTORED 10x10-MILE FEDERAL DIAMOND (VIRGINIA RETURNED), POTOMAC RIVER
+// 2. THE DIAMOND: ORIGINAL 10-BY-10-MILE FEDERAL DISTRICT, POTOMAC RIVER
 //    & ALL 40 REPLACEMENT BOUNDARY MARKERS
 // ---------------------------------------------------------------------------
 export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
@@ -460,7 +467,12 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
   const g = new THREE.Group();
   world.add(g);
 
-  const cx = 0, cz = 20, R = 660;
+  // Previous drawing used a 660 m half-diagonal centered at z = 20. Scale that
+  // sketch onto the real Diamond: 10 miles on each side, center at the origin.
+  const cx = 0, cz = 0, R = DIAMOND_HALF_DIAGONAL_M;
+  const S = R / 660;
+  const mapX = (x) => x * S;
+  const mapZ = (z) => (z - 20) * S;
   const verts = [
     { name: 'South Cornerstone (Jones Point)', code: 'S', x: cx, z: cz + R },
     { name: 'West Cornerstone (Virginia)', code: 'W', x: cx - R, z: cz },
@@ -473,12 +485,12 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
     [-530, -820], [-450, -480], [-405, -220], [-380, 0],
     [-335, 160], [-245, 340], [-115, 510], [-10, 620],
     [22, 680], [32, 780], [45, 980],
-  ];
+  ].map(([x, z]) => [mapX(x), mapZ(z)]);
   const riverEast = [
     [165, 980], [148, 780], [136, 680], [92, 590],
     [-12, 460], [-145, 300], [-255, 140], [-306, 0],
     [-335, -220], [-380, -480], [-450, -820],
-  ];
+  ].map(([x, z]) => [mapX(x), mapZ(z)]);
   const rShape = new THREE.Shape();
   rShape.moveTo(riverWest[0][0], -riverWest[0][1]);
   for (let i = 1; i < riverWest.length; i++) rShape.lineTo(riverWest[i][0], -riverWest[i][1]);
@@ -503,7 +515,7 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
   const vaPts = [
     [0, 680], [-660, 20], [-428, -212], [-405, -220], [-380, 0],
     [-335, 160], [-245, 340], [-115, 510], [-10, 620], [16, 668],
-  ];
+  ].map(([x, z]) => [mapX(x), mapZ(z)]);
   vaShape.moveTo(vaPts[0][0], -vaPts[0][1]);
   for (let i = 1; i < vaPts.length; i++) vaShape.lineTo(vaPts[i][0], -vaPts[i][1]);
   vaShape.closePath();
@@ -519,7 +531,7 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
   const vaLabelTex = makeSignTexture(
     THREE,
     'VIRGINIA PORTION RETURNED',
-    'ARLINGTON & ALEXANDRIA · FULL 10×10-MILE CAPITAL',
+    'ARLINGTON & ALEXANDRIA · THE DIAMOND, 10 MILES A SIDE',
     'rgba(20,38,63,0.90)',
     '#f8f5ec',
     '#d4af37',
@@ -531,7 +543,8 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
     new THREE.MeshBasicMaterial({ map: vaLabelTex, transparent: true })
   );
   vaLabel.rotation.x = -Math.PI / 2;
-  vaLabel.position.set(-305, 0.35, 175);
+  vaLabel.position.set(mapX(-305), 0.35, mapZ(175));
+  vaLabel.scale.set(S * 0.55, S * 0.55, 1);
   g.add(vaLabel);
 
   // Continuous Gold & Navy 40-Mile Federal Perimeter Border
@@ -554,10 +567,10 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
     const mx = (a.x + b.x) / 2;
     const mz = (a.z + b.z) / 2;
 
-    const curb = box(5.2, 0.42, len, navyCurbMat, mx, 0.21, mz, false, true);
+    const curb = box(18, 0.8, len, navyCurbMat, mx, 0.4, mz, false, true);
     curb.rotation.y = ang;
     g.add(curb);
-    const stripe = box(2.2, 0.58, len, goldLineMat, mx, 0.3, mz, false, false);
+    const stripe = box(8, 1.05, len, goldLineMat, mx, 0.55, mz, false, false);
     stripe.rotation.y = ang;
     g.add(stripe);
   }
@@ -619,12 +632,12 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
 
 // ---------------------------------------------------------------------------
 // 3. PLANNED RECONSTRUCTION OF JONES POINT & SOUTH BOUNDARY MARKER
-//    + RESTORED HISTORIC JONES POINT LIGHTHOUSE (Centered at 0, 0, +680)
+//    + RESTORED HISTORIC JONES POINT LIGHTHOUSE (south corner of the Diamond)
 // ---------------------------------------------------------------------------
 export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
   const { box, makeColumn, makeFlagpole, addLampPost, addFloodLight } = helpers;
   const g = new THREE.Group();
-  g.position.set(0, 0, 680);
+  g.position.set(DIAMOND_SOUTH.x, 0, DIAMOND_SOUTH.z);
   world.add(g);
 
   const navyMat = new THREE.MeshStandardMaterial({ color: 0x14263f, roughness: 0.6 });
@@ -801,12 +814,12 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
 
 // ---------------------------------------------------------------------------
 // 4. WALKABLE BOUNDARY MARKER MUSEUM (HOUSING THE 1791-1792 ORIGINALS)
-//    Sited cleanly on the Jones Point Civic Promenade at World (-44, 0, +632)
+//    Sited on the Jones Point civic promenade, just north of the south corner
 // ---------------------------------------------------------------------------
 export function buildBoundaryMarkerMuseum(THREE, world, MAT, helpers) {
   const { box, makeColumn, makePediment, addFloodLight } = helpers;
   const g = new THREE.Group();
-  g.position.set(-44, 0, 632);
+  g.position.set(-44, 0, DIAMOND_SOUTH.z - 48);
   world.add(g);
 
   const W = 30;
@@ -958,7 +971,7 @@ export function buildBoundaryMarkerMuseum(THREE, world, MAT, helpers) {
     'astronomer Benjamin',
     'Banneker surveyed the',
     'exact 10-mile-square',
-    'Federal District diamond',
+    'called the Diamond,',
     'across MD & VA.',
   ]);
   const panel2 = makeMuseumPanelTexture(THREE, '40 ORIGINAL STONES', [
@@ -974,7 +987,7 @@ export function buildBoundaryMarkerMuseum(THREE, world, MAT, helpers) {
     'retroceded to Virginia.',
     '',
     'This civic plan restores',
-    'the full 100-sq-mi diamond',
+    'the full 100-sq-mi Diamond',
     'across both banks of the',
     'Potomac River, with Jones',
     'Point reconstructed as the',

@@ -1,8 +1,21 @@
 import * as THREE from 'three';
-import { OrbitControls } from '../vr/lib/OrbitControls.js';
-import { VRButton } from '../vr/lib/VRButton.js';
-import { installAlwaysVrButton } from '../vr/vr-button.js?v=vrbtn2';
-import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum } from './expansion.js';
+import { OrbitControls } from '../../vr/lib/OrbitControls.js';
+import { VRButton } from '../../vr/lib/VRButton.js';
+import { installAlwaysVrButton } from '../../vr/vr-button.js?v=vrbtn2';
+import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js';
+
+// Real 1791 geography, in meters, with the Diamond center at the origin.
+// +X is east and +Z is south. Building models stay at walkable meter scale.
+const GEO = {
+  whiteHouse: { x: 370, z: -510 },
+  monument: { x: 478, z: 402 },
+  lincoln: { x: -812, z: 426 },
+  capitol: { x: 2755, z: 353 },
+};
+const WH_DX = GEO.whiteHouse.x - 0;
+const WH_DZ = GEO.whiteHouse.z - (-140);
+const MON_DX = GEO.monument.x - 0;
+const MON_DZ = GEO.monument.z - 0;
 
 const statusEl = document.getElementById('status');
 const infoEl = document.getElementById('info');
@@ -20,18 +33,23 @@ if (window.innerWidth > 768) infoEl.classList.remove('hide');
 // ---------------------------------------------------------------------------
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bc7eb);
-scene.fog = new THREE.FogExp2(0xcde0f2, 0.00095);
+scene.fog = new THREE.FogExp2(0xcde0f2, 0.000028);
 
-const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.15, 3800);
+const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 52000);
 const rig = new THREE.Group();
 rig.add(camera);
 scene.add(rig);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  powerPreference: 'high-performance',
+  logarithmicDepthBuffer: true,
+});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.06;
 renderer.xr.enabled = true;
@@ -45,7 +63,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.07;
 controls.maxPolarAngle = Math.PI * 0.495;
 controls.minDistance = 1.2;
-controls.maxDistance = 1550;
+controls.maxDistance = 24000;
 
 // ---------------------------------------------------------------------------
 // Procedural Architectural Textures
@@ -264,7 +282,7 @@ const MAT = {
   bronze: new THREE.MeshStandardMaterial({ color: 0x5c4b32, roughness: 0.48, metalness: 0.65 }),
   windowGlass: new THREE.MeshStandardMaterial({ color: 0x22384f, roughness: 0.16, metalness: 0.35, emissive: 0x1c2530, emissiveIntensity: 0.3 }),
   clearGlass: new THREE.MeshPhysicalMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.22, roughness: 0.08, metalness: 0.1 }),
-  lawn: new THREE.MeshStandardMaterial({ map: makeLawnTexture(), roughness: 0.94 }),
+  lawn: new THREE.MeshStandardMaterial({ map: makeLawnTexture(), roughness: 0.94, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
   path: new THREE.MeshStandardMaterial({ color: 0xdad3c4, roughness: 0.9 }),
   asphalt: new THREE.MeshStandardMaterial({ color: 0x4c5158, roughness: 0.92 }),
   water: new THREE.MeshStandardMaterial({ color: 0x2d6d99, roughness: 0.14, metalness: 0.32, transparent: true, opacity: 0.88 }),
@@ -366,18 +384,21 @@ const hemiLight = new THREE.HemisphereLight(0xd9ecff, 0x5c734c, 0.72);
 scene.add(hemiLight);
 
 const sunLight = new THREE.DirectionalLight(0xfff7e6, 1.55);
-sunLight.position.set(140, 190, 120);
+sunLight.position.set(GEO.monument.x + 140, 220, GEO.monument.z + 120);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
-sunLight.shadow.camera.near = 20;
-sunLight.shadow.camera.far = 760;
-const sBound = 260;
+sunLight.shadow.camera.near = 40;
+sunLight.shadow.camera.far = 2800;
+const sBound = 1400;
 sunLight.shadow.camera.left = -sBound;
 sunLight.shadow.camera.right = sBound;
 sunLight.shadow.camera.top = sBound;
 sunLight.shadow.camera.bottom = -sBound;
-sunLight.shadow.bias = -0.0004;
+sunLight.shadow.bias = -0.00015;
+sunLight.shadow.normalBias = 0.06;
+sunLight.target.position.set(GEO.monument.x, 0, GEO.monument.z);
 scene.add(sunLight);
+scene.add(sunLight.target);
 
 const fillLight = new THREE.DirectionalLight(0x9fc4e8, 0.35);
 fillLight.position.set(-140, 80, -110);
@@ -400,29 +421,37 @@ const world = new THREE.Group();
 scene.add(world);
 
 // Vast parkland ground
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(3400, 3400), MAT.lawn);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(32000, 32000), MAT.lawn);
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 world.add(ground);
+MAT.lawn.map.repeat.set(340, 340);
+
+const mallZ = (GEO.lincoln.z + GEO.monument.z + GEO.capitol.z) / 3;
+const mallWest = GEO.lincoln.x - 40;
+const mallEast = GEO.capitol.x + 40;
+const mallLen = mallEast - mallWest;
+const mallMidX = (mallWest + mallEast) / 2;
 
 // Grand avenues (Constitution Ave, Independence Ave, Pennsylvania Ave, 15th & 17th St)
-world.add(box(820, 0.06, 16, MAT.asphalt, 10, 0.03, -44, false, true)); // Constitution Ave NW
-world.add(box(820, 0.06, 16, MAT.asphalt, 10, 0.03, 44, false, true));  // Independence Ave SW
-world.add(box(300, 0.06, 14, MAT.asphalt, 0, 0.03, -206, false, true)); // Pennsylvania Ave NW
-world.add(box(14, 0.06, 220, MAT.asphalt, -98, 0.03, -120, false, true)); // 17th St NW
-world.add(box(14, 0.06, 220, MAT.asphalt, 98, 0.03, -120, false, true));  // 15th St NW
+world.add(box(mallLen, 0.08, 16, MAT.asphalt, mallMidX, 0.05, mallZ - 44, false, true)); // Constitution Ave
+world.add(box(mallLen, 0.08, 16, MAT.asphalt, mallMidX, 0.05, mallZ + 44, false, true));  // Independence Ave
+world.add(box(420, 0.08, 14, MAT.asphalt, GEO.whiteHouse.x, 0.05, GEO.whiteHouse.z - 66, false, true)); // Pennsylvania Ave
+world.add(box(14, 0.08, 220, MAT.asphalt, GEO.whiteHouse.x - 98, 0.05, GEO.whiteHouse.z + 20, false, true)); // 17th St
+world.add(box(14, 0.08, 220, MAT.asphalt, GEO.whiteHouse.x + 98, 0.05, GEO.whiteHouse.z + 20, false, true));  // 15th St
 
 // Parallel gravel promenades along the National Mall
-world.add(box(520, 0.07, 7, MAT.path, 20, 0.035, -24, false, true));
-world.add(box(520, 0.07, 7, MAT.path, 20, 0.035, 24, false, true));
-// North-South Ellipse promenade linking White House South Lawn to Washington Monument
-world.add(box(14, 0.07, 92, MAT.path, 0, 0.035, -80, false, true));
+world.add(box(mallLen - 80, 0.09, 7, MAT.path, mallMidX, 0.06, mallZ - 24, false, true));
+world.add(box(mallLen - 80, 0.09, 7, MAT.path, mallMidX, 0.06, mallZ + 24, false, true));
+// Ellipse promenade linking the White House South Lawn to the Washington Monument
+const ellipseLen = Math.abs(GEO.monument.z - GEO.whiteHouse.z) - 80;
+world.add(box(14, 0.09, ellipseLen, MAT.path, (GEO.whiteHouse.x + GEO.monument.x) / 2, 0.06, (GEO.whiteHouse.z + GEO.monument.z) / 2, false, true));
 
 // ---------------------------------------------------------------------------
-// 1. THE WHITE HOUSE COMPLEX (Centered at x = 0, z = -140)
+// 1. THE WHITE HOUSE COMPLEX, placed on the real 1791 geography
 // ---------------------------------------------------------------------------
 const whGroup = new THREE.Group();
-whGroup.position.set(0, 0, -140);
+whGroup.position.set(GEO.whiteHouse.x, 0, GEO.whiteHouse.z);
 world.add(whGroup);
 
 // Executive Residence Main Block (52m wide x 26m deep x 17.5m tall)
@@ -917,10 +946,10 @@ ovalDeskLight.position.set(0, 2.3, 2.5);
 ovalGroup.add(ovalDeskLight);
 
 // ---------------------------------------------------------------------------
-// 3. WASHINGTON MONUMENT & RING OF 50 FLAGS (x = 0, z = 0)
+// 3. WASHINGTON MONUMENT & RING OF 50 FLAGS
 // ---------------------------------------------------------------------------
 const monGroup = new THREE.Group();
-monGroup.position.set(0, 0, 0);
+monGroup.position.set(GEO.monument.x, 0, GEO.monument.z);
 world.add(monGroup);
 
 // Grassy Monument Knoll + Circular Stone Plaza
@@ -965,15 +994,17 @@ for (let i = 0; i < 50; i++) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. REFLECTING POOL (x = -42 to -218, z = 0)
+// 4. REFLECTING POOL, between the Washington Monument and Lincoln Memorial
 // ---------------------------------------------------------------------------
 const poolG = new THREE.Group();
-poolG.position.set(-130, 0, 0);
+const poolLen = 618;
+const poolX = GEO.monument.x - 80 - poolLen / 2;
+poolG.position.set(poolX, 0, (GEO.monument.z + GEO.lincoln.z) / 2);
 world.add(poolG);
 
 // Granite coping rim & sunken dark basin + reflective water
-poolG.add(box(178, 0.36, 26.4, MAT.granite, 0, 0.18, 0, false, true));
-poolG.add(box(174, 0.22, 23.2, MAT.water, 0, 0.28, 0, false, true));
+poolG.add(box(poolLen, 0.36, 50, MAT.granite, 0, 0.2, 0, false, true));
+poolG.add(box(poolLen - 6, 0.22, 44, MAT.water, 0, 0.3, 0, false, true));
 
 // Park benches along Reflecting Pool & National Mall
 function addBench(x, z, rotY = 0) {
@@ -998,24 +1029,24 @@ function addLampPost(x, z) {
   world.add(lg);
 }
 
-for (let x = -210; x <= -50; x += 26) {
-  addLampPost(x, -17.5);
-  addLampPost(x, 17.5);
-  addBench(x + 10, -18.5, 0);
-  addBench(x + 10, 18.5, Math.PI);
+for (let x = GEO.lincoln.x + 50; x <= GEO.monument.x - 50; x += 36) {
+  addLampPost(x, mallZ - 17.5);
+  addLampPost(x, mallZ + 17.5);
+  addBench(x + 10, mallZ - 18.5, 0);
+  addBench(x + 10, mallZ + 18.5, Math.PI);
 }
-for (let x = 50; x <= 225; x += 28) {
-  addLampPost(x, -21);
-  addLampPost(x, 21);
-  addBench(x + 12, -21.5, 0);
-  addBench(x + 12, 21.5, Math.PI);
+for (let x = GEO.monument.x + 50; x <= GEO.capitol.x - 50; x += 40) {
+  addLampPost(x, mallZ - 21);
+  addLampPost(x, mallZ + 21);
+  addBench(x + 12, mallZ - 21.5, 0);
+  addBench(x + 12, mallZ + 21.5, Math.PI);
 }
 
 // ---------------------------------------------------------------------------
-// 5. LINCOLN MEMORIAL (x = -260, z = 0, facing East +X down Reflecting Pool)
+// 5. LINCOLN MEMORIAL, facing east down the Reflecting Pool
 // ---------------------------------------------------------------------------
 const linGroup = new THREE.Group();
-linGroup.position.set(-260, 0, 0);
+linGroup.position.set(GEO.lincoln.x, 0, GEO.lincoln.z);
 world.add(linGroup);
 
 // Multi-tiered granite terrace & grand East approach stairways
@@ -1064,7 +1095,7 @@ linGroup.add(linLight);
 // 6. U.S. CAPITOL (x = +282, z = 0, facing West -X down the National Mall)
 // ---------------------------------------------------------------------------
 const capGroup = new THREE.Group();
-capGroup.position.set(282, 0, 0);
+capGroup.position.set(GEO.capitol.x, 0, GEO.capitol.z);
 world.add(capGroup);
 
 // Capitol Hill West Front Terraced Plaza & Grand Stairs
@@ -1156,8 +1187,8 @@ function addMuseumPavilion(x, z, w, d, h) {
   mg.position.set(x, 0, z);
   mg.add(box(w, h, d, MAT.warmStoneTex ? new THREE.MeshStandardMaterial({ map: warmStoneTex, roughness: 0.78 }) : MAT.granite, 0, h / 2, 0));
   mg.add(box(w + 1.2, 1.1, d + 1.2, MAT.whiteTrim, 0, h + 0.55, 0));
-  // Portico facing Mall (z = 0)
-  const dir = z < 0 ? 1 : -1;
+  // Portico facing the National Mall
+  const dir = z < mallZ ? 1 : -1;
   for (let i = -3; i <= 3; i++) {
     const col = makeColumn(h - 1.5, 0.44, MAT.whiteTrim, 'ionic');
     col.position.set(i * 3.0, 0.6, dir * (d / 2 + 2.2));
@@ -1168,21 +1199,21 @@ function addMuseumPavilion(x, z, w, d, h) {
   mg.add(ped);
   world.add(mg);
 }
-addMuseumPavilion(95, -70, 56, 28, 14);
-addMuseumPavilion(175, -70, 58, 28, 14.5);
-addMuseumPavilion(95, 70, 56, 28, 14);
-addMuseumPavilion(175, 70, 58, 28, 14.5);
+addMuseumPavilion(GEO.monument.x + 280, mallZ - 78, 56, 28, 14);
+addMuseumPavilion(GEO.monument.x + 520, mallZ - 78, 58, 28, 14.5);
+addMuseumPavilion(GEO.monument.x + 280, mallZ + 78, 56, 28, 14);
+addMuseumPavilion(GEO.monument.x + 520, mallZ + 78, 58, 28, 14.5);
 
 // ---------------------------------------------------------------------------
 // 8. INSTANCED AMERICAN ELM & MAGNOLIA TREES (Fast, Lush Parkland Framing)
 // ---------------------------------------------------------------------------
 const treeCoords = [];
 // Double elm avenues along Reflecting Pool & National Mall
-for (let x = -222; x <= -44; x += 14) {
-  treeCoords.push([x, -26, 1.05], [x, -34, 1.15], [x, 26, 1.05], [x, 34, 1.15]);
+for (let x = GEO.lincoln.x + 40; x <= GEO.monument.x - 40; x += 18) {
+  treeCoords.push([x, mallZ - 26, 1.05], [x, mallZ - 34, 1.15], [x, mallZ + 26, 1.05], [x, mallZ + 34, 1.15]);
 }
-for (let x = 44; x <= 232; x += 15) {
-  treeCoords.push([x, -31, 1.1], [x, -40, 1.2], [x, 31, 1.1], [x, 40, 1.2]);
+for (let x = GEO.monument.x + 44; x <= GEO.capitol.x - 50; x += 20) {
+  treeCoords.push([x, mallZ - 31, 1.1], [x, mallZ - 40, 1.2], [x, mallZ + 31, 1.1], [x, mallZ + 40, 1.2]);
 }
 // White House South Lawn & North Lawn mature trees (keeping clear sightlines!)
 for (const [tx, tz, ts] of [
@@ -1190,10 +1221,13 @@ for (const [tx, tz, ts] of [
   [-72, -112, 1.2], [86, -102, 1.2], [-64, -172, 1.15], [64, -172, 1.15],
   [-42, -186, 1.0], [42, -186, 1.0], [-74, -155, 1.2], [86, -168, 1.2],
   [-112, -130, 1.25], [-116, -95, 1.2], [112, -130, 1.25], [116, -95, 1.2],
-  [-245, -45, 1.25], [-245, 45, 1.25], [248, -68, 1.25], [248, 68, 1.25],
 ]) {
-  treeCoords.push([tx, tz, ts]);
+  treeCoords.push([tx + GEO.whiteHouse.x, tz + GEO.whiteHouse.z + 140, ts]);
 }
+treeCoords.push(
+  [GEO.lincoln.x + 15, mallZ - 45, 1.25], [GEO.lincoln.x + 15, mallZ + 45, 1.25],
+  [GEO.capitol.x - 34, mallZ - 68, 1.25], [GEO.capitol.x - 34, mallZ + 68, 1.25],
+);
 
 const trunkGeo = new THREE.CylinderGeometry(0.28, 0.44, 4.2, 7);
 const crownGeo = new THREE.DodecahedronGeometry(3.4, 1);
@@ -1219,14 +1253,14 @@ world.add(trunkInst);
 world.add(crownInst);
 
 // Monument floodlights for Dusk & Night modes
-addFloodLight(0, 14, -108, 0xffe8c2, 0, 120);   // White House South Portico
-addFloodLight(0, 14, -172, 0xffe8c2, 0, 110);   // White House North Portico
-addFloodLight(0, 40, 0, 0xfff0d4, 0, 160);      // Washington Monument
-addFloodLight(264, 48, 0, 0xffe9c7, 0, 170);    // U.S. Capitol Dome
-addFloodLight(-246, 18, 0, 0xffe9c7, 0, 110);   // Lincoln Memorial
+addFloodLight(GEO.whiteHouse.x, 14, GEO.whiteHouse.z + 32, 0xffe8c2, 0, 120);   // White House South Portico
+addFloodLight(GEO.whiteHouse.x, 14, GEO.whiteHouse.z - 32, 0xffe8c2, 0, 110);   // White House North Portico
+addFloodLight(GEO.monument.x, 40, GEO.monument.z, 0xfff0d4, 0, 160);      // Washington Monument
+addFloodLight(GEO.capitol.x - 18, 48, GEO.capitol.z, 0xffe9c7, 0, 170);    // U.S. Capitol Dome
+addFloodLight(GEO.lincoln.x + 14, 18, GEO.lincoln.z, 0xffe9c7, 0, 110);   // Lincoln Memorial
 
 // ---------------------------------------------------------------------------
-// 8B. RESTORED 10x10-MILE FEDERAL DIAMOND (VIRGINIA RETURNED), ALL 40 REPLACEMENT
+// 8B. THE DIAMOND: ORIGINAL 10-BY-10-MILE FEDERAL DISTRICT, ALL 40 REPLACEMENT
 //     BOUNDARY MARKERS, JONES POINT RECONSTRUCTION & BOUNDARY MARKER MUSEUM
 // ---------------------------------------------------------------------------
 const diamondData = buildFederalDiamondAndMarkers(THREE, world, MAT, { box });
@@ -1237,88 +1271,88 @@ buildBoundaryMarkerMuseum(THREE, world, MAT, { box, makeColumn, makePediment, ad
 // 9. CAMERA PRESETS & TELEPORT SPOTS
 // ---------------------------------------------------------------------------
 const SPOTS = {
+  'jones-point': {
+    label: 'Jones Point',
+    pos: [-22, 13.5, DIAMOND_HALF_DIAGONAL_M + 48],
+    target: [8, 5.5, DIAMOND_HALF_DIAGONAL_M - 6],
+    vrPos: [-16, 1.6, DIAMOND_HALF_DIAGONAL_M + 28],
+    vrYaw: -0.45,
+  },
   whitehouse: {
     label: 'White House',
-    pos: [34, 15.5, -52],
-    target: [18, 9.5, -138],
-    vrPos: [14, 0, -72],
+    pos: [GEO.whiteHouse.x + 34, 15.5, GEO.whiteHouse.z + 88],
+    target: [GEO.whiteHouse.x + 18, 9.5, GEO.whiteHouse.z + 2],
+    vrPos: [GEO.whiteHouse.x + 14, 0, GEO.whiteHouse.z + 68],
     vrYaw: 0.12,
   },
   ballroom: {
     label: 'State Ballroom',
-    pos: [62, 4.2, -118.5],
-    target: [62, 4.8, -148],
-    vrPos: [62, 0.98, -122],
+    pos: [GEO.whiteHouse.x + 62, 4.2, GEO.whiteHouse.z + 21.5],
+    target: [GEO.whiteHouse.x + 62, 4.8, GEO.whiteHouse.z - 8],
+    vrPos: [GEO.whiteHouse.x + 62, 0.98, GEO.whiteHouse.z + 18],
     vrYaw: 0,
   },
   'ballroom-ext': {
     label: 'Ballroom Ext.',
-    pos: [104, 14.5, -92],
-    target: [56, 8.8, -138],
-    vrPos: [88, 0, -100],
+    pos: [GEO.whiteHouse.x + 104, 14.5, GEO.whiteHouse.z + 48],
+    target: [GEO.whiteHouse.x + 56, 8.8, GEO.whiteHouse.z + 2],
+    vrPos: [GEO.whiteHouse.x + 88, 0, GEO.whiteHouse.z + 40],
     vrYaw: 0.65,
   },
   oval: {
     label: 'Oval Office',
-    pos: [-47, 2.38, -134.9],
-    target: [-47, 1.30, -128.5],
-    vrPos: [-47, 0.25, -133.4],
+    pos: [GEO.whiteHouse.x - 47, 2.38, GEO.whiteHouse.z + 5.1],
+    target: [GEO.whiteHouse.x - 47, 1.30, GEO.whiteHouse.z + 11.5],
+    vrPos: [GEO.whiteHouse.x - 47, 0.25, GEO.whiteHouse.z + 6.6],
     vrYaw: Math.PI, // Face South toward Resolute Desk & bay windows
   },
   north: {
     label: 'North Portico',
-    pos: [-18, 9.5, -196],
-    target: [0, 9.5, -148],
-    vrPos: [0, 0, -192],
+    pos: [GEO.whiteHouse.x - 18, 9.5, GEO.whiteHouse.z - 56],
+    target: [GEO.whiteHouse.x, 9.5, GEO.whiteHouse.z - 8],
+    vrPos: [GEO.whiteHouse.x, 0, GEO.whiteHouse.z - 52],
     vrYaw: Math.PI,
   },
   mall: {
     label: 'National Mall',
-    pos: [-98, 16, 26],
-    target: [12, 26, 0],
-    vrPos: [-85, 0, 18],
+    pos: [GEO.monument.x - 98, 16, GEO.monument.z + 26],
+    target: [GEO.monument.x + 12, 26, GEO.monument.z],
+    vrPos: [GEO.monument.x - 85, 0, GEO.monument.z + 18],
     vrYaw: -Math.PI / 2,
   },
   lincoln: {
     label: 'Lincoln Memorial',
-    pos: [-210, 13, 18],
-    target: [-260, 11, 0],
-    vrPos: [-220, 0, 0],
+    pos: [GEO.lincoln.x + 50, 13, GEO.lincoln.z + 18],
+    target: [GEO.lincoln.x, 11, GEO.lincoln.z],
+    vrPos: [GEO.lincoln.x + 40, 0, GEO.lincoln.z],
     vrYaw: Math.PI / 2,
   },
   capitol: {
     label: 'U.S. Capitol',
-    pos: [195, 22, 24],
-    target: [282, 28, 0],
-    vrPos: [215, 0, 0],
+    pos: [GEO.capitol.x - 87, 22, GEO.capitol.z + 24],
+    target: [GEO.capitol.x, 28, GEO.capitol.z],
+    vrPos: [GEO.capitol.x - 67, 0, GEO.capitol.z],
     vrYaw: -Math.PI / 2,
-  },
-  'jones-point': {
-    label: 'Jones Point',
-    pos: [-22, 13.5, 728],
-    target: [8, 5.5, 674],
-    vrPos: [-16, 1.6, 708],
-    vrYaw: -0.45,
   },
   'marker-museum': {
     label: 'Marker Museum',
-    pos: [-44, 3.2, 642.2],
-    target: [-44, 3.1, 623.0],
-    vrPos: [-44, 1.0, 640.5],
+    pos: [-44, 3.2, DIAMOND_HALF_DIAGONAL_M - 38],
+    target: [-44, 3.1, DIAMOND_HALF_DIAGONAL_M - 57],
+    vrPos: [-44, 1.0, DIAMOND_HALF_DIAGONAL_M - 40],
     vrYaw: 0,
   },
   diamond: {
-    label: '10×10 Diamond',
-    pos: [-580, 750, 940],
-    target: [-10, 0, 45],
-    vrPos: [-360, 440, 580],
+    label: 'The Diamond',
+    pos: [-1800, 16800, 5200],
+    target: [200, 0, 400],
+    vrPos: [-4200, 5200, 5600],
     vrYaw: -0.45,
   },
   aerial: {
     label: 'Aerial DC',
-    pos: [-150, 165, 195],
-    target: [15, 12, -35],
-    vrPos: [-70, 95, 115],
+    pos: [GEO.monument.x - 420, 280, GEO.monument.z + 520],
+    target: [GEO.monument.x + 80, 12, GEO.monument.z - 40],
+    vrPos: [GEO.monument.x - 180, 140, GEO.monument.z + 220],
     vrYaw: -0.35,
   },
 };
@@ -1330,12 +1364,12 @@ const SPOT_ALIASES = {
   'ballroom-exterior': 'ballroom-ext',
 };
 const SPOT_KEYS = Object.keys(SPOTS);
-let currentSpot = 'whitehouse';
+let currentSpot = 'jones-point';
 
 function goToSpot(key) {
   const resolved = SPOT_ALIASES[key] || key;
-  const s = SPOTS[resolved] || SPOTS.whitehouse;
-  currentSpot = SPOTS[resolved] ? resolved : 'whitehouse';
+  const s = SPOTS[resolved] || SPOTS['jones-point'];
+  currentSpot = SPOTS[resolved] ? resolved : 'jones-point';
   if (renderer.xr.isPresenting) {
     rig.position.set(s.vrPos[0], s.vrPos[1], s.vrPos[2]);
     rig.rotation.y = s.vrYaw;
@@ -1376,21 +1410,21 @@ document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
 const LIGHT_MODES = [
   {
     name: '☀ Day',
-    sky: 0x9bc7eb, fog: 0xcde0f2, fogD: 0.00038,
+    sky: 0x9bc7eb, fog: 0xcde0f2, fogD: 0.000028,
     sunColor: 0xfff7e6, sunInt: 1.55, sunPos: [140, 190, 120],
     hemiSky: 0xd9ecff, hemiGnd: 0x5c734c, hemiInt: 0.72,
     floodInt: 0, lampEm: 0.65, winEm: 0.25, exp: 1.06,
   },
   {
     name: '🌇 Dusk',
-    sky: 0xd98a5b, fog: 0xd49674, fogD: 0.00052,
+    sky: 0xd98a5b, fog: 0xd49674, fogD: 0.000036,
     sunColor: 0xffa65c, sunInt: 1.35, sunPos: [-210, 52, 70],
     hemiSky: 0xffc694, hemiGnd: 0x3f4038, hemiInt: 0.56,
     floodInt: 2.2, lampEm: 1.5, winEm: 0.85, exp: 1.02,
   },
   {
     name: '🌙 Night',
-    sky: 0x0d1b30, fog: 0x102038, fogD: 0.00058,
+    sky: 0x0d1b30, fog: 0x102038, fogD: 0.00004,
     sunColor: 0x92b4e0, sunInt: 0.35, sunPos: [-120, 160, -100],
     hemiSky: 0x2a456e, hemiGnd: 0x161f29, hemiInt: 0.36,
     floodInt: 5.5, lampEm: 2.4, winEm: 1.35, exp: 1.08,
@@ -1669,7 +1703,7 @@ function updateXR(dt) {
 // 13. INITIALIZATION & ANIMATION LOOP
 // ---------------------------------------------------------------------------
 const params = new URLSearchParams(window.location.search);
-const initialSpot = params.get('spot') || 'whitehouse';
+const initialSpot = params.get('spot') || 'jones-point';
 const initialLight = params.get('light');
 if (initialLight === 'dusk') applyLightMode(1);
 else if (initialLight === 'night') applyLightMode(2);
@@ -1678,11 +1712,31 @@ else applyLightMode(0);
 goToSpot(initialSpot);
 statusEl.textContent = '';
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+let lastViewW = 0;
+let lastViewH = 0;
+function viewportSize() {
+  const vv = window.visualViewport;
+  return {
+    w: Math.max(1, Math.round(vv ? vv.width : window.innerWidth)),
+    h: Math.max(1, Math.round(vv ? vv.height : window.innerHeight)),
+  };
+}
+function resizeRenderer() {
+  const { w, h } = viewportSize();
+  if (w === lastViewW && h === lastViewH) return;
+  lastViewW = w;
+  lastViewH = h;
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+}
+resizeRenderer();
+window.addEventListener('resize', resizeRenderer);
+window.addEventListener('orientationchange', resizeRenderer);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', resizeRenderer);
+}
 
 const clock = new THREE.Clock();
 const _fwd = new THREE.Vector3(), _right = new THREE.Vector3();
@@ -1735,7 +1789,7 @@ renderer.setAnimationLoop(() => {
       camera.position.addScaledVector(_right, mx * sp);
       camera.position.y += vy * (fast ? 40 : 16) * dt;
       if (camera.position.y < 1.2) camera.position.y = 1.2;
-      if (camera.position.y > 1800) camera.position.y = 1800;
+      if (camera.position.y > 20000) camera.position.y = 20000;
     } else {
       // Desktop WASD / Arrow walk
       const moveSpeed = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 32 : 14) * dt;

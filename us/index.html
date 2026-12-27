@@ -86,6 +86,14 @@
     border-top: 1px solid rgba(255,255,255,0.16);
     font-size: 0.84rem; color: #cbd7e6;
   }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .hero-actions a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0.65rem 1.05rem; border-radius: 10px;
+    font-weight: 700; text-decoration: none;
+  }
+  .hero-actions .primary { background: #d4aa37; color: #13294b; }
+  .hero-actions .secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
   nav.toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.4rem 0 0.4rem; }
   nav.toc a {
     border: 1px solid var(--border); background: var(--card); color: var(--navy);
@@ -156,6 +164,10 @@
     <h1>United States</h1>
     <p class="lead">This is an independent research and outreach page about the expansion and future growth of the United States.</p>
     <p class="hero-note">This page is not affiliated with the United States government.</p>
+    <div class="hero-actions">
+      <a class="primary" href="/us/vr/">Open the United States VR view</a>
+      <a class="secondary" href="/us/dc-vr/">Washington, D.C. model</a>
+    </div>
   </header>
 
   <nav class="toc" aria-label="On this page">
@@ -176,7 +188,7 @@
     <h2>Cities and government</h2>
     <p>Cities are where much of public life, work, and civic administration takes place. This section considers how urban growth relates to local, state, and federal government, and to the planning of public institutions.</p>
     <p>Washington, D.C. is the capital of the United States. A public three-dimensional model of the capital is available on this site.</p>
-    <a class="related" href="/dc-vr/">Washington, D.C. →</a>
+    <a class="related" href="/us/dc-vr/">Washington, D.C. →</a>
   </section>
 
   <section class="block" id="space">
@@ -197,7 +209,8 @@
   <section class="block" id="history">
     <h2>History of growth</h2>
     <p>The United States has grown over time, from a smaller union of states into a continental country. That growth included the admission of new states, the organization of territories, and the settlement of land already within the country.</p>
-    <p>The history of that growth is part of the public record and is a subject of this page.</p>
+    <p>The history of that growth is part of the public record and is a subject of this page. The starter VR view opens at Jones Point, the south marker of the Diamond, and then moves out across the wider country.</p>
+    <a class="related" href="/us/vr/">United States VR →</a>
   </section>
 
   <footer>

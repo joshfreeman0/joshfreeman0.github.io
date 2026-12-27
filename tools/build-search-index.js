@@ -8,7 +8,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'lib', 'models']);
-const SKIP_PAGES = new Set(['404.html', 'venonis/index.html', 'shop.html']); // error page + noindex redirects
+const SKIP_PAGES = new Set(['404.html', 'venonis/index.html', 'dc-vr/index.html', 'shop.html']); // error page + noindex redirects
 
 const PRIVATE_RE = new RegExp(['purple\\s*shore','ast'+'rid','nic'+'ole','pon'+'tus','car'+'la','han'+'nah','vero'+'nika?','mike\\s+mar'+'tin'].join('|'), 'i');
 
@@ -66,7 +66,7 @@ const PAGE_INFO = {
   '/magdeburg/': { category: 'Slides/PDF', keywords: 'magdeburg germany north-central european imperial administrative capital elbe mittelland canal wasserstrassenkreuz aqueduct cathedral otto henry quedlinburg hsr' },
   '/tristate/': { category: 'Map', keywords: 'tristate city network rhenania map netherlands flanders' },
   '/map/': { title: 'Capital Map — Capital Quartet & Tristate Network (Unified 2D Map)', category: 'Map', keywords: 'capital map unified map 2d route rail map capital quartet roman roads high-speed rail legions' },
-  '/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office federal diamond' },
+  '/us/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office the diamond federal district' },
   '/vr/': { title: 'VR — Fowling Pond & 3D Worlds (joshfreeman.org/vr)', category: 'VR Build', keywords: 'vr headset quest webxr fowling pond 3d worlds' },
   '/vr/2026/': { category: 'VR Build', keywords: 'fowling pond 2026 world vr' },
   '/south-coast-rail/': { category: 'Research', keywords: 'south coast rail scr phase 2 phase 3 stoughton electric full build fowling pond raynham taunton east taunton cotley junction mbta massdot train railroad' },
@@ -105,7 +105,7 @@ for (const rel of htmlFiles) {
       const p = (m[2].match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1];
       if (!h3) continue;
       const href = m[1];
-      const cat = href.startsWith('/vr/') || href.startsWith('/dc-vr') ? 'VR Build' : href.startsWith('/map') || href.startsWith('/tristate') ? 'Map' : href.startsWith('/south-coast-rail') || href.startsWith('/governance') ? 'Research' : /danubia|albion|nordia/.test(href) ? 'Slides/PDF' : 'Page';
+      const cat = href.startsWith('/vr/') || href.startsWith('/us/dc-vr') || href.startsWith('/dc-vr') ? 'VR Build' : href.startsWith('/map') || href.startsWith('/tristate') ? 'Map' : href.startsWith('/south-coast-rail') || href.startsWith('/governance') ? 'Research' : /danubia|albion|nordia/.test(href) ? 'Slides/PDF' : 'Page';
       add({ title: textOf(h3), url: href, category: cat, excerpt: textOf(p || ''), keywords: 'homepage project ' + textOf(h3) });
     }
   }
@@ -195,7 +195,7 @@ const VR = [
   ['scandia', 'Scandia — 3D/VR', 'Norway–Sweden Peninsula Administrative Capital: 10 km circular Classical Nordic Baroque district at Svinesund / Iddefjord on the Norway–Sweden border, paired with Nordia at the Øresund.', 'scandia svinesund iddefjord norway sweden peninsula administrative capital halden'],
   ['fowling', 'Fowling Pond (~1600) — 3D/VR', 'Historic reconstruction of Fowling Pond (Pine Swamp), Raynham / Taunton MA, as it may have looked about 1600.', 'fowling pond pine swamp raynham taunton massachusetts 1600 restoration'],
   ['palaces', 'Palaces Showcase — 3D/VR', 'Walkable classical palaces and estates plus a glass-vaulted botanical conservatory.', 'palaces showcase estates conservatory'],
-  ['dc', 'Washington, D.C. & White House — 3D/VR', 'White House, State Ballroom, walkable Oval Office and the restored 10 × 10-mile Federal Diamond.', 'washington dc white house oval office federal diamond'],
+  ['dc', 'Washington, D.C. & White House — 3D/VR', 'White House, State Ballroom, walkable Oval Office and the Diamond, the original 10-by-10-mile federal district.', 'washington dc white house oval office the diamond federal district'],
   ['hofburg-palace', 'The Hofburg Palace (Vienna) — 3D/VR', 'Walkable 3D Habsburg imperial residence in Vienna.', 'hofburg vienna palace habsburg'],
   ['laxenburg-palaces', 'Laxenburg & Franzensburg — 3D/VR', 'Habsburg imperial summer estate with Franzensburg Castle on its island.', 'laxenburg franzensburg palace'],
   ['papal-residence', 'Papal Residence in Rome — 3D/VR', 'St. Peter’s Square, Bernini’s colonnade, Apostolic Palace and Quirinal Palace.', 'papal vatican st peter rome palace'],

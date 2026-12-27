@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>United States VR · Jones Point</title>
+<meta name="description" content="Starter 3D and VR view of the expansion of the United States, opening at the south boundary marker at Jones Point.">
+<link rel="canonical" href="https://joshfreeman.org/us/vr/">
+<meta name="theme-color" content="#14263f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314263f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23f4f1ea'%3EUS%3C/text%3E%3C/svg%3E">
+<script type="importmap">{ "imports": { "three": "../../vr/lib/three.module.min.js" } }</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#b9d4ec;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+#info{position:fixed;top:12px;left:12px;max-width:min(360px,calc(100% - 24px));background:rgba(250,248,243,.94);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;z-index:4}
+#info h1{font-family:Georgia,serif;font-size:17px;margin:0 0 6px;color:#14263f}
+#info p{margin:0 0 8px}
+#info a{color:#1d4268;font-weight:600;text-decoration:none}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(52px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:4}
+#VRButton{bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important}
+#hud button,#hud a{border:0;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:600;background:rgba(20,38,63,.88);color:#f9f7f2;text-decoration:none;min-height:40px}
+#hud a.back{background:rgba(250,248,243,.94);color:#14263f}
+#hud button.active{background:#c59b27;color:#11223a}
+#status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(250,248,243,.94);padding:10px 16px;border-radius:10px;font-weight:600;color:#14263f;z-index:6}
+#status:empty{display:none}
+@media (max-width:640px){#info{font-size:12px;max-width:calc(100% - 88px)}#hud button,#hud a{font-size:12px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<div id="info">
+  <h1>United States</h1>
+  <p>This starter view opens at Jones Point, where the south boundary marker of the Diamond was laid on April 15, 1791. Move out from the marker to see the Diamond and the wider United States.</p>
+  <p><a href="/us/">← United States</a> · <a href="/us/dc-vr/">Washington, D.C. model</a></p>
+</div>
+<div id="status">Opening Jones Point…</div>
+<div id="hud">
+  <a class="back" href="/us/">← United States</a>
+  <button data-view="jones" class="active">Jones Point</button>
+  <button data-view="diamond">The Diamond</button>
+  <button data-view="nation">Wider United States</button>
+</div>
+<script type="module" src="./app.js?v=usvr5"></script>
+</body>
+</html>
