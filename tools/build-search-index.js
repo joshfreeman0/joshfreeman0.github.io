@@ -70,9 +70,10 @@ const PAGE_INFO = {
   '/vr/': { title: 'VR — Fowling Pond & 3D Worlds (joshfreeman.org/vr)', category: 'VR Build', keywords: 'vr headset quest webxr fowling pond 3d worlds' },
   '/vr/2026/': { category: 'VR Build', keywords: 'fowling pond 2026 world vr' },
   '/south-coast-rail/': { category: 'Research', keywords: 'south coast rail scr phase 2 phase 3 stoughton electric full build fowling pond raynham taunton east taunton cotley junction mbta massdot train railroad' },
+  '/governance/': { category: 'Research', keywords: 'five pillar imperial governance 1692 charter ama amashire danubia rome thebes eastwood commonwealth civic research' },
 };
 
-const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
+const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/governance/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
 
 const entries = [];
 function add(e) {
@@ -104,7 +105,7 @@ for (const rel of htmlFiles) {
       const p = (m[2].match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1];
       if (!h3) continue;
       const href = m[1];
-      const cat = href.startsWith('/vr/') || href.startsWith('/dc-vr') ? 'VR Build' : href.startsWith('/map') || href.startsWith('/tristate') ? 'Map' : href.startsWith('/south-coast-rail') ? 'Research' : /danubia|albion|nordia/.test(href) ? 'Slides/PDF' : 'Page';
+      const cat = href.startsWith('/vr/') || href.startsWith('/dc-vr') ? 'VR Build' : href.startsWith('/map') || href.startsWith('/tristate') ? 'Map' : href.startsWith('/south-coast-rail') || href.startsWith('/governance') ? 'Research' : /danubia|albion|nordia/.test(href) ? 'Slides/PDF' : 'Page';
       add({ title: textOf(h3), url: href, category: cat, excerpt: textOf(p || ''), keywords: 'homepage project ' + textOf(h3) });
     }
   }
