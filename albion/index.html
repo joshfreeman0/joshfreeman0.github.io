@@ -39,6 +39,14 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
   border-bottom:1px solid rgba(197,155,39,.35);
   display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
 }
+.topbar-lead{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.home-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:32px;padding:5px 10px;border-radius:8px;
+  background:var(--gold);color:var(--navy-deep);border:1px solid var(--gold);
+  font-size:12px;font-weight:800;letter-spacing:.04em;text-decoration:none;white-space:nowrap;
+}
+.home-btn:hover,.home-btn:focus-visible{background:var(--gold-light);border-color:var(--gold-light);outline:none}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
 .brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
 .chapters{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
@@ -204,17 +212,22 @@ h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);color:var(--nav
   .topbar{padding:0 10px;gap:8px}
   .brand{font-size:13.5px;letter-spacing:.09em}
   .top-btn{padding:5px 8px;font-size:11px}
+  .top-actions{max-width:none;flex:1 1 auto;min-width:0}
 }
 @media (max-width:560px){
-  .top-actions{max-width:68vw;gap:5px}
+  .top-actions{max-width:none;gap:5px}
   .top-btn{padding:5px 7px;font-size:10.5px}
+  .home-btn{min-height:34px;padding:5px 9px}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#s1" onclick="goSlide(0);return false"><span class="diamond"></span>ALBION</a>
+  <div class="topbar-lead">
+    <a class="home-btn" href="/">Home</a>
+    <a class="brand" href="#s1" onclick="goSlide(0);return false"><span class="diamond"></span>ALBION</a>
+  </div>
   <nav class="chapters" id="chapters" aria-label="Slide navigation"></nav>
   <div class="top-actions">
     <a class="top-btn vr-cta" href="https://joshfreeman.org/vr/?spot=albion">Enter Albion in VR</a>
