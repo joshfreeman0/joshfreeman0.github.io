@@ -6,10 +6,10 @@
 // - Placed just left of the floating Search button so it never overlaps Search, zoom controls or the bottom bar.
 
 const CSS = `
-#VRButton.vr-always{position:fixed!important;top:calc(10px + env(safe-area-inset-top))!important;right:calc(var(--vr-right, 62px) + env(safe-area-inset-right, 0px))!important;left:auto!important;bottom:auto!important;transform:none!important;width:auto!important;min-width:46px;height:40px;padding:0 13px!important;border-radius:999px!important;border:1.5px solid #C59B27!important;background:#9E1B32!important;color:#fff!important;font:700 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;letter-spacing:.04em;opacity:1!important;cursor:pointer;z-index:8!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#VRButton.vr-always{position:fixed!important;top:calc(var(--vr-header-h, 132px) + 10px + env(safe-area-inset-top))!important;right:calc(var(--vr-right, 62px) + env(safe-area-inset-right, 0px))!important;left:auto!important;bottom:auto!important;transform:none!important;width:auto!important;min-width:46px;height:40px;padding:0 13px!important;border-radius:999px!important;border:1.5px solid #C59B27!important;background:#9E1B32!important;color:#fff!important;font:700 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;letter-spacing:.04em;opacity:1!important;cursor:pointer;z-index:8!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #VRButton.vr-always.vr-supported{background:#13294B!important}
 #VRButton.vr-always.vr-active{background:#C59B27!important;color:#13294B!important}
-body.in-xr #VRButton.vr-always{display:none!important}
+body.in-xr #VRButton.vr-always,#VRButton.vr-always[hidden]{display:none!important}
 #vr-note{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;background:rgba(8,16,30,.55);padding:18px}
 #vr-note.open{display:flex}
 #vr-note .vr-card{background:#fffaf0;color:#13294B;border:2px solid #C59B27;border-radius:16px;max-width:340px;width:100%;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -94,7 +94,10 @@ export function installAlwaysVrButton(renderer) {
   btn.addEventListener('click', () => {
     if (session) { session.end(); return; }
     if (supported && navigator.xr && navigator.xr.requestSession) {
-      navigator.xr.requestSession('immersive-vr', sessionInit).then(onStarted).catch(() => ensureNote().classList.add('open'));
+      navigator.xr.requestSession('immersive-vr', sessionInit).then(onStarted).catch(() => {
+        if (btn.dataset.quiet === '1') { btn.dataset.quiet = ''; return; }
+        ensureNote().classList.add('open');
+      });
       return;
     }
     const note = ensureNote();
