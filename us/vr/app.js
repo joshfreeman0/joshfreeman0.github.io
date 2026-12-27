@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../../vr/lib/OrbitControls.js';
 import { installAlwaysVrButton } from '../../vr/vr-button.js?v=vrbtn2';
-import { buildJonesPointReconstruction } from '../dc-vr/expansion.js?v=jpcivic9';
+import { buildJonesPointReconstruction } from '../dc-vr/expansion.js?v=jpcivic16';
 
 const statusEl = document.getElementById('status');
 const scene = new THREE.Scene();
@@ -98,6 +98,11 @@ const jonesPoint = buildJonesPointReconstruction(
   { box, makeColumn, makePediment, makeFlagpole, addLampPost, addFloodLight },
   { x: 0, z: 0 }
 );
+const jonesGround = new THREE.Mesh(new THREE.CircleGeometry(78, 40), MAT.lawn);
+jonesGround.rotation.x = -Math.PI / 2;
+jonesGround.position.y = 0.02;
+jonesGround.name = 'jones-point-ground';
+scene.add(jonesGround);
 
 const DIAMOND_HALF = 420;
 const diamond = new THREE.Group();
@@ -124,7 +129,7 @@ nation.add(nationLabel);
 loadStateMap();
 
 const views = {
-  jones: { pos: [1.6, 4.2, -13.4], target: [0, 2.9, 2.2] },
+  jones: { pos: [0.4, 7.4, -34], target: [0, 4.4, 0.2] },
   diamond: { pos: [40, 620, 520], target: [0, 0, -DIAMOND_HALF] },
   nation: { pos: [-1500, 3800, 2200], target: [-1500, 0, -200] },
 };
@@ -137,6 +142,7 @@ function setView(name) {
   diamond.visible = name !== 'jones';
   nation.visible = name === 'nation' || name === 'diamond';
   jonesPoint.visible = name === 'jones';
+  jonesGround.visible = name === 'jones';
   document.querySelectorAll('#hud button[data-view]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === name);
   });
@@ -244,6 +250,7 @@ function hideVrButtonUnlessSupported() {
   const hide = () => {
     const btn = document.getElementById('VRButton');
     if (btn) btn.style.setProperty('display', 'none', 'important');
+    document.body.classList.add('no-webxr');
   };
   if (!navigator.xr || !navigator.xr.isSessionSupported) {
     hide();

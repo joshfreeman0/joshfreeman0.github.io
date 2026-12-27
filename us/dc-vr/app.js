@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from '../../vr/lib/OrbitControls.js';
 import { VRButton } from '../../vr/lib/VRButton.js';
 import { installAlwaysVrButton } from '../../vr/vr-button.js?v=vrbtn2';
-import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic11';
-import { loadSatelliteGround } from './imagery.js?v=sat9';
+import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic16';
+import { loadSatelliteGround } from './imagery.js?v=sat11';
 
 // Real 1791 geography, in meters, with the Diamond center at the origin.
 // +X is east and +Z is south. Building models stay at walkable meter scale.
@@ -58,7 +58,21 @@ renderer.xr.enabled = true;
 document.body.appendChild(renderer.domElement);
 
 // Show WebXR Enter VR button only when immersive-vr is supported (keeps desktop/mobile clean)
-installAlwaysVrButton(renderer); // always-visible VR button (note on browsers without WebXR)
+installAlwaysVrButton(renderer);
+hideVrButtonUnlessSupported();
+
+function hideVrButtonUnlessSupported() {
+  const hide = () => {
+    const btn = document.getElementById('VRButton');
+    if (btn) btn.style.setProperty('display', 'none', 'important');
+    document.body.classList.add('no-webxr');
+  };
+  if (!navigator.xr || !navigator.xr.isSessionSupported) {
+    hide();
+    return;
+  }
+  navigator.xr.isSessionSupported('immersive-vr').then((ok) => { if (!ok) hide(); }).catch(hide);
+}
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -1341,7 +1355,7 @@ loadSatelliteGround(THREE).then((sat) => {
     if (obj.name === 'crude-potomac' || obj.name === 'virginia-wash') obj.visible = false;
   });
   jonesPoint.traverse((obj) => {
-    if (obj.name === 'jones-point-water' || obj.name === 'jones-point-bridge' || obj.name === 'jones-point-harbor' || obj.name === 'jones-point-foam' || obj.name === 'jones-point-lawn') obj.visible = false;
+    if (obj.name === 'jones-point-water' || obj.name === 'jones-point-bridge' || obj.name === 'jones-point-harbor' || obj.name === 'jones-point-foam') obj.visible = false;
   });
   const credit = document.getElementById('imagery-credit');
   if (credit) credit.textContent = sat.attribution;
@@ -1359,8 +1373,8 @@ loadSatelliteGround(THREE).then((sat) => {
 const SPOTS = {
   'jones-point': {
     label: 'Jones Point',
-    pos: [16, 8.2, DIAMOND_HALF_DIAGONAL_M - 34],
-    target: [0, 3.6, DIAMOND_HALF_DIAGONAL_M + 10],
+    pos: [15, 10.5, DIAMOND_HALF_DIAGONAL_M - 24],
+    target: [0, 4.4, DIAMOND_HALF_DIAGONAL_M + 1],
     vrPos: [0, 1.6, DIAMOND_HALF_DIAGONAL_M + 12],
     vrYaw: 0,
   },

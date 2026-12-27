@@ -722,7 +722,6 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers, anchor
   const roofMat = new THREE.MeshStandardMaterial({ color: 0x2b333a, roughness: 0.7, metalness: 0.08 });
   const ironCapMat = new THREE.MeshStandardMaterial({ color: 0x1a1d20, roughness: 0.42, metalness: 0.55 });
   const copingMat = new THREE.MeshStandardMaterial({ color: 0xd8d2c4, roughness: 0.78 });
-  const terraceMat = new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 0.86 });
   const mudMat = new THREE.MeshStandardMaterial({ map: makeMudTexture(THREE), roughness: 0.96 });
   const driftMat = new THREE.MeshStandardMaterial({ color: 0x8a8174, roughness: 0.94 });
   const driftDarkMat = new THREE.MeshStandardMaterial({ color: 0x5e564c, roughness: 0.95 });
@@ -761,18 +760,51 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers, anchor
     return mesh;
   }
 
-  // Open civic lawns flanking a clear north-south approach
-  const civicLawn = box(70, 0.12, 48, MAT.lawn, 0, 0.06, -22, false, true);
-  civicLawn.name = 'jones-point-lawn';
-  g.add(civicLawn);
-  g.add(box(7.2, 0.16, 46, MAT.path, 0, 0.1, -28, false, true));
-  g.add(box(28, 0.16, 7.2, MAT.path, 0, 0.1, -8.4, false, true));
+  const stoneCanvas = document.createElement('canvas');
+  stoneCanvas.width = 256;
+  stoneCanvas.height = 256;
+  const stoneCtx = stoneCanvas.getContext('2d');
+  stoneCtx.fillStyle = '#d9d2c4';
+  stoneCtx.fillRect(0, 0, 256, 256);
+  stoneCtx.strokeStyle = 'rgba(120,112,98,0.35)';
+  stoneCtx.lineWidth = 2;
+  for (let y = 0; y <= 256; y += 32) {
+    stoneCtx.beginPath();
+    stoneCtx.moveTo(0, y);
+    stoneCtx.lineTo(256, y);
+    stoneCtx.stroke();
+  }
+  for (let row = 0; row < 8; row++) {
+    const offset = row % 2 ? 16 : 0;
+    for (let x = offset; x <= 256; x += 32) {
+      stoneCtx.beginPath();
+      stoneCtx.moveTo(x, row * 32);
+      stoneCtx.lineTo(x, row * 32 + 32);
+      stoneCtx.stroke();
+    }
+  }
+  const stoneTex = new THREE.CanvasTexture(stoneCanvas);
+  stoneTex.colorSpace = THREE.SRGBColorSpace;
+  stoneTex.wrapS = THREE.RepeatWrapping;
+  stoneTex.wrapT = THREE.RepeatWrapping;
+  stoneTex.repeat.set(4, 3);
+  const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.84 });
+
+  // Finished lawn beds and a stone court, kept above the satellite detail plane.
+  const lawnWest = box(16, 0.1, 28, MAT.lawn, -16.5, 0.3, -16, false, true);
+  const lawnEast = box(16, 0.1, 28, MAT.lawn, 16.5, 0.3, -16, false, true);
+  lawnWest.name = 'jones-point-lawn';
+  lawnEast.name = 'jones-point-lawn';
+  g.add(lawnWest);
+  g.add(lawnEast);
+  g.add(box(3.2, 0.12, 12, MAT.path, 0, 0.32, -12, false, true));
+  g.add(box(10, 0.12, 3.2, MAT.path, 0, 0.32, -7.4, false, true));
 
   // Stone plaza, planted edges, and a low finished waterfront terrace
-  g.add(box(42, 0.22, 32, terraceMat, 0, 0.14, -1.4, false, true));
-  g.add(box(18, 0.08, 18, MAT.marble, 0, 0.28, 0, false, true));
-  g.add(box(42.4, 0.42, 0.7, copingMat, 0, 0.28, 14.2, false, true));
-  for (const [hx, hz] of [[-16, -10], [16, -10], [-16, 8], [16, 8], [-20, -2], [20, -2]]) {
+  g.add(box(18, 0.16, 15, stoneMat, 0, 0.34, -0.4, false, true));
+  g.add(box(12, 0.08, 12, MAT.marble || stoneMat, 0, 0.44, 0, false, true));
+  g.add(box(18.4, 0.28, 0.55, copingMat, 0, 0.42, 7.2, false, true));
+  for (const [hx, hz] of [[-12, -8], [12, -8], [-12, 6], [12, 6]]) {
     const hedge = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.85, 1.1), MAT.boxwood || grassMat);
     hedge.position.set(hx, 0.62, hz);
     g.add(hedge);
@@ -1070,8 +1102,8 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers, anchor
   }
 
   makeFlagpole(anchor.x - 16, 0, anchor.z - 18, 12, 2.8, 1.55, MAT.usFlag);
-  addLampPost(anchor.x - 8, anchor.z - 14);
-  addLampPost(anchor.x + 8, anchor.z - 14);
+  addLampPost(anchor.x - 18, anchor.z - 20);
+  addLampPost(anchor.x + 18, anchor.z - 20);
   addFloodLight(anchor.x, 10, anchor.z - 6, 0xffe8c2, 0, 70);
 
   g.userData.tick = (t) => {
