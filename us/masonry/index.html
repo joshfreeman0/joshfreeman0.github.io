@@ -73,11 +73,25 @@
   #map-detail b { display: block; color: var(--navy); }
   #map-detail span { color: var(--muted); font-size: 0.9rem; }
   .map-views { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
-  .map-views button { border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 999px; padding: 0.4rem 0.75rem; font: inherit; font-size: 0.85rem; font-weight: 600; min-height: 40px; cursor: pointer; }
-  .map-views button.on { background: var(--navy); color: #fff; }
+  .map-views button, #map-picks button {
+    -webkit-appearance: none; appearance: none;
+    border: 1px solid var(--border); background: var(--card); color: #13294b;
+    border-radius: 999px; padding: 0.4rem 0.75rem; font: inherit; font-weight: 600;
+    min-height: 40px; cursor: pointer;
+  }
+  .map-views button { font-size: 0.85rem; }
   #map-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
-  #map-picks button { border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 999px; padding: 0.4rem 0.7rem; font: inherit; font-size: 0.82rem; font-weight: 600; min-height: 40px; cursor: pointer; }
-  #map-picks button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  #map-picks button { padding: 0.4rem 0.7rem; font-size: 0.82rem; }
+  .map-views button:hover, #map-picks button:hover {
+    background: #eef3f8; border-color: #13294b; color: #13294b;
+  }
+  .map-views button:focus-visible, #map-picks button:focus-visible {
+    outline: 2px solid var(--gold); outline-offset: 2px;
+  }
+  .map-views button.on, #map-picks button.on,
+  .map-views button.on:hover, #map-picks button.on:hover {
+    background: #13294b; color: #fff; border-color: #13294b;
+  }
   .sources { padding-left: 1.2rem; }
   .related { display: inline-flex; align-items: center; margin: 0.35rem 0.9rem 0 0; font-weight: 700; color: var(--crimson); text-decoration: none; min-height: 40px; }
   footer { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
@@ -93,6 +107,16 @@
     .related { color: #f0c869; }
     #map-detail { background: #242c38; }
     #masonry-map .node text { fill: #f4f1ea; stroke: #1d232e; }
+    .map-views button, #map-picks button {
+      background: #242c38; color: #e9edf2; border-color: #4a5870;
+    }
+    .map-views button:hover, #map-picks button:hover {
+      background: #314056; border-color: #d4aa37; color: #f7f4ec;
+    }
+    .map-views button.on, #map-picks button.on,
+    .map-views button.on:hover, #map-picks button.on:hover {
+      background: #d4aa37; color: #13294b; border-color: #d4aa37;
+    }
   }
 </style>
 </head>
