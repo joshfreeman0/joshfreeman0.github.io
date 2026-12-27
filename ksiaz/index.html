@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Książ Castle &amp; the Lower Silesia Underground Network | joshfreeman.org</title>
+<meta name="description" content="Książ Castle (Wałbrzych, Lower Silesia, Poland, 50.8422° N, 16.2917° E): photos, history from 1288 to today, size, the map of the Lower Silesia Underground Network and its Google Maps location — restoration, stabilization and modern continuation of the historic tunnels linking Książ Castle with six Owl Mountains sites.">
+<link rel="canonical" href="https://joshfreeman.org/ksiaz/">
+<meta name="theme-color" content="#13294B">
+<link rel="stylesheet" href="/assets/overview.css">
+<style>
+/* Page-scoped styles for /ksiaz/ */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(240,216,138,.6);color:#F0D88A;text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.06)}
+.jump a:hover{background:rgba(197,155,39,.22)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.photos figure{margin:0;background:#fff;border:1px solid rgba(19,41,75,.15);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(11,25,48,.07)}
+.photos figure.wide{grid-column:1/-1}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#0B1930}
+.photos figcaption{padding:10px 14px 12px;font-size:14px;color:#2E3B4E}
+.photos figcaption strong{display:block;color:#13294B;font-family:Georgia,"Times New Roman",serif;font-size:15px;margin-bottom:2px}
+.credit{display:block;margin-top:4px;font-size:11.5px;color:#6B7788}
+.credit a{color:#4D5B70}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start;margin-top:18px}
+.map-frame{background:#0B1930;border:2px solid #C59B27;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(11,25,48,.18)}
+.map-frame svg{display:block;width:100%;height:auto}
+.site{cursor:pointer;outline:none}
+.site .hit{fill:transparent}
+.site .pin{transition:r .15s}
+.site:hover .pin,.site:focus .pin{stroke:#fff;stroke-width:3}
+.site.active .ring{opacity:1}
+.site text{pointer-events:none}
+.site-panel{background:#fff;border:1px solid rgba(19,41,75,.16);border-top:4px solid #C59B27;border-radius:12px;padding:16px 18px;box-shadow:0 6px 18px rgba(11,25,48,.06)}
+.site-panel h3{font-size:1.3rem;margin-bottom:4px}
+.site-panel .coords{font-variant-numeric:tabular-nums;color:#13294B;font-weight:700}
+.site-panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:14.5px}
+.site-panel dt{color:#4D5B70;font-weight:600}
+.site-panel dd{margin:0}
+.site-panel p{font-size:14.5px;margin:0 0 14px;color:#2E3B4E}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{appearance:none;border:1px solid rgba(19,41,75,.3);background:#fff;color:#13294B;border-radius:999px;padding:8px 13px;font:600 13.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:#13294B;color:#F0D88A;border-color:#C59B27}
+.btn-navy{background:#13294B;color:#fff;border:1px solid #C59B27}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+td .gm,th .gm{white-space:nowrap}
+.gm{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:7px;background:#13294B;color:#F0D88A !important;text-decoration:none;font-weight:700;font-size:13px;border:1px solid #C59B27}
+.gm:hover{filter:brightness(1.15)}
+tr.ks td{background:#FBF6E6}
+.gmap{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:2px solid #C59B27;background:#0B1930;box-shadow:0 10px 26px rgba(11,25,48,.18)}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.loc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:start;margin-top:18px}
+.loc-card{background:#fff;border:1px solid rgba(19,41,75,.16);border-top:4px solid #9E1B32;border-radius:12px;padding:16px 18px}
+.loc-card .cta-row{flex-direction:column;align-items:stretch;margin-top:12px}
+.loc-card .btn{justify-content:center;text-align:center}
+.loc-card p{font-size:14.5px;margin:6px 0}
+.portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 6px;max-width:760px}
+.portraits figure{margin:0;background:#fff;border:1px solid rgba(19,41,75,.15);border-top:4px solid #C59B27;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(11,25,48,.07)}
+.portraits img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.portraits figcaption{padding:10px 14px 12px;font-size:14px;color:#2E3B4E}
+.portraits figcaption strong{color:#13294B;font-family:Georgia,"Times New Roman",serif}
+h3.sub{font-size:1.3rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px solid rgba(197,155,39,.55)}
+.sil-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start;margin-top:18px}
+.sil-map svg{display:block;width:100%;height:auto}
+.duch-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.duch-cols>div{background:#fff;border:1px solid rgba(19,41,75,.15);border-left:4px solid #13294B;border-radius:10px;padding:12px 16px}
+.duch-cols strong{color:#13294B;font-family:Georgia,"Times New Roman",serif}
+.duch-cols p{margin:4px 0 0;font-size:14.5px}
+@media (max-width:860px){.sil-layout{grid-template-columns:1fr}}
+@media (max-width:860px){.map-layout,.loc-grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .photos{grid-template-columns:1fr;gap:12px}
+  .portraits{gap:10px}
+  .portraits figcaption{padding:8px 10px 10px;font-size:13px}
+  section{padding:34px 16px}
+  .hero{padding:34px 16px 30px}
+  .gmap{aspect-ratio:4/3}
+  th,td{padding:9px 9px;font-size:13.5px}
+  .site-panel{padding:14px 14px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="crest">K</span><span>Książ Castle · Lower Silesia</span></a>
+  <div class="top-actions">
+    <a class="top-btn" href="/">joshfreeman.org</a>
+    <a class="top-btn" href="/projects/">All Projects</a>
+    <a class="top-btn" href="/danubia/">Danubia</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">Real Castle · Lower Silesia, Poland</span>
+    <h1>Książ Castle &amp; the Lower Silesia Underground Network</h1>
+    <p class="lead">The largest castle in Silesia, standing on a rocky promontory above the Pełcznica gorge near Wałbrzych, and the anchor of a proposed <strong>restoration, stabilization and modern continuation</strong> of the historic underground tunnels that link the castle with six sites in the Owl Mountains.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/2WpbqaSW1irFi2V26" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      <a class="btn btn-outline" href="#network-map">Tunnel Network Map ↓</a>
+      <a class="btn btn-vr" href="/vr/?spot=ksiaz">Open in 3D / VR ↗</a>
+    </div>
+    <p class="vr-note">The 3D / VR view is optional and loads a heavier interactive model.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#photos">📷 Photos</a>
+      <a href="#network-map">🗺 Tunnel Network Map</a>
+      <a href="#location">📍 Google Maps Location</a>
+      <a href="#history">History</a>
+      <a href="#hochberg">The von Hochberg Family</a>
+      <a href="#silesia">Duchies of Silesia</a>
+      <a href="#underground">Underground Levels</a>
+    </nav>
+    <div class="stats">
+      <div class="stat"><div class="v">50.8422° N, 16.2917° E</div><div class="l">Wałbrzych · Lower Silesia · Poland</div></div>
+      <div class="stat"><div class="v">~400 Rooms</div><div class="l">About 11,000 m² of floor area</div></div>
+      <div class="stat"><div class="v">3rd Largest in Poland</div><div class="l">Largest castle in Silesia, after Malbork and Wawel</div></div>
+      <div class="stat"><div class="v">2 Underground Levels</div><div class="l">Level 1 at ~15 m · Level 2 at ~50–53 m</div></div>
+      <div class="stat"><div class="v">6 Owl Mountains Sites</div><div class="l">Włodarz · Osówka · Rzeczka · Soboń · Jugowice Górne · Gontowa</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="photos">
+  <div class="wrap">
+    <h2>Photos of Książ Castle &amp; the Tunnels</h2>
+    <p>Real photographs of the castle, its terraced gardens and the rock-cut tunnels of the Owl Mountains, from Wikimedia Commons.</p>
+    <div class="photos">
+      <figure class="wide">
+        <img src="images/ksiaz-castle-aerial-promontory.jpg" width="1200" height="800" alt="Aerial view of Książ Castle on its wooded promontory, with the terraced gardens below and forest all around" fetchpriority="high" decoding="async">
+        <figcaption><strong>Książ Castle from the air</strong>The castle and its terraced gardens on the wooded promontory above the Pełcznica gorge.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Zamek_Ksi%C4%85%C5%BC_2026_01.jpg" target="_blank" rel="noopener">Szymon Staniec</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/ksiaz-castle-above-pelcznica-gorge.jpg" width="1400" height="890" alt="Książ Castle rising above the forest and the rocky slopes of the Pełcznica gorge, with its stone bridge and tall tower" loading="lazy" decoding="async">
+        <figcaption><strong>Above the Pełcznica gorge</strong>The castle stands on a rocky spur, with the stone bridge and forested gorge below.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ksiaz_-_zamek_01.jpg" target="_blank" rel="noopener">Jar.ciurus</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 PL</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/ksiaz-castle-clock-tower-front.jpg" width="1400" height="930" alt="The main front of Książ Castle with its tall clock tower, seen from the entrance drive and gardens" loading="lazy" decoding="async">
+        <figcaption><strong>Main front &amp; clock tower</strong>The Baroque front wing and the tall clock tower, seen from the entrance drive.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ksiaz_Castle_02.jpg" target="_blank" rel="noopener">Scotch Mist</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/ksiaz-castle-terraced-gardens.jpg" width="1200" height="799" alt="The formal terraced gardens of Książ Castle, with clipped hedges, a fountain and the Powder Tower above" loading="lazy" decoding="async">
+        <figcaption><strong>Terraced gardens</strong>The Terrace of the Goddess Flora and the Powder Tower, on the terraces below the castle.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wa%C5%82brzych_Ksi%C4%85%C5%BC_Taras_Bogini_Flory_i_Baszta_Prochowa.jpg" target="_blank" rel="noopener">ARS</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 PL</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/owl-mountains-osowka-rock-cut-tunnel.jpg" width="1400" height="928" alt="A rock-cut underground tunnel gallery in the Osówka complex in the Owl Mountains" loading="lazy" decoding="async">
+        <figcaption><strong>Rock-cut tunnel, Osówka</strong>An underground gallery cut into the rock of Osówka mountain, one of the six Owl Mountains sites.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Osowka_0001.jpg" target="_blank" rel="noopener">Lilly M</a> · <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/owl-mountains-osowka-timbered-tunnel.jpg" width="1400" height="933" alt="An underground tunnel with timber supports and stairs in the Osówka complex in the Owl Mountains" loading="lazy" decoding="async">
+        <figcaption><strong>Timber-supported tunnel, Osówka</strong>A rock passage with timber supports and steps, part of the historic underground works to be restored and continued.
+          <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Komplex_Os%C3%B3wka_in_2014_(4).JPG" target="_blank" rel="noopener">Chmee2</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Wikimedia Commons</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="network-map">
+  <div class="wrap">
+    <h2>Map of the Lower Silesia Underground Network</h2>
+    <p>Książ Castle lies in the northwest near Wałbrzych. About 16–25 km to the south-southeast, in the Owl Mountains, are the six sister tunnel complexes. The gold lines show the planned <strong>restoration and continuation corridors</strong> linking Książ Castle with the Owl Mountains cluster and connecting the six sites. <strong>Tap any site</strong> on the map or in the list to see its details.</p>
+    <div class="map-layout">
+      <div>
+        <div class="map-frame">
+          <svg id="netmap" viewBox="0 0 640 790" role="img" aria-labelledby="netmap-title netmap-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="netmap-title">Map of the Lower Silesia Underground Network</title>
+            <desc id="netmap-desc">Książ Castle near Wałbrzych in the northwest, linked by gold restoration and continuation corridors to six Owl Mountains tunnel complexes to the south-southeast: Jugowice Górne, Włodarz, Soboń, Rzeczka, Osówka and Gontowa.</desc>
+            <defs>
+              <radialGradient id="bg" cx="40%" cy="25%" r="90%"><stop offset="0" stop-color="#18345E"/><stop offset="1" stop-color="#0B1930"/></radialGradient>
+              <linearGradient id="corr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D88A"/><stop offset="1" stop-color="#C59B27"/></linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="640" height="790" fill="url(#bg)"/>
+            <g fill="none" stroke="#7FA3D1" stroke-opacity=".16" stroke-width="1.4">
+              <path d="M-20 210 C 80 170, 150 250, 250 200 S 430 150, 660 220"/>
+              <path d="M-20 250 C 90 215, 160 290, 260 240 S 440 190, 660 260"/>
+              <path d="M-20 300 C 100 270, 180 330, 290 290 S 470 250, 660 310"/>
+              <path d="M-20 380 C 60 420, 140 360, 220 400"/>
+              <path d="M420 330 C 470 380, 520 340, 560 390 S 620 420, 660 400"/>
+              <path d="M180 470 C 230 430, 300 450, 340 420 S 420 400, 470 440"/>
+              <path d="M170 560 C 220 520, 280 560, 300 640 S 330 720, 300 800"/>
+              <path d="M420 520 C 470 500, 520 540, 560 520 S 630 500, 660 530"/>
+              <path d="M440 600 C 490 580, 540 620, 600 600 S 640 590, 670 610"/>
+              <path d="M430 690 C 480 670, 520 710, 580 690 S 640 680, 670 700"/>
+              <path d="M-20 700 C 40 670, 90 720, 150 700 S 200 690, 230 720"/>
+              <path d="M330 760 C 400 730, 470 770, 540 750 S 620 740, 660 760"/>
+            </g>
+            <g fill="#2E5A3A" fill-opacity=".22">
+              <path d="M200 440 C 260 400, 380 400, 470 450 C 540 490, 560 600, 540 690 C 520 760, 400 790, 320 770 C 230 750, 180 660, 180 570 C 178 510, 180 470, 200 440Z"/>
+              <path d="M20 60 C 70 30, 150 40, 170 90 C 190 140, 140 190, 80 180 C 20 170, -10 110, 20 60Z"/>
+            </g>
+            <path d="M150 150 C 120 200, 90 230, 70 290 S 60 380, 40 440" fill="none" stroke="#6FA8DC" stroke-opacity=".45" stroke-width="3"/>
+            <text x="52" y="330" fill="#9FC3E8" fill-opacity=".8" font-size="13" font-style="italic" transform="rotate(-72 52 330)">Pełcznica valley</text>
+            <g fill="#DCE5F2" fill-opacity=".75" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-style="italic">
+              <text x="30" y="215">Wałbrzych</text>
+              <text x="395" y="470">Góry Sowie · Owl Mountains</text>
+            </g>
+            <circle cx="62" cy="190" r="5" fill="#DCE5F2" fill-opacity=".7"/>
+
+            <g fill="none" stroke="url(#corr)" stroke-linecap="round">
+              <path d="M100.2 123.4 C 170 250, 240 380, 314.1 498.4" stroke-width="6" stroke-opacity=".28"/>
+              <path d="M100.2 123.4 C 170 250, 240 380, 314.1 498.4" stroke-width="3" stroke-dasharray="10 7"/>
+              <path d="M100.2 123.4 C 230 230, 330 330, 353.2 629.2" stroke-width="2" stroke-dasharray="4 7" stroke-opacity=".75"/>
+              <path d="M100.2 123.4 C 260 200, 430 420, 469.7 695.8" stroke-width="2" stroke-dasharray="4 7" stroke-opacity=".75"/>
+              <g stroke-width="3">
+                <line x1="314.1" y1="498.4" x2="337.4" y2="540.7"/>
+                <line x1="314.1" y1="498.4" x2="315.2" y2="571.6"/>
+                <line x1="337.4" y1="540.7" x2="315.2" y2="571.6"/>
+                <line x1="337.4" y1="540.7" x2="395.3" y2="607.6"/>
+                <line x1="315.2" y1="571.6" x2="353.2" y2="629.2"/>
+                <line x1="353.2" y1="629.2" x2="395.3" y2="607.6"/>
+                <line x1="395.3" y1="607.6" x2="469.7" y2="695.8"/>
+                <line x1="353.2" y1="629.2" x2="469.7" y2="695.8"/>
+              </g>
+            </g>
+            <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="700" fill="#F0D88A" font-size="15" text-anchor="end"><text x="612" y="300">Restoration &amp;</text><text x="612" y="320">continuation</text><text x="612" y="340">corridors</text></g>
+
+            <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+              <g class="site" data-site="ksiaz" tabindex="0" role="button" aria-label="Książ Castle">
+                <circle class="hit" cx="100.2" cy="123.4" r="34"/>
+                <circle class="ring" cx="100.2" cy="123.4" r="22" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <path class="pin" d="M100.2 105 l5.6 11.4 12.6 1.8 -9.1 8.9 2.1 12.5 -11.2 -5.9 -11.2 5.9 2.1 -12.5 -9.1 -8.9 12.6 -1.8z" fill="#F0D88A" stroke="#C59B27" stroke-width="1.5" filter="url(#glow)"/>
+                <text x="132" y="118" fill="#fff" font-size="22" font-weight="800">Książ Castle</text>
+                <text x="132" y="140" fill="#F0D88A" font-size="14">Network anchor · Wałbrzych</text>
+              </g>
+              <g class="site" data-site="jugowice" tabindex="0" role="button" aria-label="Jugowice Górne (Jawornik)">
+                <circle class="hit" cx="314.1" cy="498.4" r="28"/>
+                <circle class="ring" cx="314.1" cy="498.4" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="314.1" cy="498.4" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="314.1" y="503" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">1</text>
+                <text x="296" y="504" fill="#fff" font-size="18" font-weight="700" text-anchor="end">Jugowice Górne</text>
+              </g>
+              <g class="site" data-site="wlodarz" tabindex="0" role="button" aria-label="Włodarz">
+                <circle class="hit" cx="337.4" cy="540.7" r="28"/>
+                <circle class="ring" cx="337.4" cy="540.7" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="337.4" cy="540.7" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="337.4" y="545" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">2</text>
+                <text x="355" y="546" fill="#fff" font-size="18" font-weight="700">Włodarz</text>
+              </g>
+              <g class="site" data-site="sobon" tabindex="0" role="button" aria-label="Soboń">
+                <circle class="hit" cx="315.2" cy="571.6" r="28"/>
+                <circle class="ring" cx="315.2" cy="571.6" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="315.2" cy="571.6" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="315.2" y="576" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">3</text>
+                <text x="297" y="577" fill="#fff" font-size="18" font-weight="700" text-anchor="end">Soboń</text>
+              </g>
+              <g class="site" data-site="rzeczka" tabindex="0" role="button" aria-label="Rzeczka">
+                <circle class="hit" cx="395.3" cy="607.6" r="28"/>
+                <circle class="ring" cx="395.3" cy="607.6" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="395.3" cy="607.6" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="395.3" y="612" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">4</text>
+                <text x="413" y="613" fill="#fff" font-size="18" font-weight="700">Rzeczka</text>
+              </g>
+              <g class="site" data-site="osowka" tabindex="0" role="button" aria-label="Osówka">
+                <circle class="hit" cx="353.2" cy="629.2" r="28"/>
+                <circle class="ring" cx="353.2" cy="629.2" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="353.2" cy="629.2" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="353.2" y="634" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">5</text>
+                <text x="335" y="635" fill="#fff" font-size="18" font-weight="700" text-anchor="end">Osówka</text>
+              </g>
+              <g class="site" data-site="gontowa" tabindex="0" role="button" aria-label="Gontowa (Sokolec)">
+                <circle class="hit" cx="469.7" cy="695.8" r="28"/>
+                <circle class="ring" cx="469.7" cy="695.8" r="17" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+                <circle class="pin" cx="469.7" cy="695.8" r="10" fill="#C59B27" stroke="#F7F3EA" stroke-width="2.5"/>
+                <text x="469.7" y="700" fill="#0B1930" font-size="12" font-weight="800" text-anchor="middle">6</text>
+                <text x="469.7" y="730" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">Gontowa (Sokolec)</text>
+              </g>
+            </g>
+
+            <g transform="translate(585 60)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+              <circle r="26" fill="#0B1930" fill-opacity=".6" stroke="#C59B27" stroke-width="1.5"/>
+              <path d="M0 -20 L8 12 L0 6 L-8 12 Z" fill="#F0D88A"/>
+              <text y="-30" fill="#F0D88A" font-size="15" font-weight="800" text-anchor="middle">N</text>
+            </g>
+            <g transform="translate(40 745)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+              <rect x="0" y="0" width="134.9" height="8" fill="#F7F3EA"/>
+              <rect x="67.45" y="0" width="67.45" height="8" fill="#C59B27"/>
+              <rect x="0" y="0" width="134.9" height="8" fill="none" stroke="#F7F3EA" stroke-width="1"/>
+              <text x="0" y="26" fill="#F7F3EA" font-size="13">0</text>
+              <text x="134.9" y="26" fill="#F7F3EA" font-size="13" text-anchor="middle">5 km</text>
+            </g>
+            <g transform="translate(330 740)" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#DCE5F2">
+              <path d="M0 4 l5 -9 5 9z" fill="#F0D88A" stroke="#C59B27"/>
+              <text x="16" y="8">Książ Castle (anchor)</text>
+              <circle cx="5" cy="26" r="5" fill="#C59B27" stroke="#F7F3EA" stroke-width="1.5"/>
+              <text x="16" y="30">Owl Mountains tunnel site</text>
+            </g>
+          </svg>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Choose a site"></div>
+      </div>
+
+      <div class="site-panel" id="site-panel" aria-live="polite">
+        <h3 id="sp-name">Książ Castle</h3>
+        <div class="coords" id="sp-coords"></div>
+        <dl>
+          <dt>From Książ</dt><dd id="sp-dist"></dd>
+          <dt>Area</dt><dd id="sp-area"></dd>
+        </dl>
+        <p id="sp-note"></p>
+        <a class="btn btn-navy btn-sm" id="sp-gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.8422,16.2917" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">All Sites &amp; Google Maps Links</h3>
+    <div class="tbl"><table id="sites-table"><thead><tr><th>#</th><th>Site</th><th>Coordinates</th><th>From Książ</th><th>Google Maps</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <h2>Google Maps Location</h2>
+    <p>Książ Castle on Google Maps, satellite view, at <strong>50.8422° N, 16.2917° E</strong>.</p>
+    <div class="loc-grid">
+      <div class="gmap">
+        <iframe src="https://maps.google.com/maps?q=50.84222,16.29167&amp;t=k&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Google Maps satellite view of Książ Castle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="loc-card">
+        <h3>Książ Castle</h3>
+        <p><strong>ul. Piastów Śląskich 1, 58-306 Wałbrzych</strong><br>Lower Silesia, Poland</p>
+        <p>50.8422° N, 16.2917° E</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="https://maps.app.goo.gl/2WpbqaSW1irFi2V26" target="_blank" rel="noopener">Open Książ Castle in Google Maps ↗</a>
+          <a class="btn btn-navy" href="https://www.google.com/maps/@50.73,16.40,11z" target="_blank" rel="noopener">Owl Mountains Tunnel Cluster on Google Maps ↗</a>
+          <a class="btn btn-vr" href="/vr/?spot=ksiaz">Open in 3D / VR ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="history">
+  <div class="wrap">
+    <h2>History of the Castle</h2>
+    <ol class="timeline">
+   <li><strong>Before 1288:</strong> An earlier fortress on the site was destroyed in 1263.</li>
+   <li><strong>1288–1292:</strong> Silesian Duke <strong>Bolko I the Strict</strong> builds the castle on a rocky promontory above the Pełcznica River gorge.</li>
+   <li><strong>Later Middle Ages:</strong> The castle passes under the Bohemian Crown and is damaged in 1482.</li>
+   <li><strong>1509:</strong> The <strong>von Hochberg</strong> family, later the Princes of Pless, acquire Książ and hold it for more than 400 years, expanding it into a grand Renaissance, Baroque and Rococo residence. <a class="inline" href="#hochberg">Read about the von Hochberg family ↓</a></li>
+   <li><strong>1944–1945:</strong> The German state seizes the castle. Extensive underground works are driven beneath it and across the Owl Mountains using forced labour.</li>
+   <li><strong>1945 onward:</strong> After the war the castle is restored and becomes a museum, set within Książ Landscape Park.</li>
+   <li><strong>July 31, 2025:</strong> Książ Castle is designated a <strong>Historic Monument of Poland</strong>.</li>
+  </ol>
+  </div>
+</section>
+
+<section id="hochberg">
+  <div class="wrap">
+    <h2>The von Hochberg Family: Who They Were and Are Now</h2>
+    <p>For more than 400 years, from 1509 until the Second World War, Książ Castle (then called <em>Schloss Fürstenstein</em>) was the seat of the <strong>von Hochberg</strong> family, an old Silesian noble house. They rose from Silesian knights to Imperial Counts, then to <strong>Princes of Pless</strong> (<em>Fürsten von Pleß</em>), and became one of the richest aristocratic and industrial families in Prussia and the German Empire. Today the family no longer owns the castle, but its head, <strong>Peter, 7th Prince of Pless</strong>, still works with Książ and Pszczyna to keep the family's history alive.</p>
+
+    <div class="portraits">
+      <figure>
+        <img src="images/hans-heinrich-xi-prince-of-pless.jpg" width="640" height="964" alt="Portrait photograph of Hans Heinrich XI, Prince of Pless, of the von Hochberg family, around 1870" loading="lazy" decoding="async">
+        <figcaption><strong>Hans Heinrich XI, Prince of Pless</strong> (1833–1907), around 1870.
+          <span class="credit">Photo: unknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans_Heinrich_XI._F%C3%BCrst_von_Pless.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/princess-daisy-of-pless-sargent-1913.jpg" width="640" height="840" alt="Portrait drawing of Daisy, Princess of Pless, born Mary Theresa Olivia Cornwallis-West, by John Singer Sargent, 1913" loading="lazy" decoding="async">
+        <figcaption><strong>Daisy, Princess of Pless</strong> (1873–1943), drawn by John Singer Sargent, 1913.
+          <span class="credit">John Singer Sargent · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Daisy_Princess_of_Pless.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">Origins &amp; Rise (1509–1800s)</h3>
+    <p>The Hochbergs are first recorded in 1185. Until the 17th century the family spelled its name <strong>Hohberg</strong> (also <em>Hoberg</em>). <strong>Conrad (Konrad) I von Hoberg</strong> took over Książ in <strong>1509</strong>, at first as a pledge; in <strong>1605</strong> it became the family's hereditary property. The Fürstenstein line was raised to <strong>Barons of Fürstenstein</strong> in 1650 and to <strong>Counts</strong> in 1666, and later became Imperial Counts (<em>Reichsgrafen</em>). The family also held other Silesian estates, such as Rohnstock and Neuschloss.</p>
+    <p>In <strong>1847</strong> the Upper Silesian <strong>Principality of Pless</strong> (Pszczyna) passed to <strong>Hans Heinrich X</strong> of Hochberg, inherited through his mother, Princess Anna Emilie of Anhalt-Köthen-Pless. In 1848–1850 the head of the family was granted the Prussian title <strong>Prince of Pless</strong>. With Pless came large coalfields, and the Hochbergs grew into major mining and industrial magnates, with coal mines, forests, estates and a brewery in Tychy (today's Tyskie brewery).</p>
+
+    <h3 class="sub">The Golden Age &amp; the Transformation of Książ</h3>
+    <div class="grid">
+      <div class="card"><h3>Hans Heinrich XI (1833–1907)</h3><p>2nd Prince of Pless: industrial magnate, Prussian general of cavalry, Royal Chief Huntsman and close aide of Kaiser Wilhelm II. He modernized the family's coal mines and introduced pensions and social care for his miners in 1879, before Bismarck's social laws. In 1905 he was made <strong>Duke of Pless</strong> for his lifetime, and at his death he was among the five richest men in Germany.</p></div>
+      <div class="card"><h3>Hans Heinrich XV (1861–1938)</h3><p>3rd Prince of Pless, diplomat and friend of Kaiser Wilhelm II, and a Prussian officer in the First World War. He owned the largest estates in the German Empire: in Pless about 40,000 hectares, 6 coal mines and the Tychy brewery, and around Wałbrzych about 10,000 hectares and 3 coal mines. He died in Paris in 1938.</p></div>
+      <div class="card crimson"><h3>Princess Daisy of Pless (1873–1943)</h3><p>Born <strong>Mary Theresa Olivia Cornwallis-West</strong> at Ruthin Castle in Wales, she married Hans Heinrich XV in London in 1891, with the Prince of Wales (later Edward VII) as a witness. A famous society beauty, she worked for peace between Britain and Germany, supported charities for miners' families, and wrote widely read memoirs.</p></div>
+    </div>
+    <p style="margin-top:18px">As a wedding gift, Hans Heinrich XI gave the young couple <strong>Książ</strong>, where they hosted European aristocracy. In <strong>1909–1923</strong> Hans Heinrich XV carried out the great enlargement of the castle: a new wing, an eclectic facade with two round towers, the 47 m main tower, and modernized terraced gardens with fountains. Pless Palace, meanwhile, hosted Kaiser Wilhelm II and the German high command during the First World War.</p>
+
+    <h3 class="sub">Decline, Wartime Loss &amp; the Sons Who Fought the Nazis</h3>
+    <p>After the First World War the family's fortunes declined. The partition of Upper Silesia in <strong>1922</strong> put the Pless estates in Poland, splitting the family's holdings between Germany and Poland. The Great Depression brought heavy debts, and long tax disputes with the Polish authorities followed. In a 1937 settlement the Hochbergs lost their mining rights in Pszczyna, and the Polish state eventually took over more than half of their assets there.</p>
+    <div class="grid">
+      <div class="card"><h3>Hans Heinrich XVII (1900–1984)</h3><p>Eldest son, called "Hansel", 4th Prince of Pless. He moved to England in 1932 and became a British citizen. In the Second World War he served in the <strong>Royal Air Force</strong> under the name John Henry Pless. He died in London.</p></div>
+      <div class="card"><h3>Alexander (1905–1984)</h3><p>Second son, a Polish citizen, owner of Pszczyna. He joined the <strong>Polish Army in the West</strong>, served as a personal security guard to Prime Minister General Władysław Sikorski, and fought in North Africa and Italy. He later lived in Pollença, Majorca, and briefly became 5th Prince of Pless in 1984.</p></div>
+      <div class="card"><h3>Bolko (1910–1936)</h3><p>Youngest son. He died in 1936, before the war. His son, <strong>Bolko VI</strong> (born in Munich in 1936), later became the 6th Prince of Pless.</p></div>
+    </div>
+    <p style="margin-top:18px">Because the two elder sons were abroad and on the Allied side, the Nazi government seized the family's property at Książ. Sources date the loss to <strong>1943–1944</strong>: the German Wikipedia says the Nazis confiscated the Fürstenstein estate in 1943, while the English Wikipedia says the castle and lands were seized after the family had held Książ until 1944. Daisy, who had moved back to Książ in 1935, left the castle in spring 1941 and lived in a villa in Wałbrzych, where she died on 29 June 1943, the day after her 70th birthday. In 1945 the Red Army occupied the castle, and after the war the Silesian estates were taken over by the Polish state.</p>
+
+    <h3 class="sub">Who They Are Today</h3>
+    <p>The family no longer owns Książ or Pszczyna. Książ belongs to the City of <strong>Wałbrzych</strong> and is run as a castle museum, and Pszczyna Castle has been a museum since 1946. The Almanach de Gotha lists the family's titles today: members are <em>Graf</em> or <em>Gräfin von Hochberg, Freiherr/Freiin zu Fürstenstein</em>, and the head of the family bears the title <em>Fürst von Pleß</em> (Prince of Pless).</p>
+    <div class="grid">
+      <div class="card"><h3>Bolko VI, 6th Prince of Pless (1936–2022)</h3><p>Grandson of Daisy, born and died in Munich, where he lived and ran a computer company. Head of the family from 1984, he visited Silesia regularly from the 1970s and, after 1989, supported exhibitions, concerts and publications at Książ. He was made an honorary citizen of Pszczyna (2000) and of Wałbrzych (2015), and published his memoirs in 2022. He died on 27 August 2022.</p></div>
+      <div class="card crimson"><h3>Peter, 7th Prince of Pless (born 1956)</h3><p><strong>Peter Konrad Friedrich Graf von Hochberg</strong>, born 2 April 1956 in Beuel near Bonn, is Bolko's cousin and successor and the current head of the House of Hochberg-Pless. He comes from the Rohnstock line; his elder brother Hans Heinrich XIX gave up his succession rights in 2003. He studied economics in Bonn, at the University of Pennsylvania and at Harvard's Kennedy School, and worked as a businessman and company director. He is married to Dr. Anne, and they have two sons, Bolko and Albrecht. The family lives in Austria.</p></div>
+    </div>
+    <p style="margin-top:18px">Today the Hochbergs live as private citizens, but they stay closely involved with their former homes. Prince Peter visits Silesia for heritage events. In December 2025 he visited the Peace Church in Świdnica, where the family has had private pews since the 17th century, ahead of his 70th birthday celebrations planned for May 2026. The family says it wants to keep promoting <strong>Polish-German friendship</strong> and supporting community institutions in Wałbrzych and Pszczyna, which have been partner towns since 2013. The <strong>Princess Daisy of Pless Foundation</strong>, founded in Wałbrzych in 2012, organizes yearly Daisy birthday celebrations, and Książ Castle has held exhibitions on the Hochbergs, including "Hochbergowie w Zamku Książ" for the 500th anniversary of the family at Książ in 2009.</p>
+    <p class="credit" style="margin-top:10px">Sources: <a href="https://www.almanachdegotha.org/id157.html" target="_blank" rel="noopener">Almanach de Gotha — The Princely House of Hochberg</a> · Wikipedia (English, German and Polish) · <a href="https://www.ksiaz.walbrzych.pl/turystyka/aktualnosci/zmarl-ksiaze-bolko" target="_blank" rel="noopener">Książ Castle</a></p>
+  </div>
+</section>
+
+
+<section class="alt" id="silesia">
+  <div class="wrap">
+    <h2>The Duchies of Silesia</h2>
+    <p>Książ Castle and the von Hochberg family belong to the long story of the <strong>Duchies of Silesia</strong>: more than twenty small duchies that formed between the 12th and 14th centuries as the old Duchy of Silesia broke apart. Książ was built by a duke of <strong>Świdnica-Jawor</strong>, and the Hochbergs later became princes of <strong>Pless</strong>.</p>
+
+    <div class="sil-layout">
+      <div class="map-frame sil-map">
+        <svg viewBox="0 0 560 530" role="img" aria-labelledby="silmap-title silmap-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+          <title id="silmap-title">Map of the historic Duchies of Silesia</title>
+          <desc id="silmap-desc">Schematic map of Lower and Upper Silesia along the Oder River, showing the main historic duchies. The Duchy of Świdnica-Jawor, where Książ Castle stands, is highlighted in gold, and the Duchy of Pless (Pszczyna), later held by the von Hochbergs, is highlighted in crimson.</desc>
+          <defs>
+            <radialGradient id="silbg" cx="40%" cy="30%" r="90%"><stop offset="0" stop-color="#1B3A68"/><stop offset="1" stop-color="#0B1930"/></radialGradient>
+          </defs>
+          <rect width="560" height="530" fill="url(#silbg)"/>
+
+          <g stroke="#F7F3EA" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="5 5" fill-opacity=".16">
+            <path d="M40 60 C 70 40, 120 50, 140 75 C 150 110, 120 140, 80 135 C 45 130, 25 95, 40 60Z" fill="#9DB7DC"/>
+            <path d="M95 50 C 140 35, 200 45, 215 75 C 220 105, 190 125, 150 120 C 125 118, 110 90, 95 50Z" fill="#9DB7DC"/>
+            <path d="M60 140 C 100 125, 140 140, 145 170 C 150 205, 120 235, 85 225 C 50 215, 40 170, 60 140Z" fill="#9DB7DC"/>
+            <path d="M150 125 C 190 115, 225 130, 230 155 C 232 180, 205 195, 175 190 C 150 185, 140 150, 150 125Z" fill="#9DB7DC"/>
+            <path d="M215 110 C 260 95, 300 110, 305 140 C 308 165, 285 185, 250 185 C 220 183, 205 140, 215 110Z" fill="#9DB7DC"/>
+            <path d="M290 115 C 320 105, 345 125, 340 150 C 335 175, 305 180, 290 165 C 278 150, 278 128, 290 115Z" fill="#9DB7DC"/>
+            <path d="M240 190 C 280 180, 320 195, 325 220 C 328 245, 300 260, 265 255 C 238 250, 228 215, 240 190Z" fill="#9DB7DC"/>
+            <path d="M285 260 C 320 250, 345 270, 340 300 C 335 330, 300 345, 275 330 C 258 318, 262 280, 285 260Z" fill="#9DB7DC"/>
+            <path d="M330 215 C 370 205, 400 225, 400 255 C 398 285, 365 300, 335 290 C 315 280, 312 235, 330 215Z" fill="#9DB7DC"/>
+            <path d="M405 275 C 440 265, 475 280, 480 305 C 482 330, 450 345, 420 338 C 398 332, 390 295, 405 275Z" fill="#9DB7DC"/>
+            <path d="M350 320 C 385 310, 415 330, 415 360 C 413 390, 380 405, 355 395 C 335 385, 332 340, 350 320Z" fill="#9DB7DC"/>
+            <path d="M320 355 C 350 345, 375 365, 372 395 C 368 425, 335 440, 312 425 C 298 412, 300 372, 320 355Z" fill="#9DB7DC"/>
+            <path d="M400 380 C 430 370, 460 390, 458 420 C 455 450, 420 465, 398 450 C 382 438, 384 395, 400 380Z" fill="#9DB7DC"/>
+          </g>
+
+          <g stroke-width="2" fill-opacity=".42">
+            <path d="M120 185 C 150 175, 215 185, 230 210 C 240 240, 225 275, 190 280 C 150 285, 115 260, 112 230 C 110 205, 112 192, 120 185Z" fill="#C59B27" stroke="#F0D88A"/>
+            <path d="M432 345 C 460 338, 495 350, 500 372 C 503 395, 480 410, 455 406 C 432 402, 424 375, 432 345Z" fill="#9E1B32" stroke="#F2A3B3"/>
+          </g>
+
+          <path d="M378 436 L391 395 L387 355 L378 319 L358 288 L355 256 L307 224 L260 181 L229 149 L170 132 L157 88 L95 40 L86 20" fill="none" stroke="#6FA8DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+          <text x="236" y="128" fill="#9FC3E8" font-size="13" font-style="italic" transform="rotate(-22 236 128)">Oder River</text>
+
+          <g fill="#E6EDF7" font-size="15" font-weight="600" text-anchor="middle">
+            <text x="75" y="92">Żagań<tspan x="75" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Sagan</tspan></text>
+            <text x="150" y="72">Głogów<tspan x="150" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Glogau</tspan></text>
+            <text x="160" y="158">Legnica<tspan x="160" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Liegnitz</tspan></text>
+            <text x="250" y="172">Wrocław<tspan x="250" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Breslau</tspan></text>
+            <text x="318" y="140">Oleśnica<tspan x="318" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Oels</tspan></text>
+            <text x="292" y="222">Brzeg<tspan x="292" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Brieg</tspan></text>
+            <text x="300" y="300">Nysa<tspan x="300" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Neisse</tspan></text>
+            <text x="362" y="250">Opole<tspan x="362" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Oppeln</tspan></text>
+            <text x="444" y="310">Bytom<tspan x="444" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Beuthen</tspan></text>
+            <text x="384" y="362">Racibórz<tspan x="384" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Ratibor</tspan></text>
+            <text x="340" y="392">Opava<tspan x="340" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Troppau</tspan></text>
+            <text x="428" y="425">Cieszyn<tspan x="428" dy="15" font-size="11" font-weight="400" fill="#B9C8DE">Teschen</tspan></text>
+          </g>
+
+          <g text-anchor="middle">
+            <text x="160" y="203" fill="#FFF4CC" font-size="14" font-weight="700">Jawor</text>
+            <text x="222" y="236" fill="#FFF4CC" font-size="14" font-weight="700">Świdnica</text>
+            <text x="172" y="262" fill="#F0D88A" font-size="14" font-weight="800">Świdnica-Jawor</text>
+            <path d="M180 213 l5 10 11 1.5 -8 7.7 1.9 10.9 -9.9 -5.2 -9.9 5.2 1.9 -10.9 -8 -7.7 11 -1.5z" fill="#F0D88A" stroke="#fff" stroke-width="1.5"/>
+            <rect x="118" y="284" width="124" height="20" rx="10" fill="#C59B27"/>
+            <text x="180" y="298" fill="#0B1930" font-size="12.5" font-weight="800">★ Książ Castle</text>
+
+            <text x="466" y="368" fill="#FFD9E0" font-size="14" font-weight="800">Pless</text>
+            <text x="466" y="384" fill="#FFD9E0" font-size="12">Pszczyna</text>
+          </g>
+
+          <text x="150" y="330" fill="#DCE5F2" fill-opacity=".7" font-size="14" font-style="italic" letter-spacing="2">LOWER SILESIA</text>
+          <text x="470" y="250" fill="#DCE5F2" fill-opacity=".7" font-size="14" font-style="italic" letter-spacing="2" text-anchor="middle">UPPER SILESIA</text>
+
+          <g transform="translate(520 50)">
+            <circle r="22" fill="#0B1930" fill-opacity=".6" stroke="#C59B27" stroke-width="1.5"/>
+            <path d="M0 -17 L7 10 L0 5 L-7 10 Z" fill="#F0D88A"/>
+            <text y="-27" fill="#F0D88A" font-size="13" font-weight="800" text-anchor="middle">N</text>
+          </g>
+
+          <g transform="translate(24 470)" font-size="12.5" fill="#DCE5F2">
+            <rect x="0" y="0" width="16" height="12" rx="3" fill="#C59B27" fill-opacity=".7" stroke="#F0D88A"/>
+            <text x="22" y="10">Duchy of Świdnica-Jawor (Książ Castle)</text>
+            <rect x="0" y="20" width="16" height="12" rx="3" fill="#9E1B32" fill-opacity=".8" stroke="#F2A3B3"/>
+            <text x="22" y="30">Duchy of Pless (von Hochberg, from 1847)</text>
+            <line x1="0" y1="46" x2="16" y2="46" stroke="#6FA8DC" stroke-width="4"/>
+            <text x="22" y="50">Oder River · duchy areas are schematic</text>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="sub" style="margin-top:0">From One Duchy to Many</h3>
+        <ol class="timeline">
+          <li><strong>1138:</strong> In his testament, <strong>Bolesław III Wrymouth</strong> divides Poland among his sons. His eldest son, <strong>Władysław II the Exile</strong>, receives the Duchy of Silesia and, as High Duke, the Seniorate Province.</li>
+          <li><strong>1146 &amp; 1163:</strong> Władysław II is driven out in 1146. In 1163 his sons return, backed by Emperor Frederick Barbarossa, and recover their father's Silesian lands.</li>
+          <li><strong>1173–1177:</strong> The brothers divide Silesia: <strong>Bolesław I the Tall</strong> takes the core around Wrocław, Legnica and Opole, and <strong>Mieszko I Tanglefoot</strong> becomes Duke of Racibórz. Over the next two centuries Silesia splinters into <strong>more than twenty duchies</strong> ruled by the Silesian Piasts.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sub">Changing Rulers</h3>
+    <div class="grid">
+      <div class="card"><h3>Bohemian Crown · 1335</h3><p>From 1327 King John of Bohemia accepted the homage of Silesian dukes. Under the <strong>Treaty of Trentschin (1335)</strong> the duchies came under Bohemian rule, though some Piast duchies stayed outside it until 1392.</p></div>
+      <div class="card"><h3>Habsburgs · 1526</h3><p>The Bohemian Crown, and with it Silesia, passed to the <strong>House of Habsburg</strong>. The last Silesian Piast line died out in 1675.</p></div>
+      <div class="card"><h3>Prussia · 1742</h3><p>After the First Silesian War, Frederick the Great's <strong>Prussia</strong> annexed most of Silesia under the Treaty of Berlin (1742). Only Teschen (Cieszyn), Troppau (Opava) and Nysa stayed with the Bohemian Crown, as Austrian Silesia.</p></div>
+    </div>
+    <p style="margin-top:14px">Most of Silesia became part of Poland after the Second World War, in 1945.</p>
+
+    <h3 class="sub">Książ, Świdnica-Jawor &amp; Pless</h3>
+    <div class="grid">
+      <div class="card"><h3>Duchy of Świdnica-Jawor</h3><p><strong>Bolko I the Strict</strong>, Duke of Jawor, gained Świdnica in 1291 and from <strong>1288</strong> built a new residence at <strong>Książ Castle</strong>. His grandson <strong>Bolko II the Small</strong> was the last Piast duke to keep his independence from Bohemia. After Bolko II died in 1368, his widow <strong>Agnes of Habsburg</strong> ruled until her death, and in <strong>1392</strong> the duchy passed to the Bohemian Crown.</p></div>
+      <div class="card crimson"><h3>Duchy of Pless (Pszczyna)</h3><p>An Upper Silesian duchy and later a free state country (<em>Freie Standesherrschaft</em>). In <strong>1847</strong> it passed to the <strong>von Hochberg</strong> family of Książ, who became <strong>Princes of Pless</strong>, joining their Lower Silesian seat at Książ with Upper Silesian Pless.</p></div>
+    </div>
+
+    <h3 class="sub">Other Major Duchies</h3>
+    <div class="duch-cols">
+      <div><strong>Lower Silesia</strong><p>Wrocław (Breslau) · Legnica (Liegnitz) · Brzeg (Brieg) · Głogów (Glogau) · Nysa (Neisse) · Oleśnica (Oels) · Żagań (Sagan) · Jawor (Jauer) · Świdnica (Schweidnitz)</p></div>
+      <div><strong>Upper Silesia</strong><p>Opole (Oppeln) · Racibórz (Ratibor) · Cieszyn (Teschen) · Bytom (Beuthen) · Opava (Troppau) · Pless (Pszczyna)</p></div>
+    </div>
+    <p class="credit" style="margin-top:12px">Sources: <a href="https://en.wikipedia.org/wiki/Duchies_of_Silesia" target="_blank" rel="noopener">Wikipedia — Duchies of Silesia</a> · <a href="https://en.wikipedia.org/wiki/Duchy_of_Jawor" target="_blank" rel="noopener">Duchy of Jawor</a> · <a href="https://en.wikipedia.org/wiki/Duchy_of_Pless" target="_blank" rel="noopener">Duchy of Pless</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Size</h2>
+    <p>Książ is the <strong>largest castle in Silesia</strong> and the <strong>third-largest in Poland</strong>, after Malbork and Wawel. It has roughly <strong>400 rooms</strong> across about <strong>11,000 m²</strong> (about 118,000 sq ft) of floor area, surrounded by Książ Landscape Park, and welcomes more than 300,000 visitors a year.</p>
+  </div>
+</section>
+
+<section class="alt" id="underground">
+  <div class="wrap">
+    <h2>The Underground Beneath the Castle</h2>
+    <p>The unfinished underground complex beneath Książ has two levels:</p>
+  <div class="tbl"><table><thead><tr><th>Level</th><th>Depth</th><th>Extent</th><th>Features</th></tr></thead><tbody>
+   <tr><td><strong>Level 1</strong></td><td>~15 m</td><td>About 80 m of reinforced-concrete tunnel (~180 m², ~400 m³)</td><td>Links the castle and gardens to a hidden 35 m vertical elevator shaft (now filled with rubble) leading down to Level 2.</td></tr>
+   <tr><td><strong>Level 2</strong></td><td>~50–53 m below the courtyard</td><td>Roughly 950 m of tunnels (~3,200 m², ~13,000 m³), up to 5 m high and 5.6 m wide, about 75% reinforced concrete</td><td>Four large chambers, four hillside entry tunnels and two surface shafts. Part of the deep level houses a Polish Academy of Sciences geophysical observatory; a guided underground route about 50 m down has been open to visitors since 2018.</td></tr>
+  </tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lower Silesia Underground Network</h2>
+    <p>The <strong>Lower Silesia Underground Network</strong> is a plan for the <strong>restoration, stabilization and modern continuation</strong> of the historic tunnels of Lower Silesia: securing and repairing the old passages, making them safe for visitors, research and cultural use, and continuing the tunnel builds to link them into one connected network centred on Książ Castle.</p>
+  <div class="grid">
+   <div class="card"><h3>Restoration</h3><p>Repairing historic tunnel linings, entrances, shafts and chambers, and reopening routes that are currently blocked or filled.</p></div>
+   <div class="card"><h3>Stabilization</h3><p>Structural surveys, drainage and reinforcement to protect the tunnels, the castle above them and the surrounding gorge and forest.</p></div>
+   <div class="card crimson"><h3>Continuation</h3><p>Continuing the historic tunnel builds with new connecting passages between Książ Castle and the six Owl Mountains sites.</p></div>
+  </div>
+  <h3 style="margin-top:26px">The Six Owl Mountains Sites</h3>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Site</th><th>Role in the network</th><th>Google Maps</th></tr></thead><tbody>
+   <tr><td>1</td><td><strong>Jugowice Górne (Jawornik)</strong></td><td>Tunnel site in the northern Owl Mountains, toward Wałbrzych and Książ.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.7172,16.4044" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>2</td><td><strong>Włodarz</strong></td><td>One of the largest Owl Mountains complexes; a main southern anchor of the network.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.7031,16.4167" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>3</td><td><strong>Soboń</strong></td><td>Smaller tunnel site linking the central and southern complexes.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6928,16.4050" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>4</td><td><strong>Rzeczka</strong></td><td>Hillside tunnels and halls in the central Owl Mountains.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6808,16.4472" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>5</td><td><strong>Osówka</strong></td><td>Large complex with long galleries and surface structures; open to visitors today.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6736,16.4250" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+   <tr><td>6</td><td><strong>Gontowa (Sokolec)</strong></td><td>Tunnel site in the Owl Mountains completing the six-site ring.</td><td><a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=50.6514,16.4864" target="_blank" rel="noopener">Google Maps ↗</a></td></tr>
+  </tbody></table></div>
+  <p style="margin-top:14px">Together with the two levels beneath Książ Castle, these six sites form the historic core of the Lower Silesia Underground Network. See the <a class="inline" href="#network-map">map of the tunnel network</a> above.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="vr-band">
+      <div><h2>See it in 3D</h2><p>Optional: open Książ Castle &amp; the Lower Silesia Underground Network in the interactive 3D / VR world.</p></div>
+      <a class="btn btn-vr" href="/vr/?spot=ksiaz">Open in 3D / VR ↗</a>
+    </div>
+    <h2 style="margin-top:36px">Related</h2>
+    <div class="res-list">
+      <a class="res-link" href="/danubia/"><span>Danubia — European Federal Capital</span><span>→</span></a>
+      <a class="res-link" href="/franconia/"><span>Franconia — German-EU Capital</span><span>→</span></a>
+      <a class="res-link" href="/magdeburg/"><span>Magdeburg — Imperial Capital</span><span>→</span></a>
+      <a class="res-link" href="/map/"><span>2D Route &amp; Rail Map</span><span>→</span></a>
+      <a class="res-link" href="/projects/"><span>All Projects</span><span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="/">joshfreeman.org</a><a href="/projects/">All Projects</a><a href="/danubia/">Danubia</a><a href="/franconia/">Franconia</a><a href="/ksiaz/">Książ Castle</a><a href="mailto:josh@joshfreeman.org">Contact</a></div></footer>
+
+<script>
+(function(){
+  var SITES = [
+    {id:"ksiaz", n:"★", name:"Książ Castle", lat:50.8422, lon:16.2917, dist:"— (network anchor)", area:"Wałbrzych, Lower Silesia", note:"Anchor of the Lower Silesia Underground Network, on a rocky promontory above the Pełcznica gorge. Two underground levels lie beneath the castle: Level 1 at ~15 m and Level 2 at ~50 m. Restoration, stabilization and continuation corridors run south-southeast from here to the Owl Mountains."},
+    {id:"jugowice", n:"1", name:"Jugowice Górne (Jawornik)", lat:50.7172, lon:16.4044, dist:"16.0 km south-southeast", area:"Northern Owl Mountains", note:"Tunnel site in the northern Owl Mountains, the first of the six sites along the corridor from Książ Castle. Planned restoration of the historic tunnels and continuation of the corridor toward Włodarz and Soboń."},
+    {id:"wlodarz", n:"2", name:"Włodarz", lat:50.7031, lon:16.4167, dist:"17.8 km south-southeast", area:"Owl Mountains", note:"One of the largest Owl Mountains complexes and a main southern anchor of the network. Planned restoration and stabilization of its long galleries, linked to Jugowice Górne, Soboń and Rzeczka."},
+    {id:"sobon", n:"3", name:"Soboń", lat:50.6928, lon:16.4050, dist:"18.4 km south-southeast", area:"Owl Mountains", note:"Smaller tunnel site linking the central and southern complexes. Planned restoration of the historic passages and continuation of the links to Jugowice Górne, Włodarz and Osówka."},
+    {id:"rzeczka", n:"4", name:"Rzeczka", lat:50.6808, lon:16.4472, dist:"21.0 km south-southeast", area:"Central Owl Mountains", note:"Hillside tunnels and halls in the central Owl Mountains. Planned restoration of the entrances and galleries, linked to Włodarz, Osówka and Gontowa."},
+    {id:"osowka", n:"5", name:"Osówka", lat:50.6736, lon:16.4250, dist:"21.0 km south-southeast", area:"Owl Mountains", note:"Large complex with long rock-cut galleries and surface structures, open to visitors today. Planned restoration and stabilization, linked to Soboń, Rzeczka and Gontowa."},
+    {id:"gontowa", n:"6", name:"Gontowa (Sokolec)", lat:50.6514, lon:16.4864, dist:"25.3 km south-southeast", area:"Southern Owl Mountains", note:"Tunnel site in the southern Owl Mountains completing the six-site network. Planned restoration of the historic tunnels and continuation of the links to Rzeczka and Osówka."}
+  ];
+  function gm(s){return "https://www.google.com/maps/search/?api=1&query="+s.lat.toFixed(4)+","+s.lon.toFixed(4);}
+  function fmt(s){return s.lat.toFixed(4)+"° N, "+s.lon.toFixed(4)+"° E";}
+  var byId={}; SITES.forEach(function(s){byId[s.id]=s;});
+  var chips=document.getElementById("chips");
+  SITES.forEach(function(s){
+    var b=document.createElement("button"); b.type="button"; b.className="chip"; b.dataset.site=s.id;
+    b.textContent=(s.id==="ksiaz"?"★ ":"")+s.name; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){select(s.id);});
+    chips.appendChild(b);
+  });
+  var tb=document.querySelector("#sites-table tbody");
+  SITES.forEach(function(s){
+    var tr=document.createElement("tr"); if(s.id==="ksiaz") tr.className="ks";
+    tr.innerHTML="<td>"+s.n+"</td><td><button type='button' class='chip' data-site='"+s.id+"'>"+s.name+"</button></td><td>"+fmt(s)+"</td><td>"+s.dist+"</td><td><a class='gm' target='_blank' rel='noopener' href='"+gm(s)+"'>Google Maps ↗</a></td>";
+    tr.querySelector("button").addEventListener("click",function(){select(s.id); document.getElementById("site-panel").scrollIntoView({behavior:"smooth",block:"nearest"});});
+    tb.appendChild(tr);
+  });
+  function select(id){
+    var s=byId[id]; if(!s) return;
+    document.getElementById("sp-name").textContent=s.name;
+    document.getElementById("sp-coords").textContent=fmt(s);
+    document.getElementById("sp-dist").textContent=s.dist;
+    document.getElementById("sp-area").textContent=s.area;
+    document.getElementById("sp-note").textContent=s.note;
+    var a=document.getElementById("sp-gm"); a.href=gm(s); a.textContent="Open "+s.name+" in Google Maps ↗";
+    document.querySelectorAll(".site").forEach(function(g){g.classList.toggle("active",g.dataset.site===id);});
+    document.querySelectorAll(".chip[data-site]").forEach(function(c){ if(c.parentNode===chips) c.setAttribute("aria-pressed", c.dataset.site===id?"true":"false"); });
+  }
+  document.querySelectorAll(".site").forEach(function(g){
+    g.addEventListener("click",function(){select(g.dataset.site);});
+    g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); select(g.dataset.site);} });
+  });
+  select("ksiaz");
+})();
+</script>
+</body>
+</html>

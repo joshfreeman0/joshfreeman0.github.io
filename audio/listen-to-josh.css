@@ -1,0 +1,143 @@
+.jf-listen {
+  --jf-bg: rgba(255, 255, 255, 0.1);
+  --jf-border: rgba(255, 255, 255, 0.28);
+  --jf-ink: #f7f4ec;
+  --jf-muted: #d5deea;
+  --jf-accent: #d4aa37;
+  --jf-btn-bg: #d4aa37;
+  --jf-btn-ink: #13294b;
+  --jf-track: rgba(255, 255, 255, 0.22);
+  --jf-error: #f6df98;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  width: min(100%, 28.5rem);
+  margin-top: 1rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.4rem;
+  border: 1px solid var(--jf-border);
+  border-radius: 999px;
+  background: var(--jf-bg);
+  color: var(--jf-ink);
+  box-sizing: border-box;
+}
+.jf-listen *,
+.jf-listen *::before,
+.jf-listen *::after { box-sizing: border-box; }
+.jf-listen audio { display: none; }
+.jf-listen .jf-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.35rem 0.8rem 0.35rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--jf-btn-bg);
+  color: var(--jf-btn-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jf-listen .jf-listen-btn:hover { filter: brightness(1.06); }
+.jf-listen .jf-listen-btn:active { transform: scale(0.98); }
+.jf-listen .jf-listen-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.jf-listen .jf-listen-btn:focus-visible {
+  outline: 3px solid #0a5bd8;
+  outline-offset: 2px;
+}
+.jf-listen-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(19, 41, 75, 0.16);
+  flex: none;
+}
+.jf-listen-icon svg { width: 0.95rem; height: 0.95rem; display: block; }
+.jf-listen.is-playing .jf-listen-icon-play { display: none; }
+.jf-listen:not(.is-playing) .jf-listen-icon-pause { display: none; }
+.jf-listen-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.jf-listen-progress {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--jf-track);
+  overflow: hidden;
+  cursor: pointer;
+}
+.jf-listen-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--jf-accent);
+}
+.jf-listen-time {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--jf-muted);
+  white-space: nowrap;
+}
+.jf-listen-fallback {
+  flex: 1 1 100%;
+  margin: 0.1rem 0.35rem 0.25rem;
+  font-size: 0.8rem;
+  color: var(--jf-error);
+}
+.jf-listen.is-error { border-radius: 16px; }
+.jf-listen-noscript {
+  margin-top: 0.75rem;
+}
+.jf-listen-noscript audio { width: min(100%, 28.5rem); }
+
+.jf-listen[data-theme="gallery"] {
+  --jf-bg: #1b1b1b;
+  --jf-border: #333;
+  --jf-ink: #fff;
+  --jf-muted: #c8c8c8;
+  --jf-accent: #f0d078;
+  --jf-btn-bg: #f0d078;
+  --jf-btn-ink: #111;
+  --jf-track: #333;
+  --jf-error: #f0d078;
+  margin: 0 12px 4px;
+  width: min(calc(100% - 24px), 28.5rem);
+}
+.jf-listen[data-theme="gallery"] .jf-listen-icon { background: rgba(17, 17, 17, 0.18); }
+
+.jf-listen[data-theme="shop"] {
+  --jf-bg: rgba(255, 255, 255, 0.1);
+  --jf-border: rgba(255, 255, 255, 0.28);
+  --jf-ink: #f7f4ec;
+  --jf-muted: #d5deea;
+  --jf-accent: #d4aa37;
+  --jf-btn-bg: #d4aa37;
+  --jf-btn-ink: #13294b;
+  --jf-track: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 520px) {
+  .jf-listen {
+    border-radius: 16px;
+    width: 100%;
+    padding: 0.5rem;
+  }
+  .jf-listen[data-theme="gallery"] {
+    width: calc(100% - 24px);
+  }
+  .jf-listen .jf-listen-btn { width: 100%; justify-content: center; }
+  .jf-listen-meta { flex: 1 1 100%; padding: 0 0.25rem 0.15rem; }
+}

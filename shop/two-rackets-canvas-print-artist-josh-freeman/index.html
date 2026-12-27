@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Rackets — Canvas print · Josh Freeman</title>
+<meta name="description" content="Two Rackets canvas print by Josh Freeman. 8″×10″ $21.00, 16″×20″ $37.50. Printed to order. Ships in the United States.">
+<link rel="canonical" href="https://joshfreeman.org/shop/two-rackets-canvas-print-artist-josh-freeman/">
+<meta name="theme-color" content="#13294b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Freeman">
+<meta property="og:title" content="Two Rackets — Canvas print">
+<meta property="og:description" content="Two Rackets canvas print by Josh Freeman. 8″×10″ $21.00, 16″×20″ $37.50. Printed to order. Ships in the United States.">
+<meta property="og:url" content="https://joshfreeman.org/shop/two-rackets-canvas-print-artist-josh-freeman/">
+<meta property="og:image" content="https://cdn.shopify.com/s/files/1/0597/7764/6780/files/canvas-_in_-8x10-front-6ae160e3b90e7.jpg?v=1793155313">
+<meta property="og:image:alt" content="Two Rackets, Canvas print by Josh Freeman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two Rackets — Canvas print">
+<meta name="twitter:description" content="Two Rackets canvas print by Josh Freeman. 8″×10″ $21.00, 16″×20″ $37.50. Printed to order. Ships in the United States.">
+<meta name="twitter:image" content="https://cdn.shopify.com/s/files/1/0597/7764/6780/files/canvas-_in_-8x10-front-6ae160e3b90e7.jpg?v=1793155313">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/shop/product.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/shop/" aria-current="page">Shop</a>
+      <a href="/vr/?spot=world">World Map</a>
+    </div>
+    <div data-site-search="nav"></div>
+    <button type="button" class="cart-btn" id="open-cart" aria-haspopup="dialog" aria-controls="cart-drawer">Cart <span class="n" id="cart-count">0</span></button>
+  </div>
+</nav>
+<div class="wrap">
+  <a class="back" href="/shop/">← All Prints</a>
+  <div class="layout">
+    <section class="gallery" aria-label="Artwork photos">
+      <div class="stage">
+        <img id="hero" src="https://cdn.shopify.com/s/files/1/0597/7764/6780/files/canvas-_in_-8x10-front-6ae160e3b90e7.jpg?v=1793155313" alt="Two Rackets, Canvas print" decoding="async">
+        <button type="button" class="img-nav prev" id="prev" aria-label="Previous photo">‹</button>
+       <button type="button" class="img-nav next" id="next" aria-label="Next photo">›</button>
+      </div>
+      <div class="thumbs" role="list"><button type="button" data-img="0" aria-current="true" aria-label="Photo 1 of 2"><img src="https://cdn.shopify.com/s/files/1/0597/7764/6780/files/canvas-_in_-8x10-front-6ae160e3b90e7.jpg?v=1793155313" alt=""></button><button type="button" data-img="1" aria-current="false" aria-label="Photo 2 of 2"><img src="https://cdn.shopify.com/s/files/1/0597/7764/6780/files/people-mockup-06-two-rackets.jpg?v=1793160880" alt=""></button></div>
+    </section>
+    <section class="panel">
+      <span class="badge painting">Painting</span>
+      <h1>Two Rackets</h1>
+      <p class="type-line">Canvas print by Josh Freeman</p>
+      <p class="price" id="price">$21.00</p>
+      <p class="sku" id="sku">SKU 6261449_19293</p>
+      <div class="field"><label for="variant">Size</label>
+        <select class="variant" id="variant"><option value="0">8″×10″ — $21.00</option><option value="1">16″×20″ — $37.50</option></select></div>
+      <div class="actions">
+        <button type="button" class="buy" id="buy">Buy now with Stripe</button>
+        <button type="button" class="add" id="add">Add to cart</button>
+        <button type="button" class="share" id="share">Copy link</button>
+      </div>
+      <p class="buy-error" id="buy-error" hidden role="alert"></p>
+      <p class="note">Printed to order. US shipping is calculated at checkout. Prices are in US dollars.</p>
+    </section>
+  </div>
+  <footer>
+    <div>Prints and goods by Josh Freeman.</div>
+    <div><a href="/shop/">All Prints</a> · <a href="/gallery/">Gallery</a> · <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+  </footer>
+</div>
+<dialog class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+  <div class="drawer-inner">
+    <div class="drawer-head">
+      <h2 id="cart-title">Cart</h2>
+      <button type="button" class="icon-btn" id="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <p id="cart-empty" class="cart-empty" hidden>Your cart is empty. Add a print or a piece of merch to check out.</p>
+    <div id="cart-lines"></div>
+    <div class="cart-foot" id="cart-foot" hidden>
+      <div class="subrow"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <p class="ship">US shipping is calculated at checkout and is not included in this subtotal.</p>
+      <p class="cart-error" id="cart-error" hidden role="alert"></p>
+      <button type="button" class="checkout" id="checkout">Checkout with Stripe</button>
+    </div>
+  </div>
+</dialog>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<noscript>
+  <p class="note">Two Rackets is available from the <a href="/shop/">shop</a>. Enable JavaScript to choose a size and check out.</p>
+</noscript>
+<script>window.JF_PRODUCT = {"handle":"two-rackets-canvas-print-artist-josh-freeman","name":"Two Rackets","badge":"Painting","typeLine":"Canvas print","variants":[{"title":"8″×10″","cents":2100,"sku":"6261449_19293"},{"title":"16″×20″","cents":3750,"sku":"6261449_6"}],"images":["https://cdn.shopify.com/s/files/1/0597/7764/6780/files/canvas-_in_-8x10-front-6ae160e3b90e7.jpg?v=1793155313","https://cdn.shopify.com/s/files/1/0597/7764/6780/files/people-mockup-06-two-rackets.jpg?v=1793160880"]};</script>
+<script src="/search.js" defer></script>
+<script src="/shop/product.js" defer></script>
+</body>
+</html>

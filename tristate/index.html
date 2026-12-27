@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>Tristate City Network — A European Metropolis</title>
+<meta name="description" content="Interactive map of the Tristate City Network: a polycentric European metropolis of 30M+ people spanning the Netherlands, Flanders (Belgium), North Rhine-Westphalia (Germany) and Lille (France), with 24 cities, the mega-ports of Rotterdam and Antwerp, high-speed rail and the Rhine, Maas and Scheldt waterways.">
+<link rel="canonical" href="https://joshfreeman.org/tristate/">
+<meta name="theme-color" content="#04121a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tristate City Network — A European Metropolis">
+<meta property="og:description" content="Interactive map: 24 cities, mega-ports Rotterdam &amp; Antwerp, high-speed rail corridors and waterways across NL, BE, DE and FR.">
+<meta property="og:url" content="https://joshfreeman.org/tristate/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2304121a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%231f8f4a' fill-opacity='.6' stroke='%234ade80' stroke-width='3'/%3E%3Cpath d='M14 40 L32 22 L50 40' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+:root{--bg:#04121a;--panel:rgba(5,20,30,.92);--line:rgba(120,220,200,.25);--emerald:#34d399;--cyan:#22d3ee;--text:#e6f4f1;--muted:#9fc3bd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+#map{position:absolute;inset:0;background:#04121a}
+.leaflet-container{background:#04121a;font:inherit}
+.leaflet-control-attribution{background:rgba(4,18,26,.7)!important;color:#8fb3ad!important;font-size:10px}
+.leaflet-control-attribution a{color:#a9d8d0!important}
+.leaflet-bar a{background:#0a2230!important;color:#dff7f2!important;border-color:var(--line)!important}
+.leaflet-control-layers{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#07202c;color:var(--text);box-shadow:0 4px 18px rgba(0,0,0,.6);border:1px solid var(--line)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.4}
+.leaflet-popup-content b{color:var(--cyan)}
+.pop-role{color:#d5efe9}
+.pop-meta{color:var(--muted);font-size:12px;margin-top:4px}
+.city-label{background:transparent;border:0;box-shadow:none;color:#f2fffc;font-weight:700;text-shadow:0 0 3px #021018,0 0 6px #021018,0 0 2px #021018;padding:0;white-space:nowrap}
+.city-label:before{display:none}
+.city-label.core{font-size:13px;letter-spacing:.3px;text-transform:uppercase}
+.city-label.sec{font-size:11px;font-weight:600;color:#d7f3ee}
+.city-label.apt{font-size:10px;font-weight:500;color:#bfe9ff}
+.badge{display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:13px;line-height:1;border:2px solid #fff}
+.badge.port{background:#f59e0b;box-shadow:0 0 10px 3px rgba(245,158,11,.75);width:24px;height:24px}
+.badge.cap{background:#C59B27;border-color:#9E1B32;box-shadow:0 0 12px 4px rgba(197,155,39,.8);width:28px;height:28px;font-size:16px;color:#13294B}
+.badge.uk{background:#13294B;border-color:#C59B27;box-shadow:0 0 10px 3px rgba(197,155,39,.7);width:26px;height:26px;color:#f5d77a}
+.city-label.cap{font-size:13px;letter-spacing:.3px;color:#ffe9a8;text-transform:uppercase}
+.btn.gold{background:linear-gradient(90deg,#9E1B32,#C59B27);border-color:#f5c542}
+.badge.air{background:#0ea5e9;box-shadow:0 0 10px 3px rgba(14,165,233,.7);width:22px;height:22px;font-size:12px}
+#hud{position:absolute;z-index:1000;top:max(10px,env(safe-area-inset-top));left:10px;width:min(360px,calc(100vw - 70px));background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.5);overflow:hidden}
+#hud header{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;user-select:none}
+#hud h1{margin:0;font-size:15px;line-height:1.2;letter-spacing:.4px;flex:1}
+#hud h1 span{display:block;font-size:11px;font-weight:600;color:var(--cyan);letter-spacing:1.2px;margin-top:2px}
+#toggleBtn{background:#0d2d3a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+#panel{padding:0 12px 12px;max-height:calc(100dvh - 90px);overflow:auto;-webkit-overflow-scrolling:touch}
+#hud.collapsed #panel{display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}
+.stat{background:rgba(20,60,70,.45);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.stat b{display:block;font-size:15px;color:var(--emerald)}
+.stat span{font-size:11px;color:var(--muted)}
+.stat.wide{grid-column:1 / -1}
+.stat.wide b{font-size:13px;color:var(--text)}
+h2{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin:12px 0 6px}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.layers label{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 0;cursor:pointer}
+.layers input{accent-color:#22d3ee;width:16px;height:16px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+select{width:100%;background:#0a2230;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#0a2230;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chip.on{background:#0e7490;border-color:#22d3ee}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btn{display:block;text-align:center;text-decoration:none;background:#0b3a4a;color:#eafffb;border:1px solid rgba(34,211,238,.45);border-radius:9px;padding:9px 10px;font-size:13px;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,#0e7490,#0891b2)}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45;margin:6px 0 0}
+.note a{color:#9fe8f5}
+footer.links{margin-top:10px;font-size:12px;color:var(--muted)}
+footer.links a{color:#a9d8d0;margin-right:10px}
+#legend{position:absolute;z-index:900;right:10px;bottom:max(22px,env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11px;line-height:1.6;pointer-events:none}
+#legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#legend .dot{width:10px;height:10px;border-radius:50%}
+@media (max-width:700px){#legend{display:none}#hud{width:calc(100vw - 66px)}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Map of the Tristate City Network"></div>
+
+<section id="hud" class="collapsed" aria-label="Tristate City Network information and controls">
+  <header id="hudHead">
+    <h1>TRISTATE CITY NETWORK<span>A EUROPEAN METROPOLIS</span></h1>
+    <button id="toggleBtn" type="button" aria-expanded="false" aria-controls="panel">Info ▾</button>
+  </header>
+  <div id="panel">
+    <div class="stats">
+      <div class="stat"><b>30M+</b><span>Population</span></div>
+      <div class="stat"><b>&gt;€1.5T</b><span>GDP (est.)</span></div>
+      <div class="stat wide"><b>Mega-Ports: Rotterdam, Antwerp</b><span>Key Industries: High-Tech, Logistics, Energy, Agri-Food</span></div>
+      <div class="stat wide"><b>Capital: Rhenania (NL3 Groene Hart Oval)</b><span>8 × 5 km Western Day Capital · Oude Rijn, halfway between Zoetermeer and Utrecht</span></div>
+      <div class="stat wide"><b>Direct Rhenania ↔ Albion North Sea HSR</b><span>~420 km straight-line undersea corridor · under 1h 30m at 320 km/h · Rhenania → The Hague / Scheveningen Portal → North Sea Direct Tunnel → Suffolk / Lowestoft → Cambridge / Peterborough → Albion</span></div>
+      <div class="stat wide"><b>Rhenania ↔ Nordia HSR</b><span>~719 km · ~2h 15m at 320 km/h · Rhenania → Bremen → Hamburg → Fehmarn Belt → Copenhagen → Nordia, Øresund (<a href="/map/?view=rn">unified map</a>)</span></div>
+      <div class="stat wide"><b>Albion ↔ Stavanger ↔ Nordia HSR</b><span>~1,595 km · ~4h 59m at 320 km/h · Albion → Holderness / East Yorkshire coast → North Sea → Stavanger → Oslo → Gothenburg → Nordia, Øresund (<a href="/map/?view=asn">unified map</a>)</span></div>
+      <div class="stat wide"><b>Southern Channel Tunnel HSR</b><span>Albion → London St Pancras → Channel Tunnel → Lille → Brussels → Antwerp → Rotterdam → Rhenania</span></div>
+      <div class="stat wide"><b>HSR Connections: Paris, London, Frankfurt</b><span>Netherlands · Flanders (Belgium) · North Rhine-Westphalia (Germany) · Lille (France)</span></div>
+    </div>
+
+    <h2>Layers</h2>
+    <div class="layers" id="layers">
+      <label><input type="checkbox" data-layer="region" checked><span class="sw" style="background:#34d399"></span>Region boundary</label>
+      <label><input type="checkbox" data-layer="core" checked><span class="sw dot" style="background:#22d3ee;border-radius:50%"></span>Core nodes</label>
+      <label><input type="checkbox" data-layer="secondary" checked><span class="sw" style="background:#e6fffb;border-radius:50%"></span>Secondary cities</label>
+      <label><input type="checkbox" data-layer="ports" checked><span class="sw" style="background:#f59e0b;border-radius:50%"></span>Ports &amp; airports</label>
+      <label><input type="checkbox" data-layer="hsr" checked><span class="sw" style="background:#22d3ee"></span>High-speed rail</label>
+      <label><input type="checkbox" data-layer="express" checked><span class="sw" style="background:#f5c542"></span>Direct North Sea &amp; Channel Tunnel HSR</label>
+      <label><input type="checkbox" data-layer="nordic" checked><span class="sw" style="background:#00e5ff"></span>Rhenania ↔ Nordia &amp; Albion ↔ Stavanger ↔ Nordia HSR</label>
+      <label><input type="checkbox" data-layer="capitals" checked><span class="sw" style="background:#C59B27;border-radius:50%"></span>Capitals &amp; Rhenania Oval</label>
+      <label><input type="checkbox" data-layer="water" checked><span class="sw" style="background:#bae6fd"></span>Waterways</label>
+      <label><input type="checkbox" data-layer="labels" checked><span class="sw" style="background:#94a3b8"></span>City labels</label>
+    </div>
+
+    <h2>Show</h2>
+    <div class="chips" id="chips">
+      <button class="chip on" type="button" data-filter="all">All</button>
+      <button class="chip" type="button" data-filter="core">Core nodes</button>
+      <button class="chip" type="button" data-filter="Netherlands">Netherlands</button>
+      <button class="chip" type="button" data-filter="Belgium">Belgium</button>
+      <button class="chip" type="button" data-filter="Germany">Germany</button>
+      <button class="chip" type="button" data-filter="France">France</button>
+    </div>
+
+    <h2>Jump to a city</h2>
+    <select id="jump" aria-label="Jump to a city"><option value="">Choose a city or airport…</option></select>
+    <div class="btns" style="margin-top:6px">
+      <button class="btn gold" type="button" id="viewExpress">🚄 View full Albion → NL3 Express HSR</button>
+      <button class="btn" type="button" id="jumpNl3">★ Rhenania (NL3 Groene Hart Oval · Tristate Capital)</button>
+      <button class="btn" type="button" id="jumpAlbion">Albion · UK Federal Capital</button>
+    </div>
+
+    <h2>Google Maps &amp; Google Earth</h2>
+    <div class="btns">
+      <a class="btn primary" id="gmaps" href="https://www.google.com/maps/dir/Amsterdam,+Netherlands/Rotterdam,+Netherlands/Antwerp,+Belgium/Brussels,+Belgium/Lille,+France" target="_blank" rel="noopener">Open corridor in Google Maps</a>
+      <a class="btn" id="gmapsView" href="https://www.google.com/maps/@51.80,5.60,8z" target="_blank" rel="noopener">Google Maps: Tristate region view</a>
+      <a class="btn" id="kml" href="tristate-city-network.kml" download="tristate-city-network.kml">Download full KML (everything)</a>
+      <a class="btn" href="https://earth.google.com/web/" target="_blank" rel="noopener">Open Google Earth Web</a>
+    </div>
+    <p class="note">Google Maps can't draw custom regions or rail lines from a link, so the corridor link shows the Amsterdam → Rotterdam → Antwerp → Brussels → Lille route. To highlight <b>everything</b> (green region, all 24 cities, ports, airports, high-speed rail and waterways), download the KML and import it into <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Google My Maps</a> (Create a new map → Import), or open it in Google Earth Web (Projects → Open → Import KML file).</p>
+
+    <footer class="links"><a href="/map/">Unified Capital Quartet Map</a><a href="https://joshfreeman.org/albion/">Albion</a><a href="https://joshfreeman.org/nordia/">Nordia</a><a href="https://joshfreeman.org/danubia/">Danubia</a><a href="https://joshfreeman.org/vr/?spot=rhenania">VR: NL3 Capital</a><a href="https://joshfreeman.org/vr/">VR</a><a href="https://joshfreeman.org/">joshfreeman.org</a></footer>
+  </div>
+</section>
+
+<div id="legend">
+  <div><i class="dot" style="background:#22d3ee;box-shadow:0 0 6px #22d3ee"></i>Core city node</div>
+  <div><i class="dot" style="background:#e6fffb"></i>Secondary city</div>
+  <div><i class="dot" style="background:#f59e0b"></i>Mega-port &nbsp;<i class="dot" style="background:#0ea5e9"></i>Airport</div>
+  <div><i style="background:#22d3ee"></i>High-speed rail</div>
+  <div><i style="background:#f5c542;box-shadow:0 0 6px #f5c542"></i>Direct North Sea &amp; Channel Tunnel HSR</div>
+  <div><i class="dot" style="background:#C59B27;border:1.5px solid #9E1B32"></i>Rhenania (NL3 Oval capital) &nbsp;<i class="dot" style="background:#13294B;border:1.5px solid #C59B27"></i>Albion</div>
+  <div><i style="background:#9E1B32"></i>Rhenania Oval boundary (8 × 5 km)</div>
+  <div><i style="background:#bae6fd"></i>Waterway</div>
+  <div><i style="background:#34d399"></i>Tristate region</div>
+</div>
+
+<script>
+
+const CITIES = [
+  { id:"amsterdam", name:"Amsterdam", lat:52.3676, lng:4.9041, country:"Netherlands", region:"North Holland", core:true, role:"Core city node and northern gateway; finance, trade and Schiphol airport", industries:"Finance, trade, logistics, tech", links:"HSR to Rotterdam and Utrecht; Schiphol; North Sea Canal" },
+  { id:"the-hague", name:"The Hague", lat:52.0705, lng:4.3007, country:"Netherlands", region:"South Holland", core:true, role:"Core city node; seat of the Dutch government and international courts", industries:"Government, international law, services", links:"Rail to Rotterdam and Amsterdam; Rotterdam/The Hague Airport nearby" },
+  { id:"rotterdam", name:"Rotterdam", lat:51.9244, lng:4.4777, country:"Netherlands", region:"South Holland", core:true, port:true, role:"Core city node and mega-port, Europe's largest seaport", industries:"Logistics, energy, petrochemicals, shipping", links:"Mega-port; HSR to Amsterdam and Antwerp; Rhine and Maas delta" },
+  { id:"utrecht", name:"Utrecht", lat:52.0907, lng:5.1214, country:"Netherlands", region:"Utrecht", core:true, role:"Core city node and the central rail hub of the Netherlands", industries:"Services, life sciences, education", links:"Rail to Amsterdam, Arnhem and Rotterdam" },
+  { id:"eindhoven", name:"Eindhoven", lat:51.4416, lng:5.4697, country:"Netherlands", region:"North Brabant", core:true, role:"Core city node; Brainport high-tech region", industries:"High-tech, semiconductors, design", links:"Rail to Tilburg, the Randstad and the Ruhr" },
+  { id:"antwerp", name:"Antwerp", lat:51.2194, lng:4.4025, country:"Belgium", region:"Flanders", core:true, port:true, role:"Core city node and mega-port on the Scheldt", industries:"Logistics, petrochemicals, diamonds", links:"Mega-port; HSR to Rotterdam and Brussels; Scheldt" },
+  { id:"brussels", name:"Brussels", lat:50.8503, lng:4.3517, country:"Belgium", region:"Brussels-Capital", core:true, role:"Core city node; capital of Belgium and seat of EU institutions", industries:"EU institutions, government, services", links:"HSR to Antwerp, Lille (Paris, London) and Liège–Aachen–Cologne" },
+  { id:"lille", name:"Lille", lat:50.6292, lng:3.0573, country:"France", region:"Hauts-de-France", core:true, role:"Core city node; French gateway of the network", industries:"Services, retail, logistics", links:"HSR to Brussels, Paris and London" },
+  { id:"dusseldorf", name:"Düsseldorf", lat:51.2277, lng:6.7735, country:"Germany", region:"North Rhine-Westphalia", core:true, role:"Core city node; capital of North Rhine-Westphalia", industries:"Trade fairs, business services, fashion", links:"HSR to Duisburg and Cologne; Düsseldorf Airport; Rhine" },
+  { id:"cologne", name:"Cologne", lat:50.9375, lng:6.9603, country:"Germany", region:"North Rhine-Westphalia", core:true, role:"Core city node and major rail junction on the Rhine", industries:"Media, insurance, trade fairs", links:"HSR to Düsseldorf, Bonn (Frankfurt) and Aachen (Brussels); Rhine" },
+  { id:"dortmund", name:"Dortmund", lat:51.5136, lng:7.4653, country:"Germany", region:"North Rhine-Westphalia (Ruhr)", core:true, role:"Core city node at the eastern end of the Ruhr", industries:"Logistics, tech, industry", links:"Rail to Essen and Duisburg" },
+  { id:"groningen", name:"Groningen", lat:53.2194, lng:6.5665, country:"Netherlands", region:"Groningen", core:false, role:"Secondary network city in the northern Netherlands", industries:"Energy, education, agri-food", links:"Rail south toward the Randstad" },
+  { id:"arnhem", name:"Arnhem", lat:51.9851, lng:5.8987, country:"Netherlands", region:"Gelderland", core:false, role:"Secondary network city on the route between Utrecht and the Ruhr", industries:"Energy, services", links:"Rail Utrecht–Duisburg; Lower Rhine" },
+  { id:"tilburg", name:"Tilburg", lat:51.5555, lng:5.0913, country:"Netherlands", region:"North Brabant", core:false, role:"Secondary network city between the Randstad and Eindhoven", industries:"Logistics, industry", links:"Rail to Rotterdam, Breda and Eindhoven" },
+  { id:"bruges", name:"Bruges", lat:51.2093, lng:3.2247, country:"Belgium", region:"Flanders", core:false, role:"Secondary network city in western Flanders", industries:"Tourism, port of Zeebrugge nearby", links:"Rail to Ghent" },
+  { id:"ghent", name:"Ghent", lat:51.0543, lng:3.7174, country:"Belgium", region:"Flanders", core:false, role:"Secondary network city and port on the Scheldt", industries:"Port industry, biotech, agri-food", links:"Rail to Bruges, Antwerp and Brussels; Scheldt" },
+  { id:"maastricht", name:"Maastricht", lat:50.8514, lng:5.6910, country:"Netherlands", region:"Limburg", core:false, role:"Secondary network city on the Maas near the Belgian and German borders", industries:"Services, education, cross-border trade", links:"Rail to Liège and Eindhoven; Maas" },
+  { id:"liege", name:"Liège", lat:50.6326, lng:5.5797, country:"Belgium", region:"Wallonia (Liège)", core:false, role:"Secondary network city and inland port on the Maas", industries:"Logistics, industry", links:"HSR Brussels–Aachen–Cologne; Maas" },
+  { id:"aachen", name:"Aachen", lat:50.7753, lng:6.0839, country:"Germany", region:"North Rhine-Westphalia", core:false, role:"Secondary network city on the Belgian–Dutch border", industries:"Engineering, research", links:"HSR Liège–Cologne" },
+  { id:"bonn", name:"Bonn", lat:50.7374, lng:7.0982, country:"Germany", region:"North Rhine-Westphalia", core:false, role:"Secondary network city on the Rhine, south of Cologne", industries:"UN agencies, government, services", links:"HSR Cologne toward Frankfurt; Rhine" },
+  { id:"duisburg", name:"Duisburg", lat:51.4344, lng:6.7623, country:"Germany", region:"North Rhine-Westphalia (Ruhr)", core:false, role:"Secondary network city with the world's largest inland port", industries:"Logistics, steel, inland shipping", links:"Rail Arnhem–Düsseldorf and Duisburg–Essen–Dortmund; Rhine and Ruhr" },
+  { id:"essen", name:"Essen", lat:51.4556, lng:7.0116, country:"Germany", region:"North Rhine-Westphalia (Ruhr)", core:false, role:"Secondary network city in the central Ruhr", industries:"Energy, industry, services", links:"Rail Duisburg–Dortmund" },
+  { id:"wuppertal", name:"Wuppertal", lat:51.2562, lng:7.1508, country:"Germany", region:"North Rhine-Westphalia", core:false, role:"Secondary network city between Düsseldorf and the Ruhr", industries:"Industry, engineering", links:"Rail to Düsseldorf, Essen and Cologne" },
+  { id:"munster", name:"Münster", lat:51.9607, lng:7.6261, country:"Germany", region:"North Rhine-Westphalia (Westphalia)", core:false, role:"Secondary network city in northern Westphalia", industries:"Services, education, agri-food", links:"Rail to the Ruhr" }
+];
+const AIRPORTS = [
+  { id:"apt-schiphol", name:"Amsterdam Schiphol", lat:52.3105, lng:4.7683, country:"Netherlands", serves:"Amsterdam and the Randstad; main international hub" },
+  { id:"apt-rth", name:"Rotterdam/The Hague Airport", lat:51.9569, lng:4.4372, country:"Netherlands", serves:"Rotterdam and The Hague" },
+  { id:"apt-dus", name:"Düsseldorf Airport", lat:51.2895, lng:6.7668, country:"Germany", serves:"Düsseldorf and the Rhine-Ruhr" }
+];
+// [lat, lng] paths
+const HSR = [
+  { name:"Amsterdam – Rotterdam – Antwerp – Brussels – Lille", pts:[[52.3676,4.9041],[51.9244,4.4777],[51.2194,4.4025],[50.8503,4.3517],[50.6292,3.0573]] },
+  { name:"Amsterdam – Utrecht – Arnhem – Duisburg – Düsseldorf – Cologne – Bonn", pts:[[52.3676,4.9041],[52.0907,5.1214],[51.9851,5.8987],[51.4344,6.7623],[51.2277,6.7735],[50.9375,6.9603],[50.7374,7.0982]] },
+  { name:"Brussels – Liège – Aachen – Cologne", pts:[[50.8503,4.3517],[50.6326,5.5797],[50.7753,6.0839],[50.9375,6.9603]] },
+  { name:"Duisburg – Essen – Dortmund", pts:[[51.4344,6.7623],[51.4556,7.0116],[51.5136,7.4653]] }
+];
+const GATEWAYS = [
+  { name:"Lille → London (Channel Tunnel)", pts:[[50.6292,3.0573],[50.72,2.75],[50.80,2.45]] },
+  { name:"Lille → Paris", pts:[[50.6292,3.0573],[50.40,2.85],[50.15,2.62]] },
+  { name:"Bonn → Frankfurt", pts:[[50.7374,7.0982],[50.55,7.15],[50.36,7.22]] }
+];
+const WATER = [
+  { name:"Rhine", pts:[[52.08,5.95],[51.95,6.10],[51.84,6.30],[51.66,6.55],[51.48,6.72],[51.4344,6.7623],[51.33,6.74],[51.2277,6.7735],[51.06,6.90],[50.9375,6.9603],[50.80,7.05],[50.7374,7.0982],[50.55,7.20],[50.36,7.30]] },
+  { name:"Maas (Meuse)", pts:[[51.82,4.95],[51.75,5.30],[51.72,5.65],[51.60,5.90],[51.40,6.05],[51.20,5.95],[51.00,5.80],[50.8514,5.6910],[50.74,5.66],[50.6326,5.5797],[50.48,5.62]] },
+  { name:"Scheldt", pts:[[51.05,3.7174],[51.12,3.90],[51.17,4.10],[51.2194,4.4025],[51.30,4.29],[51.40,4.20],[51.43,3.95],[51.40,3.65]] }
+];
+
+// NL3 Groene Hart Oval (8 × 5 km Western Day Capital) boundary — exact polygon from the NL3 oval KML
+const NL3_OVAL = [[52.107468, 4.8], [52.107454, 4.802041], [52.107413, 4.804079], [52.107345, 4.806112], [52.107249, 4.808138], [52.107127, 4.810154], [52.106977, 4.812158], [52.1068, 4.814146], [52.106598, 4.816118], [52.106368, 4.81807], [52.106113, 4.82], [52.105832, 4.821905], [52.105525, 4.823784], [52.105194, 4.825634], [52.104838, 4.827452], [52.104458, 4.829238], [52.104054, 4.830987], [52.103627, 4.832699], [52.103177, 4.834371], [52.102705, 4.836001], [52.102211, 4.837587], [52.101697, 4.839127], [52.101162, 4.84062], [52.100607, 4.842063], [52.100034, 4.843455], [52.099442, 4.844795], [52.098833, 4.846079], [52.098206, 4.847307], [52.097564, 4.848478], [52.096906, 4.84959], [52.096234, 4.850641], [52.095548, 4.85163], [52.094849, 4.852557], [52.094139, 4.85342], [52.093417, 4.854217], [52.092684, 4.854949], [52.091943, 4.855613], [52.091193, 4.85621], [52.090435, 4.856738], [52.089671, 4.857197], [52.088902, 4.857587], [52.088127, 4.857906], [52.087349, 4.858155], [52.086567, 4.858333], [52.085784, 4.858439], [52.085, 4.858475], [52.084216, 4.858439], [52.083433, 4.858333], [52.082651, 4.858155], [52.081873, 4.857906], [52.081098, 4.857587], [52.080329, 4.857197], [52.079565, 4.856738], [52.078807, 4.85621], [52.078057, 4.855613], [52.077316, 4.854949], [52.076583, 4.854217], [52.075861, 4.85342], [52.075151, 4.852557], [52.074452, 4.85163], [52.073766, 4.850641], [52.073094, 4.84959], [52.072436, 4.848478], [52.071794, 4.847307], [52.071167, 4.846079], [52.070558, 4.844795], [52.069966, 4.843455], [52.069393, 4.842063], [52.068838, 4.84062], [52.068303, 4.839127], [52.067789, 4.837587], [52.067295, 4.836001], [52.066823, 4.834371], [52.066373, 4.832699], [52.065946, 4.830987], [52.065542, 4.829238], [52.065162, 4.827452], [52.064806, 4.825634], [52.064475, 4.823784], [52.064168, 4.821905], [52.063887, 4.82], [52.063632, 4.81807], [52.063402, 4.816118], [52.0632, 4.814146], [52.063023, 4.812158], [52.062873, 4.810154], [52.062751, 4.808138], [52.062655, 4.806112], [52.062587, 4.804079], [52.062546, 4.802041], [52.062532, 4.8], [52.062546, 4.797959], [52.062587, 4.795921], [52.062655, 4.793888], [52.062751, 4.791862], [52.062873, 4.789846], [52.063023, 4.787842], [52.0632, 4.785854], [52.063402, 4.783882], [52.063632, 4.78193], [52.063887, 4.78], [52.064168, 4.778095], [52.064475, 4.776216], [52.064806, 4.774366], [52.065162, 4.772548], [52.065542, 4.770762], [52.065946, 4.769013], [52.066373, 4.767301], [52.066823, 4.765629], [52.067295, 4.763999], [52.067789, 4.762413], [52.068303, 4.760873], [52.068838, 4.75938], [52.069393, 4.757937], [52.069966, 4.756545], [52.070558, 4.755205], [52.071167, 4.753921], [52.071794, 4.752693], [52.072436, 4.751522], [52.073094, 4.75041], [52.073766, 4.749359], [52.074452, 4.74837], [52.075151, 4.747443], [52.075861, 4.74658], [52.076583, 4.745783], [52.077316, 4.745051], [52.078057, 4.744387], [52.078807, 4.74379], [52.079565, 4.743262], [52.080329, 4.742803], [52.081098, 4.742413], [52.081873, 4.742094], [52.082651, 4.741845], [52.083433, 4.741667], [52.084216, 4.741561], [52.085, 4.741525], [52.085784, 4.741561], [52.086567, 4.741667], [52.087349, 4.741845], [52.088127, 4.742094], [52.088902, 4.742413], [52.089671, 4.742803], [52.090435, 4.743262], [52.091193, 4.74379], [52.091943, 4.744387], [52.092684, 4.745051], [52.093417, 4.745783], [52.094139, 4.74658], [52.094849, 4.747443], [52.095548, 4.74837], [52.096234, 4.749359], [52.096906, 4.75041], [52.097564, 4.751522], [52.098206, 4.752693], [52.098833, 4.753921], [52.099442, 4.755205], [52.100034, 4.756545], [52.100607, 4.757937], [52.101162, 4.75938], [52.101697, 4.760873], [52.102211, 4.762413], [52.102705, 4.763999], [52.103177, 4.765629], [52.103627, 4.767301], [52.104054, 4.769013], [52.104458, 4.770762], [52.104838, 4.772548], [52.105194, 4.774366], [52.105525, 4.776216], [52.105832, 4.778095], [52.106113, 4.78], [52.106368, 4.78193], [52.106598, 4.783882], [52.1068, 4.785854], [52.106977, 4.787842], [52.107127, 4.789846], [52.107249, 4.791862], [52.107345, 4.793888], [52.107413, 4.795921], [52.107454, 4.797959], [52.107468, 4.8]];
+const NL3_STONES = [["Boundary Stone W-01", 52.107468, 4.8], ["Boundary Stone W-02", 52.106702, 4.815134], ["Boundary Stone W-03", 52.104458, 4.829238], ["Boundary Stone W-04", 52.100887, 4.841348], ["Boundary Stone W-05", 52.096234, 4.850641], ["Boundary Stone W-06", 52.090815, 4.856483], ["Boundary Stone W-07", 52.085, 4.858475], ["Boundary Stone W-08", 52.079185, 4.856483], ["Boundary Stone W-09", 52.073766, 4.850641], ["Boundary Stone W-10", 52.069113, 4.841348], ["Boundary Stone W-11", 52.065542, 4.829238], ["Boundary Stone W-12", 52.063298, 4.815134], ["Boundary Stone W-13", 52.062532, 4.8], ["Boundary Stone W-14", 52.063298, 4.784866], ["Boundary Stone W-15", 52.065542, 4.770762], ["Boundary Stone W-16", 52.069113, 4.758652], ["Boundary Stone W-17", 52.073766, 4.749359], ["Boundary Stone W-18", 52.079185, 4.743517], ["Boundary Stone W-19", 52.085, 4.741525], ["Boundary Stone W-20", 52.090815, 4.743517], ["Boundary Stone W-21", 52.096234, 4.749359], ["Boundary Stone W-22", 52.100887, 4.758652], ["Boundary Stone W-23", 52.104458, 4.770762], ["Boundary Stone W-24", 52.106702, 4.784866]];
+const NL3_CENTER = [52.0850, 4.8000];
+const ALBION = [52.4956, -1.3206];
+const ST_PANCRAS = [51.5319, -0.1263];
+const DIRECT_HSR = { name:"Direct Rhenania ↔ Albion North Sea HSR", pts:[[52.085, 4.8], [52.095, 4.26], [52.16, 3.0], [52.23, 1.73], [52.36, 0.25], [52.4956, -1.3206]] };
+const EXPRESS = { name:"Albion ↔ Rhenania Continental Channel Tunnel HSR", pts:[[52.4956, -1.3206], [52.3, -1.05], [52.04, -0.76], [51.5319, -0.1263], [51.4, 0.35], [51.25, 0.75], [51.097, 1.132], [51.02, 1.45], [50.928, 1.815], [50.78, 2.45], [50.6292, 3.0573], [50.8503, 4.3517], [51.2194, 4.4025], [51.9244, 4.4777], [52.085, 4.8]] };
+
+const REGION = {"type":"Feature","properties":{"name":"Tristate City Network region"},"geometry":{"type":"MultiPolygon","coordinates":[[[[3.313,50.523],[3.617,50.491],[3.654,50.462],[3.718,50.327],[4.029,50.358],[4.187,50.236],[4.205,50.08],[4.142,49.979],[3.549,50.054],[3.174,50.011],[3.092,50.054],[2.9,50.046],[2.739,50.117],[2.416,50.101],[2.439,50.218],[2.116,50.207],[1.839,50.345],[1.644,50.35],[1.573,50.454],[1.606,50.841],[2.094,51],[2.548,51.09],[3.11,51.312],[3.365,51.371],[3.549,51.402],[3.804,51.342],[3.98,51.389],[4.243,51.355],[4.243,51.376],[3.774,51.421],[3.575,51.498],[3.635,51.569],[3.857,51.585],[3.838,51.758],[4.044,51.853],[3.999,51.972],[4.127,52.001],[4.374,52.187],[4.494,52.327],[4.562,52.439],[4.61,52.574],[4.73,53.056],[4.82,53.157],[4.895,53.114],[4.794,52.995],[4.835,52.91],[5.165,53.001],[5.413,53.152],[5.432,53.202],[5.825,53.369],[6.193,53.411],[6.302,53.398],[6.752,53.459],[6.875,53.409],[6.92,53.337],[7.074,53.297],[7.093,53.258],[7.209,53.244],[7.198,52.982],[7.093,52.839],[7.007,52.64],[6.71,52.627],[6.699,52.486],[7.01,52.439],[7.067,52.243],[7.318,52.28],[7.539,52.367],[7.607,52.473],[7.963,52.325],[7.925,52.208],[7.989,52.129],[7.884,52.084],[8.098,52.057],[8.409,52.115],[8.466,52.266],[8.297,52.457],[8.702,52.5],[8.739,52.402],[8.927,52.407],[9.073,52.489],[9.126,52.412],[8.998,52.306],[8.987,52.195],[9.167,52.089],[9.309,51.922],[9.324,51.856],[9.429,51.821],[9.418,51.646],[9.441,51.652],[9.167,51.453],[8.972,51.506],[8.886,51.392],[8.672,51.312],[8.724,51.212],[8.702,51.148],[8.548,51.103],[8.477,50.968],[8.357,50.862],[8.173,50.817],[8.124,50.687],[8.038,50.698],[7.85,50.925],[7.787,50.939],[7.659,50.819],[7.442,50.711],[7.213,50.623],[6.928,50.56],[6.89,50.486],[6.774,50.459],[6.77,50.398],[6.8,50.361],[6.602,50.38],[6.365,50.313],[6.185,50.223],[6.137,50.13],[6.024,50.183],[5.979,50.329],[5.72,50.263],[5.675,50.369],[5.518,50.411],[5.394,50.38],[5.222,50.417],[4.982,50.642],[5.019,50.751],[4.745,50.798],[4.25,50.695],[4.145,50.724],[3.95,50.692],[3.894,50.732],[3.815,50.751],[3.542,50.735],[3.459,50.766],[3.324,50.721],[3.279,50.758],[3.178,50.756],[3.245,50.713],[3.313,50.523]],[[2.855,50.745],[2.863,50.708],[3.02,50.774],[2.96,50.798],[2.855,50.745]]],[[[5.225,53.425],[5.259,53.395],[5.308,53.411],[5.319,53.382],[5.293,53.369],[5.259,53.39],[5.233,53.334],[5.165,53.326],[5.143,53.366],[5.158,53.395],[5.225,53.425]]],[[[5.634,53.403],[5.563,53.451],[5.657,53.499],[5.728,53.44],[5.634,53.403]]],[[[6.62,53.491],[6.545,53.531],[6.617,53.565],[6.68,53.536],[6.62,53.491]]]]}};
+</script>
+<script>
+(function(){
+  var isMobile = window.matchMedia("(max-width: 700px)").matches;
+  var map = L.map("map", { zoomControl: true, preferCanvas: false, worldCopyJump: false });
+  var dark = L.layerGroup([
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 16 }),
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "shadowPane" })
+  ]);
+  var sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics", maxZoom: 19 });
+  var street = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 });
+  dark.addTo(map);
+  L.control.layers({ "Dark map": dark, "Satellite": sat, "Street": street }, null, { position: "topright" }).addTo(map);
+
+  var byId = {};
+  CITIES.forEach(function(c){ byId[c.id] = c; });
+
+  function popupHtml(c){
+    var kind = c.port ? "Core city node · Mega-port" : c.core ? "Core city node" : "Secondary network city";
+    return "<b>" + c.name + "</b><div class=\"pop-role\">" + c.role + "</div>" +
+      "<div class=\"pop-meta\">" + c.country + " · " + c.region + "<br>Industries: " + c.industries + "<br>Links: " + c.links + "</div>";
+  }
+
+  // Region
+  var regionLayer = L.geoJSON(REGION, { style: { color: "#4ade80", weight: 2.5, opacity: 0.95, fillColor: "#16a34a", fillOpacity: 0.28 }, interactive: false });
+
+  // Rail with glow
+  var hsrLayer = L.layerGroup();
+  function addGlowLine(group, pts, color, weight, dash){
+    group.addLayer(L.polyline(pts, { color: color, weight: weight + 8, opacity: 0.18, lineCap: "round", lineJoin: "round", interactive: false }));
+    group.addLayer(L.polyline(pts, { color: color, weight: weight + 3, opacity: 0.35, lineCap: "round", lineJoin: "round", interactive: false }));
+    var main = L.polyline(pts, { color: color, weight: weight, opacity: 0.98, lineCap: "round", lineJoin: "round", dashArray: dash || null });
+    group.addLayer(main);
+    return main;
+  }
+  HSR.forEach(function(r){ addGlowLine(hsrLayer, r.pts, "#22d3ee", 3.5).bindPopup("<b>" + r.name + "</b><div class=\"pop-meta\">High-speed rail corridor</div>"); });
+  GATEWAYS.forEach(function(r){ addGlowLine(hsrLayer, r.pts, "#67e8f9", 3, "8 8").bindPopup("<b>" + r.name + "</b><div class=\"pop-meta\">External high-speed rail gateway</div>"); });
+
+  // Waterways
+  var waterLayer = L.layerGroup();
+  WATER.forEach(function(r){
+    waterLayer.addLayer(L.polyline(r.pts, { color: "#e0f2fe", weight: 6, opacity: 0.25, interactive: false }));
+    waterLayer.addLayer(L.polyline(r.pts, { color: "#bae6fd", weight: 3, opacity: 0.95 }).bindPopup("<b>" + r.name + "</b><div class=\"pop-meta\">Waterway route</div>"));
+  });
+
+  // Cities
+  var coreLayer = L.layerGroup(), secLayer = L.layerGroup(), portsLayer = L.layerGroup();
+  var markers = {};
+  var labelDir = { "the-hague":"left", rotterdam:"bottom", ghent:"left", duisburg:"left", eindhoven:"right", brussels:"bottom", lille:"bottom", liege:"bottom", aachen:"bottom" };
+  function addLabel(marker, text, cls, dir){
+    marker.bindTooltip(text, { permanent: true, direction: dir || "right", className: "city-label " + cls, offset: dir === "left" ? [-10,0] : dir === "bottom" ? [0,10] : dir === "top" ? [0,-10] : [10,0], opacity: 1 });
+  }
+  CITIES.forEach(function(c){
+    var m;
+    if (c.port) {
+      m = L.marker([c.lat, c.lng], { icon: L.divIcon({ className: "", html: '<div class="badge port" title="' + c.name + ' mega-port">⚓</div>', iconSize: [24,24], iconAnchor: [12,12] }), zIndexOffset: 600 });
+    } else if (c.core) {
+      m = L.circleMarker([c.lat, c.lng], { radius: 8, color: "#cffafe", weight: 2, fillColor: "#22d3ee", fillOpacity: 1, className: "core-dot" });
+      // glow ring
+      coreLayer.addLayer(L.circleMarker([c.lat, c.lng], { radius: 14, color: "#22d3ee", weight: 0, fillColor: "#22d3ee", fillOpacity: 0.22, interactive: false }));
+    } else {
+      m = L.circleMarker([c.lat, c.lng], { radius: 5, color: "#5eead4", weight: 1.5, fillColor: "#f0fdfa", fillOpacity: 0.95 });
+    }
+    m.bindPopup(popupHtml(c));
+    m._city = c;
+    markers[c.id] = m;
+    if (c.port) { portsLayer.addLayer(m); addLabel(m, c.name.toUpperCase(), "core", labelDir[c.id]); }
+    else if (c.core) { coreLayer.addLayer(m); addLabel(m, c.name.toUpperCase(), "core", labelDir[c.id]); }
+    else { secLayer.addLayer(m); addLabel(m, c.name, "sec", labelDir[c.id]); }
+  });
+  AIRPORTS.forEach(function(a){
+    var m = L.marker([a.lat, a.lng], { icon: L.divIcon({ className: "", html: '<div class="badge air" title="' + a.name + '">✈</div>', iconSize: [22,22], iconAnchor: [11,11] }), zIndexOffset: 500 });
+    m.bindPopup("<b>" + a.name + "</b><div class=\"pop-role\">Major airport</div><div class=\"pop-meta\">" + a.country + "<br>Serves: " + a.serves + "</div>");
+    m._airport = a;
+    markers[a.id] = m;
+    portsLayer.addLayer(m);
+    addLabel(m, a.name, "apt", a.id === "apt-rth" ? "left" : "left");
+  });
+
+
+  // Capitals: Rhenania (NL3 Groene Hart Oval · Tristate Capital), Albion (UK Federal Capital), London St Pancras junction
+  var capitalsLayer = L.layerGroup();
+  var ovalPoly = L.polygon(NL3_OVAL, { color: "#9E1B32", weight: 3, opacity: 1, fillColor: "#C59B27", fillOpacity: 0.32 }).bindPopup("<b>NL3 Groene Hart Oval Boundary</b><div class=\"pop-role\">8 × 5 km oval · 31.4 km² · 24 boundary stones (W-01 … W-24)</div><div class=\"pop-meta\">Western Day Capital of Tristate City, on the Oude Rijn in the Groene Hart.</div>");
+  capitalsLayer.addLayer(ovalPoly);
+  NL3_STONES.forEach(function(s){
+    capitalsLayer.addLayer(L.circleMarker([s[1], s[2]], { radius: 2.6, color: "#9E1B32", weight: 1.2, fillColor: "#C59B27", fillOpacity: 1 }).bindPopup("<b>" + s[0] + "</b><div class=\"pop-meta\">Rhenania (NL3 Western Day Capital) civic boundary stone</div>"));
+  });
+  var nl3Marker = L.marker(NL3_CENTER, { icon: L.divIcon({ className: "", html: '<div class="badge cap" title="Rhenania (NL3 Groene Hart Oval · Tristate Capital)">★</div>', iconSize: [28,28], iconAnchor: [14,14] }), zIndexOffset: 900 });
+  nl3Marker.bindPopup("<b>Rhenania (NL3 Groene Hart Oval · Tristate Capital)</b><div class=\"pop-role\">8 × 5 km Western Day Capital · capital of Tristate City</div><div class=\"pop-meta\">52.0850° N, 4.8000° E · Oude Rijn / Groene Hart, halfway between Zoetermeer and Utrecht<br>Albion ↔ Rhenania Express HSR terminus via Rotterdam<br><a href=\"https://www.google.com/maps/d/viewer?mid=1zk9iD4mSpFhsYoqQdKLA_swAkIoIKYI\" target=\"_blank\" rel=\"noopener\">Google My Maps: Rhenania (NL3 Oval) ↗</a> · <a href=\"https://joshfreeman.org/vr/?spot=rhenania\">Enter Rhenania in VR ↗</a></div>");
+  nl3Marker._capital = true;
+  markers["nl3"] = nl3Marker;
+  capitalsLayer.addLayer(nl3Marker);
+  addLabel(nl3Marker, "RHENANIA · TRISTATE CAPITAL", "cap", "top");
+  var albionMarker = L.marker(ALBION, { icon: L.divIcon({ className: "", html: '<div class="badge uk" title="Albion (Venonis Core) · UK Federal Capital">♛</div>', iconSize: [26,26], iconAnchor: [13,13] }), zIndexOffset: 850 });
+  albionMarker.bindPopup("<b>Albion (Venonis Core · UK Federal Capital)</b><div class=\"pop-role\">UK federal capital terminus of the Direct North Sea &amp; Channel Tunnel HSR</div><div class=\"pop-meta\">52.4956° N, 1.3206° W · High Cross / Roman Venonis<br><a href=\"https://joshfreeman.org/albion/\">Albion presentation ↗</a> · <a href=\"https://joshfreeman.org/vr/?spot=albion\">Albion in VR ↗</a></div>");
+  albionMarker._capital = true;
+  markers["albion"] = albionMarker;
+  capitalsLayer.addLayer(albionMarker);
+  addLabel(albionMarker, "ALBION · UK FEDERAL CAPITAL", "cap", "top");
+  var pancrasMarker = L.circleMarker(ST_PANCRAS, { radius: 6, color: "#f5c542", weight: 2.5, fillColor: "#13294B", fillOpacity: 1 });
+  pancrasMarker.bindPopup("<b>London St Pancras</b><div class=\"pop-role\">Intermediate HSR junction on the Albion ↔ Rhenania Express</div><div class=\"pop-meta\">51.5319° N, 0.1263° W · Eurostar terminus for the Channel Tunnel</div>");
+  pancrasMarker._capital = true;
+  markers["stpancras"] = pancrasMarker;
+  capitalsLayer.addLayer(pancrasMarker);
+  addLabel(pancrasMarker, "London St Pancras", "sec", "right");
+
+  // Albion ↔ Rhenania Express HSR (distinct gold express line)
+  var expressLayer = L.layerGroup();
+  var directLine = addGlowLine(expressLayer, DIRECT_HSR.pts, "#ffd644", 5.5, null);
+  directLine.bindPopup("<b>Direct Rhenania ↔ Albion North Sea HSR</b><div class=\"pop-role\">~420 km direct link · under 1h 30m at 320 km/h</div><div class=\"pop-meta\">Rhenania (52.085° N, 4.800° E) → The Hague / Scheveningen Portal (52.095° N, 4.260° E) → North Sea Direct Undersea Tunnel → Suffolk / Lowestoft Coast (52.230° N, 1.730° E) → Cambridge / Peterborough Corridor (52.360° N, 0.250° E) → Albion Central Rail Terminus (52.496° N, 1.321° W)</div>");
+  var directLabel = L.marker([52.26, 2.15], { icon: L.divIcon({ className: "", html: '<div style="background:rgba(19,41,75,0.92);color:#ffd644;border:1.5px solid #ffd644;border-radius:12px;padding:3px 9px;font:700 11px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.45);transform:translate(-50%,-130%);">🚄 Direct North Sea HSR · ~420 km · &lt;1h 30m</div>', iconSize: [0,0] }), interactive: false });
+  expressLayer.addLayer(directLabel);
+  [[52.095, 4.26, "The Hague / Scheveningen Portal", "Eastern landfall of the North Sea Direct Undersea Tunnel"], [52.23, 1.73, "Suffolk / Lowestoft Portal", "Western landfall of the North Sea Direct Undersea Tunnel"], [52.36, 0.25, "Cambridge / Peterborough Corridor", "East Anglian high-speed junction on the Direct Rhenania ↔ Albion HSR"]].forEach(function(p){
+    var m = L.circleMarker([p[0], p[1]], { radius: 5, color: "#13294b", weight: 2, fillColor: "#ffd644", fillOpacity: 1 });
+    m.bindPopup("<b>" + p[2] + "</b><div class=\"pop-role\">Direct Rhenania ↔ Albion North Sea HSR</div><div class=\"pop-meta\">" + p[3] + "</div>");
+    expressLayer.addLayer(m);
+  });
+  var expressLine = addGlowLine(expressLayer, EXPRESS.pts, "#f5c542", 3.6, "12 8");
+  expressLine.bindPopup("<b>" + EXPRESS.name + "</b><div class=\"pop-role\">Southern Continental Channel Tunnel HSR</div><div class=\"pop-meta\">Albion Central Rail Terminus → Milton Keynes / Northampton → London St Pancras → Ashford / Folkestone → Channel Tunnel → Calais → Lille → Brussels → Antwerp → Rotterdam → Rhenania (NL3 Groene Hart Oval)</div>");
+  capitalsLayer.addTo(map); expressLayer.addTo(map);
+
+  // Rhenania ↔ Nordia & Albion ↔ Stavanger ↔ Nordia primary HSR corridors (same geometry as /map/capital-quartet.kml)
+  var RN_NORDIA = [[52.085,4.8],[52.138103,4.996308],[52.190879,5.193082],[52.243327,5.390324],[52.295446,5.58803],[52.347234,5.786201],[52.398689,5.984835],[52.449811,6.183932],[52.500598,6.383489],[52.551048,6.583507],[52.601161,6.783984],[52.650934,6.984918],[52.700367,7.186309],[52.749457,7.388154],[52.798204,7.590454],[52.846607,7.793206],[52.894663,7.996409],[52.942372,8.200061],[52.989732,8.404162],[53.036742,8.608708],[53.0834,8.8137],[53.107146,8.872728],[53.130863,8.931821],[53.15455,8.99098],[53.178208,9.050204],[53.201837,9.109493],[53.225436,9.168848],[53.249006,9.228268],[53.272546,9.287753],[53.296057,9.347304],[53.319538,9.40692],[53.342989,9.466602],[53.36641,9.52635],[53.389801,9.586163],[53.413163,9.646043],[53.436494,9.705987],[53.459796,9.765998],[53.483067,9.826075],[53.506308,9.886217],[53.529519,9.946426],[53.5527,10.0067],[53.601876,10.068469],[53.651019,10.130381],[53.700131,10.192438],[53.74921,10.25464],[53.798257,10.316987],[53.847272,10.379481],[53.896255,10.44212],[53.945204,10.504907],[53.994121,10.567841],[54.043005,10.630924],[54.091855,10.694154],[54.140673,10.757534],[54.189457,10.821063],[54.238208,10.884743],[54.286925,10.948573],[54.335608,11.012554],[54.384257,11.076687],[54.432872,11.140972],[54.481453,11.205409],[54.53,11.27],[54.587461,11.332994],[54.644889,11.396167],[54.702285,11.459518],[54.759647,11.523049],[54.816976,11.586759],[54.874271,11.650651],[54.931533,11.714725],[54.988761,11.778981],[55.045955,11.843421],[55.103115,11.908045],[55.160241,11.972854],[55.217332,12.037849],[55.274389,12.103031],[55.331411,12.1684],[55.388397,12.233958],[55.445349,12.299705],[55.502265,12.365641],[55.559146,12.431769],[55.615991,12.498088],[55.6728,12.5646],[55.734007,12.580375],[55.795211,12.5962],[55.856412,12.612075],[55.917611,12.628],[55.978807,12.643975],[56.04,12.66]];
+  var ASN_NORDIA = [[52.4956,-1.3206],[52.537546,-1.282916],[52.579479,-1.245159],[52.621401,-1.20733],[52.66331,-1.169429],[52.705207,-1.131455],[52.747093,-1.093408],[52.788966,-1.055288],[52.830826,-1.017094],[52.872675,-0.978827],[52.914511,-0.940485],[52.956335,-0.90207],[52.998146,-0.86358],[53.039945,-0.825016],[53.081731,-0.786377],[53.123505,-0.747663],[53.165267,-0.708873],[53.207015,-0.670008],[53.248751,-0.631067],[53.290474,-0.59205],[53.332185,-0.552957],[53.373883,-0.513787],[53.415568,-0.474541],[53.45724,-0.435217],[53.498899,-0.395816],[53.540545,-0.356338],[53.582178,-0.316782],[53.623798,-0.277148],[53.665405,-0.237436],[53.706998,-0.197645],[53.748579,-0.157776],[53.790146,-0.117828],[53.8317,-0.0778],[53.996087,0.081463],[54.160261,0.241988],[54.32422,0.403791],[54.487961,0.566888],[54.651481,0.731296],[54.814776,0.897032],[54.977844,1.064111],[55.14068,1.232553],[55.303283,1.402373],[55.465648,1.573591],[55.627772,1.746223],[55.789652,1.920288],[55.951284,2.095806],[56.112665,2.272793],[56.27379,2.45127],[56.434656,2.631256],[56.59526,2.812771],[56.755597,2.995833],[56.915663,3.180464],[57.075456,3.366684],[57.234969,3.554514],[57.3942,3.743974],[57.553144,3.935086],[57.711797,4.127871],[57.870155,4.322353],[58.028212,4.518551],[58.185965,4.71649],[58.343409,4.916193],[58.50054,5.117681],[58.657351,5.320979],[58.81384,5.526111],[58.97,5.7331],[59.055932,6.140517],[59.140576,6.549959],[59.223923,6.961411],[59.30596,7.374858],[59.386679,7.790286],[59.466068,8.207676],[59.544116,8.627012],[59.620815,9.048275],[59.696152,9.471446],[59.770119,9.896504],[59.842705,10.32343],[59.9139,10.7522],[59.730633,10.860081],[59.547273,10.966789],[59.363823,11.072342],[59.180282,11.176762],[58.996653,11.280069],[58.812938,11.38228],[58.629137,11.483417],[58.445252,11.583496],[58.261285,11.682537],[58.077236,11.780556],[57.893107,11.877572],[57.7089,11.9736],[57.542203,12.045049],[57.375462,12.115848],[57.208677,12.186007],[57.041848,12.255536],[56.874977,12.324445],[56.708064,12.392743],[56.541109,12.460438],[56.374113,12.52754],[56.207077,12.594058],[56.04,12.66]];
+  var nordicLayer = L.layerGroup();
+  var rnLine = addGlowLine(nordicLayer, RN_NORDIA, "#00e5ff", 5.5, null);
+  rnLine.bindPopup("<b>Rhenania ↔ Nordia — North Sea–Baltic HSR</b><div class=\"pop-role\">~719 km · ~2h 15m at 320 km/h</div><div class=\"pop-meta\">Rhenania (52.0850° N, 4.8000° E) → Bremen → Hamburg → Fehmarn Belt → Copenhagen → Nordia, Øresund chokepoint (56.040° N, 12.660° E). <a href=\"/map/?view=rn\">Unified map ↗</a></div>");
+  var asnLine = addGlowLine(nordicLayer, ASN_NORDIA, "#ffd700", 5.5, null);
+  asnLine.bindPopup("<b>Albion ↔ Stavanger ↔ Nordia — North Sea–Nordic HSR</b><div class=\"pop-role\">~1,595 km · ~4h 59m at 320 km/h</div><div class=\"pop-meta\">Albion Central Rail Terminus → Holderness / East Yorkshire Coast Portal → North Sea → Stavanger → Oslo → Gothenburg → Nordia, Øresund. <a href=\"/map/?view=asn\">Unified map ↗</a></div>");
+  [[53.0834, 8.8137, "Bremen Hauptbahnhof"], [53.5527, 10.0067, "Hamburg Hauptbahnhof"], [54.53, 11.27, "Fehmarn Belt Crossing"], [55.6728, 12.5646, "København H"], [57.7089, 11.9736, "Göteborg Centralstation"]].forEach(function(p){
+    var m = L.circleMarker([p[0], p[1]], { radius: 5.5, color: "#13294b", weight: 2, fillColor: "#00e5ff", fillOpacity: 1 });
+    m.bindPopup("<b>" + p[2] + "</b><div class=\"pop-role\">Rhenania ↔ Nordia HSR</div>");
+    nordicLayer.addLayer(m);
+  });
+  (function(){
+    var m = L.circleMarker([58.97, 5.7331], { radius: 7, color: "#9E1B32", weight: 2.5, fillColor: "#ffd700", fillOpacity: 1 });
+    m.bindPopup("<b>Stavanger Station — North Sea Gateway</b><div class=\"pop-role\">Albion ↔ Stavanger ↔ Nordia HSR</div><div class=\"pop-meta\">58.9700° N, 5.7331° E</div>");
+    nordicLayer.addLayer(m);
+    var nm = L.circleMarker([56.040, 12.660], { radius: 7, color: "#9E1B32", weight: 2.5, fillColor: "#C59B27", fillOpacity: 1 });
+    nm.bindPopup("<b>Nordia — Northern Capital</b><div class=\"pop-role\">Øresund chokepoint · Helsingør–Helsingborg · 10 km circle</div><div class=\"pop-meta\"><a href=\"/nordia/\">Nordia page ↗</a> · <a href=\"/vr/?spot=nordia\">Nordia in VR ↗</a></div>");
+    nordicLayer.addLayer(nm);
+  })();
+  nordicLayer.addTo(map);
+
+  var groups = { region: regionLayer, core: coreLayer, secondary: secLayer, ports: portsLayer, hsr: hsrLayer, water: waterLayer, express: expressLayer, nordic: nordicLayer, capitals: capitalsLayer };
+  var enabled = { region:true, core:true, secondary:true, ports:true, hsr:true, water:true, express:true, nordic:true, capitals:true, labels:true };
+  var filter = "all";
+
+  function cityVisible(c){
+    if (filter === "all") return true;
+    if (filter === "core") return !!c.core;
+    return c.country === filter;
+  }
+  function applyLabels(){
+    Object.keys(markers).forEach(function(id){
+      var m = markers[id];
+      var t = m.getTooltip && m.getTooltip();
+      if (!t) return;
+      var el = t.getElement();
+      if (!el) return;
+      var show = enabled.labels;
+      if (isMobile && m._city && !m._city.core) show = false;
+      if (isMobile && m._airport) show = false;
+      if (m._capital) show = enabled.labels && enabled.capitals;
+      el.style.display = show ? "" : "none";
+    });
+  }
+  function refresh(){
+    Object.keys(groups).forEach(function(k){
+      if (enabled[k]) { if (!map.hasLayer(groups[k])) groups[k].addTo(map); }
+      else if (map.hasLayer(groups[k])) map.removeLayer(groups[k]);
+    });
+    CITIES.forEach(function(c){
+      var m = markers[c.id], grp = c.port ? portsLayer : c.core ? coreLayer : secLayer;
+      var vis = cityVisible(c);
+      if (vis) { if (!grp.hasLayer(m)) grp.addLayer(m); }
+      else if (grp.hasLayer(m)) grp.removeLayer(m);
+    });
+    AIRPORTS.forEach(function(a){
+      var m = markers[a.id];
+      var vis = filter === "all" || filter === "core" || a.country === filter;
+      if (filter === "core") vis = true;
+      if (vis) { if (!portsLayer.hasLayer(m)) portsLayer.addLayer(m); }
+      else if (portsLayer.hasLayer(m)) portsLayer.removeLayer(m);
+    });
+    // glow rings for core nodes follow core visibility
+    applyLabels();
+  }
+
+  regionLayer.addTo(map); waterLayer.addTo(map); hsrLayer.addTo(map); secLayer.addTo(map); coreLayer.addTo(map); portsLayer.addTo(map);
+
+  var bounds = regionLayer.getBounds();
+  map.fitBounds(bounds, { padding: [16, 16] });
+  map.on("tooltipopen", applyLabels);
+
+  // Controls
+  var hud = document.getElementById("hud"), btn = document.getElementById("toggleBtn");
+  function setOpen(open){
+    hud.classList.toggle("collapsed", !open);
+    btn.textContent = open ? "Close ▴" : "Info ▾";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  document.getElementById("hudHead").addEventListener("click", function(){ setOpen(hud.classList.contains("collapsed")); });
+  if (!isMobile) setOpen(true);
+
+  Array.prototype.forEach.call(document.querySelectorAll("#layers input"), function(inp){
+    inp.addEventListener("change", function(){ enabled[inp.getAttribute("data-layer")] = inp.checked; refresh(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function(ch){
+    ch.addEventListener("click", function(){
+      filter = ch.getAttribute("data-filter");
+      Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function(o){ o.classList.toggle("on", o === ch); });
+      refresh();
+    });
+  });
+  var jump = document.getElementById("jump");
+  [["nl3", "★ Rhenania (NL3 Groene Hart Oval · Tristate Capital)"], ["albion", "Albion · UK Federal Capital"], ["stpancras", "London St Pancras (HSR junction)"]].forEach(function(e){ var o = document.createElement("option"); o.value = e[0]; o.textContent = e[1]; jump.appendChild(o); });
+  CITIES.forEach(function(c){ var o = document.createElement("option"); o.value = c.id; o.textContent = c.name + " (" + c.country + ")"; jump.appendChild(o); });
+  AIRPORTS.forEach(function(a){ var o = document.createElement("option"); o.value = a.id; o.textContent = a.name + " (airport)"; jump.appendChild(o); });
+  jump.addEventListener("change", function(){
+    var m = markers[jump.value];
+    if (!m) return;
+    var ll = m.getLatLng();
+    map.setView(ll, Math.max(map.getZoom(), 9), { animate: true });
+    if (m._capital) { if (!enabled.capitals) { enabled.capitals = true; var ci = document.querySelector("#layers input[data-layer=capitals]"); if (ci) ci.checked = true; refresh(); } if (m === nl3Marker) map.setView(ll, Math.max(map.getZoom(), 12), { animate: true }); m.openPopup(); if (isMobile) setOpen(false); return; }
+    if (!map.hasLayer(m)) { var c = m._city; (m._airport || (c && c.port) ? portsLayer : c && c.core ? coreLayer : secLayer).addLayer(m); }
+    m.openPopup();
+    if (isMobile) setOpen(false);
+  });
+  function fitExpress(){
+    if (!enabled.express) { enabled.express = true; var ei = document.querySelector("#layers input[data-layer=express]"); if (ei) ei.checked = true; refresh(); }
+    map.fitBounds(L.latLngBounds(EXPRESS.pts), { paddingTopLeft: [isMobile ? 20 : 420, isMobile ? 90 : 60], paddingBottomRight: [40, 60], animate: true });
+    if (isMobile) setOpen(false);
+  }
+  document.getElementById("viewExpress").addEventListener("click", fitExpress);
+  document.getElementById("jumpNl3").addEventListener("click", function(){ jump.value = "nl3"; jump.dispatchEvent(new Event("change")); });
+  document.getElementById("jumpAlbion").addEventListener("click", function(){ jump.value = "albion"; jump.dispatchEvent(new Event("change")); });
+  try { var hv = new URLSearchParams(location.search).get("view"); if (hv === "express" || hv === "hsr") setTimeout(fitExpress, 50); else if (hv === "nl3") setTimeout(function(){ jump.value = "nl3"; jump.dispatchEvent(new Event("change")); }, 50); } catch (e) {}
+  window.__tristateExpressFit = fitExpress;
+  refresh();
+  window.__tristateMap = map;
+})();
+</script>
+<script src="/search.js" defer></script>
+</body>
+</html>

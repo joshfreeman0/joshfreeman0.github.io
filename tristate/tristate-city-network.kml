@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Tristate City Network — A European Metropolis</name>
+  <description>Polycentric European metropolis spanning the Netherlands, Flanders (Belgium), North Rhine-Westphalia (Germany) and Lille (France). Population 30M+; GDP &gt;€1.5T (est.); mega-ports Rotterdam and Antwerp; HSR connections to Paris, London and Frankfurt; key industries High-Tech, Logistics, Energy, Agri-Food.</description>
+  <Style id="region"><LineStyle><color>ff80de4a</color><width>3</width></LineStyle><PolyStyle><color>554abf34</color></PolyStyle></Style>
+  <Style id="core"><IconStyle><color>ffeed322</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
+  <Style id="secondary"><IconStyle><color>fffbfdf0</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>
+  <Style id="port"><IconStyle><color>ff0b9ef5</color><scale>1.4</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/ferry.png</href></Icon></IconStyle></Style>
+  <Style id="airport"><IconStyle><color>ffe9a50e</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/airports.png</href></Icon></IconStyle></Style>
+  <Style id="hsr"><LineStyle><color>ffeed322</color><width>4</width></LineStyle></Style>
+  <Style id="gateway"><LineStyle><color>fff9e867</color><width>3</width></LineStyle></Style>
+  <Style id="water"><LineStyle><color>fffde6ba</color><width>3</width></LineStyle></Style>
+  <Style id="nl3Oval"><LineStyle><color>ff321b9e</color><width>4</width></LineStyle><PolyStyle><color>55279bc5</color></PolyStyle></Style>
+  <Style id="nl3Stone"><IconStyle><color>ff279bc5</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LabelStyle><scale>0.7</scale></LabelStyle></Style>
+  <Style id="nl3Capital"><IconStyle><color>ff279bc5</color><scale>1.5</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/star.png</href></Icon></IconStyle></Style>
+  <Style id="albionCapital"><IconStyle><color>ff4b2913</color><scale>1.4</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/star.png</href></Icon></IconStyle></Style>
+  <Style id="hsrJunction"><IconStyle><color>ff42c5f5</color><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/rail.png</href></Icon></IconStyle></Style>
+  <Style id="directNorthSea"><LineStyle><color>ff44d6ff</color><width>6</width></LineStyle></Style>
+  <Style id="express"><LineStyle><color>ff42c5f5</color><width>6</width></LineStyle></Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="hsr-asn">
+    <LineStyle>
+      <color>ff00d7ff</color>
+      <width>6</width>
+    </LineStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="hsr-rn-primary">
+    <LineStyle>
+      <color>ffffe500</color>
+      <width>6</width>
+    </LineStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="pin-stavanger">
+    <IconStyle>
+      <scale>1.2</scale>
+      <Icon>
+        <href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href>
+      </Icon>
+    </IconStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="pin-portal-asn">
+    <IconStyle>
+      <scale>0.9</scale>
+      <Icon>
+        <href>http://maps.google.com/mapfiles/kml/shapes/ferry.png</href>
+      </Icon>
+    </IconStyle>
+  </Style>
+  <Style xmlns="http://www.opengis.net/kml/2.2" id="via-station">
+    <IconStyle>
+      <scale>0.9</scale>
+      <Icon>
+        <href>http://maps.google.com/mapfiles/kml/shapes/rail.png</href>
+      </Icon>
+    </IconStyle>
+  </Style>
+  <Folder><name>Tristate City Network region</name>
+    <Placemark><name>Tristate City Network region</name><styleUrl>#region</styleUrl><description>Netherlands, Flanders and Brussels (Belgium), Liège province, North Rhine-Westphalia (Germany) and Nord-Pas-de-Calais (Lille, France).</description>
+      <MultiGeometry>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>3.313,50.523,0 3.617,50.491,0 3.654,50.462,0 3.718,50.327,0 4.029,50.358,0 4.187,50.236,0 4.205,50.08,0 4.142,49.979,0 3.549,50.054,0 3.174,50.011,0 3.092,50.054,0 2.9,50.046,0 2.739,50.117,0 2.416,50.101,0 2.439,50.218,0 2.116,50.207,0 1.839,50.345,0 1.644,50.35,0 1.573,50.454,0 1.606,50.841,0 2.094,51,0 2.548,51.09,0 3.11,51.312,0 3.365,51.371,0 3.549,51.402,0 3.804,51.342,0 3.98,51.389,0 4.243,51.355,0 4.243,51.376,0 3.774,51.421,0 3.575,51.498,0 3.635,51.569,0 3.857,51.585,0 3.838,51.758,0 4.044,51.853,0 3.999,51.972,0 4.127,52.001,0 4.374,52.187,0 4.494,52.327,0 4.562,52.439,0 4.61,52.574,0 4.73,53.056,0 4.82,53.157,0 4.895,53.114,0 4.794,52.995,0 4.835,52.91,0 5.165,53.001,0 5.413,53.152,0 5.432,53.202,0 5.825,53.369,0 6.193,53.411,0 6.302,53.398,0 6.752,53.459,0 6.875,53.409,0 6.92,53.337,0 7.074,53.297,0 7.093,53.258,0 7.209,53.244,0 7.198,52.982,0 7.093,52.839,0 7.007,52.64,0 6.71,52.627,0 6.699,52.486,0 7.01,52.439,0 7.067,52.243,0 7.318,52.28,0 7.539,52.367,0 7.607,52.473,0 7.963,52.325,0 7.925,52.208,0 7.989,52.129,0 7.884,52.084,0 8.098,52.057,0 8.409,52.115,0 8.466,52.266,0 8.297,52.457,0 8.702,52.5,0 8.739,52.402,0 8.927,52.407,0 9.073,52.489,0 9.126,52.412,0 8.998,52.306,0 8.987,52.195,0 9.167,52.089,0 9.309,51.922,0 9.324,51.856,0 9.429,51.821,0 9.418,51.646,0 9.441,51.652,0 9.167,51.453,0 8.972,51.506,0 8.886,51.392,0 8.672,51.312,0 8.724,51.212,0 8.702,51.148,0 8.548,51.103,0 8.477,50.968,0 8.357,50.862,0 8.173,50.817,0 8.124,50.687,0 8.038,50.698,0 7.85,50.925,0 7.787,50.939,0 7.659,50.819,0 7.442,50.711,0 7.213,50.623,0 6.928,50.56,0 6.89,50.486,0 6.774,50.459,0 6.77,50.398,0 6.8,50.361,0 6.602,50.38,0 6.365,50.313,0 6.185,50.223,0 6.137,50.13,0 6.024,50.183,0 5.979,50.329,0 5.72,50.263,0 5.675,50.369,0 5.518,50.411,0 5.394,50.38,0 5.222,50.417,0 4.982,50.642,0 5.019,50.751,0 4.745,50.798,0 4.25,50.695,0 4.145,50.724,0 3.95,50.692,0 3.894,50.732,0 3.815,50.751,0 3.542,50.735,0 3.459,50.766,0 3.324,50.721,0 3.279,50.758,0 3.178,50.756,0 3.245,50.713,0 3.313,50.523,0</coordinates></LinearRing></outerBoundaryIs><innerBoundaryIs><LinearRing><coordinates>2.855,50.745,0 2.863,50.708,0 3.02,50.774,0 2.96,50.798,0 2.855,50.745,0</coordinates></LinearRing></innerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>5.225,53.425,0 5.259,53.395,0 5.308,53.411,0 5.319,53.382,0 5.293,53.369,0 5.259,53.39,0 5.233,53.334,0 5.165,53.326,0 5.143,53.366,0 5.158,53.395,0 5.225,53.425,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>5.634,53.403,0 5.563,53.451,0 5.657,53.499,0 5.728,53.44,0 5.634,53.403,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>6.62,53.491,0 6.545,53.531,0 6.617,53.565,0 6.68,53.536,0 6.62,53.491,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </MultiGeometry>
+    </Placemark>
+  </Folder>
+  <Folder><name>Core city nodes (11)</name>
+    <Placemark><name>Amsterdam</name><styleUrl>#core</styleUrl><description>Core city node — Core city node and northern gateway; finance, trade and Schiphol airport
+Netherlands · North Holland
+Industries: Finance, trade, logistics, tech
+Links: HSR to Rotterdam and Utrecht; Schiphol; North Sea Canal</description><Point><coordinates>4.9041,52.3676,0</coordinates></Point></Placemark>
+    <Placemark><name>The Hague</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; seat of the Dutch government and international courts
+Netherlands · South Holland
+Industries: Government, international law, services
+Links: Rail to Rotterdam and Amsterdam; Rotterdam/The Hague Airport nearby</description><Point><coordinates>4.3007,52.0705,0</coordinates></Point></Placemark>
+    <Placemark><name>Utrecht</name><styleUrl>#core</styleUrl><description>Core city node — Core city node and the central rail hub of the Netherlands
+Netherlands · Utrecht
+Industries: Services, life sciences, education
+Links: Rail to Amsterdam, Arnhem and Rotterdam</description><Point><coordinates>5.1214,52.0907,0</coordinates></Point></Placemark>
+    <Placemark><name>Eindhoven</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; Brainport high-tech region
+Netherlands · North Brabant
+Industries: High-tech, semiconductors, design
+Links: Rail to Tilburg, the Randstad and the Ruhr</description><Point><coordinates>5.4697,51.4416,0</coordinates></Point></Placemark>
+    <Placemark><name>Brussels</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; capital of Belgium and seat of EU institutions
+Belgium · Brussels-Capital
+Industries: EU institutions, government, services
+Links: HSR to Antwerp, Lille (Paris, London) and Liège–Aachen–Cologne</description><Point><coordinates>4.3517,50.8503,0</coordinates></Point></Placemark>
+    <Placemark><name>Lille</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; French gateway of the network
+France · Hauts-de-France
+Industries: Services, retail, logistics
+Links: HSR to Brussels, Paris and London</description><Point><coordinates>3.0573,50.6292,0</coordinates></Point></Placemark>
+    <Placemark><name>Düsseldorf</name><styleUrl>#core</styleUrl><description>Core city node — Core city node; capital of North Rhine-Westphalia
+Germany · North Rhine-Westphalia
+Industries: Trade fairs, business services, fashion
+Links: HSR to Duisburg and Cologne; Düsseldorf Airport; Rhine</description><Point><coordinates>6.7735,51.2277,0</coordinates></Point></Placemark>
+    <Placemark><name>Cologne</name><styleUrl>#core</styleUrl><description>Core city node — Core city node and major rail junction on the Rhine
+Germany · North Rhine-Westphalia
+Industries: Media, insurance, trade fairs
+Links: HSR to Düsseldorf, Bonn (Frankfurt) and Aachen (Brussels); Rhine</description><Point><coordinates>6.9603,50.9375,0</coordinates></Point></Placemark>
+    <Placemark><name>Dortmund</name><styleUrl>#core</styleUrl><description>Core city node — Core city node at the eastern end of the Ruhr
+Germany · North Rhine-Westphalia (Ruhr)
+Industries: Logistics, tech, industry
+Links: Rail to Essen and Duisburg</description><Point><coordinates>7.4653,51.5136,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>Secondary network cities (13)</name>
+    <Placemark><name>Groningen</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in the northern Netherlands
+Netherlands · Groningen
+Industries: Energy, education, agri-food
+Links: Rail south toward the Randstad</description><Point><coordinates>6.5665,53.2194,0</coordinates></Point></Placemark>
+    <Placemark><name>Arnhem</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the route between Utrecht and the Ruhr
+Netherlands · Gelderland
+Industries: Energy, services
+Links: Rail Utrecht–Duisburg; Lower Rhine</description><Point><coordinates>5.8987,51.9851,0</coordinates></Point></Placemark>
+    <Placemark><name>Tilburg</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city between the Randstad and Eindhoven
+Netherlands · North Brabant
+Industries: Logistics, industry
+Links: Rail to Rotterdam, Breda and Eindhoven</description><Point><coordinates>5.0913,51.5555,0</coordinates></Point></Placemark>
+    <Placemark><name>Bruges</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in western Flanders
+Belgium · Flanders
+Industries: Tourism, port of Zeebrugge nearby
+Links: Rail to Ghent</description><Point><coordinates>3.2247,51.2093,0</coordinates></Point></Placemark>
+    <Placemark><name>Ghent</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city and port on the Scheldt
+Belgium · Flanders
+Industries: Port industry, biotech, agri-food
+Links: Rail to Bruges, Antwerp and Brussels; Scheldt</description><Point><coordinates>3.7174,51.0543,0</coordinates></Point></Placemark>
+    <Placemark><name>Maastricht</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the Maas near the Belgian and German borders
+Netherlands · Limburg
+Industries: Services, education, cross-border trade
+Links: Rail to Liège and Eindhoven; Maas</description><Point><coordinates>5.691,50.8514,0</coordinates></Point></Placemark>
+    <Placemark><name>Liège</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city and inland port on the Maas
+Belgium · Wallonia (Liège)
+Industries: Logistics, industry
+Links: HSR Brussels–Aachen–Cologne; Maas</description><Point><coordinates>5.5797,50.6326,0</coordinates></Point></Placemark>
+    <Placemark><name>Aachen</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the Belgian–Dutch border
+Germany · North Rhine-Westphalia
+Industries: Engineering, research
+Links: HSR Liège–Cologne</description><Point><coordinates>6.0839,50.7753,0</coordinates></Point></Placemark>
+    <Placemark><name>Bonn</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city on the Rhine, south of Cologne
+Germany · North Rhine-Westphalia
+Industries: UN agencies, government, services
+Links: HSR Cologne toward Frankfurt; Rhine</description><Point><coordinates>7.0982,50.7374,0</coordinates></Point></Placemark>
+    <Placemark><name>Duisburg</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city with the world's largest inland port
+Germany · North Rhine-Westphalia (Ruhr)
+Industries: Logistics, steel, inland shipping
+Links: Rail Arnhem–Düsseldorf and Duisburg–Essen–Dortmund; Rhine and Ruhr</description><Point><coordinates>6.7623,51.4344,0</coordinates></Point></Placemark>
+    <Placemark><name>Essen</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in the central Ruhr
+Germany · North Rhine-Westphalia (Ruhr)
+Industries: Energy, industry, services
+Links: Rail Duisburg–Dortmund</description><Point><coordinates>7.0116,51.4556,0</coordinates></Point></Placemark>
+    <Placemark><name>Wuppertal</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city between Düsseldorf and the Ruhr
+Germany · North Rhine-Westphalia
+Industries: Industry, engineering
+Links: Rail to Düsseldorf, Essen and Cologne</description><Point><coordinates>7.1508,51.2562,0</coordinates></Point></Placemark>
+    <Placemark><name>Münster</name><styleUrl>#secondary</styleUrl><description>Secondary network city — Secondary network city in northern Westphalia
+Germany · North Rhine-Westphalia (Westphalia)
+Industries: Services, education, agri-food
+Links: Rail to the Ruhr</description><Point><coordinates>7.6261,51.9607,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>Mega-ports</name>
+    <Placemark><name>Rotterdam</name><styleUrl>#port</styleUrl><description>Core city node · Mega-port — Core city node and mega-port, Europe's largest seaport
+Netherlands · South Holland
+Industries: Logistics, energy, petrochemicals, shipping
+Links: Mega-port; HSR to Amsterdam and Antwerp; Rhine and Maas delta</description><Point><coordinates>4.4777,51.9244,0</coordinates></Point></Placemark>
+    <Placemark><name>Antwerp</name><styleUrl>#port</styleUrl><description>Core city node · Mega-port — Core city node and mega-port on the Scheldt
+Belgium · Flanders
+Industries: Logistics, petrochemicals, diamonds
+Links: Mega-port; HSR to Rotterdam and Brussels; Scheldt</description><Point><coordinates>4.4025,51.2194,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>Major airports</name>
+    <Placemark><name>Amsterdam Schiphol</name><styleUrl>#airport</styleUrl><description>Major airport · Netherlands
+Serves: Amsterdam and the Randstad; main international hub</description><Point><coordinates>4.7683,52.3105,0</coordinates></Point></Placemark>
+    <Placemark><name>Rotterdam/The Hague Airport</name><styleUrl>#airport</styleUrl><description>Major airport · Netherlands
+Serves: Rotterdam and The Hague</description><Point><coordinates>4.4372,51.9569,0</coordinates></Point></Placemark>
+    <Placemark><name>Düsseldorf Airport</name><styleUrl>#airport</styleUrl><description>Major airport · Germany
+Serves: Düsseldorf and the Rhine-Ruhr</description><Point><coordinates>6.7668,51.2895,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>High-speed rail corridors</name>
+    <Placemark><name>Amsterdam – Rotterdam – Antwerp – Brussels – Lille</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.9041,52.3676,0 4.4777,51.9244,0 4.4025,51.2194,0 4.3517,50.8503,0 3.0573,50.6292,0</coordinates></LineString></Placemark>
+    <Placemark><name>Amsterdam – Utrecht – Arnhem – Duisburg – Düsseldorf – Cologne – Bonn</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.9041,52.3676,0 5.1214,52.0907,0 5.8987,51.9851,0 6.7623,51.4344,0 6.7735,51.2277,0 6.9603,50.9375,0 7.0982,50.7374,0</coordinates></LineString></Placemark>
+    <Placemark><name>Brussels – Liège – Aachen – Cologne</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.3517,50.8503,0 5.5797,50.6326,0 6.0839,50.7753,0 6.9603,50.9375,0</coordinates></LineString></Placemark>
+    <Placemark><name>Duisburg – Essen – Dortmund</name><styleUrl>#hsr</styleUrl><LineString><tessellate>1</tessellate><coordinates>6.7623,51.4344,0 7.0116,51.4556,0 7.4653,51.5136,0</coordinates></LineString></Placemark>
+  </Folder>
+  <Folder><name>External HSR gateways (Paris, London, Frankfurt)</name>
+    <Placemark><name>Lille → London (Channel Tunnel)</name><styleUrl>#gateway</styleUrl><LineString><tessellate>1</tessellate><coordinates>3.0573,50.6292,0 2.75,50.72,0 2.45,50.8,0</coordinates></LineString></Placemark>
+    <Placemark><name>Lille → Paris</name><styleUrl>#gateway</styleUrl><LineString><tessellate>1</tessellate><coordinates>3.0573,50.6292,0 2.85,50.4,0 2.62,50.15,0</coordinates></LineString></Placemark>
+    <Placemark><name>Bonn → Frankfurt</name><styleUrl>#gateway</styleUrl><LineString><tessellate>1</tessellate><coordinates>7.0982,50.7374,0 7.15,50.55,0 7.22,50.36,0</coordinates></LineString></Placemark>
+  </Folder>
+  <Folder><name>Waterway routes (Rhine, Maas, Scheldt)</name>
+    <Placemark><name>Rhine</name><styleUrl>#water</styleUrl><LineString><tessellate>1</tessellate><coordinates>5.95,52.08,0 6.1,51.95,0 6.3,51.84,0 6.55,51.66,0 6.72,51.48,0 6.7623,51.4344,0 6.74,51.33,0 6.7735,51.2277,0 6.9,51.06,0 6.9603,50.9375,0 7.05,50.8,0 7.0982,50.7374,0 7.2,50.55,0 7.3,50.36,0</coordinates></LineString></Placemark>
+    <Placemark><name>Maas (Meuse)</name><styleUrl>#water</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.95,51.82,0 5.3,51.75,0 5.65,51.72,0 5.9,51.6,0 6.05,51.4,0 5.95,51.2,0 5.8,51,0 5.691,50.8514,0 5.66,50.74,0 5.5797,50.6326,0 5.62,50.48,0</coordinates></LineString></Placemark>
+    <Placemark><name>Scheldt</name><styleUrl>#water</styleUrl><LineString><tessellate>1</tessellate><coordinates>3.7174,51.05,0 3.9,51.12,0 4.1,51.17,0 4.4025,51.2194,0 4.29,51.3,0 4.2,51.4,0 3.95,51.43,0 3.65,51.4,0</coordinates></LineString></Placemark>
+  </Folder>
+  <Folder><name>Capitals &amp; Albion ↔ Rhenania Express HSR</name>
+    <Placemark><name>Rhenania (NL3 Groene Hart Oval · Tristate Capital)</name><styleUrl>#nl3Capital</styleUrl><description><![CDATA[8 × 5 km Western Day Capital · capital of Tristate City. 52.0850° N, 4.8000° E · Oude Rijn / Groene Hart, halfway between Zoetermeer and Utrecht. Albion ↔ Rhenania Express HSR terminus. <a href="https://www.google.com/maps/d/viewer?mid=1zk9iD4mSpFhsYoqQdKLA_swAkIoIKYI">Google My Maps: NL3 Oval</a> · <a href="https://joshfreeman.org/vr/?spot=rhenania">NL3 Capital in VR</a>]]></description><Point><coordinates>4.8000,52.0850,0</coordinates></Point></Placemark>
+    <Placemark><name>NL3 Oval Capital Boundary (8 × 5 km · 31.4 km²)</name><styleUrl>#nl3Oval</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>4.800000,52.107468,0 4.802041,52.107454,0 4.804079,52.107413,0 4.806112,52.107345,0 4.808138,52.107249,0 4.810154,52.107127,0 4.812158,52.106977,0 4.814146,52.106800,0 4.816118,52.106598,0 4.818070,52.106368,0 4.820000,52.106113,0 4.821905,52.105832,0 4.823784,52.105525,0 4.825634,52.105194,0 4.827452,52.104838,0 4.829238,52.104458,0 4.830987,52.104054,0 4.832699,52.103627,0 4.834371,52.103177,0 4.836001,52.102705,0 4.837587,52.102211,0 4.839127,52.101697,0 4.840620,52.101162,0 4.842063,52.100607,0 4.843455,52.100034,0 4.844795,52.099442,0 4.846079,52.098833,0 4.847307,52.098206,0 4.848478,52.097564,0 4.849590,52.096906,0 4.850641,52.096234,0 4.851630,52.095548,0 4.852557,52.094849,0 4.853420,52.094139,0 4.854217,52.093417,0 4.854949,52.092684,0 4.855613,52.091943,0 4.856210,52.091193,0 4.856738,52.090435,0 4.857197,52.089671,0 4.857587,52.088902,0 4.857906,52.088127,0 4.858155,52.087349,0 4.858333,52.086567,0 4.858439,52.085784,0 4.858475,52.085000,0 4.858439,52.084216,0 4.858333,52.083433,0 4.858155,52.082651,0 4.857906,52.081873,0 4.857587,52.081098,0 4.857197,52.080329,0 4.856738,52.079565,0 4.856210,52.078807,0 4.855613,52.078057,0 4.854949,52.077316,0 4.854217,52.076583,0 4.853420,52.075861,0 4.852557,52.075151,0 4.851630,52.074452,0 4.850641,52.073766,0 4.849590,52.073094,0 4.848478,52.072436,0 4.847307,52.071794,0 4.846079,52.071167,0 4.844795,52.070558,0 4.843455,52.069966,0 4.842063,52.069393,0 4.840620,52.068838,0 4.839127,52.068303,0 4.837587,52.067789,0 4.836001,52.067295,0 4.834371,52.066823,0 4.832699,52.066373,0 4.830987,52.065946,0 4.829238,52.065542,0 4.827452,52.065162,0 4.825634,52.064806,0 4.823784,52.064475,0 4.821905,52.064168,0 4.820000,52.063887,0 4.818070,52.063632,0 4.816118,52.063402,0 4.814146,52.063200,0 4.812158,52.063023,0 4.810154,52.062873,0 4.808138,52.062751,0 4.806112,52.062655,0 4.804079,52.062587,0 4.802041,52.062546,0 4.800000,52.062532,0 4.797959,52.062546,0 4.795921,52.062587,0 4.793888,52.062655,0 4.791862,52.062751,0 4.789846,52.062873,0 4.787842,52.063023,0 4.785854,52.063200,0 4.783882,52.063402,0 4.781930,52.063632,0 4.780000,52.063887,0 4.778095,52.064168,0 4.776216,52.064475,0 4.774366,52.064806,0 4.772548,52.065162,0 4.770762,52.065542,0 4.769013,52.065946,0 4.767301,52.066373,0 4.765629,52.066823,0 4.763999,52.067295,0 4.762413,52.067789,0 4.760873,52.068303,0 4.759380,52.068838,0 4.757937,52.069393,0 4.756545,52.069966,0 4.755205,52.070558,0 4.753921,52.071167,0 4.752693,52.071794,0 4.751522,52.072436,0 4.750410,52.073094,0 4.749359,52.073766,0 4.748370,52.074452,0 4.747443,52.075151,0 4.746580,52.075861,0 4.745783,52.076583,0 4.745051,52.077316,0 4.744387,52.078057,0 4.743790,52.078807,0 4.743262,52.079565,0 4.742803,52.080329,0 4.742413,52.081098,0 4.742094,52.081873,0 4.741845,52.082651,0 4.741667,52.083433,0 4.741561,52.084216,0 4.741525,52.085000,0 4.741561,52.085784,0 4.741667,52.086567,0 4.741845,52.087349,0 4.742094,52.088127,0 4.742413,52.088902,0 4.742803,52.089671,0 4.743262,52.090435,0 4.743790,52.091193,0 4.744387,52.091943,0 4.745051,52.092684,0 4.745783,52.093417,0 4.746580,52.094139,0 4.747443,52.094849,0 4.748370,52.095548,0 4.749359,52.096234,0 4.750410,52.096906,0 4.751522,52.097564,0 4.752693,52.098206,0 4.753921,52.098833,0 4.755205,52.099442,0 4.756545,52.100034,0 4.757937,52.100607,0 4.759380,52.101162,0 4.760873,52.101697,0 4.762413,52.102211,0 4.763999,52.102705,0 4.765629,52.103177,0 4.767301,52.103627,0 4.769013,52.104054,0 4.770762,52.104458,0 4.772548,52.104838,0 4.774366,52.105194,0 4.776216,52.105525,0 4.778095,52.105832,0 4.780000,52.106113,0 4.781930,52.106368,0 4.783882,52.106598,0 4.785854,52.106800,0 4.787842,52.106977,0 4.789846,52.107127,0 4.791862,52.107249,0 4.793888,52.107345,0 4.795921,52.107413,0 4.797959,52.107454,0 4.800000,52.107468,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+    <Placemark><name>Boundary Stone W-01</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-01</description><Point><coordinates>4.8,52.107468,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-02</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-02</description><Point><coordinates>4.815134,52.106702,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-03</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-03</description><Point><coordinates>4.829238,52.104458,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-04</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-04</description><Point><coordinates>4.841348,52.100887,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-05</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-05</description><Point><coordinates>4.850641,52.096234,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-06</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-06</description><Point><coordinates>4.856483,52.090815,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-07</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-07</description><Point><coordinates>4.858475,52.085,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-08</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-08</description><Point><coordinates>4.856483,52.079185,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-09</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-09</description><Point><coordinates>4.850641,52.073766,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-10</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-10</description><Point><coordinates>4.841348,52.069113,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-11</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-11</description><Point><coordinates>4.829238,52.065542,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-12</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-12</description><Point><coordinates>4.815134,52.063298,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-13</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-13</description><Point><coordinates>4.8,52.062532,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-14</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-14</description><Point><coordinates>4.784866,52.063298,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-15</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-15</description><Point><coordinates>4.770762,52.065542,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-16</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-16</description><Point><coordinates>4.758652,52.069113,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-17</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-17</description><Point><coordinates>4.749359,52.073766,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-18</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-18</description><Point><coordinates>4.743517,52.079185,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-19</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-19</description><Point><coordinates>4.741525,52.085,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-20</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-20</description><Point><coordinates>4.743517,52.090815,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-21</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-21</description><Point><coordinates>4.749359,52.096234,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-22</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-22</description><Point><coordinates>4.758652,52.100887,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-23</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-23</description><Point><coordinates>4.770762,52.104458,0</coordinates></Point></Placemark>
+    <Placemark><name>Boundary Stone W-24</name><styleUrl>#nl3Stone</styleUrl><description>Rhenania (NL3 Western Day Capital) civic boundary stone Boundary Stone W-24</description><Point><coordinates>4.784866,52.106702,0</coordinates></Point></Placemark>
+    <Placemark><name>Albion (Venonis Core · UK Federal Capital)</name><styleUrl>#albionCapital</styleUrl><description><![CDATA[UK federal capital terminus of the Albion ↔ Rhenania Express HSR. 52.4956° N, 1.3206° W · High Cross / Roman Venonis. <a href="https://joshfreeman.org/albion/">Albion presentation</a> · <a href="https://joshfreeman.org/vr/?spot=albion">Albion in VR</a>]]></description><Point><coordinates>-1.3206,52.4956,0</coordinates></Point></Placemark>
+    <Placemark><name>London St Pancras (intermediate HSR junction)</name><styleUrl>#hsrJunction</styleUrl><description>Intermediate HSR junction on the Albion ↔ Rhenania Express · Eurostar terminus for the Channel Tunnel.</description><Point><coordinates>-0.1263,51.5319,0</coordinates></Point></Placemark>
+    <Placemark><name>Albion ↔ Rhenania Continental Channel Tunnel HSR</name><styleUrl>#express</styleUrl><description>Continental Express HSR: Albion Central Rail Terminus → Milton Keynes / Northampton → London St Pancras → Ashford / Folkestone → Channel Tunnel → Calais → Lille → Brussels → Antwerp → Rotterdam → Rhenania (NL3 Groene Hart Oval · Tristate Capital).</description><LineString><tessellate>1</tessellate><coordinates>-1.3206,52.4956,0 -1.05,52.3,0 -0.76,52.04,0 -0.1263,51.5319,0 0.35,51.4,0 0.75,51.25,0 1.132,51.097,0 1.45,51.02,0 1.815,50.928,0 2.45,50.78,0 3.0573,50.6292,0 4.3517,50.8503,0 4.4025,51.2194,0 4.4777,51.9244,0 4.8,52.085,0</coordinates></LineString></Placemark>
+    <Placemark><name>Direct Rhenania ↔ Albion North Sea HSR (~420 km · &lt;1h 30m)</name><styleUrl>#directNorthSea</styleUrl><description>Direct Rhenania ↔ Albion North Sea High-Speed Rail Link (~420 km, under 1h 30m at 320 km/h): Rhenania (52.0850° N, 4.8000° E) → The Hague / Scheveningen Portal (52.095° N, 4.260° E) → North Sea Direct Undersea Tunnel (52.16° N, 3.00° E → 52.23° N, 1.73° E Suffolk/Lowestoft coast) → Cambridge / Peterborough corridor (52.36° N, 0.25° E) → Albion Central Rail Terminus (52.4956° N, 1.3206° W).</description><LineString><tessellate>1</tessellate><coordinates>4.8,52.085,0 4.26,52.095,0 3.0,52.16,0 1.73,52.23,0 0.25,52.36,0 -1.3206,52.4956,0</coordinates></LineString></Placemark>
+    <Placemark><name>The Hague / Scheveningen Portal (North Sea HSR)</name><styleUrl>#hsrJunction</styleUrl><description>Dutch coastal portal for the Direct Rhenania ↔ Albion North Sea Undersea Tunnel.</description><Point><coordinates>4.26,52.095,0</coordinates></Point></Placemark>
+    <Placemark><name>Suffolk / Lowestoft Portal (North Sea HSR)</name><styleUrl>#hsrJunction</styleUrl><description>English coastal portal for the Direct Rhenania ↔ Albion North Sea Undersea Tunnel.</description><Point><coordinates>1.73,52.23,0</coordinates></Point></Placemark>
+      <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Albion ↔ Stavanger ↔ Nordia — North Sea–Nordic HSR (~1,595 km · ~4 h 59 min)</name>
+      <description>Primary North Sea–Nordic high-speed rail corridor, ~1,595 km, about 4 h 59 min at 320 km/h. Albion Central Rail Terminus (52.4956° N, 1.3206° W) → north-east across England to the Holderness / East Yorkshire Coast Portal (53.8317° N, 0.0778° W, 170.1 km) → direct North Sea crossing to Stavanger, Norway (673.5 km) → east to Oslo, then south via Gothenburg to Nordia at the Øresund chokepoint, Helsingør–Helsingborg (56.040° N, 12.660° E, 749.5 km from Stavanger). &lt;a href="https://joshfreeman.org/albion/"&gt;Albion&lt;/a&gt; · &lt;a href="https://joshfreeman.org/nordia/"&gt;Nordia&lt;/a&gt; · &lt;a href="https://joshfreeman.org/map/?view=asn"&gt;Unified map&lt;/a&gt;</description>
+      <styleUrl>#hsr-asn</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+-1.320600,52.495600,0 -1.282916,52.537546,0 -1.245159,52.579479,0 -1.207330,52.621401,0 -1.169429,52.663310,0 -1.131455,52.705207,0 -1.093408,52.747093,0 -1.055288,52.788966,0 -1.017094,52.830826,0 -0.978827,52.872675,0 -0.940485,52.914511,0 -0.902070,52.956335,0 -0.863580,52.998146,0 -0.825016,53.039945,0 -0.786377,53.081731,0 -0.747663,53.123505,0 -0.708873,53.165267,0 -0.670008,53.207015,0 -0.631067,53.248751,0 -0.592050,53.290474,0 -0.552957,53.332185,0 -0.513787,53.373883,0 -0.474541,53.415568,0 -0.435217,53.457240,0 -0.395816,53.498899,0 -0.356338,53.540545,0 -0.316782,53.582178,0 -0.277148,53.623798,0 -0.237436,53.665405,0 -0.197645,53.706998,0 -0.157776,53.748579,0 -0.117828,53.790146,0 -0.077800,53.831700,0 0.081463,53.996087,0 0.241988,54.160261,0 0.403791,54.324220,0 0.566888,54.487961,0 0.731296,54.651481,0 0.897032,54.814776,0 1.064111,54.977844,0 1.232553,55.140680,0 1.402373,55.303283,0 1.573591,55.465648,0 1.746223,55.627772,0 1.920288,55.789652,0 2.095806,55.951284,0 2.272793,56.112665,0 2.451270,56.273790,0 2.631256,56.434656,0 2.812771,56.595260,0 2.995833,56.755597,0 3.180464,56.915663,0 3.366684,57.075456,0 3.554514,57.234969,0 3.743974,57.394200,0 3.935086,57.553144,0 4.127871,57.711797,0 4.322353,57.870155,0 4.518551,58.028212,0 4.716490,58.185965,0 4.916193,58.343409,0 5.117681,58.500540,0 5.320979,58.657351,0 5.526111,58.813840,0 5.733100,58.970000,0 6.140517,59.055932,0 6.549959,59.140576,0 6.961411,59.223923,0 7.374858,59.305960,0 7.790286,59.386679,0 8.207676,59.466068,0 8.627012,59.544116,0 9.048275,59.620815,0 9.471446,59.696152,0 9.896504,59.770119,0 10.323430,59.842705,0 10.752200,59.913900,0 10.860081,59.730633,0 10.966789,59.547273,0 11.072342,59.363823,0 11.176762,59.180282,0 11.280069,58.996653,0 11.382280,58.812938,0 11.483417,58.629137,0 11.583496,58.445252,0 11.682537,58.261285,0 11.780556,58.077236,0 11.877572,57.893107,0 11.973600,57.708900,0 12.045049,57.542203,0 12.115848,57.375462,0 12.186007,57.208677,0 12.255536,57.041848,0 12.324445,56.874977,0 12.392743,56.708064,0 12.460438,56.541109,0 12.527540,56.374113,0 12.594058,56.207077,0 12.660000,56.040000,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Stavanger Station — North Sea Gateway (Albion ↔ Stavanger ↔ Nordia HSR)</name>
+      <description>Stavanger, Norway · 58.9700° N, 5.7331° E. Intermediate gateway on the Albion ↔ Stavanger ↔ Nordia North Sea–Nordic HSR (~1,595 km · ~4 h 59 min). Albion → Stavanger ~844 km · Stavanger → Oslo → Gothenburg → Nordia ~750 km.</description>
+      <styleUrl>#pin-stavanger</styleUrl>
+      <Point>
+        <coordinates>5.733100,58.970000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Holderness / East Yorkshire Coast Portal (Albion ↔ Stavanger North Sea HSR)</name>
+      <description>English North Sea coastal portal where the direct Albion → Stavanger alignment leaves the Holderness coast of East Yorkshire (53.8317° N, 0.0778° W).</description>
+      <styleUrl>#pin-portal-asn</styleUrl>
+      <Point>
+        <coordinates>-0.077800,53.831700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Rhenania ↔ Nordia — North Sea–Baltic HSR via Bremen, Hamburg, Fehmarn Belt &amp; Copenhagen (~719 km · ~2 h 15 min)</name>
+      <description>Primary Rhenania ↔ Nordia high-speed rail corridor, ~719 km, about 2 h 15 min at 320 km/h. Rhenania (52.0850° N, 4.8000° E) → Bremen (293.0 km) → Hamburg (94.9 km) → Fehmarn Belt (136.4 km) → Copenhagen (151.4 km) → Nordia at the Øresund chokepoint, Helsingør–Helsingborg (56.040° N, 12.660° E, 41.3 km). Schematic alignment through the named stations (great-circle legs). &lt;a href="https://joshfreeman.org/tristate/"&gt;Tristate &amp;amp; Rhenania&lt;/a&gt; · &lt;a href="https://joshfreeman.org/nordia/"&gt;Nordia&lt;/a&gt; · &lt;a href="https://joshfreeman.org/map/?view=rn"&gt;Unified map&lt;/a&gt;</description>
+      <styleUrl>#hsr-rn-primary</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+4.800000,52.085000,0 4.996308,52.138103,0 5.193082,52.190879,0 5.390324,52.243327,0 5.588030,52.295446,0 5.786201,52.347234,0 5.984835,52.398689,0 6.183932,52.449811,0 6.383489,52.500598,0 6.583507,52.551048,0 6.783984,52.601161,0 6.984918,52.650934,0 7.186309,52.700367,0 7.388154,52.749457,0 7.590454,52.798204,0 7.793206,52.846607,0 7.996409,52.894663,0 8.200061,52.942372,0 8.404162,52.989732,0 8.608708,53.036742,0 8.813700,53.083400,0 8.872728,53.107146,0 8.931821,53.130863,0 8.990980,53.154550,0 9.050204,53.178208,0 9.109493,53.201837,0 9.168848,53.225436,0 9.228268,53.249006,0 9.287753,53.272546,0 9.347304,53.296057,0 9.406920,53.319538,0 9.466602,53.342989,0 9.526350,53.366410,0 9.586163,53.389801,0 9.646043,53.413163,0 9.705987,53.436494,0 9.765998,53.459796,0 9.826075,53.483067,0 9.886217,53.506308,0 9.946426,53.529519,0 10.006700,53.552700,0 10.068469,53.601876,0 10.130381,53.651019,0 10.192438,53.700131,0 10.254640,53.749210,0 10.316987,53.798257,0 10.379481,53.847272,0 10.442120,53.896255,0 10.504907,53.945204,0 10.567841,53.994121,0 10.630924,54.043005,0 10.694154,54.091855,0 10.757534,54.140673,0 10.821063,54.189457,0 10.884743,54.238208,0 10.948573,54.286925,0 11.012554,54.335608,0 11.076687,54.384257,0 11.140972,54.432872,0 11.205409,54.481453,0 11.270000,54.530000,0 11.332994,54.587461,0 11.396167,54.644889,0 11.459518,54.702285,0 11.523049,54.759647,0 11.586759,54.816976,0 11.650651,54.874271,0 11.714725,54.931533,0 11.778981,54.988761,0 11.843421,55.045955,0 11.908045,55.103115,0 11.972854,55.160241,0 12.037849,55.217332,0 12.103031,55.274389,0 12.168400,55.331411,0 12.233958,55.388397,0 12.299705,55.445349,0 12.365641,55.502265,0 12.431769,55.559146,0 12.498088,55.615991,0 12.564600,55.672800,0 12.580375,55.734007,0 12.596200,55.795211,0 12.612075,55.856412,0 12.628000,55.917611,0 12.643975,55.978807,0 12.660000,56.040000,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Bremen Hauptbahnhof (Rhenania ↔ Nordia HSR station)</name>
+      <description>Bremen · 53.0834° N, 8.8137° E. Station on the Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>8.813700,53.083400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Fehmarn Belt Crossing (Rhenania ↔ Nordia HSR)</name>
+      <description>Fehmarn Belt between Germany and Denmark · 54.5300° N, 11.2700° E. Crossing on the Hamburg → Copenhagen leg of the Rhenania ↔ Nordia HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>11.270000,54.530000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Hamburg Hauptbahnhof (Rhenania ↔ Nordia HSR station)</name>
+      <description>Station on the primary Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>10.0067,53.5527,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>København H (Rhenania ↔ Nordia HSR station)</name>
+      <description>Station on the primary Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>12.5646,55.6728,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark xmlns="http://www.opengis.net/kml/2.2">
+      <name>Göteborg Centralstation (Rhenania ↔ Nordia HSR station)</name>
+      <description>Station on the primary Rhenania ↔ Nordia North Sea–Baltic HSR.</description>
+      <styleUrl>#via-station</styleUrl>
+      <Point>
+        <coordinates>11.9736,57.7089,0</coordinates>
+      </Point>
+    </Placemark>
+</Folder>
+</Document>
+</kml>

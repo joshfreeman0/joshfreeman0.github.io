@@ -1,0 +1,17 @@
+3D model credits for joshfreeman.org/vr (self-hosted copies)
+
+corinthian-column.glb
+  "Corinthian Column" — vinish.dev (https://vinish.dev), Ancient Rome collection
+  Source: https://vinish-models.pages.dev/ancient-rome/corinthian-column.glb
+  License: Creative Commons Attribution 4.0 (CC BY 4.0)
+  Used for: the 20 columns of the Temple of Vesta and the ground-floor peristyle of the House of the Vestals (scaled to true size).
+
+bronze-brazier.glb
+  "Bronze Brazier" — vinish.dev (https://vinish.dev), Ancient Rome collection
+  Source: https://vinish-models.pages.dev/ancient-rome/bronze-brazier.glb
+  License: Creative Commons Attribution 4.0 (CC BY 4.0)
+  Used for: the sacred hearth brazier inside the Temple of Vesta.
+
+The Temple of Vesta and House of the Vestals themselves are original true-to-scale reconstructions
+built for this site from published historical dimensions. If a model fails to load, procedural
+fallback geometry is shown instead.

@@ -1,0 +1,2096 @@
+{
+  "name": "Venonis — Federal Capital of the United Kingdom",
+  "site": "High Cross / Roman Venonis (Venonae), Watling Street × Fosse Way, Leicestershire–Warwickshire border",
+  "center": {
+    "lat": 52.4956,
+    "lon": -1.3206,
+    "place": "High Cross / Roman Venonis"
+  },
+  "shape": "regular octagon (flat sides facing the cardinal and intercardinal directions)",
+  "flat_to_flat_km": 12.0,
+  "apothem_km": 6.0,
+  "circumradius_km": 6.494,
+  "side_km": 4.971,
+  "perimeter_km": 39.765,
+  "area_km2": 119.29,
+  "datum": "WGS84 geodesic (Vincenty direct/inverse)",
+  "vertices": [
+    {
+      "bearing_deg": 22.5,
+      "lat": 52.5495137,
+      "lon": -1.2839623
+    },
+    {
+      "bearing_deg": 67.5,
+      "lat": 52.5179012,
+      "lon": -1.2322121
+    },
+    {
+      "bearing_deg": 112.5,
+      "lat": 52.4732328,
+      "lon": -1.2323017
+    },
+    {
+      "bearing_deg": 157.5,
+      "lat": 52.4416745,
+      "lon": -1.2840518
+    },
+    {
+      "bearing_deg": 202.5,
+      "lat": 52.4416745,
+      "lon": -1.3571482
+    },
+    {
+      "bearing_deg": 247.5,
+      "lat": 52.4732328,
+      "lon": -1.4088983
+    },
+    {
+      "bearing_deg": 292.5,
+      "lat": 52.5179012,
+      "lon": -1.4089879
+    },
+    {
+      "bearing_deg": 337.5,
+      "lat": 52.5495137,
+      "lon": -1.3572377
+    }
+  ],
+  "axes": {
+    "watling_street": {
+      "name": "Watling Street (A5) — Roman road, NW–SE",
+      "bearing_deg": 133.99,
+      "ends": [
+        [
+          52.4581281,
+          -1.2570847
+        ],
+        [
+          52.5330376,
+          -1.3842234
+        ]
+      ]
+    },
+    "fosse_way": {
+      "name": "Fosse Way (B4455) — Roman road, SW–NE",
+      "bearing_deg": 26.57,
+      "ends": [
+        [
+          52.5464247,
+          -1.2789006
+        ],
+        [
+          52.4447602,
+          -1.3622034
+        ]
+      ]
+    }
+  },
+  "boundary_ring": [
+    [
+      52.5495137,
+      -1.2839623
+    ],
+    [
+      52.5487237,
+      -1.2826676
+    ],
+    [
+      52.5479336,
+      -1.281373
+    ],
+    [
+      52.5471436,
+      -1.2800784
+    ],
+    [
+      52.5463535,
+      -1.2787839
+    ],
+    [
+      52.5455634,
+      -1.2774894
+    ],
+    [
+      52.5447733,
+      -1.276195
+    ],
+    [
+      52.5439832,
+      -1.2749006
+    ],
+    [
+      52.543193,
+      -1.2736063
+    ],
+    [
+      52.5424029,
+      -1.272312
+    ],
+    [
+      52.5416127,
+      -1.2710178
+    ],
+    [
+      52.5408225,
+      -1.2697236
+    ],
+    [
+      52.5400323,
+      -1.2684294
+    ],
+    [
+      52.5392421,
+      -1.2671353
+    ],
+    [
+      52.5384519,
+      -1.2658413
+    ],
+    [
+      52.5376617,
+      -1.2645473
+    ],
+    [
+      52.5368714,
+      -1.2632533
+    ],
+    [
+      52.5360812,
+      -1.2619594
+    ],
+    [
+      52.5352909,
+      -1.2606655
+    ],
+    [
+      52.5345006,
+      -1.2593717
+    ],
+    [
+      52.5337103,
+      -1.2580779
+    ],
+    [
+      52.53292,
+      -1.2567842
+    ],
+    [
+      52.5321296,
+      -1.2554905
+    ],
+    [
+      52.5313393,
+      -1.2541969
+    ],
+    [
+      52.5305489,
+      -1.2529033
+    ],
+    [
+      52.5297586,
+      -1.2516097
+    ],
+    [
+      52.5289682,
+      -1.2503162
+    ],
+    [
+      52.5281778,
+      -1.2490228
+    ],
+    [
+      52.5273873,
+      -1.2477294
+    ],
+    [
+      52.5265969,
+      -1.246436
+    ],
+    [
+      52.5258065,
+      -1.2451427
+    ],
+    [
+      52.525016,
+      -1.2438494
+    ],
+    [
+      52.5242255,
+      -1.2425562
+    ],
+    [
+      52.523435,
+      -1.2412631
+    ],
+    [
+      52.5226445,
+      -1.2399699
+    ],
+    [
+      52.521854,
+      -1.2386768
+    ],
+    [
+      52.5210635,
+      -1.2373838
+    ],
+    [
+      52.5202729,
+      -1.2360908
+    ],
+    [
+      52.5194824,
+      -1.2347979
+    ],
+    [
+      52.5186918,
+      -1.233505
+    ],
+    [
+      52.5179012,
+      -1.2322121
+    ],
+    [
+      52.5167845,
+      -1.2322144
+    ],
+    [
+      52.5156678,
+      -1.2322166
+    ],
+    [
+      52.5145511,
+      -1.2322189
+    ],
+    [
+      52.5134344,
+      -1.2322211
+    ],
+    [
+      52.5123177,
+      -1.2322233
+    ],
+    [
+      52.511201,
+      -1.2322256
+    ],
+    [
+      52.5100842,
+      -1.2322278
+    ],
+    [
+      52.5089675,
+      -1.2322301
+    ],
+    [
+      52.5078508,
+      -1.2322323
+    ],
+    [
+      52.5067341,
+      -1.2322345
+    ],
+    [
+      52.5056174,
+      -1.2322368
+    ],
+    [
+      52.5045007,
+      -1.232239
+    ],
+    [
+      52.503384,
+      -1.2322413
+    ],
+    [
+      52.5022673,
+      -1.2322435
+    ],
+    [
+      52.5011506,
+      -1.2322457
+    ],
+    [
+      52.5000339,
+      -1.232248
+    ],
+    [
+      52.4989172,
+      -1.2322502
+    ],
+    [
+      52.4978004,
+      -1.2322525
+    ],
+    [
+      52.4966837,
+      -1.2322547
+    ],
+    [
+      52.495567,
+      -1.2322569
+    ],
+    [
+      52.4944503,
+      -1.2322592
+    ],
+    [
+      52.4933336,
+      -1.2322614
+    ],
+    [
+      52.4922169,
+      -1.2322636
+    ],
+    [
+      52.4911002,
+      -1.2322659
+    ],
+    [
+      52.4899835,
+      -1.2322681
+    ],
+    [
+      52.4888668,
+      -1.2322704
+    ],
+    [
+      52.48775,
+      -1.2322726
+    ],
+    [
+      52.4866333,
+      -1.2322748
+    ],
+    [
+      52.4855166,
+      -1.2322771
+    ],
+    [
+      52.4843999,
+      -1.2322793
+    ],
+    [
+      52.4832832,
+      -1.2322815
+    ],
+    [
+      52.4821665,
+      -1.2322838
+    ],
+    [
+      52.4810498,
+      -1.232286
+    ],
+    [
+      52.4799331,
+      -1.2322883
+    ],
+    [
+      52.4788163,
+      -1.2322905
+    ],
+    [
+      52.4776996,
+      -1.2322927
+    ],
+    [
+      52.4765829,
+      -1.232295
+    ],
+    [
+      52.4754662,
+      -1.2322972
+    ],
+    [
+      52.4743495,
+      -1.2322994
+    ],
+    [
+      52.4732328,
+      -1.2323017
+    ],
+    [
+      52.4724441,
+      -1.2335963
+    ],
+    [
+      52.4716554,
+      -1.2348909
+    ],
+    [
+      52.4708667,
+      -1.2361855
+    ],
+    [
+      52.470078,
+      -1.23748
+    ],
+    [
+      52.4692892,
+      -1.2387745
+    ],
+    [
+      52.4685005,
+      -1.2400689
+    ],
+    [
+      52.4677117,
+      -1.2413633
+    ],
+    [
+      52.4669229,
+      -1.2426576
+    ],
+    [
+      52.4661341,
+      -1.2439519
+    ],
+    [
+      52.4653453,
+      -1.2452461
+    ],
+    [
+      52.4645565,
+      -1.2465403
+    ],
+    [
+      52.4637677,
+      -1.2478345
+    ],
+    [
+      52.4629788,
+      -1.2491286
+    ],
+    [
+      52.46219,
+      -1.2504226
+    ],
+    [
+      52.4614011,
+      -1.2517166
+    ],
+    [
+      52.4606122,
+      -1.2530106
+    ],
+    [
+      52.4598233,
+      -1.2543045
+    ],
+    [
+      52.4590344,
+      -1.2555984
+    ],
+    [
+      52.4582454,
+      -1.2568922
+    ],
+    [
+      52.4574565,
+      -1.258186
+    ],
+    [
+      52.4566675,
+      -1.2594797
+    ],
+    [
+      52.4558785,
+      -1.2607734
+    ],
+    [
+      52.4550895,
+      -1.262067
+    ],
+    [
+      52.4543005,
+      -1.2633606
+    ],
+    [
+      52.4535115,
+      -1.2646542
+    ],
+    [
+      52.4527225,
+      -1.2659477
+    ],
+    [
+      52.4519334,
+      -1.2672411
+    ],
+    [
+      52.4511444,
+      -1.2685345
+    ],
+    [
+      52.4503553,
+      -1.2698279
+    ],
+    [
+      52.4495662,
+      -1.2711212
+    ],
+    [
+      52.4487771,
+      -1.2724145
+    ],
+    [
+      52.447988,
+      -1.2737077
+    ],
+    [
+      52.4471988,
+      -1.2750009
+    ],
+    [
+      52.4464097,
+      -1.276294
+    ],
+    [
+      52.4456205,
+      -1.2775871
+    ],
+    [
+      52.4448313,
+      -1.2788801
+    ],
+    [
+      52.4440421,
+      -1.2801731
+    ],
+    [
+      52.4432529,
+      -1.281466
+    ],
+    [
+      52.4424637,
+      -1.2827589
+    ],
+    [
+      52.4416745,
+      -1.2840518
+    ],
+    [
+      52.441675,
+      -1.2858792
+    ],
+    [
+      52.4416756,
+      -1.2877066
+    ],
+    [
+      52.4416761,
+      -1.289534
+    ],
+    [
+      52.4416765,
+      -1.2913614
+    ],
+    [
+      52.441677,
+      -1.2931888
+    ],
+    [
+      52.4416774,
+      -1.2950162
+    ],
+    [
+      52.4416777,
+      -1.2968437
+    ],
+    [
+      52.4416781,
+      -1.2986711
+    ],
+    [
+      52.4416784,
+      -1.3004985
+    ],
+    [
+      52.4416787,
+      -1.3023259
+    ],
+    [
+      52.441679,
+      -1.3041533
+    ],
+    [
+      52.4416792,
+      -1.3059807
+    ],
+    [
+      52.4416794,
+      -1.3078081
+    ],
+    [
+      52.4416796,
+      -1.3096355
+    ],
+    [
+      52.4416798,
+      -1.3114629
+    ],
+    [
+      52.4416799,
+      -1.3132904
+    ],
+    [
+      52.44168,
+      -1.3151178
+    ],
+    [
+      52.4416801,
+      -1.3169452
+    ],
+    [
+      52.4416801,
+      -1.3187726
+    ],
+    [
+      52.4416801,
+      -1.3206
+    ],
+    [
+      52.4416801,
+      -1.3224274
+    ],
+    [
+      52.4416801,
+      -1.3242548
+    ],
+    [
+      52.44168,
+      -1.3260822
+    ],
+    [
+      52.4416799,
+      -1.3279096
+    ],
+    [
+      52.4416798,
+      -1.3297371
+    ],
+    [
+      52.4416796,
+      -1.3315645
+    ],
+    [
+      52.4416794,
+      -1.3333919
+    ],
+    [
+      52.4416792,
+      -1.3352193
+    ],
+    [
+      52.441679,
+      -1.3370467
+    ],
+    [
+      52.4416787,
+      -1.3388741
+    ],
+    [
+      52.4416784,
+      -1.3407015
+    ],
+    [
+      52.4416781,
+      -1.3425289
+    ],
+    [
+      52.4416777,
+      -1.3443563
+    ],
+    [
+      52.4416774,
+      -1.3461838
+    ],
+    [
+      52.441677,
+      -1.3480112
+    ],
+    [
+      52.4416765,
+      -1.3498386
+    ],
+    [
+      52.4416761,
+      -1.351666
+    ],
+    [
+      52.4416756,
+      -1.3534934
+    ],
+    [
+      52.441675,
+      -1.3553208
+    ],
+    [
+      52.4416745,
+      -1.3571482
+    ],
+    [
+      52.4424637,
+      -1.3584411
+    ],
+    [
+      52.4432529,
+      -1.359734
+    ],
+    [
+      52.4440421,
+      -1.3610269
+    ],
+    [
+      52.4448313,
+      -1.3623199
+    ],
+    [
+      52.4456205,
+      -1.3636129
+    ],
+    [
+      52.4464097,
+      -1.364906
+    ],
+    [
+      52.4471988,
+      -1.3661991
+    ],
+    [
+      52.447988,
+      -1.3674923
+    ],
+    [
+      52.4487771,
+      -1.3687855
+    ],
+    [
+      52.4495662,
+      -1.3700788
+    ],
+    [
+      52.4503553,
+      -1.3713721
+    ],
+    [
+      52.4511444,
+      -1.3726655
+    ],
+    [
+      52.4519334,
+      -1.3739589
+    ],
+    [
+      52.4527225,
+      -1.3752523
+    ],
+    [
+      52.4535115,
+      -1.3765458
+    ],
+    [
+      52.4543005,
+      -1.3778394
+    ],
+    [
+      52.4550895,
+      -1.379133
+    ],
+    [
+      52.4558785,
+      -1.3804266
+    ],
+    [
+      52.4566675,
+      -1.3817203
+    ],
+    [
+      52.4574565,
+      -1.383014
+    ],
+    [
+      52.4582454,
+      -1.3843078
+    ],
+    [
+      52.4590344,
+      -1.3856016
+    ],
+    [
+      52.4598233,
+      -1.3868955
+    ],
+    [
+      52.4606122,
+      -1.3881894
+    ],
+    [
+      52.4614011,
+      -1.3894834
+    ],
+    [
+      52.46219,
+      -1.3907774
+    ],
+    [
+      52.4629788,
+      -1.3920714
+    ],
+    [
+      52.4637677,
+      -1.3933655
+    ],
+    [
+      52.4645565,
+      -1.3946597
+    ],
+    [
+      52.4653453,
+      -1.3959539
+    ],
+    [
+      52.4661341,
+      -1.3972481
+    ],
+    [
+      52.4669229,
+      -1.3985424
+    ],
+    [
+      52.4677117,
+      -1.3998367
+    ],
+    [
+      52.4685005,
+      -1.4011311
+    ],
+    [
+      52.4692892,
+      -1.4024255
+    ],
+    [
+      52.470078,
+      -1.40372
+    ],
+    [
+      52.4708667,
+      -1.4050145
+    ],
+    [
+      52.4716554,
+      -1.4063091
+    ],
+    [
+      52.4724441,
+      -1.4076037
+    ],
+    [
+      52.4732328,
+      -1.4088983
+    ],
+    [
+      52.4743495,
+      -1.4089006
+    ],
+    [
+      52.4754662,
+      -1.4089028
+    ],
+    [
+      52.4765829,
+      -1.408905
+    ],
+    [
+      52.4776996,
+      -1.4089073
+    ],
+    [
+      52.4788163,
+      -1.4089095
+    ],
+    [
+      52.4799331,
+      -1.4089117
+    ],
+    [
+      52.4810498,
+      -1.408914
+    ],
+    [
+      52.4821665,
+      -1.4089162
+    ],
+    [
+      52.4832832,
+      -1.4089185
+    ],
+    [
+      52.4843999,
+      -1.4089207
+    ],
+    [
+      52.4855166,
+      -1.4089229
+    ],
+    [
+      52.4866333,
+      -1.4089252
+    ],
+    [
+      52.48775,
+      -1.4089274
+    ],
+    [
+      52.4888668,
+      -1.4089296
+    ],
+    [
+      52.4899835,
+      -1.4089319
+    ],
+    [
+      52.4911002,
+      -1.4089341
+    ],
+    [
+      52.4922169,
+      -1.4089364
+    ],
+    [
+      52.4933336,
+      -1.4089386
+    ],
+    [
+      52.4944503,
+      -1.4089408
+    ],
+    [
+      52.495567,
+      -1.4089431
+    ],
+    [
+      52.4966837,
+      -1.4089453
+    ],
+    [
+      52.4978004,
+      -1.4089475
+    ],
+    [
+      52.4989172,
+      -1.4089498
+    ],
+    [
+      52.5000339,
+      -1.408952
+    ],
+    [
+      52.5011506,
+      -1.4089543
+    ],
+    [
+      52.5022673,
+      -1.4089565
+    ],
+    [
+      52.503384,
+      -1.4089587
+    ],
+    [
+      52.5045007,
+      -1.408961
+    ],
+    [
+      52.5056174,
+      -1.4089632
+    ],
+    [
+      52.5067341,
+      -1.4089655
+    ],
+    [
+      52.5078508,
+      -1.4089677
+    ],
+    [
+      52.5089675,
+      -1.4089699
+    ],
+    [
+      52.5100842,
+      -1.4089722
+    ],
+    [
+      52.511201,
+      -1.4089744
+    ],
+    [
+      52.5123177,
+      -1.4089767
+    ],
+    [
+      52.5134344,
+      -1.4089789
+    ],
+    [
+      52.5145511,
+      -1.4089811
+    ],
+    [
+      52.5156678,
+      -1.4089834
+    ],
+    [
+      52.5167845,
+      -1.4089856
+    ],
+    [
+      52.5179012,
+      -1.4089879
+    ],
+    [
+      52.5186918,
+      -1.407695
+    ],
+    [
+      52.5194824,
+      -1.4064021
+    ],
+    [
+      52.5202729,
+      -1.4051092
+    ],
+    [
+      52.5210635,
+      -1.4038162
+    ],
+    [
+      52.521854,
+      -1.4025232
+    ],
+    [
+      52.5226445,
+      -1.4012301
+    ],
+    [
+      52.523435,
+      -1.3999369
+    ],
+    [
+      52.5242255,
+      -1.3986438
+    ],
+    [
+      52.525016,
+      -1.3973506
+    ],
+    [
+      52.5258065,
+      -1.3960573
+    ],
+    [
+      52.5265969,
+      -1.394764
+    ],
+    [
+      52.5273873,
+      -1.3934706
+    ],
+    [
+      52.5281778,
+      -1.3921772
+    ],
+    [
+      52.5289682,
+      -1.3908838
+    ],
+    [
+      52.5297586,
+      -1.3895903
+    ],
+    [
+      52.5305489,
+      -1.3882967
+    ],
+    [
+      52.5313393,
+      -1.3870031
+    ],
+    [
+      52.5321296,
+      -1.3857095
+    ],
+    [
+      52.53292,
+      -1.3844158
+    ],
+    [
+      52.5337103,
+      -1.3831221
+    ],
+    [
+      52.5345006,
+      -1.3818283
+    ],
+    [
+      52.5352909,
+      -1.3805345
+    ],
+    [
+      52.5360812,
+      -1.3792406
+    ],
+    [
+      52.5368714,
+      -1.3779467
+    ],
+    [
+      52.5376617,
+      -1.3766527
+    ],
+    [
+      52.5384519,
+      -1.3753587
+    ],
+    [
+      52.5392421,
+      -1.3740647
+    ],
+    [
+      52.5400323,
+      -1.3727706
+    ],
+    [
+      52.5408225,
+      -1.3714764
+    ],
+    [
+      52.5416127,
+      -1.3701822
+    ],
+    [
+      52.5424029,
+      -1.368888
+    ],
+    [
+      52.543193,
+      -1.3675937
+    ],
+    [
+      52.5439832,
+      -1.3662994
+    ],
+    [
+      52.5447733,
+      -1.365005
+    ],
+    [
+      52.5455634,
+      -1.3637106
+    ],
+    [
+      52.5463535,
+      -1.3624161
+    ],
+    [
+      52.5471436,
+      -1.3611216
+    ],
+    [
+      52.5479336,
+      -1.359827
+    ],
+    [
+      52.5487237,
+      -1.3585324
+    ],
+    [
+      52.5495137,
+      -1.3572377
+    ],
+    [
+      52.5495143,
+      -1.3554058
+    ],
+    [
+      52.5495148,
+      -1.353574
+    ],
+    [
+      52.5495153,
+      -1.3517421
+    ],
+    [
+      52.5495157,
+      -1.3499102
+    ],
+    [
+      52.5495162,
+      -1.3480783
+    ],
+    [
+      52.5495166,
+      -1.3462464
+    ],
+    [
+      52.549517,
+      -1.3444145
+    ],
+    [
+      52.5495173,
+      -1.3425826
+    ],
+    [
+      52.5495177,
+      -1.3407508
+    ],
+    [
+      52.549518,
+      -1.3389189
+    ],
+    [
+      52.5495182,
+      -1.337087
+    ],
+    [
+      52.5495185,
+      -1.3352551
+    ],
+    [
+      52.5495187,
+      -1.3334232
+    ],
+    [
+      52.5495189,
+      -1.3315913
+    ],
+    [
+      52.549519,
+      -1.3297594
+    ],
+    [
+      52.5495191,
+      -1.3279275
+    ],
+    [
+      52.5495192,
+      -1.3260957
+    ],
+    [
+      52.5495193,
+      -1.3242638
+    ],
+    [
+      52.5495194,
+      -1.3224319
+    ],
+    [
+      52.5495194,
+      -1.3206
+    ],
+    [
+      52.5495194,
+      -1.3187681
+    ],
+    [
+      52.5495193,
+      -1.3169362
+    ],
+    [
+      52.5495192,
+      -1.3151043
+    ],
+    [
+      52.5495191,
+      -1.3132725
+    ],
+    [
+      52.549519,
+      -1.3114406
+    ],
+    [
+      52.5495189,
+      -1.3096087
+    ],
+    [
+      52.5495187,
+      -1.3077768
+    ],
+    [
+      52.5495185,
+      -1.3059449
+    ],
+    [
+      52.5495182,
+      -1.304113
+    ],
+    [
+      52.549518,
+      -1.3022811
+    ],
+    [
+      52.5495177,
+      -1.3004492
+    ],
+    [
+      52.5495173,
+      -1.2986174
+    ],
+    [
+      52.549517,
+      -1.2967855
+    ],
+    [
+      52.5495166,
+      -1.2949536
+    ],
+    [
+      52.5495162,
+      -1.2931217
+    ],
+    [
+      52.5495157,
+      -1.2912898
+    ],
+    [
+      52.5495153,
+      -1.2894579
+    ],
+    [
+      52.5495148,
+      -1.287626
+    ],
+    [
+      52.5495143,
+      -1.2857942
+    ],
+    [
+      52.5495137,
+      -1.2839623
+    ]
+  ],
+  "stats": {
+    "total_stones": 32,
+    "corner_stones": 8,
+    "intermediate_stones": 24,
+    "stones_per_side": 4,
+    "spacing_m": 1242.64,
+    "max_spacing_error_m": 0.0047,
+    "max_off_line_error_m": 0.0047
+  },
+  "inscription_languages": [
+    "English",
+    "Welsh",
+    "Scottish Gaelic",
+    "Irish"
+  ],
+  "markers": [
+    {
+      "index": 1,
+      "id": "VN-01",
+      "name": "North-North-East Corner Stone (VN-01)",
+      "side": 1,
+      "side_faces": "North-East",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.5495137,
+      "lon": -1.2839623,
+      "x_m": 2488.32,
+      "y_m": 5999.34,
+      "perimeter_station_m": 0.0,
+      "distance_from_center_m": 6494.352,
+      "bearing_from_center_deg": 22.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 2,
+      "id": "VN-02",
+      "name": "Boundary Stone VN-02 (North-East side, 1/4)",
+      "side": 1,
+      "side_faces": "North-East",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.5416127,
+      "lon": -1.2710178,
+      "x_m": 3367.47,
+      "y_m": 5120.14,
+      "perimeter_station_m": 1242.64,
+      "distance_from_center_m": 6127.326,
+      "bearing_from_center_deg": 33.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 3,
+      "id": "VN-03",
+      "name": "Boundary Stone VN-03 (North-East side, 2/4)",
+      "side": 1,
+      "side_faces": "North-East",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.5337103,
+      "lon": -1.2580779,
+      "x_m": 4246.31,
+      "y_m": 4240.79,
+      "perimeter_station_m": 2485.28,
+      "distance_from_center_m": 6000.001,
+      "bearing_from_center_deg": 45.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 4,
+      "id": "VN-04",
+      "name": "Boundary Stone VN-04 (North-East side, 3/4)",
+      "side": 1,
+      "side_faces": "North-East",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.5258065,
+      "lon": -1.2451427,
+      "x_m": 5124.83,
+      "y_m": 3361.28,
+      "perimeter_station_m": 3727.92,
+      "distance_from_center_m": 6127.332,
+      "bearing_from_center_deg": 56.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 5,
+      "id": "VN-05",
+      "name": "East-North-East Corner Stone (VN-05)",
+      "side": 2,
+      "side_faces": "East",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.5179012,
+      "lon": -1.2322121,
+      "x_m": 6003.04,
+      "y_m": 2481.61,
+      "perimeter_station_m": 4970.56,
+      "distance_from_center_m": 6494.356,
+      "bearing_from_center_deg": 67.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 6,
+      "id": "VN-06",
+      "name": "Boundary Stone VN-06 (East side, 1/4)",
+      "side": 2,
+      "side_faces": "East",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.5067341,
+      "lon": -1.2322345,
+      "x_m": 6001.52,
+      "y_m": 1238.97,
+      "perimeter_station_m": 6213.2,
+      "distance_from_center_m": 6127.331,
+      "bearing_from_center_deg": 78.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 7,
+      "id": "VN-07",
+      "name": "Boundary Stone VN-07 (East side, 2/4)",
+      "side": 2,
+      "side_faces": "East",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.495567,
+      "lon": -1.2322569,
+      "x_m": 6000.0,
+      "y_m": -3.67,
+      "perimeter_station_m": 7455.84,
+      "distance_from_center_m": 6000.002,
+      "bearing_from_center_deg": 90.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 8,
+      "id": "VN-08",
+      "name": "Boundary Stone VN-08 (East side, 3/4)",
+      "side": 2,
+      "side_faces": "East",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.4843999,
+      "lon": -1.2322793,
+      "x_m": 5998.48,
+      "y_m": -1246.31,
+      "perimeter_station_m": 8698.48,
+      "distance_from_center_m": 6127.329,
+      "bearing_from_center_deg": 101.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 9,
+      "id": "VN-09",
+      "name": "East-South-East Corner Stone (VN-09)",
+      "side": 3,
+      "side_faces": "South-East",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.4732328,
+      "lon": -1.2323017,
+      "x_m": 5996.96,
+      "y_m": -2488.95,
+      "perimeter_station_m": 9941.13,
+      "distance_from_center_m": 6494.35,
+      "bearing_from_center_deg": 112.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 10,
+      "id": "VN-10",
+      "name": "Boundary Stone VN-10 (South-East side, 1/4)",
+      "side": 3,
+      "side_faces": "South-East",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.4653453,
+      "lon": -1.2452461,
+      "x_m": 5117.81,
+      "y_m": -3366.64,
+      "perimeter_station_m": 11183.77,
+      "distance_from_center_m": 6127.333,
+      "bearing_from_center_deg": 123.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 11,
+      "id": "VN-11",
+      "name": "Boundary Stone VN-11 (South-East side, 2/4)",
+      "side": 3,
+      "side_faces": "South-East",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.4574565,
+      "lon": -1.258186,
+      "x_m": 4238.97,
+      "y_m": -4244.48,
+      "perimeter_station_m": 12426.41,
+      "distance_from_center_m": 5999.997,
+      "bearing_from_center_deg": 135.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 12,
+      "id": "VN-12",
+      "name": "Boundary Stone VN-12 (South-East side, 3/4)",
+      "side": 3,
+      "side_faces": "South-East",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.4495662,
+      "lon": -1.2711212,
+      "x_m": 3360.45,
+      "y_m": -5122.49,
+      "perimeter_station_m": 13669.05,
+      "distance_from_center_m": 6127.328,
+      "bearing_from_center_deg": 146.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 13,
+      "id": "VN-13",
+      "name": "South-South-East Corner Stone (VN-13)",
+      "side": 4,
+      "side_faces": "South",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.4416745,
+      "lon": -1.2840518,
+      "x_m": 2482.24,
+      "y_m": -6000.65,
+      "perimeter_station_m": 14911.69,
+      "distance_from_center_m": 6494.351,
+      "bearing_from_center_deg": 157.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 14,
+      "id": "VN-14",
+      "name": "Boundary Stone VN-14 (South side, 1/4)",
+      "side": 4,
+      "side_faces": "South",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.4416787,
+      "lon": -1.3023259,
+      "x_m": 1241.12,
+      "y_m": -6000.19,
+      "perimeter_station_m": 16154.33,
+      "distance_from_center_m": 6127.331,
+      "bearing_from_center_deg": 168.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 15,
+      "id": "VN-15",
+      "name": "Boundary Stone VN-15 (South side, 2/4)",
+      "side": 4,
+      "side_faces": "South",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.4416801,
+      "lon": -1.3206,
+      "x_m": 0.0,
+      "y_m": -6000.03,
+      "perimeter_station_m": 17396.97,
+      "distance_from_center_m": 6000.004,
+      "bearing_from_center_deg": 180.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 16,
+      "id": "VN-16",
+      "name": "Boundary Stone VN-16 (South side, 3/4)",
+      "side": 4,
+      "side_faces": "South",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.4416787,
+      "lon": -1.3388741,
+      "x_m": -1241.12,
+      "y_m": -6000.19,
+      "perimeter_station_m": 18639.61,
+      "distance_from_center_m": 6127.331,
+      "bearing_from_center_deg": 191.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 17,
+      "id": "VN-17",
+      "name": "South-South-West Corner Stone (VN-17)",
+      "side": 5,
+      "side_faces": "South-West",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.4416745,
+      "lon": -1.3571482,
+      "x_m": -2482.24,
+      "y_m": -6000.65,
+      "perimeter_station_m": 19882.25,
+      "distance_from_center_m": 6494.351,
+      "bearing_from_center_deg": 202.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 18,
+      "id": "VN-18",
+      "name": "Boundary Stone VN-18 (South-West side, 1/4)",
+      "side": 5,
+      "side_faces": "South-West",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.4495662,
+      "lon": -1.3700788,
+      "x_m": -3360.45,
+      "y_m": -5122.49,
+      "perimeter_station_m": 21124.89,
+      "distance_from_center_m": 6127.328,
+      "bearing_from_center_deg": 213.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 19,
+      "id": "VN-19",
+      "name": "Boundary Stone VN-19 (South-West side, 2/4)",
+      "side": 5,
+      "side_faces": "South-West",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.4574565,
+      "lon": -1.383014,
+      "x_m": -4238.97,
+      "y_m": -4244.48,
+      "perimeter_station_m": 22367.53,
+      "distance_from_center_m": 5999.997,
+      "bearing_from_center_deg": 225.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 20,
+      "id": "VN-20",
+      "name": "Boundary Stone VN-20 (South-West side, 3/4)",
+      "side": 5,
+      "side_faces": "South-West",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.4653453,
+      "lon": -1.3959539,
+      "x_m": -5117.81,
+      "y_m": -3366.64,
+      "perimeter_station_m": 23610.17,
+      "distance_from_center_m": 6127.333,
+      "bearing_from_center_deg": 236.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 21,
+      "id": "VN-21",
+      "name": "West-South-West Corner Stone (VN-21)",
+      "side": 6,
+      "side_faces": "West",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.4732328,
+      "lon": -1.4088983,
+      "x_m": -5996.96,
+      "y_m": -2488.95,
+      "perimeter_station_m": 24852.81,
+      "distance_from_center_m": 6494.35,
+      "bearing_from_center_deg": 247.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 22,
+      "id": "VN-22",
+      "name": "Boundary Stone VN-22 (West side, 1/4)",
+      "side": 6,
+      "side_faces": "West",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.4843999,
+      "lon": -1.4089207,
+      "x_m": -5998.48,
+      "y_m": -1246.31,
+      "perimeter_station_m": 26095.45,
+      "distance_from_center_m": 6127.329,
+      "bearing_from_center_deg": 258.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 23,
+      "id": "VN-23",
+      "name": "Boundary Stone VN-23 (West side, 2/4)",
+      "side": 6,
+      "side_faces": "West",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.495567,
+      "lon": -1.4089431,
+      "x_m": -6000.0,
+      "y_m": -3.67,
+      "perimeter_station_m": 27338.1,
+      "distance_from_center_m": 6000.002,
+      "bearing_from_center_deg": 270.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 24,
+      "id": "VN-24",
+      "name": "Boundary Stone VN-24 (West side, 3/4)",
+      "side": 6,
+      "side_faces": "West",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.5067341,
+      "lon": -1.4089655,
+      "x_m": -6001.52,
+      "y_m": 1238.97,
+      "perimeter_station_m": 28580.74,
+      "distance_from_center_m": 6127.331,
+      "bearing_from_center_deg": 281.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 25,
+      "id": "VN-25",
+      "name": "West-North-West Corner Stone (VN-25)",
+      "side": 7,
+      "side_faces": "North-West",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.5179012,
+      "lon": -1.4089879,
+      "x_m": -6003.04,
+      "y_m": 2481.61,
+      "perimeter_station_m": 29823.38,
+      "distance_from_center_m": 6494.356,
+      "bearing_from_center_deg": 292.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 26,
+      "id": "VN-26",
+      "name": "Boundary Stone VN-26 (North-West side, 1/4)",
+      "side": 7,
+      "side_faces": "North-West",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.5258065,
+      "lon": -1.3960573,
+      "x_m": -5124.83,
+      "y_m": 3361.28,
+      "perimeter_station_m": 31066.02,
+      "distance_from_center_m": 6127.332,
+      "bearing_from_center_deg": 303.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 27,
+      "id": "VN-27",
+      "name": "Boundary Stone VN-27 (North-West side, 2/4)",
+      "side": 7,
+      "side_faces": "North-West",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.5337103,
+      "lon": -1.3831221,
+      "x_m": -4246.31,
+      "y_m": 4240.79,
+      "perimeter_station_m": 32308.66,
+      "distance_from_center_m": 6000.001,
+      "bearing_from_center_deg": 315.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 28,
+      "id": "VN-28",
+      "name": "Boundary Stone VN-28 (North-West side, 3/4)",
+      "side": 7,
+      "side_faces": "North-West",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.5416127,
+      "lon": -1.3701822,
+      "x_m": -3367.47,
+      "y_m": 5120.14,
+      "perimeter_station_m": 33551.3,
+      "distance_from_center_m": 6127.326,
+      "bearing_from_center_deg": 326.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 29,
+      "id": "VN-29",
+      "name": "North-North-West Corner Stone (VN-29)",
+      "side": 8,
+      "side_faces": "North",
+      "position_on_side": "0/4",
+      "is_corner": true,
+      "lat": 52.5495137,
+      "lon": -1.3572377,
+      "x_m": -2488.32,
+      "y_m": 5999.34,
+      "perimeter_station_m": 34793.94,
+      "distance_from_center_m": 6494.352,
+      "bearing_from_center_deg": 337.5,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 30,
+      "id": "VN-30",
+      "name": "Boundary Stone VN-30 (North side, 1/4)",
+      "side": 8,
+      "side_faces": "North",
+      "position_on_side": "1/4",
+      "is_corner": false,
+      "lat": 52.549518,
+      "lon": -1.3389189,
+      "x_m": -1244.16,
+      "y_m": 5999.82,
+      "perimeter_station_m": 36036.58,
+      "distance_from_center_m": 6127.334,
+      "bearing_from_center_deg": 348.2991,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 31,
+      "id": "VN-31",
+      "name": "Boundary Stone VN-31 (North side, 2/4)",
+      "side": 8,
+      "side_faces": "North",
+      "position_on_side": "2/4",
+      "is_corner": false,
+      "lat": 52.5495194,
+      "lon": -1.3206,
+      "x_m": 0.0,
+      "y_m": 5999.98,
+      "perimeter_station_m": 37279.22,
+      "distance_from_center_m": 6000.003,
+      "bearing_from_center_deg": 0.0,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    },
+    {
+      "index": 32,
+      "id": "VN-32",
+      "name": "Boundary Stone VN-32 (North side, 3/4)",
+      "side": 8,
+      "side_faces": "North",
+      "position_on_side": "3/4",
+      "is_corner": false,
+      "lat": 52.549518,
+      "lon": -1.3022811,
+      "x_m": 1244.16,
+      "y_m": 5999.82,
+      "perimeter_station_m": 38521.86,
+      "distance_from_center_m": 6127.334,
+      "bearing_from_center_deg": 11.7009,
+      "inscription": {
+        "en": "Jurisdiction of the Federal Capital of Venonis",
+        "cy": "Awdurdodaeth Prifddinas Ffederal Venonis",
+        "gd": "Ùghdarras Prìomh-bhaile Feadarail Venonis",
+        "ga": "Dlínse Phríomhchathair Chónaidhme Venonis"
+      }
+    }
+  ]
+}

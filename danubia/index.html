@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DANUBIA — A Purpose-Built Federal Capital for Europe</title>
+<meta name="description" content="Interactive presentation of Danubia (48.0067° N, 17.1605° E): a 16×16 km European federal capital at the Austria–Slovakia–Hungary Danube tri-border, with 5-layer flood defense, The Danube Bastion, 10-year Residence Act, and 3D WebXR VR.">
+<link rel="canonical" href="https://joshfreeman.org/danubia/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DANUBIA — A Purpose-Built Federal Capital for Europe">
+<meta property="og:description" content="16×16 km tri-border diamond at 48.0067° N, 17.1605° E · Master Plan, The Danube Bastion, 5-Layer Flood Defense, Governance Charter & 3D VR.">
+<meta property="og:url" content="https://joshfreeman.org/danubia/">
+<meta property="og:site_name" content="Danubia — Danube Federal Capital">
+<meta property="og:image" content="https://joshfreeman.org/danubia/assets/og-danubia-v2.jpg">
+<meta property="og:image:secure_url" content="https://joshfreeman.org/danubia/assets/og-danubia-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danubia — 16×16 km European Federal Capital Master Floor Plan at the Austria–Slovakia–Hungary Tri-Border">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DANUBIA — A Purpose-Built Federal Capital for Europe">
+<meta name="twitter:description" content="16×16 km tri-border diamond at 48.0067° N, 17.1605° E · Master Plan, NUTS 1 Parliament, Global Territories, Charter & PDFs.">
+<meta name="twitter:image" content="https://joshfreeman.org/danubia/assets/og-danubia-v2.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1A32;
+  --navy-soft:#1E3A63;
+  --gold:#C59B27;
+  --gold-light:#E5C97B;
+  --crimson:#9E1B32;
+  --white:#FFFFFF;
+  --ivory:#FAF8F3;
+  --ink:#1B2533;
+  --muted:#4E5D70;
+  --line:#DDD6C7;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* Top Chrome */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:30;
+  background:rgba(11,26,50,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(197,155,39,.35);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
+.brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
+.chapters{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{
+  background:transparent;border:1px solid transparent;color:rgba(255,255,255,.72);
+  font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.chapters button:hover{color:#fff;border-color:rgba(197,155,39,.45)}
+.chapters button.active{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-btn{
+  background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.top-btn:hover{background:rgba(255,255,255,.16);border-color:var(--gold)}
+.top-btn.vr-cta{background:var(--crimson);border-color:var(--crimson)}
+.top-btn.vr-cta:hover{background:#b8223d}
+
+/* Deck Stage */
+.deck{
+  position:fixed;top:54px;bottom:56px;left:0;right:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,2vw,24px);
+}
+.slide{
+  display:none;width:100%;max-width:1240px;height:100%;max-height:760px;
+  background:var(--ivory);border-radius:14px;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.48);border:1px solid rgba(197,155,39,.35);
+  position:relative;padding:clamp(22px,3.2vw,44px) clamp(22px,3.8vw,52px);
+}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:fadeIn .26s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Dark Hero Slide */
+.slide.hero{
+  background:radial-gradient(circle at 82% 20%,rgba(197,155,39,.18),transparent 46%),
+             linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#18355E 100%);
+  color:#fff;border-color:rgba(197,155,39,.55);
+}
+.slide.hero .kicker{color:var(--gold-light)}
+.slide.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.14em;line-height:1.02;margin:10px 0 14px}
+.slide.hero .subtitle{color:#E4E9F1;font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:400;max-width:42rem;line-height:1.4}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  font-size:13px;font-weight:600;border:1px solid rgba(197,155,39,.55);background:rgba(19,41,75,.65);color:#fff;
+}
+button.pill.coord-map,a.coord-map{
+  font:inherit;cursor:pointer;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+button.pill.coord-map{min-height:44px}
+button.pill.coord-map{
+  appearance:none;-webkit-appearance:none;
+}
+button.pill.coord-map:hover,button.pill.coord-map:focus-visible,
+a.coord-map:hover,a.coord-map:focus-visible{
+  border-color:var(--gold);background:rgba(197,155,39,.22);outline:none;
+  box-shadow:0 0 0 3px rgba(197,155,39,.28);
+}
+.coord-map .pin{
+  width:13px;height:13px;flex-shrink:0;display:block;
+}
+.coord-map .map-cue{
+  font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold-light);border:1px solid rgba(229,201,123,.55);border-radius:999px;
+  padding:1px 6px;line-height:1.3;
+}
+a.coord-map{
+  display:inline-flex;align-items:center;gap:5px;color:var(--navy);
+  border-bottom:1px dashed rgba(19,41,75,.45);padding:0 1px;
+}
+a.coord-map .pin{width:12px;height:12px;color:var(--crimson)}
+.slide.hero a.coord-map{color:#fff;border-bottom-color:rgba(229,201,123,.7)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-gold{
+  background:var(--gold);color:var(--navy-deep);border:0;border-radius:10px;padding:12px 22px;
+  font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{
+  background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:12px 20px;
+  font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* Standard Slide Typography */
+.kicker{
+  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--crimson);margin-bottom:6px;display:flex;align-items:center;gap:10px;
+}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.5rem,2.9vw,2.25rem);line-height:1.18;margin-bottom:14px}
+.lead{color:var(--muted);font-size:clamp(.95rem,1.35vw,1.08rem);line-height:1.52;margin-bottom:18px;max-width:64rem}
+
+/* Grids & Cards */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);
+  border-radius:10px;padding:15px 16px;box-shadow:0 2px 8px rgba(19,41,75,.05);
+}
+.card.gold{border-top-color:var(--gold)}
+.card.crimson{border-top-color:var(--crimson)}
+.card h3{font-family:var(--serif);color:var(--navy);font-size:1.03rem;margin-bottom:6px}
+.card p,.card li{font-size:.89rem;line-height:1.45;color:var(--ink)}
+.card ul{padding-left:17px;margin-top:4px}
+.card li+li{margin-top:3px}
+
+/* Stat Row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;border-bottom:3px solid var(--gold)}
+.stat .num{font-family:var(--serif);font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:700;color:var(--gold-light)}
+.stat .lbl{font-size:.78rem;color:#DCE4F0;margin-top:3px;line-height:1.3}
+
+/* Comparison Table */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:.88rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr.selected{background:#FFF9E8;font-weight:600}
+tr.selected td:first-child{border-left:4px solid var(--gold);color:var(--navy)}
+
+/* Visual Plates */
+.plate-wrap{
+  display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:center;min-height:0;
+}
+.plate-full{display:flex;flex-direction:column;gap:10px;min-height:0}
+.plate-img{
+  width:100%;max-height:500px;object-fit:contain;background:#fff;
+  border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(19,41,75,.12);
+}
+.plate-wrap .plate-img{max-height:470px}
+.caption{font-size:.8rem;color:var(--muted);text-align:center}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.t-step{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:10px}
+.t-step .yr{font-weight:800;color:var(--crimson);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.t-step p{font-size:.79rem;line-height:1.35;margin-top:4px;color:var(--ink)}
+
+/* Resource Links Grid (Slide 11) */
+.links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.res-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);
+  border-radius:10px;padding:13px 16px;text-decoration:none;color:var(--ink);transition:all .15s;
+}
+.res-link:hover{border-left-color:var(--gold);transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,41,75,.1)}
+.res-link.primary{background:var(--navy);color:#fff;border-color:var(--gold);border-left-width:5px}
+.res-link.primary .r-sub{color:#DCE4F0}
+.res-link .r-title{font-family:var(--serif);font-weight:700;font-size:1rem}
+.res-link .r-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.res-link .arrow{font-size:1.25rem;color:var(--gold);font-weight:700;flex-shrink:0}
+
+/* Bottom Bar */
+.bottombar{
+  position:fixed;bottom:0;left:0;right:0;height:56px;z-index:30;
+  background:rgba(11,26,50,.96);border-top:1px solid rgba(197,155,39,.35);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+}
+.progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1)}
+.progress-fill{height:100%;background:var(--gold);width:9%;transition:width .25s ease}
+.nav-controls{display:flex;align-items:center;gap:10px}
+.nav-btn{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.nav-btn:hover:not(:disabled){background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.counter{color:#DCE4F0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.hint{color:rgba(255,255,255,.55);font-size:12px}
+
+/* Overview Grid Mode */
+body.overview-mode .deck{overflow-y:auto;align-items:flex-start;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:18px}
+body.overview-mode .slide{display:flex;flex-direction:column;height:240px;max-height:240px;overflow:hidden;cursor:pointer;padding:16px;font-size:70%}
+body.overview-mode .slide:hover{outline:3px solid var(--gold)}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid-2,.grid-3,.grid-4,.plate-wrap,.stats,.timeline,.links-grid{grid-template-columns:1fr}
+  .chapters,.hint{display:none}
+  .slide{justify-content:flex-start;padding:20px 18px}
+  .plate-img{max-height:300px}
+}
+
+/* Print */
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .topbar,.bottombar{display:none!important}
+  .deck{position:static;display:block;padding:0}
+  .slide{display:block!important;height:auto;max-height:none;box-shadow:none;page-break-after:always;border:0;margin:0;padding:28px}
+}
+
+/* Live Community & Voice + founder credit */
+.founder-credit{margin-top:22px;font-size:12px;letter-spacing:.06em;color:rgba(228,233,241,.7)}
+.founder-credit a{color:var(--gold-light);text-decoration:none;border-bottom:1px solid rgba(197,155,39,.45)}
+.founder-credit a:hover{color:#fff;border-bottom-color:var(--gold)}
+.community-block{margin:4px 0 14px;padding:12px 14px 2px;border:1px solid var(--line);border-radius:12px;background:rgba(197,155,39,.06)}
+.community-block .links-grid{margin-top:0;margin-bottom:12px}
+.community-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+
+/* 2D map overlay — Leaflet loads only after a coordinate click */
+.map-overlay{
+  position:fixed;inset:0;z-index:80;display:none;
+  background:rgba(11,26,50,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  align-items:stretch;justify-content:center;
+}
+.map-overlay.open{display:flex}
+body.map-open .jfs-fab{display:none!important}
+.map-sheet{
+  width:min(1100px,100%);height:100%;max-height:100%;
+  background:var(--navy-deep);border:1px solid rgba(197,155,39,.5);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+.map-sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-bottom:1px solid rgba(197,155,39,.35);flex-shrink:0;
+}
+.map-sheet-head h2{margin:0;color:#fff;font-size:1.05rem;font-family:var(--serif);line-height:1.25}
+.map-sheet-head p{margin:2px 0 0;color:#DCE4F0;font-size:12px}
+.map-close{
+  min-width:44px;min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);
+  font-size:14px;font-weight:700;
+}
+.map-close:hover,.map-close:focus-visible{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);outline:none}
+#danubia2dMap{flex:1;min-height:240px;background:#d9e2ea}
+.map-sheet-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-top:1px solid rgba(197,155,39,.35);flex-shrink:0;background:rgba(19,41,75,.96);
+}
+.map-sheet-foot .map-note{color:#DCE4F0;font-size:12px;line-height:1.4;max-width:38rem}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px}
+.map-actions a,.map-actions button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;
+}
+.map-3d{
+  background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);
+}
+.map-3d:hover,.map-3d:focus-visible{border-color:var(--gold);color:var(--gold-light);outline:none}
+.map-unified{background:var(--gold);color:var(--navy-deep);border:0}
+.map-unified:hover,.map-unified:focus-visible{background:var(--gold-light);outline:none}
+.leaflet-container{font:inherit}
+.danubia-pin{
+  width:18px;height:18px;border-radius:50%;background:var(--crimson);
+  border:3px solid #fff;box-shadow:0 0 0 2px var(--gold),0 4px 12px rgba(0,0,0,.4);
+}
+@media (max-width:700px){
+  .map-overlay{padding:0}
+  .map-sheet{border-radius:0;border:0}
+  .map-sheet-head h2{font-size:.98rem}
+  .map-sheet-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .map-actions{width:100%}
+  .map-actions a{flex:1}
+}
+@media print{
+  .map-overlay{display:none!important}
+}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#slide-1"><span class="diamond"></span>DANUBIA</a>
+  <nav class="chapters" id="chapters" aria-label="Slide chapters"></nav>
+  <div class="top-actions">
+    <button class="top-btn" id="overviewBtn" title="Toggle slide overview (O)">Overview</button>
+    <a class="top-btn" href="parliament/">All-Europe Parliament</a>
+    <a class="top-btn" href="/map/">Unified Map ↗</a>
+    <a class="top-btn" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF</a>
+    <a class="top-btn vr-cta" href="/vr/?spot=danubia">Enter 3D VR ↗</a>
+    <a class="top-btn" href="/">joshfreeman.org</a>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide hero active" data-title="Danubia" id="slide-1">
+    <div class="kicker">European Federal Capital Master Plan &amp; Institutional Charter</div>
+    <h1>DANUBIA</h1>
+    <p class="subtitle">A Purpose-Built, Flood-Resilient Federal Capital for Europe at the Austria–Slovakia–Hungary Danube Tri-Border</p>
+    <div class="hero-meta">
+      <button type="button" class="pill coord-map" data-open-2d-map aria-haspopup="dialog" aria-controls="danubiaMapOverlay" title="Open 2D map of Danubia">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+        48.0067° N, 17.1605° E
+        <span class="map-cue">Map</span>
+      </button>
+      <span class="pill">16 × 16 km Diamond · 256 km²</span>
+      <span class="pill">5-Layer HQ1000+ Flood Defense</span>
+      <span class="pill">The Danube Bastion · Refined Riverfront Stonework</span>
+      <span class="pill">10-Year European Residence Act</span>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="go(1)">Start Presentation →</button>
+      <a class="btn-outline" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF (29 pp) ↗</a>
+      <a class="btn-outline" href="/vr/?spot=danubia">Explore Danubia in 3D &amp; WebXR VR ↗</a>
+      <a class="btn-outline" href="https://danubia-voice.tesseractprogram.workers.dev/room/developing-danubia" target="_blank" rel="noopener">Join Live Voice Room ↗</a>
+    </div>
+    <p class="founder-credit">Created by Josh Freeman · <a href="https://www.wampumworld.com/" target="_blank" rel="noopener">Wampum World</a></p>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide" data-title="The Problem" id="slide-2">
+    <div class="kicker">01 · Institutional Geography</div>
+    <h2>The Problem: Europe's Split Capital</h2>
+    <p class="lead">Europe's institutional footprint was improvised over decades of postwar compromises rather than designed for a continental union of 450 million citizens.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">4 Cities</div><div class="lbl">Brussels · Strasbourg · Luxembourg · Frankfurt</div></div>
+      <div class="stat"><div class="num">12× / yr</div><div class="lbl">430 km Parliament shuttle Brussels ↔ Strasbourg</div></div>
+      <div class="stat"><div class="num">€110M+</div><div class="lbl">Annual direct cost of the dual-seat commute</div></div>
+      <div class="stat"><div class="num">~19,000 t</div><div class="lbl">Annual CO₂ emissions from moving trucks &amp; travel</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card crimson">
+        <h3>Fragmented &amp; Western-Skewed</h3>
+        <ul>
+          <li>To voters in Central, Eastern, and Southeastern Europe, "Brussels" feels like a distant Western European enclave.</li>
+          <li>Agencies were traded like diplomatic chips across aging national quarters never planned for federal scale.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>The Federal Precedent</h3>
+        <ul>
+          <li>When the United States (Washington, D.C.), Australia (Canberra), and Brazil (Brasília) needed a neutral federal seat, they surveyed open ground belonging to no single state.</li>
+          <li><b>Danubia</b> applies that proven civic logic to Europe — anchored on the continent's most international river.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: 5-SITE COMPARISON -->
+  <section class="slide" data-title="Why Danube" id="slide-3">
+    <div class="kicker">02 · Site Selection</div>
+    <h2>Why the Danube Tri-Border Won</h2>
+    <p class="lead">Five cross-border European locations were evaluated for buildable terrain, high-speed rail &amp; airport access, inland navigation, flood engineering, and geopolitical balance.</p>
+    <table>
+      <thead>
+        <tr><th>Candidate Site</th><th>Borders</th><th>Terrain &amp; Flood Engineering</th><th>Air / Rail &amp; Geopolitical Fit</th></tr>
+      </thead>
+      <tbody>
+        <tr class="selected">
+          <td>1. Danube Tri-Border — SELECTED</td>
+          <td>AT / SK / HU</td>
+          <td>Flat western Pannonian alluvial plain; proven Vienna <i>Donauinsel</i> bypass engineering</td>
+          <td>15 min Bratislava Airport (BTS), 30 min Vienna Airport (VIE); HSR to Vienna (25m), Bratislava (12m), Budapest (90m)</td>
+        </tr>
+        <tr>
+          <td>2. Oder–Warta Confluence</td>
+          <td>DE / PL</td>
+          <td>Flat buildable plain; strong runner-up</td>
+          <td>Weaker immediate dual-capital air and high-speed rail density</td>
+        </tr>
+        <tr>
+          <td>3. Moselle / Schengen Tri-Border</td>
+          <td>LU / DE / FR</td>
+          <td>Steep river valleys fracture a contiguous 16×16 km grid</td>
+          <td>Reinforces Western core–periphery concentration</td>
+        </tr>
+        <tr>
+          <td>4. Lake Constance</td>
+          <td>DE / AT / CH</td>
+          <td>Alpine relief, dense shoreline development, lake bisection</td>
+          <td>Non-EU Swiss border complicates federal district jurisdiction</td>
+        </tr>
+        <tr>
+          <td>5. Passau–Linz Corridor</td>
+          <td>DE / AT</td>
+          <td>Narrow Danube gorge &amp; rolling hills restrict radial expansion</td>
+          <td>Constrained buildable footprint for 256 km² diamond</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 4: MASTER PLAN FLOOR PLAN V2 -->
+  <section class="slide" data-title="Floor Plan" id="slide-4">
+    <div class="kicker">03 · Urban Geometry</div>
+    <h2>Master Plan Floor Plan (v2)</h2>
+    <div class="plate-full">
+      <img class="plate-img" src="assets/danube-capital-floor-plan-v2.png?v=16km" alt="Danubia Federal Capital Master Plan (v2) architectural floor plan">
+      <div class="caption">16×16 km diamond (<a class="coord-map" href="#map" data-open-2d-map><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>48.0067° N, 17.1605° E</a>) · Grand European Mall, Parliamentary Triangle, The Danube Bastion, 5-Layer Flood Defense, Four Garden Wards &amp; 64 Quadrilingual Civic Boundary Markers (1 km intervals).</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: REAL DANUBE & 5-LAYER FLOOD DEFENSE -->
+  <section class="slide" data-title="Flood Defense" id="slide-5">
+    <div class="kicker">04 · Hydrology &amp; Resilience</div>
+    <h2>Anchored to the Real Danube &amp; 5-Layer Flood Defense</h2>
+    <div class="plate-wrap">
+      <div>
+        <img class="plate-img" src="assets/preview.png?v=16km" alt="Danubia 7-layer GIS map anchored to real OSM Danube channels">
+        <div class="caption">Aligned to OpenStreetMap channels of the Danube, Old Danube, and Mosoni-Duna.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card">
+          <h3>1. Parallel Flood-Relief Bypass (<i>Donauinsel</i>)</h3>
+          <p>Automated upstream intake &amp; downstream outfall weirs shave crest velocity off the main navigation channel during surges.</p>
+        </div>
+        <div class="card">
+          <h3>2. Heavy Steel Sector Locks L1 &amp; L2</h3>
+          <p>Harbor Lock <b>L1</b> and Naval Basin Lock <b>L2</b> completely seal internal civic canals from the Danube during high water.</p>
+        </div>
+        <div class="card gold">
+          <h3>3. +6 m Civic Plinth &amp; Retention Wetlands S1–S4</h3>
+          <p>Monumental core elevated +6 m (Capitol Island +9 m) above the 500-year flood line; sacrificial eastern marshes absorb surge volume.</p>
+        </div>
+        <div class="card crimson">
+          <h3>4 &amp; 5. Pumps P1–P3, Floodwalls &amp; Telemetry</h3>
+          <p>South Basin buffer + Pump Stations <b>P1–P3</b>; quick-deploy aluminum floodwalls; SCADA telemetry tied to Austrian dams &amp; <b>Gabčíkovo</b> (18–36 hr warning).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ARCHITECTURE, The Danube Bastion & 64 STONES -->
+  <section class="slide" data-title="Architecture" id="slide-6">
+    <div class="kicker">05 · Civic Architecture &amp; The Danube Bastion</div>
+    <h2>Parliamentary Core, The Danube Bastion &amp; 64 Quadrilingual Stones</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Parliamentary Triangle</h3>
+        <ul>
+          <li><b>Tri-Border Obelisk</b> anchoring the 4.4 km Grand European Mall.</li>
+          <li><b>European Parliament</b> on +9 m Capitol Island (Rotunda + Senate &amp; House hemicycles).</li>
+          <li><b>Executive Palace</b> (north), <b>Supreme Court</b> (south), and 5-sided <b>Defense HQ</b> overlooking Naval Basin.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>The Danube Bastion</h3>
+        <p><b>Monumental Central European Danube Stonework:</b> coursed rusticated Danube limestone and warm granite ashlar battered walls, a vaulted arched riverfront watergate, carved stone balustrades, wide granite river steps, bronze lanterns, and linden-lined promenade terraces anchoring the harbor waterfront and linking straight into the civic center.</p>
+        <ul>
+          <li>Dressed-coursed rusticated Danube limestone battered retaining walls, carved cornice ledges &amp; granite corner bastions.</li>
+          <li>Dignified arched riverfront watergate, vaulted 7-bay stone loggia, wide granite river steps, carved stone balustrades, bronze lanterns, and linden-lined promenade up to Capitol Island &amp; the Grand Mall.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Transit, Culture &amp; 64 Stones</h3>
+        <ul>
+          <li><b>12-Track Central Euro-Rail Palace</b> (Beaux-Arts vaulted limestone) + zero-emission Federal Tram Loop.</li>
+          <li><b>ECB Twin Classical Palaces</b>, <b>Embassy Row</b>, <b>Cultural Quarter</b> (Opera, Library, Federal University of Europe) &amp; <b>Four Garden Wards</b>.</li>
+          <li><b>64 Quadrilingual Granite Boundary Markers</b> at 1.000-km intervals — strictly civic ETRS89/WGS84 geodetic benchmarks (1 every 1.000 km along the 64 km perimeter), modeled on the 1791–1792 four-sided beveled form with one official language per side: <b>EN</b> (<i>JURISDICTION OF THE EUROPEAN UNION</i>), <b>DE</b> (<i>HOHEITSGEBIET DER EUROPÄISCHEN UNION</i>), <b>SK</b> (<i>PRÁVOMOC EURÓPSKEJ ÚNIE</i>), and <b>HU</b> (<i>AZ EURÓPAI UNIÓ JOGHATÓSÁGA</i>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- SLIDE 6B: CLASSICAL BAROQUE LINEAGE & ARCHITECTURAL CODE -->
+  <section class="slide" data-title="Baroque Code" id="slide-7">
+    <div class="kicker">05B · Urban Lineage &amp; Architectural Code</div>
+    <h2>Rome → Versailles → Washington, D.C. → Danubia: Classical Baroque Mandate</h2>
+    <p class="lead">Danubia's geometry and skyline follow five centuries of grand European axial palace planning — with a strict prohibition on modern steel-and-glass towers.</p>
+    <div class="grid-2">
+      <div class="card gold">
+        <h3>Five-Step Classical Planning Lineage</h3>
+        <ul>
+          <li><b>Renaissance Rome (1580s):</b> Pope Sixtus V's radial <i>tridente</i> avenues (Piazza del Popolo) and terraced Italian water gardens reviving ancient Roman axial vistas.</li>
+          <li><b>Château de Vaux-le-Vicomte (1658–1661):</b> Louis Le Vau &amp; André Le Nôtre's axial palace, parterres, and reflecting canal prototype.</li>
+          <li><b>Château de Versailles (1661+):</b> Le Vau &amp; Le Nôtre scaled Vaux-le-Vicomte into an angled royal axis with converging three-avenue fans (<i>patte d'oie</i>).</li>
+          <li><b>Washington, D.C. (1791):</b> Pierre L'Enfant adapted Versailles's baroque radial playbook onto a straight east–west National Mall.</li>
+          <li><b>Danubia (2026):</b> Projects that exact axial lineage onto a rotated 45° 16×16 km Danube diamond, 4.4 km Grand European Mall, and L'Enfant Diagonal Avenues.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Classical Baroque &amp; Neoclassical Architectural Code</h3>
+        <ul>
+          <li><b>Masonry &amp; Orders:</b> Coursed Danube limestone, warm Pannonian granite ashlar, Corinthian &amp; Ionic colonnades, tall arched windows, and gilded triangular pediments.</li>
+          <li><b>Palace Roofscapes:</b> French slate mansard roofs, patinated copper domes, gilded cupolas, and stone balustrades respecting the Capitol Dome cornice datum.</li>
+          <li><b>Ceremonial State Ballrooms:</b> Grand neoclassical state rooms and ceremonial ballrooms — in the classical tradition of the new White House State Ballroom — anchoring the Executive Palace and diplomatic halls.</li>
+          <li><b>Zero Steel-and-Glass Towers:</b> Modern steel-and-glass boxes and glass-curtain-wall skyscrapers are strictly prohibited. Even the <b>ECB Twin Classical Palaces</b> and the <b>12-Track Central Euro-Rail Palace</b> are built in classical limestone and vaulted masonry.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: TERRITORY & GOVERNANCE -->
+  <section class="slide" data-title="Governance" id="slide-8">
+    <div class="kicker">06 · Territory, Status &amp; Governance</div>
+    <h2>Danubia: Sui Generis Federal Capital Territory (NUTS 1: DN0)</h2>
+    <p class="lead">Why <b>Danubia</b> (the Danube Federal Capital District) is established as a neutral Federal Capital Territory registered as its own Eurostat NUTS 1 region—never owned by Austria, Slovakia, or Hungary.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">Danubia</div><div class="lbl">Official Capital District Name</div></div>
+      <div class="stat"><div class="num">DN0 / EU0</div><div class="lbl">Dedicated Eurostat NUTS 1 Code</div></div>
+      <div class="stat"><div class="num">256 km²</div><div class="lbl">16 × 16 km Neutral Territory</div></div>
+      <div class="stat"><div class="num">EU + 3</div><div class="lbl">Tri-Border &amp; Federal Commission</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="card gold">
+        <h3>Best System: Sui Generis Territory + NUTS 1</h3>
+        <p>Modeled on <b>Washington, D.C.</b> and <b>Canberra's ACT</b>, Danubia is a <b>sui generis Federal Capital Territory</b> belonging to none of the three host states—simultaneously registered in Eurostat as its own dedicated <b>NUTS 1 statistical region (<code>DN0</code> / <code>EU0</code>)</b>.</p>
+        <ul>
+          <li>Making it an ordinary sub-region of one country would give that country unfair leverage.</li>
+          <li>A neutral federal territory with its own NUTS 1 code stays above national politics while plugging straight into EU statistics, cohesion funding, and seat apportionment.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Local Self-Government (Canberra ACT Model)</h3>
+        <p>Fixes Washington, D.C.'s historic lack of national voting power from Day One.</p>
+        <ul>
+          <li>Elected <b>Danubia Civic Assembly</b> &amp; <b>Mayor-Commissioner</b> run local streets, transit, schools, police, and zoning with protected home rule.</li>
+          <li>Permanent Danubia residents hold <b>full voting representation in the European Parliament</b> under the <code>DN0</code> capital constituency.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Federal &amp; Tri-Border Oversight</h3>
+        <p>Shared federal stewardship without overriding municipal democracy.</p>
+        <ul>
+          <li><b>Tri-Border &amp; Federal Capital Commission</b> (seats for the <b>EU, Austria, Slovakia, and Hungary</b>).</li>
+          <li>Manages federal buildings, Danube navigation &amp; flood levees, cross-border Euro-Rail, and customs coordination.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: NUTS 1 PARLIAMENT & NON-EU EUROPEAN STATES -->
+  <section class="slide" data-title="NUTS 1" id="slide-9">
+    <div class="kicker">07 · NUTS 1 Parliament &amp; Continental Europe</div>
+    <h2>NUTS 1 Parliamentary Organization &amp; Non-EU European Wing</h2>
+    <p class="lead">The Danubia Parliament now covers <b>all of Europe</b> by official NUTS-1 macroregions and their closest equivalents, with Danubia <code>DN0</code> as the non-voting chair and a full map of every constituency.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>All-Europe Chamber — NUTS-1 and official equivalents</h3>
+        <p>Organized around Eurostat's <b>NUTS 1</b> and the closest official equivalents: <b>92 EU-27 macro-regions</b>, plus Ukraine, the UK, EFTA, the Western Balkans, Moldova, Belarus, Russia’s 12 economic regions, the Caucasus, European Turkey, and the microstates. Danubia (<code>DN0</code>) remains the Federal Capital chair.</p>
+        <ul>
+          <li><b>Multi-region states:</b> Germany's 16 <i>Länder</i>, France's 14 macro-regions (including its overseas department region), Italy's 5, Spain's 7, Poland's 7, Austria's 3, Hungary's 3, Netherlands' 4, Belgium's 3, Romania's 4, Greece's 4, Portugal's 3, Sweden's 3, Bulgaria's 2, Finland's 2.</li>
+          <li><b>Single-NUTS-1 states:</b> Slovakia, Ireland, Denmark, Czechia, Croatia, Estonia, Latvia, Lithuania, Slovenia, Luxembourg, Cyprus, and Malta.</li>
+          <li><b>Direct Regional Visibility:</b> Links demographic and economic data straight to parliamentary committee clusters, regional benches, and equitable seat apportionment so regions beyond national capitals are directly represented.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Associate European constituencies</h3>
+        <p>Every non-EU European country now has a NUTS-1 or equivalent constituency on the same map, with Senate and House seats. EU internal tax and budget votes stay with the EU-27.</p>
+        <ul>
+          <li><b>Ukraine:</b> 9 Order No. 216 macroregions. <b>United Kingdom:</b> 12 ITL1 regions. <b>EFTA:</b> Norway, Switzerland, Iceland, Liechtenstein.</li>
+          <li><b>Russia:</b> 12 economic regions, including Kaliningrad and Asian Russia. <b>Belarus:</b> one BY0 macroregion.</li>
+          <li><b>Balkans, Moldova, microstates, Caucasus, and European Turkey:</b> Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia, Serbia, Moldova, Andorra, Monaco, San Marino, Vatican City, Georgia, Armenia, Azerbaijan, and TR1 Istanbul / East Thrace.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn-gold" href="parliament/" style="text-decoration:none;font-size:.88rem;padding:9px 16px">Open the All-Europe Parliament Map →</a>
+      <a class="btn-outline" href="Danubia-Parliament-Complete.pdf" target="_blank" rel="noopener" style="color:var(--navy);border-color:var(--navy);font-size:.88rem;padding:9px 16px">Complete Parliament Reference PDF (4 pp) ↗</a>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: GREENLAND, GLOBAL TERRITORIES & CROWN MONARCHIES -->
+  <section class="slide" data-title="Territories" id="slide-10">
+    <div class="kicker">08 · Global Overseas Territories &amp; Crown Governance</div>
+    <h2>Greenland, EU Global Territories &amp; Constitutional Monarchies</h2>
+    <p class="lead">Representing <b>Greenland</b> and every EU overseas territory around the Earth, with a constitutional note on Commonwealth Realms under King Charles III and comparable European monarchy systems.</p>
+    <div class="grid-2">
+      <div class="card gold">
+        <h3>Greenland &amp; Global Overseas Territories Wing</h3>
+        <ul>
+          <li><b>All 9 EU Outermost Regions (ORs)</b> <i>(integral parts of the EU)</i>: <b>French Guiana, Guadeloupe, Martinique, Mayotte, Réunion, Saint-Martin</b> (France); <b>Madeira, the Azores</b> (Portugal); <b>Canary Islands</b> (Spain).</li>
+          <li><b>All 13 EU Overseas Countries &amp; Territories (OCTs)</b> <i>(associated with the EU)</i>: <b>Greenland</b> (Denmark); <b>French Polynesia, New Caledonia, Saint-Barthélemy, Saint-Pierre-et-Miquelon, Wallis and Futuna, French Southern &amp; Antarctic Lands (TAAF)</b> (France); <b>Aruba, Curaçao, Sint Maarten, Bonaire, Sint Eustatius, Saba</b> (Netherlands).</li>
+          <li><b>Special European Territories Noted:</b> <b>Faroe Islands</b> (autonomous Danish territory outside the EU) and <b>Ceuta &amp; Melilla</b> (Spanish autonomous cities in North Africa).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Commonwealth Realms &amp; European Monarchy Systems</h3>
+        <ul>
+          <li><b>Commonwealth Realms under King Charles III (Governors-General):</b> Independent sovereign states sharing a constitutional monarch represented locally by a <b>Governor-General</b> — <b>Canada, Australia, New Zealand, Jamaica</b>, plus the 10 other non-UK realms (<b>Antigua and Barbuda, The Bahamas, Belize, Grenada, Papua New Guinea, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Solomon Islands, Tuvalu</b>) — linked alongside the UK's Non-EU European wing as global parliamentary liaison partners.</li>
+          <li><b>Comparable European Monarchy Systems:</b> <b>Kingdom of the Netherlands</b> (King Willem-Alexander — Crown-appointed <b>Governors / <i>Gouverneurs</i></b> in Aruba, Curaçao, Sint Maarten + Caribbean Netherlands); <b>Kingdom of Denmark</b> (King Frederik X — <b>High Commissioners / <i>Rigsombudsmand</i></b> in Greenland &amp; Faroe Islands under the <i>Rigsfællesskabet</i>); <b>Kingdom of Norway</b> (King Harald V — <b>Governor / <i>Sysselmesteren</i></b> of Svalbard, plus Jan Mayen &amp; Antarctic/sub-Antarctic dependencies); <b>United Kingdom</b> (King Charles III — <b>Lieutenant Governors</b> in Crown Dependencies Jersey, Guernsey, Isle of Man + <b>Governors</b> of the 14 British Overseas Territories such as Gibraltar, Bermuda, Cayman Islands, Falkland Islands).</li>
+          <li><b>Other European Monarchies:</b> <b>Spain</b> (King Felipe VI — autonomous communities/cities including Canary Islands, Ceuta, Melilla), <b>Belgium, Sweden, Luxembourg, Liechtenstein, Monaco</b>, and <b>Andorra</b> (Co-Princes: President of France &amp; Bishop of Urgell).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: ECONOMIC GEOGRAPHY -->
+  <section class="slide" data-title="Economics" id="slide-11">
+    <div class="kicker">09 · Economic Geography &amp; Spatial Political Economy</div>
+    <h2>Rebalancing Europe East of the "Blue Banana"</h2>
+    <p class="lead">Where a continent places its institutions determines where wealth, talent, and democratic legitimacy accumulate.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">€45–€65B</div><div class="lbl">10-year blended capital buildout</div></div>
+      <div class="stat"><div class="num">99-Year</div><div class="lbl">Public value-capture ground leases</div></div>
+      <div class="stat"><div class="num">2 TEN-T</div><div class="lbl">Rhine–Danube &amp; Baltic–Adriatic crossroads</div></div>
+      <div class="stat"><div class="num">3 Regions</div><div class="lbl">Burgenland · Bratislava · Győr-Moson-Sopron</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Agglomeration Without Megacity Gridlock</h3>
+        <p>Taps the deep, multilingual <b>Vienna–Bratislava–Budapest</b> metropolitan corridor ("Twin City" Vienna–Bratislava plus Győr) on open alluvial terrain, transforming a former Cold War borderland into a continental growth pole.</p>
+      </div>
+      <div class="card gold">
+        <h3>Spatial Justice &amp; Blended Finance</h3>
+        <p>Combines 30–50 year <b>EIB-backed EU Capital Bonds</b> and TEN-T/Cohesion funds with <b>99-year public ground leases</b> in Commercial, Embassy, and Innovation Quarters — funding a Tri-Regional Spatial-Equity Fund, Agricultural Land Bank, and polycentric village rail.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TREATIES & RIVER GOVERNANCE -->
+  <section class="slide" data-title="Treaties" id="slide-12">
+    <div class="kicker">07 · Law, Parliaments &amp; River Governance</div>
+    <h2>Treaties, Host Parliaments &amp; Danube Frameworks</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>EU Treaty Path &amp; Offsets</h3>
+        <p><b>Art. 341 TFEU / Protocol No. 6</b> amended via Art. 48 TEU Ordinary Revision with treaty-entrenched offsets:</p>
+        <ul>
+          <li><b>Strasbourg:</b> Human Rights, Cultural &amp; Judicial Archive Campus.</li>
+          <li><b>Brussels:</b> Diplomatic, Trade &amp; EU–NATO Regulatory Hub.</li>
+          <li><b>Luxembourg:</b> Permanent EIB, ESM, Eurostat &amp; Sovereign Cloud Center.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Tri-National Condominium</h3>
+        <p><i>Sui generis</i> federal condominium avoids statelessness while requiring synchronized supermajorities + <b>8 municipal referenda</b>:</p>
+        <ul>
+          <li><b>Austria:</b> 2/3 <i>Nationalrat</i>, <i>Bundesrat</i> &amp; Burgenland <i>Landtag</i> (reconciling 1955 Neutrality).</li>
+          <li><b>Slovakia:</b> 3/5 National Council (≥90/150 MPs), protecting <i>Gerulata</i> &amp; Danubiana.</li>
+          <li><b>Hungary:</b> 2/3 National Assembly + <i>Kisalföld</i> farmland swaps.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Danube River Governance</h3>
+        <ul>
+          <li><b>1948 Belgrade Convention (Danube Commission):</b> Class VIb/VII bridges (≥9.10 m air-draft), certified Locks L1/L2.</li>
+          <li><b>ICPDR (1994 Convention):</b> HQ1000+ "no-harm" downstream verification + Natura 2000 corridor restoration.</li>
+          <li><b>Trilateral Telemetry Protocol:</b> Links Freudenau/Altenwörth (AT), Čunovo–Gabčíkovo (SK), and OVF Szigetköz (HU).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: 10-YEAR RESIDENCE ACT -->
+  <section class="slide" data-title="Residence Act" id="slide-13">
+    <div class="kicker">08 · Statutory Transition</div>
+    <h2>The 10-Year European Residence Act</h2>
+    <p class="lead">Modeled on the disciplined 10-year clock of the U.S. Residence Act of 1790 — while deliberately fixing its historic flaws of disenfranchisement, land speculation, and uncertified terrain.</p>
+    <div class="grid-4">
+      <div class="card"><h3>Day-One Voting</h3><p>Full EU Parliament representation + elected Municipal Council &amp; Mayor with protected home rule.</p></div>
+      <div class="card gold"><h3>Voluntary-First Land</h3><p>9-member audited Commission; voluntary swaps/leases first; <b>+25–40% statutory relocation premium</b> if compulsory.</p></div>
+      <div class="card crimson"><h3>HQ1000+ Flood Gate</h3><p>No permanent parliament, court, or ward opens until ICPDR &amp; Danube Commission certify all 5 flood layers.</p></div>
+      <div class="card"><h3>64 Quadrilingual Stones Law</h3><p>Section 3 mandates strictly civic, scientific ETRS89/WGS84 survey — strictly civic, secular ETRS89/WGS84 geodetic survey with 64 quadrilingual 1-km markers (EN / DE / SK / HU).</p></div>
+    </div>
+    <div class="timeline">
+      <div class="t-step"><div class="yr">Year 1</div><p>64-stone survey, 8 municipal referenda &amp; Land Bank.</p></div>
+      <div class="t-step"><div class="yr">Year 3</div><p>5-layer flood certification &amp; Euro-Rail spine.</p></div>
+      <div class="t-step"><div class="yr">Year 5</div><p>+6 m Civic Plinth, The Danube Bastion, core halls &amp; first 2 Garden Wards.</p></div>
+      <div class="t-step"><div class="yr">Year 7</div><p>Supreme Court, ECB &amp; federal agencies relocate.</p></div>
+      <div class="t-step"><div class="yr">Year 9</div><p>Full Parliamentary test sessions on Capitol Island.</p></div>
+      <div class="t-step"><div class="yr">Year 10</div><p>Formal seat transfer &amp; legacy-city offsets active.</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CONSTITUTION, DEFENSE & DEMOGRAPHICS -->
+  <section class="slide" data-title="Constitution" id="slide-14">
+    <div class="kicker">09 · Governance, Security &amp; Renewal</div>
+    <h2>Federal Constitution, Unified Defense &amp; Demographic Renewal</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Limited Federal Constitution</h3>
+        <ul>
+          <li>Strict conferral + <b>Subsidiarity "Red Card"</b> (1/3 national parliaments suspend bills for review).</li>
+          <li><b>Bicameral Parliament:</b> House of Citizens + Senate of Member States.</li>
+          <li><b>Accountable Executive</b> (14-day emergency sunset) &amp; <b>Supreme Court</b> (single 12-year term).</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Unified Defense Force</h3>
+        <ul>
+          <li>Civilian democratic control (72-hr bicameral self-defense ratification) at the 5-sided Danube Defense HQ &amp; The Danube Bastion.</li>
+          <li>5 joint commands including <b>60,000 Rapid-Reaction Corps</b>; full <b>NATO STANAG</b> interoperability.</li>
+          <li><b>Permanent Neutrality Opt-Out</b> (Austria, Ireland) via non-combat civil-defense, medical &amp; cyber track.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Borders &amp; 5-Pillar Family Compact</h3>
+        <ul>
+          <li><b>Balanced Borders:</b> Upgraded Frontex, 7-day screening, 12-week adjudication, Flexible Solidarity Pool, points-based Talent Portal.</li>
+          <li><b>Closing the Fertility Gap</b> (EU-27 ~1.38–1.46 vs. ~2.0–2.2 desired): Starter Family Mortgages, universal childcare, 12–16 mo paid shared leave, family tax relief &amp; polycentric regional hubs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: EXPLORE DANUBIA -->
+  <section class="slide" data-title="Explore" id="slide-15" style="justify-content:flex-start">
+    <div class="kicker">13 · Interactive Resources &amp; Full Package</div>
+    <h2>Explore Danubia</h2>
+    <p class="lead">Step inside the 3D master plan in WebXR VR, inspect every coordinate on the 7-layer GIS map, or read the full published essays and 12-page institutional charter.</p>
+    <figure class="plate-full" style="margin:10px 0 6px;flex-shrink:0">
+      <a href="/vr/?spot=danubia"><img class="plate-img" style="max-height:340px;width:auto;max-width:100%;margin:0 auto;display:block" src="assets/danubia-3d-new-look-20261222.jpg" alt="Danubia in 3D: the Administrative Palace, obelisk and Grand Mall, with the new realistic look blending into the surrounding countryside" loading="lazy"></a>
+      <figcaption class="caption">Danubia in 3D, December 2026: the new realistic look, blending into the surrounding countryside. <a href="/vr/?spot=danubia">Open Danubia in 3D &amp; VR ↗</a></figcaption>
+    </figure>
+    <div class="community-block">
+      <div class="community-label">Live Community &amp; Voice</div>
+      <div class="links-grid">
+        <a class="res-link" href="https://danubia-voice.tesseractprogram.workers.dev/room/developing-danubia" target="_blank" rel="noopener">
+          <div><div class="r-title">Join the Danubia Live Voice Room</div><div class="r-sub">Live audio discussion in the Developing Danubia Main Hall</div></div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="links-grid">
+      <a class="res-link primary" href="https://joshfreeman.org/vr/?spot=danubia">
+        <div><div class="r-title">Enter Danubia in 3D &amp; WebXR VR</div><div class="r-sub">Interactive 3D diamond, The Danube Bastion · Refined Riverfront Stonework &amp; Quest 3S VR</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/magdeburg/">
+<div><div class="r-title">Magdeburg — North-Central European Imperial Capital</div><div class="r-sub">12 km circular Classical Imperial Baroque capital at the Elbe &amp; Mittelland Canal crossroads (52.177° N, 11.668° E), 606 km NW of Danubia on the Keystone HSR spine</div></div>
+<span class="arrow">↗</span>
+</a>
+<a class="res-link" href="/nordia/">
+        <div><div class="r-title">Nordia — Northern Capital for Danubia</div><div class="r-sub">Compact 10 km circular Classical Baroque Nordic district at the Øresund chokepoint, the Helsingør–Helsingborg strait between Denmark and Sweden · 32 trilingual stones · <span>Presentation, One-Page Summary PDF &amp; VR</span></div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://www.google.com/maps/d/viewer?mid=12DfxQrEwiuUNti0zBcQIRVjN4Qwonas" target="_blank" rel="noopener">
+        <div><div class="r-title">Interactive 7-Layer Google My Map</div><div class="r-sub">125 real-coordinate placemarks across AT / SK / HU tri-border</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://www.google.com/maps/d/viewer?mid=1ZwohRRonnTY553aed6AACK6wUBQSviQ" target="_blank" rel="noopener">
+        <div><div class="r-title">5-Site Comparison Map</div><div class="r-sub">Danube vs. Oder–Warta, Schengen, Lake Constance &amp; Passau–Linz</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link primary" href="parliament/">
+        <div><div class="r-title">Danubia Parliament — All-Europe NUTS-1 Map (Interactive Web App)</div><div class="r-sub">50 European countries, 146 constituencies, Senate of Regions, House of Citizens, and DN0 Danubia</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="res-link" href="/governance/">
+        <div><div class="r-title">Five-Pillar Imperial Governance &amp; 1692 Charter</div><div class="r-sub">Danubia as Eastern Governance, beside Rome, Ama, Thebes, and Eastwood, with the 1692 North American Commonwealth Charter</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="res-link" href="Danubia-Parliament-Complete.pdf" target="_blank" rel="noopener">
+        <div><div class="r-title">Danubia Parliament &amp; Observer Parliaments — Complete Reference (PDF)</div><div class="r-sub">4-page A4 landscape edition: 92 + 1 hemicycle, full EU-27 NUTS 1 directory, 5 Observer Chambers &amp; party architecture</div></div>
+        <span class="arrow">↓</span>
+      </a>
+      <a class="res-link" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">
+        <div><div class="r-title">Danubia Master Plan — Complete Edition (PDF)</div><div class="r-sub">Master plan, The Danube Bastion, 64-stone survey, NUTS 1 governance, charter, Residence Act &amp; Constitution</div></div>
+        <span class="arrow">↓</span>
+      </a>
+      <a class="res-link" href="Danubia-One-Page-Summary.pdf" target="_blank" rel="noopener">
+        <div><div class="r-title">Danubia One-Page Summary (PDF)</div><div class="r-sub">One-page executive brief: geometry, governance, NUTS 1, Non-EU Europe, global territories &amp; monarchy note</div></div>
+        <span class="arrow">↓</span>
+      </a>
+      <a class="res-link" href="https://drive.google.com/file/d/1RUdYVn67yRJKBRovr8NoYCdGqpPNpchg/view?usp=sharing" target="_blank" rel="noopener">
+        <div><div class="r-title">Master Plan (v2) PDF</div><div class="r-sub">Buildings, waterways, 5-layer flood defense &amp; Garden Wards</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://drive.google.com/file/d/1l7rmOrq2KQvYKuhnAZcFEJb3DkXIX8A6/view?usp=sharing" target="_blank" rel="noopener">
+        <div><div class="r-title">12-Page Charter, Residence Act &amp; Policy PDF</div><div class="r-sub">Treaty roadmap, 10-Year Residence Act, Federal Constitution &amp; Family Compact</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://medium.com/@joshfreeman0/why-europe-needs-a-purpose-built-federal-capital-and-why-it-belongs-on-the-danube-39d43a02b380" target="_blank" rel="noopener">
+        <div><div class="r-title">Medium — Part 1: Why It Belongs on the Danube</div><div class="r-sub">Physical master plan, site selection &amp; 5-layer flood engineering</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="https://medium.com/@joshfreeman0/how-to-build-a-european-federal-capital-law-economic-geography-a-10-year-plan-part-2-81dc6f3d7e6a" target="_blank" rel="noopener">
+        <div><div class="r-title">Medium — Part 2: Law, Economics &amp; 10-Year Plan</div><div class="r-sub">Economic geography, EU treaties, Residence Act &amp; demographic renewal</div></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div class="map-overlay" id="danubiaMapOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="danubiaMapTitle">
+  <div class="map-sheet">
+    <div class="map-sheet-head">
+      <div>
+        <h2 id="danubiaMapTitle">Danubia · 2D Map</h2>
+        <p>48.0067° N, 17.1605° E · Austria–Slovakia–Hungary Danube tri-border</p>
+      </div>
+      <button type="button" class="map-close" id="danubiaMapClose" aria-label="Close 2D map">Close</button>
+    </div>
+    <div id="danubia2dMap" role="application" aria-label="2D map of Danubia centered at 48.0067° N, 17.1605° E"></div>
+    <div class="map-sheet-foot">
+      <p class="map-note">16 × 16 km diamond on the real Danube. Pan and zoom this 2D map. Open 3D only if you want it.</p>
+      <div class="map-actions">
+        <a class="map-unified" href="/map/?view=danubia">Unified 2D Map ↗</a>
+        <a class="map-3d" id="danubiaOpen3d" href="/vr/?spot=danubia">Open 3D View ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bottombar">
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn">← Prev</button>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </div>
+  <div class="counter" id="counter">1 / 14</div>
+  <div class="hint">Keys: ← → · Swipe · O Overview · P Print</div>
+</footer>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const chapNav = document.getElementById('chapters');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const overviewBtn = document.getElementById('overviewBtn');
+let idx = 0;
+
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.textContent = (i + 1) + '. ' + s.dataset.title;
+  b.addEventListener('click', () => { exitOverview(); go(i); });
+  chapNav.appendChild(b);
+  s.addEventListener('click', (e) => {
+    if (e.target.closest('[data-open-2d-map]')) return;
+    if (document.body.classList.contains('overview-mode')) { exitOverview(); go(i); }
+  });
+});
+
+function exitOverview() {
+  document.body.classList.remove('overview-mode');
+  overviewBtn.textContent = 'Overview';
+}
+
+function go(n, updateHash = true) {
+  idx = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  Array.from(chapNav.children).forEach((b, i) => b.classList.toggle('active', i === idx));
+  counter.textContent = (idx + 1) + ' / ' + slides.length;
+  progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === slides.length - 1;
+  slides[idx].scrollTop = 0;
+  if (updateHash) history.replaceState(null, '', '#slide-' + (idx + 1));
+}
+
+prevBtn.addEventListener('click', () => go(idx - 1));
+nextBtn.addEventListener('click', () => go(idx + 1));
+overviewBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('overview-mode');
+  overviewBtn.textContent = on ? 'Close Overview' : 'Overview';
+});
+
+addEventListener('keydown', (e) => {
+  if (mapOverlayOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDanubiaMap(); }
+    return;
+  }
+  if (e.target && /INPUT|TEXTAREA|BUTTON|A|SELECT/.test(e.target.tagName) && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !document.body.classList.contains('overview-mode'))) { e.preventDefault(); go(idx + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  else if (e.key === 'o' || e.key === 'O') { overviewBtn.click(); }
+  else if (e.key === 'p' || e.key === 'P') { window.print(); }
+  else if (e.key === 'Escape') { exitOverview(); }
+});
+
+// Touch / swipe support
+let sx = 0, sy = 0;
+document.getElementById('deck').addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) return;
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+}, { passive: true });
+document.getElementById('deck').addEventListener('touchend', (e) => {
+  if (mapOverlayOpen() || document.body.classList.contains('overview-mode') || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) go(idx + 1); else go(idx - 1);
+  }
+}, { passive: true });
+
+const DANUBIA_CENTER = [48.0067, 17.1605];
+const DANUBIA_DIAMOND = [
+  [48.10845, 17.1605],
+  [48.0066, 17.008874],
+  [47.904948, 17.1605],
+  [48.0066, 17.312126]
+];
+const mapOverlay = document.getElementById('danubiaMapOverlay');
+const mapCloseBtn = document.getElementById('danubiaMapClose');
+let danubiaMap = null;
+let leafletLoading = null;
+let lastMapTrigger = null;
+
+function mapOverlayOpen() {
+  return mapOverlay.classList.contains('open');
+}
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletLoading) return leafletLoading;
+  leafletLoading = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    css.crossOrigin = '';
+    document.head.appendChild(css);
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    script.crossOrigin = '';
+    script.onload = () => resolve(window.L);
+    script.onerror = () => reject(new Error('Leaflet failed to load'));
+    document.head.appendChild(script);
+  });
+  return leafletLoading;
+}
+
+function ensureDanubiaMap() {
+  return loadLeaflet().then((L) => {
+    if (danubiaMap) {
+      danubiaMap.invalidateSize();
+      danubiaMap.fitBounds(DANUBIA_DIAMOND, { padding: [28, 28] });
+      return danubiaMap;
+    }
+    danubiaMap = L.map('danubia2dMap', {
+      zoomControl: true,
+      tap: true,
+      touchZoom: true,
+      dragging: true,
+      scrollWheelZoom: true,
+      bounceAtZoomLimits: false
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(danubiaMap);
+    const diamond = L.polygon(DANUBIA_DIAMOND, {
+      color: '#C59B27',
+      weight: 3,
+      fillColor: '#C59B27',
+      fillOpacity: 0.22
+    }).addTo(danubiaMap);
+    diamond.bindPopup('<b>Danubia</b><br>16 × 16 km diamond · 256 km²');
+    const pin = L.marker(DANUBIA_CENTER, {
+      title: 'Danubia tri-border center',
+      icon: L.divIcon({ className: '', html: '<div class="danubia-pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] })
+    }).addTo(danubiaMap);
+    pin.bindPopup('<b>Danubia</b><br>48.0067° N, 17.1605° E<br>Austria–Slovakia–Hungary tri-border').openPopup();
+    danubiaMap.fitBounds(diamond.getBounds(), { padding: [28, 28] });
+    return danubiaMap;
+  });
+}
+
+function openDanubiaMap(trigger) {
+  lastMapTrigger = trigger || document.activeElement;
+  mapOverlay.hidden = false;
+  mapOverlay.classList.add('open');
+  document.body.classList.add('map-open');
+  document.body.style.overflow = 'hidden';
+  mapCloseBtn.focus();
+  ensureDanubiaMap().then((map) => {
+    requestAnimationFrame(() => map.invalidateSize());
+    setTimeout(() => map.invalidateSize(), 180);
+  }).catch((err) => {
+    console.error(err);
+    const host = document.getElementById('danubia2dMap');
+    host.innerHTML = '<p style="padding:24px;color:#13294B;background:#FAF8F3">The 2D map could not load. <a href="/map/?view=danubia">Open the unified 2D map</a>.</p>';
+  });
+}
+
+function closeDanubiaMap() {
+  if (!mapOverlayOpen()) return;
+  mapOverlay.classList.remove('open');
+  mapOverlay.hidden = true;
+  document.body.classList.remove('map-open');
+  document.body.style.overflow = '';
+  if (location.hash === '#map') history.replaceState(null, '', '#slide-' + (idx + 1));
+  if (lastMapTrigger && typeof lastMapTrigger.focus === 'function') lastMapTrigger.focus();
+}
+
+document.querySelectorAll('[data-open-2d-map]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openDanubiaMap(el);
+  });
+});
+mapCloseBtn.addEventListener('click', closeDanubiaMap);
+mapOverlay.addEventListener('click', (e) => {
+  if (e.target === mapOverlay) closeDanubiaMap();
+});
+
+function syncHash() {
+  if (location.hash === '#map') {
+    go(0, false);
+    openDanubiaMap();
+    return;
+  }
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  if (m) go(parseInt(m[1], 10) - 1, false);
+  else go(0, false);
+}
+addEventListener('hashchange', syncHash);
+syncHash();
+</script>
+<script src="/search.js" defer></script>
+</body>
+</html>

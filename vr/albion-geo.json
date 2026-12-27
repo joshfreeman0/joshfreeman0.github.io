@@ -1,0 +1,275 @@
+{
+  "center": {
+    "lat": 52.4956,
+    "lon": -1.3206
+  },
+  "bounds": {
+    "latMin": 52.423614,
+    "latMax": 52.567586,
+    "lonMin": -1.438639,
+    "lonMax": -1.202561
+  },
+  "halfKm": 8.0,
+  "scaleUnitsPerKm": 260.0,
+  "worldSize": 4160.0,
+  "heightGrid": 256,
+  "elevLo": -19.42,
+  "elevHi": 146.51,
+  "elevCenter": 113.33,
+  "stones": [
+    {
+      "name": "A-01 \u2014 North-North-East Corner Stone (A-01)",
+      "lat": 52.549514,
+      "lon": -1.283962,
+      "x": 645.6,
+      "z": -1557.8
+    },
+    {
+      "name": "A-02 \u2014 Boundary Stone A-02 (North-East side, 1/4)",
+      "lat": 52.541613,
+      "lon": -1.271018,
+      "x": 873.7,
+      "z": -1329.51
+    },
+    {
+      "name": "A-03 \u2014 Boundary Stone A-03 (North-East side, 2/4)",
+      "lat": 52.53371,
+      "lon": -1.258078,
+      "x": 1101.72,
+      "z": -1101.17
+    },
+    {
+      "name": "A-04 \u2014 Boundary Stone A-04 (North-East side, 3/4)",
+      "lat": 52.525807,
+      "lon": -1.245143,
+      "x": 1329.65,
+      "z": -872.8
+    },
+    {
+      "name": "A-05 \u2014 East-North-East Corner Stone (A-05)",
+      "lat": 52.517901,
+      "lon": -1.232212,
+      "x": 1557.51,
+      "z": -644.38
+    },
+    {
+      "name": "A-06 \u2014 Boundary Stone A-06 (East side, 1/4)",
+      "lat": 52.506734,
+      "lon": -1.232234,
+      "x": 1557.11,
+      "z": -321.71
+    },
+    {
+      "name": "A-07 \u2014 Boundary Stone A-07 (East side, 2/4)",
+      "lat": 52.495567,
+      "lon": -1.232257,
+      "x": 1556.72,
+      "z": 0.95
+    },
+    {
+      "name": "A-08 \u2014 Boundary Stone A-08 (East side, 3/4)",
+      "lat": 52.4844,
+      "lon": -1.232279,
+      "x": 1556.32,
+      "z": 323.62
+    },
+    {
+      "name": "A-09 \u2014 East-South-East Corner Stone (A-09)",
+      "lat": 52.473233,
+      "lon": -1.232302,
+      "x": 1555.93,
+      "z": 646.29
+    },
+    {
+      "name": "A-10 \u2014 Boundary Stone A-10 (South-East side, 1/4)",
+      "lat": 52.465345,
+      "lon": -1.245246,
+      "x": 1327.83,
+      "z": 874.19
+    },
+    {
+      "name": "A-11 \u2014 Boundary Stone A-11 (South-East side, 2/4)",
+      "lat": 52.457456,
+      "lon": -1.258186,
+      "x": 1099.81,
+      "z": 1102.13
+    },
+    {
+      "name": "A-12 \u2014 Boundary Stone A-12 (South-East side, 3/4)",
+      "lat": 52.449566,
+      "lon": -1.271121,
+      "x": 871.88,
+      "z": 1330.12
+    },
+    {
+      "name": "A-13 \u2014 South-South-East Corner Stone (A-13)",
+      "lat": 52.441674,
+      "lon": -1.284052,
+      "x": 644.03,
+      "z": 1558.14
+    },
+    {
+      "name": "A-14 \u2014 Boundary Stone A-14 (South side, 1/4)",
+      "lat": 52.441679,
+      "lon": -1.302326,
+      "x": 322.01,
+      "z": 1558.02
+    },
+    {
+      "name": "A-15 \u2014 Boundary Stone A-15 (South side, 2/4)",
+      "lat": 52.44168,
+      "lon": -1.3206,
+      "x": 0.0,
+      "z": 1557.98
+    },
+    {
+      "name": "A-16 \u2014 Boundary Stone A-16 (South side, 3/4)",
+      "lat": 52.441679,
+      "lon": -1.338874,
+      "x": -322.01,
+      "z": 1558.02
+    },
+    {
+      "name": "A-17 \u2014 South-South-West Corner Stone (A-17)",
+      "lat": 52.441674,
+      "lon": -1.357148,
+      "x": -644.03,
+      "z": 1558.14
+    },
+    {
+      "name": "A-18 \u2014 Boundary Stone A-18 (South-West side, 1/4)",
+      "lat": 52.449566,
+      "lon": -1.370079,
+      "x": -871.88,
+      "z": 1330.12
+    },
+    {
+      "name": "A-19 \u2014 Boundary Stone A-19 (South-West side, 2/4)",
+      "lat": 52.457456,
+      "lon": -1.383014,
+      "x": -1099.81,
+      "z": 1102.13
+    },
+    {
+      "name": "A-20 \u2014 Boundary Stone A-20 (South-West side, 3/4)",
+      "lat": 52.465345,
+      "lon": -1.395954,
+      "x": -1327.83,
+      "z": 874.19
+    },
+    {
+      "name": "A-21 \u2014 West-South-West Corner Stone (A-21)",
+      "lat": 52.473233,
+      "lon": -1.408898,
+      "x": -1555.93,
+      "z": 646.29
+    },
+    {
+      "name": "A-22 \u2014 Boundary Stone A-22 (West side, 1/4)",
+      "lat": 52.4844,
+      "lon": -1.408921,
+      "x": -1556.32,
+      "z": 323.62
+    },
+    {
+      "name": "A-23 \u2014 Boundary Stone A-23 (West side, 2/4)",
+      "lat": 52.495567,
+      "lon": -1.408943,
+      "x": -1556.72,
+      "z": 0.95
+    },
+    {
+      "name": "A-24 \u2014 Boundary Stone A-24 (West side, 3/4)",
+      "lat": 52.506734,
+      "lon": -1.408966,
+      "x": -1557.11,
+      "z": -321.71
+    },
+    {
+      "name": "A-25 \u2014 West-North-West Corner Stone (A-25)",
+      "lat": 52.517901,
+      "lon": -1.408988,
+      "x": -1557.51,
+      "z": -644.38
+    },
+    {
+      "name": "A-26 \u2014 Boundary Stone A-26 (North-West side, 1/4)",
+      "lat": 52.525807,
+      "lon": -1.396057,
+      "x": -1329.65,
+      "z": -872.8
+    },
+    {
+      "name": "A-27 \u2014 Boundary Stone A-27 (North-West side, 2/4)",
+      "lat": 52.53371,
+      "lon": -1.383122,
+      "x": -1101.72,
+      "z": -1101.17
+    },
+    {
+      "name": "A-28 \u2014 Boundary Stone A-28 (North-West side, 3/4)",
+      "lat": 52.541613,
+      "lon": -1.370182,
+      "x": -873.7,
+      "z": -1329.51
+    },
+    {
+      "name": "A-29 \u2014 North-North-West Corner Stone (A-29)",
+      "lat": 52.549514,
+      "lon": -1.357238,
+      "x": -645.6,
+      "z": -1557.8
+    },
+    {
+      "name": "A-30 \u2014 Boundary Stone A-30 (North side, 1/4)",
+      "lat": 52.549518,
+      "lon": -1.338919,
+      "x": -322.8,
+      "z": -1557.92
+    },
+    {
+      "name": "A-31 \u2014 Boundary Stone A-31 (North side, 2/4)",
+      "lat": 52.549519,
+      "lon": -1.3206,
+      "x": 0.0,
+      "z": -1557.96
+    },
+    {
+      "name": "A-32 \u2014 Boundary Stone A-32 (North side, 3/4)",
+      "lat": 52.549518,
+      "lon": -1.302281,
+      "x": 322.8,
+      "z": -1557.92
+    }
+  ],
+  "venonis": [
+    {
+      "name": "V-01 \u00b7 High Cross Monument Plinth (1712)",
+      "lat": 52.494433,
+      "lon": -1.304305,
+      "x": 287.14,
+      "z": 33.72
+    },
+    {
+      "name": "V-02 \u00b7 Venonis Roman Settlement Core (SM 1003566)",
+      "lat": 52.493163,
+      "lon": -1.302263,
+      "x": 323.12,
+      "z": 70.42
+    },
+    {
+      "name": "V-03 \u00b7 Venonis AD 44\u201347 Roman Fort (Wigston Parva)",
+      "lat": 52.500536,
+      "lon": -1.317909,
+      "x": 47.42,
+      "z": -142.62
+    },
+    {
+      "name": "V-04 \u00b7 Venonis Roman Villa Site",
+      "lat": 52.494394,
+      "lon": -1.297678,
+      "x": 403.91,
+      "z": 34.85
+    }
+  ]
+}
