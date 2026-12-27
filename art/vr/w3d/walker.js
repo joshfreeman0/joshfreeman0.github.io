@@ -13,7 +13,7 @@
    south panels = painted approximations from the published descriptions. No people's names in labels.
    Everything lives in its own group: exterior within 4 km while the Boston scene is up, interior only within ~110 m. Collision and
    floors are in the building's rotated frame via world.js gHooks/bHooks; doors use doors.js. Google tiles are cut out around it
-   (realearth jfRect slot 3). ?spot=walker / menu 'Walker Memorial' lands you at the foot of the front steps. */
+   (realearth jfRect slot 3). ?spot=walker / menu / search 'Walker Memorial' lands you on the sidewalk in front of the building. */
 (function () {
 'use strict';
 const W3D = window.W3D = window.W3D || {};
@@ -425,9 +425,39 @@ AFRAME.registerSystem('w3d-walker', { tick: function (t) {
 } });
 function hooks() { W3D.gHooks = W3D.gHooks || []; W3D.bHooks = W3D.bHooks || []; if (W3D.gHooks.indexOf(gHook) < 0) W3D.gHooks.push(gHook); if (W3D.bHooks.indexOf(bHook) < 0) W3D.bHooks.push(bHook); }
 hooks();
-// spot: foot of the front steps, facing the portico (loads the Boston scene first)
-function front() { const w = toW(0, 36.5); return {x: w[0], z: w[1], y: P.y + 0.02, yaw: ROT * 180 / Math.PI}; }
-function go() { const C = W3D.cities; if (!C) return; C.enter('boston'); C.load('boston').then(() => { place(); ensureExt(); const f = front(); W3D.teleportTo(f.x, f.y, f.z, f.yaw); }); }
+// Sidewalk spawn in front of the Memorial Drive portico, facing the building.
+// Search, the menu, and ?spot=walker all use this. Grade is sampled from the
+// Boston ground / Google tiles so the camera never lands under the building.
+function sampleGround(x, z) {
+  const RE = W3D.realEarth;
+  if (RE && RE.tiles && RE.tiles.group && RE.tiles.group.visible) {
+    _rc.set(_o.set(x, (P.y || 0) + 400, z), _d); _rc.far = 900;
+    const hit = _rc.intersectObject(RE.tiles.group, true)[0];
+    if (hit && isFinite(hit.point.y) && hit.point.y > -20 && hit.point.y < 80) return hit.point.y;
+  }
+  if (W3D.cityH) { const h = W3D.cityH(x, z); if (h !== null && h !== undefined && isFinite(h)) return h; }
+  if (W3D.groundAt) { const h = W3D.groundAt(x, z, 999); if (isFinite(h) && h > -20 && h < 80) return h; }
+  return P.ok ? P.y : 0;
+}
+function sidewalk() {
+  // local +z is out of the front facade; steps end near z=33.3, so 44 m puts the visitor on the sidewalk
+  const w = toW(0, 44);
+  let gy = sampleGround(w[0], w[1]);
+  if (!isFinite(gy)) gy = 0;
+  if (Math.abs(gy - P.y) > 0.04) { P.y = gy; if (ext) pose(ext); if (intr) pose(intr); }
+  const yaw = Math.atan2(-(P.x - w[0]), -(P.z - w[1])) * 180 / Math.PI;
+  return {x: w[0], z: w[1], y: gy + 0.05, yaw};
+}
+function front() { return sidewalk(); }
+function land() { const f = sidewalk(); if (W3D.teleportTo) W3D.teleportTo(f.x, f.y, f.z, f.yaw); return f; }
+function go() {
+  const C = W3D.cities; if (!C) return;
+  C.enter('boston');
+  C.load('boston').then(() => {
+    place(); ensureExt(); land();
+    let n = 0; const iv = setInterval(() => { n++; try { land(); } catch (e) {} if (n >= 8) clearInterval(iv); }, 600);
+  });
+}
 W3D.walker = {go, front, P, S, WL, toW, toL, stats: () => { let et = 0, it = 0, ed = 0, id = 0; if (ext) ext.traverse(o => { if (o.isMesh && o.visible) { et += tris(o.geometry); ed++; } }); if (intr) intr.traverse(o => { if (o.isMesh) { it += tris(o.geometry) * (o.isInstancedMesh ? o.count : 1); id++; } });
   return {ext: Math.round(et), int: Math.round(it), extDraws: ed, intDraws: id, built: !!ext, interior: !!intr, P: {x: +P.x.toFixed(1), y: +P.y.toFixed(2), z: +P.z.toFixed(1), src: P.src, fitN: P.fitN}, surfaces: S.length, walls: WL.length, doors: doorList.length}; }};
 (function addSpot() { if (!W3D.spots) return setTimeout(addSpot, 50); W3D.spots.walker = go; })();

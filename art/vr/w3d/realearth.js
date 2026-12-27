@@ -37,7 +37,8 @@ function bump() { const o = dayLog(); o.n++; o.log.push(new Date().toTimeString(
 
 /* ---------- cutout mask (local frame, +-13312 m; was 12288 until Nov 27 - Versailles town reaches x ~12.9 km) ---------- */
 const MR = 13312, MN = LITE ? 1024 : 2048;
-const clipU = W3D.clipU = {jfNi: {value: 0}, jfOn: {value: 0}, jfMask: {value: null}, jfMR: {value: MR}, jfRect: {value: [new THREE.Vector4(0, 0, -1, 0), new THREE.Vector4(0, 0, -1, 0), new THREE.Vector4(0, 0, -1, 0), new THREE.Vector4(0, 0, -1, 0)]}};
+const clipU = W3D.clipU = {jfNi: {value: 0}, jfOn: {value: 0}, jfMask: {value: null}, jfMR: {value: MR}, jfRect: {value: [new THREE.Vector4(0, 0, -1, 0), new THREE.Vector4(0, 0, -1, 0), new THREE.Vector4(0, 0, -1, 0), new THREE.Vector4(0, 0, -1, 0)]},
+  jfBosOn: {value: 0}, jfMit: {value: new THREE.Vector2()}, jfBu: {value: new THREE.Vector2()}, jfDt: {value: new THREE.Vector2()}};
 function buildMask() {
   const c = document.createElement('canvas'); c.width = c.height = MN; const g = c.getContext('2d'), s = MN / (2 * MR);
   const P = (x, z) => [(x + MR) * s, (z + MR) * s];
@@ -71,7 +72,7 @@ function clipMat(mat, mode) {
   mat.onBeforeCompile = (sh, r) => { if (prev) prev.call(mat, sh, r);
     Object.assign(sh.uniforms, clipU);
     sh.vertexShader = 'varying vec2 vJfW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 jw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n jw = instanceMatrix * jw;\n#endif\n jw = modelMatrix * jw; vJfW = jw.xz; }');
-    sh.fragmentShader = 'uniform float jfNi; uniform float jfOn; uniform sampler2D jfMask; uniform float jfMR; uniform vec4 jfRect[4]; varying vec2 vJfW;\n' +
+    sh.fragmentShader = 'uniform float jfNi; uniform float jfOn; uniform sampler2D jfMask; uniform float jfMR; uniform vec4 jfRect[4]; uniform float jfBosOn; uniform vec2 jfMit; uniform vec2 jfBu; uniform vec2 jfDt; varying vec2 vJfW;\n' +
       'float jfM() { vec2 u = (vJfW + jfMR) / (2.0 * jfMR); float m = 0.0; if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) m = texture2D(jfMask, u).r;\n' +
       ' for (int i = 0; i < 4; i++) { vec4 R = jfRect[i]; if (R.z > 0.0) { vec2 d = abs(vJfW - R.xy) - vec2(R.z); m = max(m, clamp(1.0 - max(d.x, d.y) / R.w, 0.0, 1.0)); } } return m; }\n' +
       // Nov 26: the seam dither is keyed to the ground position (0.67 m cells), not the screen pixel - a screen-space pattern crawled over
@@ -80,7 +81,14 @@ function clipMat(mat, mode) {
       (function (fs) { fs = fs.replace(/void\s+main\s*\(\s*\)\s*\{/, 'void main() {\n float jm = 0.0; if (jfOn > 0.5) { jm = jfM(); float jd = 0.5 + (jfD() - 0.5) * 0.08; ' + (mode === 1 ? 'if (jm > jd) discard;' : 'if (jm < jd) discard;') + ' }\n');
         // our ground just inside a cutout edge eases toward the Google ground's colour, so a lawn doesn't read as a pasted-on square
         // night (daynight.js): Google tiles are unlit photos, so darken them toward moonlight
-        if (mode === 1) { const nt = '\n if (jfNi > 0.0) gl_FragColor.rgb *= mix(vec3(1.0), vec3(0.075, 0.09, 0.14), jfNi);\n';
+        if (mode === 1) { const nt = '\n if (jfNi > 0.0) gl_FragColor.rgb *= mix(vec3(1.0), vec3(0.075, 0.09, 0.14), jfNi);\n'
+          + ' if (jfBosOn > 0.5) {\n'
+          + '  float dMit = length(vJfW - jfMit), dBu = length(vJfW - jfBu), dDt = length(vJfW - jfDt);\n'
+          + '  float lum = dot(gl_FragColor.rgb, vec3(0.30, 0.59, 0.11));\n'
+          + '  if (dBu < 980.0) { float k = 1.0 - smoothstep(520.0, 980.0, dBu); vec3 soft = mix(gl_FragColor.rgb, vec3(lum), 0.16); float hi = smoothstep(0.70, 0.97, lum); soft = mix(soft, soft * 0.80 + vec3(0.10, 0.09, 0.07), hi * 0.62); gl_FragColor.rgb = mix(gl_FragColor.rgb, soft, k); }\n'
+          + '  if (dDt < 1200.0) { float k = 1.0 - smoothstep(720.0, 1200.0, dDt); vec3 lifted = gl_FragColor.rgb * 1.20 + vec3(0.055, 0.050, 0.040); gl_FragColor.rgb = mix(gl_FragColor.rgb, min(lifted, vec3(1.0)), k); }\n'
+          + '  if (dMit < 860.0) { float k = 1.0 - smoothstep(480.0, 860.0, dMit); vec3 c = (gl_FragColor.rgb - 0.5) * 1.05 + 0.5; gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(c, 0.0, 1.0), k * 0.55); }\n'
+          + ' }\n';
           fs = fs.indexOf('#include <fog_fragment>') >= 0 ? fs.replace('#include <fog_fragment>', nt + '#include <fog_fragment>') : fs.replace(/\}\s*$/, nt + '}'); }
         if (mode === 2) { const tint = '\n if (jfOn > 0.5) { float je = smoothstep(0.5, 0.9, jm); gl_FragColor.rgb = mix(gl_FragColor.rgb * vec3(0.8, 0.84, 0.72) + vec3(0.015, 0.02, 0.0), gl_FragColor.rgb, je); }\n';
           fs = fs.indexOf('#include <fog_fragment>') >= 0 ? fs.replace('#include <fog_fragment>', tint + '#include <fog_fragment>') : fs.replace(/\}\s*$/, tint + '}'); }
@@ -284,6 +292,20 @@ function tileBlocked(x, z, y) {
   if (!oursOn || !RE.tiles) return false; const c = HC.get(key(x, z)); if (!c || c.y === null) return false;
   const g = W3D.terrainH ? W3D.terrainH(x, z) : 0; return c.y > y + 0.6 && c.y - g > 2.5 && maskAt(x, z) < 0.5; }
 RE.setOn = setOn; RE.tileBlocked = tileBlocked; RE.setNight = n => { clipU.jfNi.value = n; };
+const BOS_LL = {mit: [42.35970, -71.09210], bu: [42.35050, -71.10540], dt: [42.35540, -71.06020]};
+function bosXZ(lat, lon) {
+  const A = RE.A || ANCH.home; if (!A.kx) Object.assign(A, kxy(A.lat));
+  return [A.x + (lon - A.lon) * A.kx, A.z - (lat - A.lat) * A.ky];
+}
+function updateBosLook() {
+  const city = W3D.cities && W3D.cities.current && W3D.cities.current();
+  const nearBos = RE.anchor === 'boston' || RE.anchor === 'home' || city === 'boston';
+  clipU.jfBosOn.value = (RE.on && nearBos) ? 1 : 0;
+  if (!clipU.jfBosOn.value) return;
+  const m = bosXZ(BOS_LL.mit[0], BOS_LL.mit[1]), b = bosXZ(BOS_LL.bu[0], BOS_LL.bu[1]), d = bosXZ(BOS_LL.dt[0], BOS_LL.dt[1]);
+  clipU.jfMit.value.set(m[0], m[1]); clipU.jfBu.value.set(b[0], b[1]); clipU.jfDt.value.set(d[0], d[1]);
+}
+RE.bosLook = () => ({on: clipU.jfBosOn.value, mit: clipU.jfMit.value.toArray(), bu: clipU.jfBu.value.toArray(), dt: clipU.jfDt.value.toArray()});
 (function hookCity() { let cb = W3D.cityBlocked || null; const comb = (x, z, y) => (cb && (!oursOn || KEEP3D[W3D.cities && W3D.cities.current && W3D.cities.current()] || maskAt(x, z) >= 0.5) ? cb(x, z, y) : false) || tileBlocked(x, z, y);   // hidden city blocks outside the kept square don't block
   try { Object.defineProperty(W3D, 'cityBlocked', {configurable: true, get: () => comb, set: v => { cb = v; }}); } catch (e) {} })();
 function collide(t, sc) {
@@ -330,6 +352,9 @@ function fallback(t, sc, show) {
 // stylised cities have a themed (sunset / dusk) fog colour; over the real city use a neutral daylight haze while tiles show
 let tinted = null;
 function skyTint(sc, on) { const s3 = sc.object3D, f = s3.fog;
+  const sky = window.JFVR_NIGHT, look = sky && sky.mode === 'auto' ? null : sky && sky.mode;
+  const hold = sky && (sky.n > 0.12 || look === 'sunrise' || look === 'sunset' || look === 'night');
+  if (hold) { if (tinted && tinted.f === f) tinted = null; return; }
   if (on && f && !tinted) { tinted = {f, c: f.color.getHex(), b: s3.background && s3.background.isColor ? s3.background.getHex() : null}; f.color.setHex(0xc9d6e2); if (tinted.b != null) s3.background.setHex(0xc9d6e2); }
   else if (!on && tinted) { if (tinted.f === f) { f.color.setHex(tinted.c); if (tinted.b != null && s3.background && s3.background.isColor) s3.background.setHex(tinted.b); } tinted = null; } }
 
@@ -355,6 +380,7 @@ AFRAME.registerSystem('w3d-realearth', {
     else if (city) { const cg = sc.object3D.getObjectByName('city-' + city); if (cg && cg.userData.jfFarHid) { cg.visible = true; cg.userData.jfFarHid = false; } if (cg && cg.userData.jfOffOn) { cg.userData.jfOffOn = false; cg.userData.jfOff.forEach(o => { o.visible = o.userData.jfVis !== false; }); } }
     const xr = sc.renderer.xr && sc.renderer.xr.isPresenting, cam = xr ? sc.renderer.xr.getCamera() : sc.camera;
     sc.camera.getWorldPosition(_c);
+    updateBosLook();
     let want = 'home', show = RE.on && !!W3D.active && !W3D.spaceView && !(W3D.arrival && W3D.arrival.active) && !W3D.launchFlight;
     const nearCity = D && Object.keys(D).find(k => Math.hypot(_c.x - D[k].x, _c.z - D[k].z) < 3500);
     const cityA = city && ANCH[city] ? city : nearCity && ANCH[nearCity] ? nearCity : null;
