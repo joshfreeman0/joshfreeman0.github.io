@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from '../../vr/lib/OrbitControls.js';
 import { VRButton } from '../../vr/lib/VRButton.js';
 import { installAlwaysVrButton } from '../../vr/vr-button.js?v=vrbtn2';
-import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js';
+import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic3';
 
 // Real 1791 geography, in meters, with the Diamond center at the origin.
 // +X is east and +Z is south. Building models stay at walkable meter scale.
@@ -33,7 +33,7 @@ if (window.innerWidth > 768) infoEl.classList.remove('hide');
 // ---------------------------------------------------------------------------
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bc7eb);
-scene.fog = new THREE.FogExp2(0xcde0f2, 0.000028);
+scene.fog = new THREE.FogExp2(0xcde0f2, 0.000011);
 
 const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 52000);
 const rig = new THREE.Group();
@@ -285,7 +285,7 @@ const MAT = {
   lawn: new THREE.MeshStandardMaterial({ map: makeLawnTexture(), roughness: 0.94, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
   path: new THREE.MeshStandardMaterial({ color: 0xdad3c4, roughness: 0.9 }),
   asphalt: new THREE.MeshStandardMaterial({ color: 0x4c5158, roughness: 0.92 }),
-  water: new THREE.MeshStandardMaterial({ color: 0x2d6d99, roughness: 0.14, metalness: 0.32, transparent: true, opacity: 0.88 }),
+  water: new THREE.MeshStandardMaterial({ color: 0x6d8176, roughness: 0.48, metalness: 0.04 }),
   plaster: new THREE.MeshStandardMaterial({ color: 0xf4ecd9, roughness: 0.84 }),
   parquet: new THREE.MeshStandardMaterial({ map: makeParquetTexture(), roughness: 0.52, metalness: 0.06 }),
   mahogany: new THREE.MeshStandardMaterial({ color: 0x4b2615, roughness: 0.38, metalness: 0.08 }),
@@ -1261,11 +1261,10 @@ addFloodLight(GEO.lincoln.x + 14, 18, GEO.lincoln.z, 0xffe9c7, 0, 110);   // Lin
 
 // ---------------------------------------------------------------------------
 // 8B. THE DIAMOND: ORIGINAL 10-BY-10-MILE FEDERAL DISTRICT, ALL 40 REPLACEMENT
-//     BOUNDARY MARKERS, JONES POINT RECONSTRUCTION & BOUNDARY MARKER MUSEUM
+//     BOUNDARY MARKERS & JONES POINT CIVIC SETTING
 // ---------------------------------------------------------------------------
 const diamondData = buildFederalDiamondAndMarkers(THREE, world, MAT, { box });
-buildJonesPointReconstruction(THREE, world, MAT, { box, makeColumn, makeFlagpole, addLampPost, addFloodLight });
-buildBoundaryMarkerMuseum(THREE, world, MAT, { box, makeColumn, makePediment, addFloodLight });
+const jonesPoint = buildJonesPointReconstruction(THREE, world, MAT, { box, makeColumn, makePediment, makeFlagpole, addLampPost, addFloodLight });
 
 // ---------------------------------------------------------------------------
 // 9. CAMERA PRESETS & TELEPORT SPOTS
@@ -1273,10 +1272,10 @@ buildBoundaryMarkerMuseum(THREE, world, MAT, { box, makeColumn, makePediment, ad
 const SPOTS = {
   'jones-point': {
     label: 'Jones Point',
-    pos: [-22, 13.5, DIAMOND_HALF_DIAGONAL_M + 48],
-    target: [8, 5.5, DIAMOND_HALF_DIAGONAL_M - 6],
-    vrPos: [-16, 1.6, DIAMOND_HALF_DIAGONAL_M + 28],
-    vrYaw: -0.45,
+    pos: [-8, 7.4, DIAMOND_HALF_DIAGONAL_M - 68],
+    target: [4.5, 3.3, DIAMOND_HALF_DIAGONAL_M + 6],
+    vrPos: [0, 1.6, DIAMOND_HALF_DIAGONAL_M - 18],
+    vrYaw: Math.PI,
   },
   whitehouse: {
     label: 'White House',
@@ -1334,19 +1333,12 @@ const SPOTS = {
     vrPos: [GEO.capitol.x - 67, 0, GEO.capitol.z],
     vrYaw: -Math.PI / 2,
   },
-  'marker-museum': {
-    label: 'Marker Museum',
-    pos: [-44, 3.2, DIAMOND_HALF_DIAGONAL_M - 38],
-    target: [-44, 3.1, DIAMOND_HALF_DIAGONAL_M - 57],
-    vrPos: [-44, 1.0, DIAMOND_HALF_DIAGONAL_M - 40],
-    vrYaw: 0,
-  },
   diamond: {
     label: 'The Diamond',
-    pos: [-1800, 16800, 5200],
-    target: [200, 0, 400],
-    vrPos: [-4200, 5200, 5600],
-    vrYaw: -0.45,
+    pos: [200, 29200, 2600],
+    target: [0, 0, -400],
+    vrPos: [-1800, 7200, 2400],
+    vrYaw: -0.2,
   },
   aerial: {
     label: 'Aerial DC',
@@ -1359,7 +1351,8 @@ const SPOTS = {
 const SPOT_ALIASES = {
   'virginia-return': 'diamond',
   'state-ballroom': 'ballroom',
-  'museum': 'marker-museum',
+  'museum': 'jones-point',
+  'marker-museum': 'jones-point',
   'south-marker': 'jones-point',
   'ballroom-exterior': 'ballroom-ext',
 };
@@ -1402,6 +1395,60 @@ document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
     });
     ss.addEventListener('change', () => goToSpot(ss.value));
   }
+}
+
+function drawRadarPlan(canvas) {
+  if (!canvas) return;
+  const g = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  g.fillStyle = '#e7efe3';
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = '#d5e0cf';
+  g.fillRect(18, 28, w - 36, h - 52);
+  g.strokeStyle = '#5c6b58';
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(36, 46);
+  g.lineTo(w - 36, 46);
+  g.stroke();
+  g.fillStyle = '#14263f';
+  g.font = '600 13px Georgia, serif';
+  g.fillText('Cemetery fence line', 40, 38);
+  g.fillStyle = 'rgba(197,155,39,0.28)';
+  g.fillRect(36, 58, w - 72, 54);
+  g.strokeStyle = '#8a6a16';
+  g.setLineDash([6, 4]);
+  g.lineWidth = 2;
+  for (let x = 48; x < w - 48; x += 18) {
+    g.beginPath();
+    g.moveTo(x, 62);
+    g.lineTo(x, 108);
+    g.stroke();
+  }
+  g.setLineDash([]);
+  g.fillStyle = '#14263f';
+  g.font = '600 13px Georgia, serif';
+  g.fillText('Proposed survey strip', 40, 132);
+  g.font = '12px system-ui, sans-serif';
+  g.fillStyle = '#4a5a6a';
+  g.fillText('Proposal only · no graves shown', 40, 154);
+}
+
+{
+  const radar = document.getElementById('radar');
+  const radarBtn = document.getElementById('radarbtn');
+  const radarClose = document.getElementById('radar-close');
+  drawRadarPlan(document.getElementById('radar-plan'));
+  function setRadarOpen(open) {
+    if (!radar || !radarBtn) return;
+    radar.hidden = !open;
+    radar.classList.toggle('open', open);
+    radarBtn.classList.toggle('on', open);
+    radarBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  }
+  if (radarBtn) radarBtn.addEventListener('click', () => setRadarOpen(radar.hidden));
+  if (radarClose) radarClose.addEventListener('click', () => setRadarOpen(false));
 }
 
 // ---------------------------------------------------------------------------
@@ -1731,11 +1778,16 @@ function resizeRenderer() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h, false);
 }
+let resizeTimer = 0;
+function scheduleResize() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(resizeRenderer, 80);
+}
 resizeRenderer();
-window.addEventListener('resize', resizeRenderer);
-window.addEventListener('orientationchange', resizeRenderer);
+window.addEventListener('resize', scheduleResize);
+window.addEventListener('orientationchange', scheduleResize);
 if (window.visualViewport) {
-  window.visualViewport.addEventListener('resize', resizeRenderer);
+  window.visualViewport.addEventListener('resize', scheduleResize);
 }
 
 const clock = new THREE.Clock();
@@ -1765,6 +1817,8 @@ renderer.setAnimationLoop(() => {
 
   // Subtle Oval Office fireplace flicker
   ovalFireLight.intensity = 1.65 + Math.sin(t * 9.5) * 0.22 + Math.cos(t * 14.3) * 0.12;
+
+  if (jonesPoint && jonesPoint.userData.tick) jonesPoint.userData.tick(t);
 
   if (renderer.xr.isPresenting) {
     updateXR(dt);

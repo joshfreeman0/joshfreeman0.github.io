@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freemasonry: History and Network · United States</title>
+<meta name="description" content="A sourced history of Freemasonry, from Scottish lodge records and the first grand lodges to the American lodges and the path to Alexandria and Jones Point.">
+<link rel="canonical" href="https://joshfreeman.org/us/masonry/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joshfreeman.org">
+<meta property="og:title" content="Freemasonry: History and Network">
+<meta property="og:description" content="A sourced history of Freemasonry and an interactive map of grand lodges, early American lodges, and the path to Jones Point.">
+<meta property="og:url" content="https://joshfreeman.org/us/masonry/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
+    --navy: #13294b; --gold: #c59b27; --crimson: #9e1b32; --border: #dfd9cc; --link: #13294b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.65; overflow-x: hidden; }
+  a { color: var(--link); }
+  .topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.97); color: #fff; border-bottom: 2px solid var(--gold); }
+  .topnav-inner { max-width: 980px; margin: 0 auto; padding: 0.55rem clamp(0.85rem, 3.5vw, 2rem); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; }
+  .brand .diamond { width: 11px; height: 11px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
+  .navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-left: auto; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); min-height: 40px; display: inline-flex; align-items: center; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: clamp(1rem, 3.5vw, 2rem); }
+  .backlink { display: inline-flex; align-items: center; margin-bottom: 0.75rem; color: var(--navy); font-weight: 600; text-decoration: none; min-height: 40px; }
+  article, .map-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.15rem, 3vw, 1.8rem); box-shadow: 0 4px 14px rgba(19,41,75,0.05); }
+  .map-card { margin-top: 1.2rem; }
+  h1 { font-family: Georgia, serif; font-size: clamp(1.7rem, 4.4vw, 2.35rem); font-weight: 400; color: var(--navy); line-height: 1.2; margin-bottom: 1rem; }
+  h2 { font-family: Georgia, serif; font-size: 1.28rem; font-weight: 400; color: var(--navy); margin: 1.45rem 0 0.6rem; }
+  h3 { font-family: Georgia, serif; font-size: 1.08rem; font-weight: 400; color: var(--navy); margin: 1.05rem 0 0.4rem; }
+  p { margin: 0.75rem 0; }
+  ul, ol { margin: 0.4rem 0 0.8rem; padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+  .note { color: var(--muted); font-size: 0.94rem; }
+  .legend { color: #8a6a16; font-weight: 700; }
+  #masonry-map { display: block; width: 100%; height: auto; background: #d7e4ef; border-radius: 12px; border: 1px solid var(--border); touch-action: manipulation; }
+  #masonry-map .land { fill: #efe6d2; stroke: #c9b99a; stroke-width: 0.6; }
+  #masonry-map .link { fill: none; stroke: #7d8ea3; stroke-width: 1.3; }
+  #masonry-map .link.highlight { stroke: #9e1b32; stroke-width: 2.4; }
+  #masonry-map .node { cursor: pointer; }
+  #masonry-map .node circle { fill: #13294b; stroke: #fff; stroke-width: 1.4; }
+  #masonry-map .node.focus circle { fill: #9e1b32; }
+  #masonry-map .node.on circle { fill: #c59b27; }
+  #masonry-map .node text { font-size: 11px; fill: #13294b; paint-order: stroke; stroke: #f7f4ec; stroke-width: 3px; }
+  #map-detail { margin-top: 0.8rem; padding: 0.8rem 0.9rem; background: #f7f4ec; border-radius: 10px; border: 1px solid var(--border); }
+  #map-detail b { display: block; color: var(--navy); }
+  #map-detail span { color: var(--muted); font-size: 0.9rem; }
+  #map-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  #map-picks button { border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 999px; padding: 0.4rem 0.7rem; font: inherit; font-size: 0.82rem; font-weight: 600; min-height: 40px; cursor: pointer; }
+  #map-picks button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .sources { padding-left: 1.2rem; }
+  .related { display: inline-flex; align-items: center; margin: 0.35rem 0.9rem 0 0; font-weight: 700; color: var(--crimson); text-decoration: none; min-height: 40px; }
+  footer { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  @media (max-width: 700px) {
+    #masonry-map .node text { display: none; }
+    #masonry-map .node circle:last-of-type { r: 8; }
+    .navlinks { width: 100%; margin-left: 0; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --link: #bcd4f5; }
+    .backlink, footer a { color: #dce8f8; }
+    .related { color: #f0c869; }
+    #map-detail { background: #242c38; }
+    #masonry-map .node text { fill: #f4f1ea; stroke: #1d232e; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/us/">United States</a>
+      <a href="/us/south-cornerstone/">South cornerstone</a>
+      <a href="/us/vr/">United States VR</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <a class="backlink" href="/us/south-cornerstone/">← South cornerstone history</a>
+  <article>
+    <h1>Freemasonry: History and Network</h1>
+    <p>This page follows documented lodge history and marks where later tradition has gone beyond the records. There is no single worldwide Masonic headquarters. Each grand lodge is sovereign, and grand lodges that recognize one another do so by their own acts.</p>
+
+    <h2>Origins</h2>
+    <p>Medieval stonemasons worked in lodges attached to building sites. In Scotland those working lodges left unusually early records. On 28 December 1598 William Schaw, Master of Work to James VI, issued statutes for the masons of Scotland. A second set followed on 28 December 1599. The Lodge of Edinburgh (Mary's Chapel) preserves minutes from 31 July 1599, the oldest surviving minutes of a lodge still in existence. Those early minutes concern working masons. In the seventeenth century some Scottish lodges began to admit men who were not working stonemasons. That change is part of the documented path from operative lodges to the later fraternity.</p>
+    <p class="note">Legend: stories that carry Freemasonry back to Solomon's Temple, or that treat Rosslyn Chapel as a secret origin of the Craft, are traditional narratives. The earliest lodge records now known begin in the 1590s.</p>
+
+    <h2>London</h2>
+    <p>The traditional account says four London lodges formed the first Grand Lodge on 24 June 1717 at the Goose and Gridiron, and that Anthony Sayer was chosen Grand Master. That story was printed later, in the 1738 edition of Anderson's Constitutions. Some historians argue that the Grand Lodge took its public form in 1721, when the Duke of Montagu was installed. James Anderson, a Scot, compiled the Constitutions of 1723.</p>
+    <p>A rival Grand Lodge, known as the Antients, was formed in London in 1751. Laurence Dermott became its Grand Secretary and shaped its practice and its rivalry with the older Grand Lodge, called the Moderns. The two bodies united on 27 December 1813 as the United Grand Lodge of England.</p>
+
+    <h2>Scotland and Ireland</h2>
+    <p>The Grand Lodge of Ireland is dated to 1725. No foundation minute survives; the year rests on a Dublin newspaper report of June 1725. The Grand Lodge of Scotland was formed in Edinburgh on 30 November 1736. William St Clair of Roslin was its first Grand Master Mason, after he renounced a hereditary claim that his family had asserted over the Scottish craft.</p>
+
+    <h2>France</h2>
+    <p>Freemasonry reached Paris in the mid-1720s with British and Scottish residents and Jacobite exiles. Philip, Duke of Wharton, was recognized as Grand Master in France in 1728. The name Grande Loge de France is attested in 1737. The body was reorganized as the Grand Orient de France in 1773.</p>
+    <p>La Loge des Neuf Sœurs was founded in Paris in 1776 by the astronomer Jérôme Lalande. Benjamin Franklin joined in 1778, helped initiate Voltaire, and served as Master from 1779 to 1781. French lodges later worked in the United States, including La Candeur in Charleston, founded in 1796, and Loge Française L'Aménité No. 73 in Philadelphia, constituted in 1797.</p>
+
+    <h2>The Scottish Rite</h2>
+    <p>Despite the name, the high degrees later gathered as the Scottish Rite developed in France. Étienne Morin carried the Order of the Royal Secret to the Caribbean and North America. The first Supreme Council opened in Charleston on 31 May 1801, with John Mitchell and Frederick Dalcho presiding. The name Ancient and Accepted Scottish Rite was first used in 1804, in an agreement in France between a new Supreme Council and the Grand Orient.</p>
+    <p class="note">Legend: the claim that Frederick the Great ratified the Grand Constitutions of 1786 is a traditional account. Historians treat that document as traditional rather than as a securely dated royal act.</p>
+
+    <h2>America</h2>
+    <p>Henry Price, commissioned from London, formed the first provincial grand lodge in Boston and constituted the First Lodge there on 30 July 1733. Benjamin Franklin printed Anderson's Constitutions in Philadelphia in 1734. George Washington was initiated at Fredericksburg in 1752. The Lodge of St. Andrew in Boston was chartered by the Grand Lodge of Scotland on 30 November 1756. Joseph Warren was made provincial Grand Master under Scotland in 1769. Irish military lodges also worked in the colonies. Irish Lodge No. 441 made Prince Hall a Mason in 1775. After independence, the states formed sovereign grand lodges. Virginia's grand lodge dates to 1778.</p>
+
+    <h2>The oldest lodge in America</h2>
+    <p>No single lodge is accepted by every grand lodge as the oldest in America. The claims depend on whether the test is the earliest record, the first charter, or continuous operation.</p>
+    <h3>Philadelphia</h3>
+    <p>Benjamin Franklin's <cite>Pennsylvania Gazette</cite> reported on 8 December 1730 that several lodges of Freemasons had been erected in the province. The records of St. John's Lodge at the Tun Tavern begin on 24 June 1731. Those are the earliest known lodge records in North America. Daniel Coxe was appointed provincial grand master for New York, New Jersey, and Pennsylvania on 5 June 1730. There is little evidence that he organized lodges. The Grand Lodge of Pennsylvania claims to be the oldest grand lodge in the United States and dates itself to 1731. The Grand Lodges of Massachusetts and Virginia dispute that claim.</p>
+    <h3>Boston</h3>
+    <p>St. John's Lodge, first called First Lodge, was constituted by Henry Price on 30 July 1733. It is generally regarded as the first duly chartered lodge and the oldest continuously operating lodge in the United States. It took the name St. John's in 1783.</p>
+    <h3>Savannah and Portsmouth</h3>
+    <p>Solomon's Lodge No. 1 in Savannah was organized in February 1734 by James Oglethorpe and James Lacey. Published accounts give both 10 February and 21 February. The lodge claims to be the oldest continuously operating English-constituted lodge in the Western Hemisphere. St. John's Lodge in Portsmouth, New Hampshire, makes a similar claim. Its own history and the Grand Lodge of New Hampshire date its constitution to 1736; some older references give 1734.</p>
+    <h3>Charleston</h3>
+    <p>Solomon's Lodge No. 1 in Charleston is dated to 1735. A Charleston newspaper notice of a lodge meeting is from October 1736, so the warrant year and the first public notice are not the same date.</p>
+    <h3>Earliest surviving American lodges</h3>
+    <ol>
+      <li>St. John's Lodge, Philadelphia — records from 24 June 1731; not shown to have held a charter.</li>
+      <li>St. John's Lodge, Boston — constituted 30 July 1733; first called First Lodge.</li>
+      <li>Solomon's Lodge No. 1, Savannah — organized February 1734.</li>
+      <li>Solomon's Lodge No. 1, Charleston — 1735, with a public notice in 1736.</li>
+      <li>St. John's Lodge No. 1, Portsmouth — 1736, with a competing 1734 date.</li>
+      <li>Royal Exchange Lodge, Norfolk — listed as December 1733 in one later Scottish compilation; other historians read the warrant as 1753.</li>
+      <li>St. John's Lodge, Newport — warranted 27 December 1749.</li>
+      <li>Hiram Lodge, New Haven — warranted 12 November 1750.</li>
+      <li>Fredericksburg Lodge — meeting by 1752; chartered by Scotland in 1758.</li>
+    </ol>
+
+    <h2>The path to Alexandria and Jones Point</h2>
+    <p>The Alexandria lodge was warranted on 3 February 1783 by the Provincial Grand Lodge of Pennsylvania as Lodge No. 39. The lodge's own history identifies that Pennsylvania body as the Antients. The surviving warrant text says the Pennsylvania grand lodge acted by virtue of a provincial warrant from the Grand Lodge of London, and it names the Earl of Kellie as Grand Master of that London body. Secondary histories date the Pennsylvania Antients' provincial warrant to 15 July 1761, signed by Laurence Dermott. The 1783 warrant itself recites a provincial warrant dated 20 June 1764. Both dates are reported here; the Antients lineage is what the lodge and the warrant's language support.</p>
+    <p>On 28 April 1788 the lodge received a charter from the Grand Lodge of Virginia as Alexandria Lodge No. 22, with George Washington named as Master. Since 1805 it has been called Alexandria-Washington Lodge No. 22. That lodge laid the south cornerstone at Jones Point on 15 April 1791.</p>
+    <p><a class="related" href="/us/south-cornerstone/">Read the cornerstone history →</a></p>
+  </article>
+
+  <section class="map-card" id="map">
+    <h2>Map of the network</h2>
+    <p>Tap a point for the founding date and a short note. The crimson line follows the charter path from London through Philadelphia to Alexandria and Jones Point. Other lines show selected charter connections. Labels hide on a narrow phone screen; the point list below the map remains usable.</p>
+    <svg id="masonry-map" viewBox="0 0 1000 500" role="img" aria-label="World map of Masonic grand lodges and early lodges"></svg>
+    <div id="map-detail" aria-live="polite"></div>
+    <div id="map-picks" aria-label="Choose a place on the map"></div>
+    <p class="note"><span class="legend">Crimson line:</span> London Antients to the Pennsylvania Antients, then Lodge No. 39 at Alexandria, then Jones Point.</p>
+  </section>
+
+  <article style="margin-top:1.2rem">
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.lodgeofedinburgh.org.uk/">Lodge of Edinburgh (Mary's Chapel) No. 1</a></li>
+      <li><a href="https://info.scot/library/history/events/schaw-statutes">The Schaw Statutes and the first lodge minutes</a></li>
+      <li><a href="https://www.ugle.org.uk/discover-freemasonry/history-freemasonry">United Grand Lodge of England: History of Freemasonry</a></li>
+      <li><a href="https://www.quatuorcoronati.com/wp-content/uploads/2018/01/1717-And-All-That-Prescott-Sommers.pdf">Prescott and Sommers, 1717 and All That</a></li>
+      <li><a href="https://info.scot/library/history/events/grand-lodge-of-scotland?timeline=institutions">Grand Lodge of Scotland, 1736</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Grand_Lodge_of_Ireland">Grand Lodge of Ireland</a></li>
+      <li><a href="https://www.nos-colonnes.com/en/blogs/our-items/history-of-the-grand-orient-of-france">History of the Grand Orient of France</a></li>
+      <li><a href="https://scottishrite.org/about/history/">Scottish Rite, Southern Jurisdiction: History of the Rite</a></li>
+      <li><a href="https://www.saintjohnsboston1733.com/history">St. John's Lodge, Boston</a></li>
+      <li><a href="https://www.srmml.org/first-masonic-book-published-in-america/">Franklin's 1734 Constitutions</a></li>
+      <li><a href="https://aw22.org/aw22-history/">Alexandria-Washington Lodge No. 22</a></li>
+      <li><a href="https://aw22.org/wp-content/uploads/2020/11/Anecdote8_PA_WARRANT.pdf">The Pennsylvania warrant of Lodge No. 39</a></li>
+      <li><a href="https://gwmemorial.org/blogs/gl-of-the-month/the-grand-lodge-of-pennsylvania">George Washington Masonic National Memorial: Grand Lodge of Pennsylvania</a></li>
+      <li><a href="https://skirret.com/archive/stb/stb1957-10.html">Short Talk Bulletin, October 1957: First American Lodges</a></li>
+      <li><a href="https://pa8thmasonic.com/2016/06/09/freemasonry-what-was-the-first-lodge-in-the-united-states/">What was the first lodge in the United States?</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Solomon%27s_Lodge,_Savannah">Solomon's Lodge, Savannah</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Provincial_Grand_Lodge_of_Pennsylvania">Provincial Grand Lodge of Pennsylvania</a></li>
+      <li><a href="https://portsmouthfreemasons.org/st-johns-lodge/a-synoptic-history-of-st-johns-lodge-no-1-f-a-m/history-of-st-johns-lodge/">St. John's Lodge No. 1, Portsmouth</a></li>
+      <li><a href="https://ecossais.info/contents/american_freemasonry/">American Freemasonry lodge list</a></li>
+      <li><a href="https://www.grandlodgeofindia.in/">Grand Lodge of India</a></li>
+      <li><a href="https://doi.org/10.15517/rehmlac.v0i1.22543">Global Brotherhood: Freemasonry, Empires, and Globalization</a></li>
+    </ul>
+    <p>
+      <a class="related" href="/us/south-cornerstone/">South cornerstone history →</a>
+      <a class="related" href="/us/dc-vr/?spot=jones-point">Jones Point model →</a>
+    </p>
+  </article>
+  <footer>
+    <a href="/us/">← United States</a> · <a href="/">joshfreeman.org</a>
+  </footer>
+</div>
+<script src="./map.js?v=map2"></script>
+<script src="/search.js" defer></script>
+</body>
+</html>

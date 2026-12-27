@@ -154,7 +154,7 @@ export const WORLD_BUILDS = [
     lon: -77.0365,
     color: 0x9E1B32,
     accent: 0xC59B27,
-    externalUrl: '/dc-vr/',
+    externalUrl: '/us/dc-vr/',
     localScaleKm: 16,
   },
   {

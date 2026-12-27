@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>United States VR · Jones Point</title>
-<meta name="description" content="Starter 3D and VR view of the expansion of the United States, opening at the south boundary marker at Jones Point.">
+<meta name="description" content="Starter 3D and VR view of the expansion of the United States, opening at the new south boundary marker at Jones Point.">
 <link rel="canonical" href="https://joshfreeman.org/us/vr/">
 <meta name="theme-color" content="#14263f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314263f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23f4f1ea'%3EUS%3C/text%3E%3C/svg%3E">
@@ -22,6 +22,14 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #hud button,#hud a{border:0;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:600;background:rgba(20,38,63,.88);color:#f9f7f2;text-decoration:none;min-height:40px}
 #hud a.back{background:rgba(250,248,243,.94);color:#14263f}
 #hud button.active{background:#c59b27;color:#11223a}
+#radar{display:none;position:fixed;top:12px;right:12px;max-width:min(340px,calc(100% - 24px));background:rgba(250,248,243,.95);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;z-index:5}
+#radar.open{display:block}
+#radar h2{font-family:Georgia,serif;font-size:16px;margin:0 0 6px;color:#14263f}
+#radar p{margin:0 0 8px}
+#radar canvas{display:block;position:static;inset:auto;width:100%;height:auto;border-radius:8px;border:1px solid rgba(20,38,63,.12);background:#eef3ea;margin:0 0 8px}
+#radar .note{font-size:12px;color:#4a5a6a}
+#radar button{border:0;background:none;color:#1d4268;font-weight:600;cursor:pointer;padding:0}
+#radar a{color:#1d4268;font-weight:600}
 #status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(250,248,243,.94);padding:10px 16px;border-radius:10px;font-weight:600;color:#14263f;z-index:6}
 #status:empty{display:none}
 @media (max-width:640px){#info{font-size:12px;max-width:calc(100% - 88px)}#hud button,#hud a{font-size:12px;padding:7px 10px}}
@@ -30,16 +38,27 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <body>
 <div id="info">
   <h1>United States</h1>
-  <p>This starter view opens at Jones Point, where the south boundary marker of the Diamond was laid on April 15, 1791. Move out from the marker to see the Diamond and the wider United States.</p>
-  <p><a href="/us/">← United States</a> · <a href="/us/dc-vr/">Washington, D.C. model</a></p>
+  <p>This starter view opens at Jones Point, the south corner of the Diamond. A new classical marker stands outdoors under an open-air pavilion, with the lighthouse set well inland and the Potomac beyond. The weathered stone nearby is the 1794 replacement cornerstone.</p>
+  <p>A 1937 account says the original 1791 ceremonial stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. A ground-penetrating radar survey is proposed as a way to search for it without disturbing graves. This is a proposal only.</p>
+  <p><a href="/us/south-cornerstone/">South cornerstone history</a> · <a href="/us/masonry/">Freemasonry history</a> · <a href="/us/">← United States</a> · <a href="/us/dc-vr/">Washington, D.C. model</a></p>
 </div>
 <div id="status">Opening Jones Point…</div>
 <div id="hud">
   <a class="back" href="/us/">← United States</a>
   <button data-view="jones" class="active">Jones Point</button>
+  <button id="radarbtn" type="button">Radar survey</button>
   <button data-view="diamond">The Diamond</button>
   <button data-view="nation">Wider United States</button>
 </div>
-<script type="module" src="./app.js?v=usvr5"></script>
+<div id="radar" hidden>
+  <h2>Proposed radar survey</h2>
+  <canvas id="radar-plan" width="320" height="180" aria-label="Simple plan of a proposed ground-penetrating radar survey along a cemetery fence"></canvas>
+  <p>A 1937 account says the original 1791 ceremonial south cornerstone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The weathered stone at Jones Point is the 1794 replacement cornerstone.</p>
+  <p>A ground-penetrating radar survey is proposed as a way to search for that original stone along the fence line without disturbing graves. This is a proposal, not a completed search.</p>
+  <p class="note">The small plan shows only a fence line and a proposed survey strip. It does not depict graves.</p>
+  <p><a href="/us/south-cornerstone/">Read the cornerstone history</a></p>
+  <button type="button" id="radar-close">Close</button>
+</div>
+<script type="module" src="./app.js?v=usvr12"></script>
 </body>
 </html>
