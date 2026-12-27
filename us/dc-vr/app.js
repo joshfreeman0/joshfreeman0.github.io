@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from '../../vr/lib/OrbitControls.js';
 import { VRButton } from '../../vr/lib/VRButton.js';
 import { installAlwaysVrButton } from '../../vr/vr-button.js?v=vrbtn2';
-import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic10';
-import { loadSatelliteGround } from './imagery.js?v=sat7';
+import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic11';
+import { loadSatelliteGround } from './imagery.js?v=sat9';
 
 // Real 1791 geography, in meters, with the Diamond center at the origin.
 // +X is east and +Z is south. Building models stay at walkable meter scale.
@@ -1298,13 +1298,13 @@ aerialLabels.visible = false;
 
 const aerialLabelRoot = document.getElementById('aerial-labels');
 const AERIAL_MARKS = [
-  ['White House', GEO.whiteHouse.x, GEO.whiteHouse.z],
-  ['Washington Monument', GEO.monument.x, GEO.monument.z],
-  ['Lincoln Memorial', GEO.lincoln.x, GEO.lincoln.z],
-  ['U.S. Capitol', GEO.capitol.x, GEO.capitol.z],
-  ['National Mall', (GEO.lincoln.x + GEO.capitol.x) / 2, GEO.monument.z],
-  ['Jones Point', 0, DIAMOND_HALF_DIAGONAL_M],
-  ['Marker Museum', -62, DIAMOND_HALF_DIAGONAL_M - 40],
+  ['White House', GEO.whiteHouse.x, GEO.whiteHouse.z, -78, -28],
+  ['Washington Monument', GEO.monument.x, GEO.monument.z, 86, 8],
+  ['Lincoln Memorial', GEO.lincoln.x, GEO.lincoln.z, -92, 18],
+  ['U.S. Capitol', GEO.capitol.x, GEO.capitol.z, 78, -22],
+  ['National Mall', (GEO.lincoln.x + GEO.capitol.x) / 2, GEO.monument.z, 8, 36],
+  ['Jones Point', 0, DIAMOND_HALF_DIAGONAL_M, 0, 28],
+  ['Marker Museum', -62, DIAMOND_HALF_DIAGONAL_M - 40, -84, -8],
 ];
 const aerialLabelEls = AERIAL_MARKS.map(([text]) => {
   const el = document.createElement('div');
@@ -1329,7 +1329,7 @@ function updateAerialLabels() {
     if (!visible) return;
     const x = (_labelPos.x * 0.5 + 0.5) * w;
     const y = (-_labelPos.y * 0.5 + 0.5) * h;
-    el.style.transform = 'translate(-50%, -120%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    el.style.transform = 'translate(-50%, -120%) translate(' + (x + mark[3]).toFixed(1) + 'px,' + (y + mark[4]).toFixed(1) + 'px)';
   });
 }
 
@@ -1341,7 +1341,7 @@ loadSatelliteGround(THREE).then((sat) => {
     if (obj.name === 'crude-potomac' || obj.name === 'virginia-wash') obj.visible = false;
   });
   jonesPoint.traverse((obj) => {
-    if (obj.name === 'jones-point-water' || obj.name === 'jones-point-bridge' || obj.name === 'jones-point-harbor' || obj.name === 'jones-point-foam') obj.visible = false;
+    if (obj.name === 'jones-point-water' || obj.name === 'jones-point-bridge' || obj.name === 'jones-point-harbor' || obj.name === 'jones-point-foam' || obj.name === 'jones-point-lawn') obj.visible = false;
   });
   const credit = document.getElementById('imagery-credit');
   if (credit) credit.textContent = sat.attribution;
@@ -1359,10 +1359,10 @@ loadSatelliteGround(THREE).then((sat) => {
 const SPOTS = {
   'jones-point': {
     label: 'Jones Point',
-    pos: [0.4, 5.4, DIAMOND_HALF_DIAGONAL_M - 24],
-    target: [0, 3.4, DIAMOND_HALF_DIAGONAL_M + 10],
-    vrPos: [0, 1.6, DIAMOND_HALF_DIAGONAL_M - 9],
-    vrYaw: Math.PI,
+    pos: [16, 8.2, DIAMOND_HALF_DIAGONAL_M - 34],
+    target: [0, 3.6, DIAMOND_HALF_DIAGONAL_M + 10],
+    vrPos: [0, 1.6, DIAMOND_HALF_DIAGONAL_M + 12],
+    vrYaw: 0,
   },
   whitehouse: {
     label: 'White House',
@@ -1460,7 +1460,7 @@ function frameDiamondSpot() {
   const byWidth = (span / 2) / Math.tan(hFov / 2);
   const byHeight = (span / 2) / Math.tan(vFov / 2);
   const height = Math.min(78000, Math.max(byWidth, byHeight) * 1.04);
-  SPOTS.diamond.pos = [0, height, height * 0.16];
+  SPOTS.diamond.pos = [0, height, 400];
   SPOTS.diamond.target = [0, 0, 0];
 }
 

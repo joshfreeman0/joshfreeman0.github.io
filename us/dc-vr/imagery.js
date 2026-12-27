@@ -157,7 +157,7 @@ async function stitch(THREE, bounds, zoom, tileUrl, mipmaps = true) {
   const y1 = Math.floor(lat2tile(bounds.south, zoom));
   const cols = x1 - x0 + 1;
   const rows = y1 - y0 + 1;
-  if (cols * rows > 420) throw new Error('tile range too large');
+  if (cols * rows > 720) throw new Error('tile range too large');
   const canvas = document.createElement('canvas');
   canvas.width = cols * 256;
   canvas.height = rows * 256;
@@ -246,7 +246,8 @@ export async function loadSatelliteGround(THREE) {
   let detail = null;
   let detailKey = '';
   let busy = false;
-  const detailZoom = mobile ? 16 : 17;
+  // Sentinel-2 is natively about 10 m, so higher zooms only blur the fallback.
+  const detailZoom = source === 'google' ? (mobile ? 16 : 17) : (mobile ? 14 : 15);
 
   async function updateDetail(x, z, height) {
     if (height > 2400) {

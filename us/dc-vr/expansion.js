@@ -762,7 +762,9 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers, anchor
   }
 
   // Open civic lawns flanking a clear north-south approach
-  g.add(box(70, 0.12, 48, MAT.lawn, 0, 0.06, -22, false, true));
+  const civicLawn = box(70, 0.12, 48, MAT.lawn, 0, 0.06, -22, false, true);
+  civicLawn.name = 'jones-point-lawn';
+  g.add(civicLawn);
   g.add(box(7.2, 0.16, 46, MAT.path, 0, 0.1, -28, false, true));
   g.add(box(28, 0.16, 7.2, MAT.path, 0, 0.1, -8.4, false, true));
 
