@@ -12,7 +12,7 @@
   const go = w => () => { if (typeof window.goWorld === 'function') window.goWorld(w); };
   const room = k => () => { const R = window.FP_WORLDROOMS; if (R && R.go) R.go(k); };
   const roomHome = () => { const R = window.FP_WORLDROOMS; if (R && R.home) R.home(); };
-  const mars = () => { if (window.W3D && W3D.goMars) W3D.goMars(); else location.assign('/art/vr/mars/?spot=pad&from=joshfreeman-vr'); };
+  const mars = () => { if (window.W3D && W3D.goMars) W3D.goMars(); else location.assign('/red-planet-lounge/'); };
   const dia = () => { if (window.JFVR_diaReader) window.JFVR_diaReader.open(); else if (window.JFVR && JFVR.hud) JFVR.hud('DIA Papers reader is still loading'); };
   const fpc = () => window.FPC || window.FP_COMPANION;
   const EXH = [['planet', 'Planet Labs'], ['phreaklab', 'Phreak lab'], ['foresight', 'Foresight'], ['starmind', 'Starmind'], ['terafab', 'Terafab'],
