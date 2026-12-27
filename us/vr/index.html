@@ -21,7 +21,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #info.collapsed{width:42px;height:42px;padding:0;border-radius:50%;overflow:hidden}
 #info.collapsed h1,#info.collapsed #info-body{display:none}
 #info.collapsed #info-toggle{position:static;width:42px;height:42px}
-#hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(52px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:4}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:4}
 #VRButton{bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important}
 #hud button,#hud a{border:0;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:600;background:rgba(20,38,63,.88);color:#f9f7f2;text-decoration:none;min-height:40px}
 #hud a.back{background:rgba(250,248,243,.94);color:#14263f}
@@ -34,11 +34,12 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #radar .note{font-size:12px;color:#4a5a6a}
 #radar button{border:0;background:none;color:#1d4268;font-weight:600;cursor:pointer;padding:0}
 #radar a{color:#1d4268;font-weight:600}
-#scene-back{position:fixed;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:6px}
-#scene-back a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:18px;background:rgba(250,248,243,.94);color:#14263f;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#scene-back{position:fixed;top:calc(10px + env(safe-area-inset-top));left:54px;right:58px;z-index:7;display:flex;gap:6px;justify-content:center;pointer-events:none}
+#scene-back a{pointer-events:auto;display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:18px;background:rgba(250,248,243,.94);color:#14263f;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+body:not(.no-webxr) #scene-back{right:112px}
 #status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(250,248,243,.94);padding:10px 16px;border-radius:10px;font-weight:600;color:#14263f;z-index:6}
 #status:empty{display:none}
-@media (max-width:640px){#info{font-size:12px;max-width:calc(100% - 24px)}#hud button,#hud a{font-size:12px;padding:7px 10px}#radar{top:62px;right:8px;left:8px;max-width:none}}
+@media (max-width:640px){#info{font-size:12px;max-width:calc(100% - 24px)}#hud{flex-wrap:wrap;gap:4px;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}#hud button{font-size:12px;padding:7px 8px;white-space:nowrap}#radar{top:62px;right:8px;left:8px;max-width:none}}
 </style>
 </head>
 <body>
@@ -54,8 +55,6 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <nav id="scene-back" aria-label="Leave the model"><a href="/us/">United States</a><a href="/">Home</a></nav>
 <div id="status">Opening Jones Point…</div>
 <div id="hud">
-  <a class="back" href="/us/">← United States</a>
-  <a class="back" href="/">Home</a>
   <button data-view="jones" class="active">Jones Point</button>
   <button id="radarbtn" type="button">Radar survey</button>
   <button data-view="diamond">The Diamond</button>
@@ -70,6 +69,6 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
   <p><a href="/us/south-cornerstone/">Read the cornerstone history</a></p>
   <button type="button" id="radar-close">Close</button>
 </div>
-<script type="module" src="./app.js?v=usvr17"></script>
+<script type="module" src="./app.js?v=usvr22"></script>
 </body>
 </html>

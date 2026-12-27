@@ -196,8 +196,8 @@ async function stitch(THREE, bounds, zoom, tileUrl, mipmaps = true) {
       fog: false,
       toneMapped: false,
       polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
     })
   );
   mesh.rotation.x = -Math.PI / 2;
@@ -242,6 +242,16 @@ export async function loadSatelliteGround(THREE) {
   const group = new THREE.Group();
   group.name = 'satellite-ground';
   group.add(mesh);
+  try {
+    // One low zoom level is enough to fill a phone screen around the Diamond.
+    const surround = await stitch(THREE, diamondBounds(mobile ? 28000 : 18000), mobile ? 11 : 12, tileUrl);
+    surround.position.y = 0.005;
+    surround.renderOrder = -3;
+    surround.name = 'satellite-surround';
+    group.add(surround);
+  } catch (err) {
+    console.warn('satellite surround', err && err.message ? err.message : err);
+  }
 
   let detail = null;
   let detailKey = '';
@@ -262,8 +272,8 @@ export async function loadSatelliteGround(THREE) {
       const close = await stitch(THREE, boundsAround(x, z, 1600), detailZoom, tileUrl, false);
       close.position.y = 0.12;
       close.renderOrder = -1;
-      close.material.polygonOffsetFactor = -2;
-      close.material.polygonOffsetUnits = -2;
+      close.material.polygonOffsetFactor = 1;
+      close.material.polygonOffsetUnits = 1;
       const previous = detail;
       detail = close;
       detailKey = key;
