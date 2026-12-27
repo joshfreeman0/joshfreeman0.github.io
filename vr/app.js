@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
-import { installAlwaysVrButton } from './vr-button.js?v=vrbtn2';
+import { installAlwaysVrButton } from './vr-button.js?v=vrbtn3';
 import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
 import { buildWorldMap } from './world-map.js?v=ksiaz1';
 import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
@@ -76,7 +76,7 @@ const groundAt = (x, z) => (romanOf(activeWorld)) ? romanOf(activeWorld).groundA
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: !phoneLike(), powerPreference: phoneLike() ? 'low-power' : 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phoneLike() ? 1.25 : 1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phoneLike() ? 1 : 1.75));
 { const sz = stageSize(); renderer.setSize(sz.w, sz.h); }
 renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local-floor');
@@ -732,6 +732,7 @@ async function switchWorld(name, opts = {}) {
   document.body.classList.toggle('pbr-capital', isPbrCap);
   if (isPbrCap) {
     realismEnv.activate(realismEnv.getMode(), PBR_CAPITAL_OPTS[name]);
+    if (phoneLike()) renderer.shadowMap.enabled = false;
     setMagdeburgLight(realismEnv.getMode());
   } else {
     realismEnv.deactivate();
@@ -810,6 +811,7 @@ async function switchWorld(name, opts = {}) {
       }
     }
   }
+  if (!opts.keepStatus) status('');
 }
 
 async function goToPalace(spotId, opts = {}) {
@@ -1316,7 +1318,7 @@ else if (initSpot === 'venonis' || initSpot === 'albion') { await switchWorld('a
 else if (initPalace) { await switchWorld('palaces', { spot: initPalace, instant: true, keepUrl: true }); status(''); }
 else if (initSpot === 'vesta' || initSpot === 'vestals' || initSpot === 'house-of-the-vestals') { await switchWorld('roma', { instant: true, keepUrl: true }); await (roma && roma.group.userData.modelsReady); goTo(initSpot === 'house-of-the-vestals' ? 'roma:t-atrium-close' : 'roma:t-vesta-close'); status(''); }
 else if (isRomanWorld(resolveWorldTarget(initSpot))) { const target = resolveWorldTarget(initSpot); await switchWorld(target, { instant: true, keepUrl: initSpot === target }); status(''); }
-else { await ensureWorld('fowling'); document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); setMagdeburgLight('noon'); }
+else { await ensureWorld('fowling'); document.body.classList.add('pbr-capital'); realismEnv.activate('noon', PBR_CAPITAL_OPTS.fowling); if (phoneLike()) renderer.shadowMap.enabled = false; setMagdeburgLight('noon'); }
 setProgress(100, '');
 document.body.classList.add('vr-ready');
 } catch (err) {

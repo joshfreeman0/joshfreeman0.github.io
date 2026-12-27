@@ -99,6 +99,10 @@
     var q = (query || '').trim().toLowerCase();
     var hits = !q ? places.slice(0, 8) : places.filter(function (p) {
       return (p.name + ' ' + (p.subtitle || '') + ' ' + (p.description || '')).toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) {
+      var an = a.name.toLowerCase().indexOf(q) === 0 ? 0 : a.name.toLowerCase().indexOf(q) >= 0 ? 1 : 2;
+      var bn = b.name.toLowerCase().indexOf(q) === 0 ? 0 : b.name.toLowerCase().indexOf(q) >= 0 ? 1 : 2;
+      return an - bn;
     }).slice(0, 8);
     var box = document.getElementById('searchList');
     box.innerHTML = '';
@@ -162,10 +166,19 @@
       layer.addLayer(marker);
     }
   }
+  function keepPinVisible() {
+    if (!selected) return;
+    var card = document.getElementById('placeCard');
+    if (!card.classList.contains('open')) return;
+    var point = map.latLngToContainerPoint([selected.lat, selected.lon]);
+    var limit = card.offsetTop - 28;
+    if (point.y > limit) map.panBy([0, point.y - Math.max(56, limit - 40)], { animate: true });
+  }
   function openPlace(place) {
     selected = place;
     remember(place);
     map.flyTo([place.lat, place.lon], Math.max(map.getZoom(), 8), { duration: 0.7 });
+    map.once('moveend', keepPinVisible);
     if (area) { map.removeLayer(area); area = null; }
     if (place.radiusKm) {
       area = L.circle([place.lat, place.lon], { radius: place.radiusKm * 1000, color: '#C59B27', weight: 2, fillColor: '#C59B27', fillOpacity: 0.12 }).addTo(map);

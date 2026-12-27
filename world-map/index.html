@@ -23,7 +23,7 @@
   .search-row { display:flex; gap:0.4rem; padding:0.35rem 0.7rem 0.45rem; }
   .search-row input { flex:1; min-height:44px; border-radius:999px; border:1.5px solid var(--gold); background:var(--card); color:var(--ink); padding:0 0.9rem; font-size:16px; }
   .voice-btn { width:44px; min-height:44px; border-radius:50%; border:1.5px solid var(--gold); background:var(--card); color:var(--navy); font-weight:700; cursor:pointer; }
-  .map-stage { position:relative; flex:1; min-height:280px; isolation:isolate; }
+  .map-stage { position:relative; flex:1 1 auto; min-height:46vh; isolation:isolate; }
   #map { position:absolute; inset:0; background:#0b1d35; }
   .map-tools { position:absolute; right:10px; top:10px; z-index:500; display:flex; flex-direction:column; gap:6px; }
   .map-tools button { width:42px; height:42px; border-radius:12px; border:1.5px solid rgba(197,155,39,.8); background:rgba(19,41,75,.92); color:#fff; font-weight:700; cursor:pointer; }
@@ -38,7 +38,7 @@
   .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:0.35rem; padding:0.45rem 0.7rem 0.2rem; }
   .tabs button { min-height:40px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-weight:700; cursor:pointer; }
   .tabs button[aria-selected="true"] { background:#13294B; color:#fff; border-color:#13294B; }
-  .panel { display:none; padding:0.35rem 0.7rem 0.7rem; max-height:28vh; overflow:auto; }
+  .panel { display:none; padding:0.35rem 0.7rem 0.7rem; max-height:18vh; overflow:auto; }
   .panel.open { display:block; }
   .panel h2 { font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0.45rem 0 0.3rem; }
   .chip-row, .list { display:flex; flex-wrap:wrap; gap:0.35rem; }
@@ -47,7 +47,8 @@
   .list { flex-direction:column; }
   .list button { border-radius:10px; text-align:left; }
   .pin { background:transparent; border:0; position:relative; }
-  .pin-dot { width:14px; height:14px; border-radius:50%; background:#C59B27; border:2px solid #13294B; box-shadow:0 0 0 2px #fff; }
+  .leaflet-div-icon.pin { background:transparent; border:0; }
+  .pin-dot { display:block; box-sizing:border-box; width:14px; height:14px; border-radius:50%; background:#C59B27; border:2px solid #13294B; box-shadow:0 0 0 2px #fff; }
   .pin-dot.landmark { background:#d9822b; }
   .pin-dot.on { background:#9E1B32; transform:scale(1.25); }
   .pin-name { position:absolute; left:18px; top:-4px; white-space:nowrap; background:rgba(19,41,75,.92); color:#fff; border:1px solid #C59B27; border-radius:8px; padding:1px 6px; font-size:12px; font-weight:700; }
