@@ -1,33 +1,108 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Art Gallery — Josh Freeman</title><link rel="canonical" href="https://joshfreeman.org/gallery/"><meta name="description" content="Art by Josh Freeman">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Josh Freeman"><meta property="og:title" content="Art Gallery — Josh Freeman"><meta property="og:description" content="Paintings and photographs by Josh Freeman. Browse 99 works of art."><meta property="og:url" content="https://joshfreeman.org/gallery/"><meta property="og:image" content="https://joshfreeman.org/gallery/images/painting-79.jpg"><meta property="og:image:alt" content="Teal Butterfly, acrylic painting by Josh Freeman"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Art Gallery — Josh Freeman"><meta name="twitter:description" content="Paintings and photographs by Josh Freeman. Browse 99 works of art."><meta name="twitter:image" content="https://joshfreeman.org/gallery/images/painting-79.jpg">
-<style>*{box-sizing:border-box}body{margin:0;background:#111;color:#fff;font-family:system-ui,-apple-system,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;padding:12px 20px}header a{white-space:nowrap}a{color:#fff}h1{font-size:1.2rem;margin:0;font-weight:500}
-ul{list-style:none;margin:0;padding:12px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-li img{width:100%;aspect-ratio:1;object-fit:contain;background:#1b1b1b;display:block}li p{margin:6px 2px;font-size:.85rem;color:#ccc}li strong{color:#fff;font-weight:500}
-a:focus-visible{outline:3px solid #0a5bd8;outline-offset:3px}
-dialog{background:#000;border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}dialog img{width:100%;height:calc(100% - 48px);object-fit:contain}
-dialog .bar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px}dialog button{background:#333;color:#fff;border:0;padding:8px 14px;font-size:1rem;cursor:pointer}
-.links{display:flex;gap:14px;align-items:center}.links a.shop{color:#f0d078;font-weight:600}</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Gallery — Josh Freeman</title>
+<link rel="canonical" href="https://joshfreeman.org/gallery/">
+<meta name="description" content="Art by Josh Freeman">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Freeman">
+<meta property="og:title" content="Art Gallery — Josh Freeman">
+<meta property="og:description" content="Paintings and photographs by Josh Freeman. Browse 99 works of art.">
+<meta property="og:url" content="https://joshfreeman.org/gallery/">
+<meta property="og:image" content="https://joshfreeman.org/gallery/images/painting-79.jpg">
+<meta property="og:image:alt" content="Teal Butterfly, acrylic painting by Josh Freeman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Art Gallery — Josh Freeman">
+<meta name="twitter:description" content="Paintings and photographs by Josh Freeman. Browse 99 works of art.">
+<meta name="twitter:image" content="https://joshfreeman.org/gallery/images/painting-79.jpg">
+<meta name="theme-color" content="#13294B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site-chrome.css">
 <link rel="stylesheet" href="/audio/listen-to-josh.css">
-</head><body>
-<header><h1>Art Gallery · 99 works of art</h1><div class="links"><a class="shop" href="/shop/">Shop</a><a href="/">← Josh Freeman</a></div><div data-site-search="nav" style="flex:1 1 220px;max-width:360px"></div></header>
-<div class="jf-listen" data-theme="gallery" data-duration="15.24">
-<audio preload="metadata" src="/audio/gallery-intro.mp3" playsinline></audio>
-<button type="button" class="jf-listen-btn" aria-pressed="false" aria-label="Listen to Josh · 0:15">
-<span class="jf-listen-icon" aria-hidden="true">
-<svg class="jf-listen-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.8-3.05v6.1A3.5 3.5 0 0 0 16.5 12zM14.7 4.1v2.06A6 6 0 0 1 18.5 12a6 6 0 0 1-3.8 5.84v2.06A8 8 0 0 0 20.5 12a8 8 0 0 0-5.8-7.9z"/></svg>
-<svg class="jf-listen-icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
-</span>
-<span class="jf-listen-label">Listen to Josh · 0:15</span>
-</button>
-<div class="jf-listen-meta">
-<div class="jf-listen-progress" role="progressbar" aria-label="Narration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="jf-listen-bar"></span></div>
-<span class="jf-listen-time">0:00 / 0:15</span>
-</div>
-<p class="jf-listen-fallback" hidden>This introduction could not be loaded. Please try again later.</p>
-</div>
-<noscript><div class="jf-listen-noscript" style="padding:0 12px 8px"><audio controls preload="metadata" src="/audio/gallery-intro.mp3">Listen to Josh</audio></div></noscript>
+<style>
+  :root {
+    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
+    --navy: #13294B; --gold: #C59B27; --crimson: #9E1B32;
+    --border: #dfd9cc; --pill: #ebe6da;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; }
+  .wrap { width: min(1040px, calc(100% - 2 * clamp(0.85rem, 3.5vw, 2.5rem))); margin: 0 auto; padding: clamp(0.75rem, 2.5vw, 1.75rem) 0 2rem; }
+  header.hero { background: linear-gradient(135deg, #13294B 0%, #1d3c68 62%, #2b4c77 100%); color: #f7f4ec; border-radius: 18px; padding: clamp(0.95rem, 3vw, 1.6rem); border: 1px solid rgba(197,155,39,0.35); box-shadow: 0 12px 30px rgba(19,41,75,0.14); }
+  .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.35rem; }
+  h1 { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 400; line-height: 1.12; color: #ffffff; }
+  .lead { margin-top: 0.55rem; font-size: clamp(0.95rem, 2.2vw, 1.05rem); color: #e4ebf3; max-width: 62ch; }
+  .listen-band { margin-top: 0.7rem; }
+  .listen-band .jf-listen { margin: 0; width: 100%; max-width: none; flex-wrap: nowrap; border-radius: 999px; padding: 0.28rem 0.55rem 0.28rem 0.28rem; }
+  .listen-band .jf-listen .jf-listen-btn { width: auto; flex: none; min-height: 36px; padding: 0.25rem 0.7rem 0.25rem 0.35rem; }
+  .listen-band .jf-listen-meta { flex: 1 1 auto; min-width: 0; padding: 0; }
+  main ul { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  main li { background: var(--card); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; }
+  main li a { color: inherit; text-decoration: none; display: block; }
+  main li img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f3efe6; display: block; }
+  main li p { margin: 0; padding: 0.65rem 0.75rem 0.8rem; font-size: 0.89rem; color: var(--muted); }
+  main li strong { color: var(--navy); font-weight: 700; }
+  a:focus-visible { outline: 3px solid #0a5bd8; outline-offset: 3px; }
+  dialog { background: #000; border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; color: #fff; }
+  dialog img { width: 100%; height: calc(100% - 48px); object-fit: contain; }
+  dialog .bar { display: flex; gap: 8px; justify-content: space-between; align-items: center; padding: 8px 12px; }
+  dialog .bar span { display: inline-flex; gap: 8px; align-items: center; }
+  dialog #cap { flex: 1; min-width: 0; }
+  dialog button { background: #333; color: #fff; border: 0; padding: 8px 14px; font-size: 1rem; cursor: pointer; }
+  footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--muted); }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --pill: #283244; }
+    main li img { background: #12161d; }
+    footer a { color: #dce8f8; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/us/">United States</a>
+      <a href="/gallery/" aria-current="page">Gallery</a>
+      <a href="/shop/">Shop</a>
+      <a href="/world-map/"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
+      <a href="/projects/">Projects</a>
+    </div>
+  </div>
+  <div class="nav-search" id="navSearch"><div data-site-search="nav"></div></div>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Original paintings</div>
+    <h1>Art Gallery</h1>
+    <p class="lead">99 works of art by Josh Freeman. Tap a picture to open the viewer.</p>
+  </header>
+  <section class="listen-band" aria-label="Listen to Josh">
+    <div class="jf-listen" data-theme="gallery" data-duration="15.24">
+      <audio preload="metadata" src="/audio/gallery-intro.mp3" playsinline></audio>
+      <button type="button" class="jf-listen-btn" aria-pressed="false" aria-label="Listen to Josh · 0:15">
+        <span class="jf-listen-icon" aria-hidden="true">
+          <svg class="jf-listen-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.8-3.05v6.1A3.5 3.5 0 0 0 16.5 12zM14.7 4.1v2.06A6 6 0 0 1 18.5 12a6 6 0 0 1-3.8 5.84v2.06A8 8 0 0 0 20.5 12a8 8 0 0 0-5.8-7.9z"/></svg>
+          <svg class="jf-listen-icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+        </span>
+        <span class="jf-listen-label">Listen to Josh · 0:15</span>
+      </button>
+      <div class="jf-listen-meta">
+        <div class="jf-listen-progress" role="progressbar" aria-label="Narration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="jf-listen-bar"></span></div>
+        <span class="jf-listen-time">0:00 / 0:15</span>
+      </div>
+      <p class="jf-listen-fallback" hidden>This introduction could not be loaded. Please try again later.</p>
+    </div>
+    <noscript><div class="jf-listen-noscript"><audio controls preload="metadata" src="/audio/gallery-intro.mp3">Listen to Josh</audio></div></noscript>
+  </section>
 <main><ul>
 <li><a href="images/painting-80.jpg" data-i="0"><img src="images/painting-80.jpg" alt="Rooster Pulling the Fruit Cart, Acrylic, 2026, by Josh Freeman" loading="lazy" decoding="async"></a><p><strong>Rooster Pulling the Fruit Cart</strong><br>Acrylic, 2026</p></li>
 <li><a href="images/painting-81.jpg" data-i="1"><img src="images/painting-81.jpg" alt="Palm Tree in Stripes, Acrylic, 2026, by Josh Freeman" loading="lazy" decoding="async"></a><p><strong>Palm Tree in Stripes</strong><br>Acrylic, 2026</p></li>
@@ -129,12 +204,20 @@ dialog .bar{display:flex;gap:8px;justify-content:space-between;align-items:cente
 <li><a href="images/painting-78.jpg" data-i="97"><img src="images/painting-78.jpg" alt="Yellow Bunny, Acrylic, 2021, by Josh Freeman" loading="lazy" decoding="async"></a><p><strong>Yellow Bunny</strong><br>Acrylic, 2021</p></li>
 <li><a href="images/painting-79.jpg" data-i="98"><img src="images/painting-79.jpg" alt="Teal Butterfly, Acrylic, 2015, by Josh Freeman" loading="lazy" decoding="async"></a><p><strong>Teal Butterfly</strong><br>Acrylic, 2015</p></li>
 </ul></main>
+  <footer>
+    <div><a href="/projects/">All projects →</a></div>
+    <div><strong>Work:</strong> <a href="https://wampumworld.com">Wampum World</a> — quahog wampum jewelry and craft in Massachusetts.</div>
+    <div><strong>Contact:</strong> <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+  </footer>
+</div>
 <dialog id="v" aria-label="Art viewer"><div class="bar"><button id="pv" aria-label="Previous">←</button><span id="cap"></span><span><button id="nx" aria-label="Next">→</button> <button id="cl" aria-label="Close">✕</button></span></div><img id="vi" alt=""></dialog>
 <script>const L=[...document.querySelectorAll('main a')],d=document.getElementById('v'),vi=document.getElementById('vi'),cap=document.getElementById('cap');let c=0;
 function show(i){c=(i+L.length)%L.length;const a=L[c],im=a.querySelector('img');vi.src=a.href;vi.alt=im.alt;cap.textContent=a.nextElementSibling.querySelector('strong').textContent;}
 L.forEach((a,i)=>a.addEventListener('click',e=>{if(!d.showModal)return;e.preventDefault();show(i);d.showModal();}));
 pv.onclick=()=>show(c-1);nx.onclick=()=>show(c+1);cl.onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(c-1);if(e.key==='ArrowRight')show(c+1);});</script>
+<script src="/site-chrome.js"></script>
 <script src="/search.js" defer></script>
 <script src="/audio/listen-to-josh.js" defer></script>
-</body></html>
+</body>
+</html>
