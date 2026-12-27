@@ -30,7 +30,7 @@ The master plan covers:
 - A **10-year European Residence Act** for building the capital in stages
 - Downloadable PDFs and a 3D / WebXR view of the diamond
 
-Open the presentation at [joshfreeman.org/danubia](https://joshfreeman.org/danubia/).
+Open the presentation at [joshfreeman.org/danubia](https://joshfreeman.org/danubia/). From that page you can drag a 2D **Today vs. Proposed Danubia** slider, copy a share link, and opt in to [Walk in 3D](https://vr.joshfreeman.org/?spot=danubia).
 
 ## All-Europe Parliament
 
