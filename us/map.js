@@ -12,17 +12,18 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var map = L.map('us-map', {
     zoomControl: false,
-    attributionControl: true,
+    attributionControl: false,
     worldCopyJump: false,
     tap: true
   }).setView([38.89315, -77.04073], 11);
+  L.control.attribution({ prefix: false, position: 'bottomright' }).addTo(map);
 
   var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Esri',
+    attribution: 'Imagery © Esri',
     maxZoom: 18
   });
   var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap',
+    attribution: '© OpenStreetMap',
     maxZoom: 19
   });
   satellite.addTo(map);

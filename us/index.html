@@ -95,6 +95,7 @@
   .leaflet-pane, .leaflet-top, .leaflet-bottom, .leaflet-control { z-index: 1; }
   .leaflet-popup-pane, .leaflet-tooltip-pane { z-index: 2; }
   .map-toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; border-bottom: 1px solid var(--border); align-items: center; }
+  .map-heading { margin: 0; color: var(--navy); letter-spacing: 0.08em; }
   .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
   .seg button, .zoom-btns button, .view-btns button, .place-chip {
     min-height: 44px; border: 0; background: var(--card); color: var(--ink);
@@ -124,7 +125,12 @@
   .us-tip { background: rgba(19,41,75,0.92); color: #f7f4ec; border: 1px solid rgba(240,208,120,0.55); border-radius: 8px; font-weight: 700; box-shadow: none; }
   .us-tip::before { border-top-color: rgba(19,41,75,0.92); }
   .leaflet-container { font: inherit; }
-  .leaflet-control-attribution { background: rgba(19,41,75,0.9) !important; color: #d5deea !important; font-size: 10px !important; max-width: calc(100% - 8px); white-space: nowrap; }
+  .leaflet-bottom.leaflet-right { right: 6px; left: 6px; max-width: calc(100% - 12px); }
+  .leaflet-control-attribution {
+    background: rgba(19,41,75,0.92) !important; color: #d5deea !important;
+    font-size: 11px !important; max-width: 100%; white-space: normal;
+    float: right; margin: 0 0 4px 0 !important; padding: 2px 6px !important;
+  }
   .leaflet-control-attribution a { color: #f0d078 !important; }
   nav.toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.2rem 0 0.2rem; }
   nav.toc a {
@@ -171,9 +177,16 @@
   }
   footer a { color: var(--navy); font-weight: 600; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
   @media (max-width: 759px) {
+    .map-toolbar { padding: 0.4rem 0.45rem; gap: 0.3rem; }
+    .map-heading { display: none; }
+    .seg button, .zoom-btns button, .view-btns button { min-height: 40px; padding: 0 0.55rem; font-size: 0.82rem; }
+    .zoom-btns button { width: 40px; }
     .view-btns { margin-left: 0; width: 100%; }
     .view-btns button { flex: 1 1 auto; }
-    #us-map { height: 52vh; min-height: 300px; }
+    #us-map { height: 58vh; min-height: 340px; }
+    .place-card { padding: 0.7rem 0.8rem 0.8rem; }
+    .place-chips { padding: 0.5rem; gap: 0.3rem; }
+    .place-chip { min-height: 40px; }
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -234,7 +247,7 @@
 
   <section class="map-shell" id="map" aria-labelledby="map-heading">
     <div class="map-toolbar">
-      <h2 id="map-heading" class="eyebrow" style="margin:0; color:var(--navy); letter-spacing:0.08em;">United States map</h2>
+      <h2 id="map-heading" class="eyebrow map-heading">United States map</h2>
       <div class="seg" role="group" aria-label="Map style">
         <button type="button" id="styleSat" aria-pressed="true">Satellite</button>
         <button type="button" id="styleMap" aria-pressed="false">Map</button>
@@ -275,7 +288,7 @@
       <button type="button" class="place-chip" data-id="honolulu">Honolulu</button>
     </div>
   </section>
-  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap. This page does not load a 3D scene.</p>
+  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap.</p>
 
   <nav class="toc" aria-label="On this page">
     <a href="#jones-point">Jones Point</a>
@@ -290,15 +303,6 @@
 
   <section class="block" id="jones-point">
     <h2>Jones Point and the south cornerstone</h2>
-    <p>On April 15, 1791, Alexandria Lodge set a small ceremonial stone at Jones Point, where Andrew Ellicott’s survey fixed the south corner of the new federal district. Commissioners Daniel Carroll and David Stuart attended. Elisha Cullen Dick presided. Reverend James Muir gave the address now on the plaque at the site. No known record says whether that first stone carried any markings.</p>
-    <p>On March 25, 1794, the commissioners ordered the first stone replaced with a larger stone lettered “The beginning of the Territory of Columbia.” That second stone was in place by June 21, 1794. The weathered stone at Jones Point today is that 1794 replacement, the second south boundary stone. Its inscription has worn away.</p>
-    <p>A 1937 book, <cite>Washington City and Capital</cite>, says the original 1791 stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The cemetery was established in 1795, so if that happened, it was some time after the stone was removed. A ground-penetrating radar survey along the cemetery’s early fence line has been proposed as a way to look for the buried stone without disturbing graves. Any search would need the church’s permission and archaeological oversight. No such survey is presented here as completed.</p>
-    <h3>Lodge and people</h3>
-    <ul>
-      <li>Alexandria Lodge No. 22 laid the first stone. George Washington served as its Master from April 1788 to December 1789, but he did not attend the 1791 ceremony.</li>
-      <li>Elisha Cullen Dick, David Stuart, James Muir, Daniel Carroll, Robert McCrea, and Michael Gretter are recorded at the ceremony. Andrew Ellicott fixed the spot.</li>
-      <li>Benjamin Banneker made the astronomical observations that fixed the south corner. Thomas Jefferson, as Secretary of State, gave Ellicott his instructions.</li>
-    </ul>
     <div class="photo-grid">
       <figure>
         <img src="/us/south-cornerstone/photos/south-cornerstone-1794.webp" width="1200" height="900" alt="Weathered 1794 second south cornerstone standing among plants at Jones Point" loading="lazy" decoding="async">
@@ -317,6 +321,15 @@
         <figcaption>Park panel on the four cornerstones. The south stone’s inscription is worn away.</figcaption>
       </figure>
     </div>
+    <p>On April 15, 1791, Alexandria Lodge No. 22 set a small ceremonial stone at Jones Point, where Andrew Ellicott’s survey fixed the south corner of the new federal district. Commissioners Daniel Carroll and David Stuart attended. Elisha Cullen Dick presided. Reverend James Muir gave the address now on the plaque at the site. No known record says whether that first stone carried any markings.</p>
+    <p>On March 25, 1794, the commissioners ordered the first stone replaced with a larger stone lettered “The beginning of the Territory of Columbia.” That second stone was in place by June 21, 1794. The weathered stone at Jones Point today is that 1794 replacement, the second south boundary stone. Its inscription has worn away.</p>
+    <p>A 1937 book, <cite>Washington City and Capital</cite>, says the original 1791 stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The cemetery was established in 1795, so if that happened, it was some time after the stone was removed. This site proposes a ground-penetrating radar survey along the cemetery’s early fence line to look for the buried stone without disturbing graves. Any search would need the church’s permission and archaeological oversight.</p>
+    <h3>Lodge and people</h3>
+    <ul>
+      <li>Alexandria Lodge No. 22 laid the first stone. George Washington served as its Master from April 1788 to December 1789, but he did not attend the 1791 ceremony.</li>
+      <li>Elisha Cullen Dick, David Stuart, James Muir, Daniel Carroll, Robert McCrea, and Michael Gretter are recorded at the ceremony. Andrew Ellicott fixed the spot.</li>
+      <li>Benjamin Banneker made the astronomical observations that fixed the south corner. Thomas Jefferson, as Secretary of State, gave Ellicott his instructions.</li>
+    </ul>
     <p>
       <a class="related" href="/us/south-cornerstone/">Full south cornerstone history →</a>
       <a class="related" href="/us/south-cornerstone/#jones-point-today">Jones Point photographs and walkthrough →</a>
@@ -342,10 +355,18 @@
     </div>
     <h3>Short timeline</h3>
     <ol class="timeline">
+      <li><b>September 3, 1783.</b> The Treaty of Paris recognized United States independence and set boundaries that allowed expansion west to the Mississippi. <a href="https://www.archives.gov/milestone-documents/treaty-of-paris">National Archives</a></li>
+      <li><b>July 13, 1787.</b> The Northwest Ordinance organized the territory northwest of the Ohio River and set a path for admitting new states. <a href="https://www.archives.gov/milestone-documents/northwest-ordinance">National Archives</a></li>
       <li><b>July 16, 1790.</b> The Residence Act authorized a federal district not exceeding ten miles square on the Potomac. <a href="https://history.house.gov/Historical-Highlights/1700s/The-Permanent-Seat-of-Government-Act/">House History</a></li>
       <li><b>April 15, 1791.</b> The south cornerstone was set at Jones Point. <a href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service</a></li>
       <li><b>April 30, 1803.</b> The Louisiana Purchase added about 828,000 square miles west of the Mississippi. <a href="https://www.archives.gov/milestone-documents/louisiana-purchase-treaty">National Archives</a></li>
+      <li><b>February 22, 1819.</b> The Adams-Onís Treaty provided for the acquisition of Florida. <a href="https://history.state.gov/milestones/1801-1829/florida">Office of the Historian</a></li>
+      <li><b>March 1, 1845.</b> Congress approved the annexation of Texas; Texas became a state on December 29, 1845. <a href="https://history.house.gov/HouseRecord/Detail/15032436204">House History</a></li>
+      <li><b>June 15, 1846.</b> The Oregon Treaty set the northern boundary of the Oregon country at the 49th parallel. <a href="https://docsteach.org/document/oregon-treaty/">National Archives DocsTeach</a></li>
       <li><b>July 9, 1846.</b> Congress retroceded Alexandria County to Virginia, leaving the District of Columbia on the Maryland side of the Potomac. <a href="https://www.archives.gov/research/guide-fed-records/groups/351.html">National Archives</a></li>
+      <li><b>February 2, 1848.</b> The Treaty of Guadalupe Hidalgo added more than 525,000 square miles, including California and the Southwest. <a href="https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo">National Archives</a></li>
+      <li><b>December 30, 1853.</b> The Gadsden Purchase added about 30,000 square miles in present-day southern Arizona and southwestern New Mexico. <a href="https://www.archives.gov/legislative/features/nm-az-statehood/gadsden.html">National Archives</a></li>
+      <li><b>1867.</b> Alaska was purchased in 1867. <a href="https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska">National Archives</a></li>
       <li><b>July 7, 1898.</b> The Hawaiian Islands were annexed by joint resolution. <a href="https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands">National Archives</a></li>
       <li><b>1959.</b> Alaska and Hawaii became the 49th and 50th states. <a href="https://www.archives.gov/legislative/features/hawaii">National Archives</a></li>
     </ol>
@@ -381,7 +402,7 @@
     <div class="facts">
       <div class="fact"><strong>May 10, 1869</strong><span>The first transcontinental railroad was completed at Promontory Summit, Utah. <a href="https://www.nps.gov/gosp/learn/historyculture/the-last-spike-history-at-a-glance.htm">National Park Service</a></span></div>
       <div class="fact"><strong>June 29, 1956</strong><span>The Federal-Aid Highway Act of 1956 launched the Interstate construction program. <a href="https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/interstate-frequently-asked-questions">FHWA</a></span></div>
-      <div class="fact"><strong>46,876 Interstate miles</strong><span>FHWA reports the Dwight D. Eisenhower National System of Interstate and Defense Highways at 46,876 miles. <a href="https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/interstate-frequently-asked-questions">FHWA</a></span></div>
+      <div class="fact"><strong>48,830 Interstate miles in 2024</strong><span>FHWA Highway Statistics 2024 reports 48,830 Interstate miles in the states and the District of Columbia. <a href="https://www.fhwa.dot.gov/policyinformation/statistics/2024/hm220.cfm">FHWA HM-220</a></span></div>
       <div class="fact"><strong>National airport plan</strong><span>The FAA publishes the National Plan of Integrated Airport Systems for public-use airports. The current plan was issued on December 17, 2026. <a href="https://www.faa.gov/airports/planning_capacity/npias/current">FAA</a></span></div>
     </div>
     <h3>Open questions</h3>
