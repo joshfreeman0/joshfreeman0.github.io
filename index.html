@@ -27,8 +27,8 @@
   .search-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .search-toggle svg { width: 19px; height: 19px; }
   .search-toggle:hover, .search-toggle[aria-expanded="true"] { background: rgba(255,255,255,0.14); }
-  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; width: 100%; }
-  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 0.35rem 0.3rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 38px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; width: 100%; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.4rem 0.45rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; }
   .navlinks a:hover { background: rgba(255,255,255,0.14); }
   .navlinks a[aria-current="page"] { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); }
   .navlinks a.desk-only { display: none; }
@@ -37,8 +37,8 @@
   .nav-search .jfs-nav { max-width: none; width: 100%; }
   @media (min-width: 760px) {
     .topnav-inner { display: flex; padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .navlinks { display: flex; width: auto; margin-left: auto; grid-column: auto; }
-    .navlinks a { padding: 0.4rem 0.8rem; }
+    .navlinks { display: flex; flex-wrap: nowrap; width: auto; margin-left: auto; grid-column: auto; }
+    .navlinks a { padding: 0.4rem 0.8rem; white-space: nowrap; font-size: 0.86rem; }
     .navlinks a.desk-only { display: inline-flex; }
     .nav-search.open { display: flex; justify-content: flex-end; }
     .nav-search .jfs-nav { max-width: 460px; }
@@ -77,10 +77,15 @@
     .hero-pic img { aspect-ratio: 4 / 3; }
   }
 
-  /* Audio: quiet outline, gold reserved for the main button */
-  .hero .jf-listen { --jf-btn-bg: transparent; --jf-btn-ink: #f7f4ec; --jf-bg: rgba(255,255,255,0.06); margin-top: 0.8rem; }
-  .hero .jf-listen .jf-listen-btn { border: 1px solid rgba(255,255,255,0.45); }
-  .hero .jf-listen .jf-listen-icon { background: rgba(255,255,255,0.14); }
+  /* Listen band sits under the hero so the first screen stays focused */
+  .listen-band { margin-top: 1.15rem; background: #13294B; color: #f7f4ec; border-radius: 16px; padding: 1rem 1.1rem 1.05rem; border: 1px solid rgba(197,155,39,0.35); }
+  .listen-band h2 { color: #ffffff; font-size: 1.15rem; margin-bottom: 0.2rem; }
+  .listen-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.25rem; }
+  .listen-lead { font-size: 0.9rem; color: #d5deea; margin-bottom: 0.75rem; }
+  .listen-band .jf-listen { --jf-btn-bg: transparent; --jf-btn-ink: #f7f4ec; --jf-bg: rgba(255,255,255,0.06); margin-top: 0; width: min(100%, 32rem); }
+  .listen-band .jf-listen .jf-listen-btn { border: 1px solid rgba(255,255,255,0.45); }
+  .listen-band .jf-listen .jf-listen-icon { background: rgba(255,255,255,0.14); }
+  .listen-band .how-to { margin-top: 0.85rem; padding-top: 0.75rem; }
 
   /* Sections & cards */
   section.group { margin-top: 1.9rem; }
@@ -162,6 +167,25 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="/vr/?spot=world"><span>Launch 3D / VR World Map&nbsp;→</span></a>
         </div>
+      </div>
+      <figure class="hero-media">
+        <a class="hero-pic" href="/vr/?spot=roma" aria-label="Explore Rome in 3D">
+          <img src="/assets/rome-3d-aerial.webp" width="1200" height="717" alt="Aerial view of the 3D model of Rome, with the Colosseum, Circus Maximus and the Tiber" fetchpriority="high" decoding="async">
+        </a>
+        <figcaption class="hero-cap">Rome in my 3D world, seen from above. Tap the picture to walk through it.</figcaption>
+      </figure>
+    </div>
+    <div class="secondary-row">
+      <a class="btn btn-ghost" href="/map/">2D Route &amp; Rail Map</a>
+      <a class="btn btn-ghost" href="/palaces/">Classical Palaces</a>
+      <a class="btn btn-ghost" href="/projects/">All Projects</a>
+    </div>
+  </header>
+
+  <section class="listen-band" id="listen" aria-labelledby="listen-heading">
+    <div class="listen-kicker">Spoken introduction</div>
+    <h2 id="listen-heading">Listen to Josh</h2>
+    <p class="listen-lead">A 19-second welcome before you launch the 3D map.</p>
     <div class="jf-listen" data-theme="home" data-duration="18.672">
       <audio preload="metadata" src="/audio/home-intro.mp3" playsinline></audio>
       <button type="button" class="jf-listen-btn" aria-pressed="false" aria-label="Listen to Josh · 0:19">
@@ -184,25 +208,12 @@
         <audio controls preload="metadata" src="/audio/home-intro.mp3">Listen to Josh</audio>
       </div>
     </noscript>
-      </div>
-      <figure class="hero-media">
-        <a class="hero-pic" href="/vr/?spot=roma" aria-label="Explore Rome in 3D">
-          <img src="/assets/rome-3d-aerial.webp" width="1200" height="717" alt="Aerial view of the 3D model of Rome, with the Colosseum, Circus Maximus and the Tiber" fetchpriority="high" decoding="async">
-        </a>
-        <figcaption class="hero-cap">Rome in my 3D world, seen from above. Tap the picture to walk through it.</figcaption>
-      </figure>
-    </div>
-    <div class="secondary-row">
-      <a class="btn btn-ghost" href="/map/">2D Route &amp; Rail Map</a>
-      <a class="btn btn-ghost" href="/palaces/">Classical Palaces</a>
-      <a class="btn btn-ghost" href="/projects/">All Projects</a>
-    </div>
     <div class="how-to">
       <span><strong>Start Here:</strong> Click or drag to look around</span>
       <span><strong>Step Inside:</strong> Tap any city pin on the 3D map</span>
       <span><strong>Layers:</strong> Toggle Roman Roads, High-Speed Rail &amp; Legions</span>
     </div>
-  </header>
+  </section>
 
   <section class="group" id="featured">
     <div class="group-head">

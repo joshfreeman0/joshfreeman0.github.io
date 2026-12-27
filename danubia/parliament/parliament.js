@@ -35,7 +35,7 @@
   }
 
   function bindNavJumps() {
-    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (link) {
+    document.querySelectorAll('.nav-links a[href^="#"], a.hero-map-preview[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         var hash = link.getAttribute('href');
         if (!hash || hash === '#') return;
