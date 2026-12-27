@@ -150,7 +150,7 @@ function pageHtml(p) {
         <button type="button" class="share" id="share">Copy link</button>
       </div>
       <p class="buy-error" id="buy-error" hidden role="alert"></p>
-      <p class="note">Printed to order. US shipping is calculated at checkout. Prices are in US dollars.</p>
+      <p class="note">Printed to order. Free US shipping included. Prices are in US dollars.</p>
     </section>
   </div>
   <footer>
@@ -168,7 +168,7 @@ function pageHtml(p) {
     <div id="cart-lines"></div>
     <div class="cart-foot" id="cart-foot" hidden>
       <div class="subrow"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
-      <p class="ship">US shipping is calculated at checkout and is not included in this subtotal.</p>
+      <p class="ship">Free US shipping included.</p>
       <p class="cart-error" id="cart-error" hidden role="alert"></p>
       <button type="button" class="checkout" id="checkout">Checkout with Stripe</button>
     </div>
