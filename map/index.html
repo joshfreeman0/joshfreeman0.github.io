@@ -37,6 +37,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-famil
 #hud h1{margin:0;font-size:15px;line-height:1.2;letter-spacing:.6px;flex:1;color:#fff}
 #hud h1 span{display:block;font-size:11px;font-weight:600;color:#f5d77a;letter-spacing:1.2px;margin-top:2px}
 #toggleBtn{background:#1d3a66;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.home-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:32px;padding:5px 10px;border-radius:8px;background:var(--gold);color:#13294B;border:1px solid var(--gold);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.home-btn:hover,.home-btn:focus-visible{background:#f5d77a;outline:none}
 #panel{padding:0 12px 12px;max-height:calc(100dvh - 90px);overflow:auto;-webkit-overflow-scrolling:touch}
 #hud.collapsed #panel{display:none}
 .lead{font-size:12.5px;color:var(--muted);line-height:1.45;margin:10px 0 4px}
@@ -75,6 +77,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
 
 <section id="hud" aria-label="Unified map information and controls">
   <header id="hudHead">
+    <a class="home-btn" href="/">Home</a>
     <h1>CAPITAL QUARTET<span>DANUBIA · NORDIA · ALBION · RHENANIA — ONE UNIFIED MAP</span></h1>
     <button id="toggleBtn" type="button" aria-expanded="true" aria-controls="panel">Hide ▴</button>
   </header>
@@ -368,7 +371,7 @@ footer.links a{color:#f5d77a;margin-right:10px}
   var hud = document.getElementById('hud'), tb = document.getElementById('toggleBtn');
   if (mobile()) hud.classList.add('collapsed');
   function sync(){ var c = hud.classList.contains('collapsed'); tb.textContent = c ? 'Info ▾' : 'Hide ▴'; tb.setAttribute('aria-expanded', String(!c)); }
-  document.getElementById('hudHead').addEventListener('click', function(){ hud.classList.toggle('collapsed'); sync(); });
+  document.getElementById('hudHead').addEventListener('click', function(ev){ if (ev.target.closest('a')) return; hud.classList.toggle('collapsed'); sync(); });
   sync();
 
   var mm = document.getElementById('unifiedMyMap');

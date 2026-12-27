@@ -51,6 +51,14 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
   border-bottom:1px solid rgba(197,155,39,.35);
   display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:10px;flex-wrap:wrap;
 }
+.topbar-lead{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.home-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:36px;padding:6px 12px;border-radius:8px;
+  background:var(--gold);color:var(--navy-deep);border:1px solid var(--gold);
+  font-size:12px;font-weight:800;letter-spacing:.04em;text-decoration:none;white-space:nowrap;
+}
+.home-btn:hover,.home-btn:focus-visible{background:var(--gold-light);border-color:var(--gold-light);outline:none}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
 .brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
 .chapters{display:none}
@@ -249,6 +257,8 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
   .hero-copy{order:1}
   .hero-preview img{aspect-ratio:16/9;max-height:108px}
   .topbar{padding:8px 10px}
+  .topbar-lead{width:100%}
+  .home-btn{min-height:40px;padding:7px 14px;font-size:13px}
   .top-actions{width:100%;justify-content:flex-start;gap:6px}
   .top-btn{padding:6px 9px;font-size:11.5px}
 }
@@ -429,7 +439,10 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#slide-1"><span class="diamond"></span>DANUBIA</a>
+  <div class="topbar-lead">
+    <a class="home-btn" href="/">Home</a>
+    <a class="brand" href="#slide-1"><span class="diamond"></span>DANUBIA</a>
+  </div>
   <nav class="chapters" id="chapters" aria-label="Slide chapters" hidden></nav>
   <div class="top-actions">
     <button class="top-btn" id="overviewBtn" title="Toggle slide overview (O)">Overview</button>
@@ -438,7 +451,6 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
     <a class="top-btn" href="parliament/">All-Europe Parliament</a>
     <a class="top-btn" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF</a>
     <a class="top-btn vr-cta" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
-    <a class="top-btn" href="/">Home</a>
   </div>
 </header>
 
