@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /art/$
-Allow: /art/index.html
-Allow: /art/images/
-Disallow: /art/

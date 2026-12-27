@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magdeburg — North-Central European Imperial Administrative Capital | joshfreeman.org</title>
+<meta name="description" content="Magdeburg: 12 km circular North-Central European and German Imperial Administrative Capital on the Elbe–Mittelland Canal axis (52.177° N, 11.668° E), Classical Imperial Baroque and Ottonian–Prussian Neo-Classical architecture, 36 boundary stones, and Keystone HSR hub.">
+<link rel="icon" type="image/png" href="/vr/favicon-32.png">
+<style>
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1930;
+  --gold:#C59B27;
+  --gold-soft:#F0D88A;
+  --crimson:#9E1B32;
+  --cream:#F7F3EA;
+  --stone:#ECE4D4;
+  --ink:#1A2433;
+  --muted:#4D5B70;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}
+header.top{position:sticky;top:0;z-index:40;background:rgba(11,25,48,.96);border-bottom:2px solid var(--gold);backdrop-filter:blur(8px);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.4px}
+.brand .crest{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#9a7414);color:var(--navy-deep);display:grid;place-items:center;font-weight:900;font-size:15px}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid rgba(197,155,39,.55);color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:rgba(19,41,75,.75)}
+.top-btn:hover{background:rgba(197,155,39,.22);border-color:var(--gold-soft)}
+.top-btn.vr-cta{background:linear-gradient(135deg,var(--crimson),#7B1225);border-color:var(--gold);color:#fff}
+.top-btn.vr-cta:hover{filter:brightness(1.1)}
+
+.hero{background:radial-gradient(circle at 22% 18%,#1E3C6B 0%,var(--navy-deep) 68%);color:#fff;padding:56px 22px 48px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1120px;margin:0 auto}
+.kicker{display:inline-block;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.12;margin:0 0 14px;color:#fff}
+.lead{font-size:clamp(1.02rem,1.8vw,1.22rem);color:#DCE5F2;max-width:820px;margin:0 0 24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#A98018);color:var(--navy-deep)}
+.btn-crimson{background:var(--crimson);color:#fff;border:1px solid var(--gold)}
+.btn-outline{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:32px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(197,155,39,.45);border-radius:12px;padding:14px 16px}
+.stat .v{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--gold-soft)}
+.stat .l{font-size:12.5px;color:#D0DCEE;margin-top:3px}
+
+section{padding:48px 22px}
+section.alt{background:var(--stone);border-top:1px solid rgba(19,41,75,.12);border-bottom:1px solid rgba(19,41,75,.12)}
+h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.2rem);color:var(--navy);margin:0 0 12px}
+.sub{color:var(--muted);max-width:780px;margin:0 0 26px}
+
+.map-frame{background:#0B1930;border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 14px 36px rgba(11,25,48,.18)}
+.map-frame img{display:block;width:100%;height:auto}
+.map-cap{padding:12px 16px;color:#E6EEF8;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(197,155,39,.4)}
+.map-cap a{color:var(--gold-soft);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:18px}
+.card{background:#fff;border:1px solid rgba(19,41,75,.15);border-top:4px solid var(--gold);border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(11,25,48,.06)}
+.card.crimson{border-top-color:var(--crimson)}
+.card h3{font-family:var(--serif);font-size:1.18rem;color:var(--navy);margin:0 0 8px}
+.card p{margin:0;color:#2E3B4E;font-size:14.5px}
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(19,41,75,.16)}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(19,41,75,.1);font-size:14.5px}
+th{background:var(--navy);color:var(--gold-soft);font-family:var(--serif);font-weight:700}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#F5ECD2;color:var(--navy);border:1px solid var(--gold)}
+
+.res-list{display:grid;gap:12px}
+.res-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;background:#fff;border:1px solid rgba(19,41,75,.16);border-left:4px solid var(--navy);border-radius:10px;text-decoration:none;color:var(--ink)}
+.res-link:hover{border-left-color:var(--crimson);background:#FDFBF7}
+.r-title{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.05rem}
+.r-sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.arrow{font-size:1.3rem;color:var(--crimson);font-weight:700}
+
+footer{background:var(--navy-deep);color:#C9D7EA;padding:28px 22px;border-top:3px solid var(--gold);font-size:13.5px}
+footer a{color:var(--gold-soft);text-decoration:none;margin-right:14px}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="crest">M</span><span>Magdeburg · Imperial Capital</span></a>
+  <div class="top-actions">
+    <a class="top-btn" href="/danubia/">Danubia ↗</a>
+    <a class="top-btn" href="/nordia/">Nordia ↗</a>
+    <a class="top-btn" href="/scandia/">Scandia ↗</a>
+    <a class="top-btn" href="/albion/">Albion ↗</a>
+    <a class="top-btn" href="/map/?view=magdeburg">Unified Map ↗</a>
+    <a class="top-btn vr-cta" href="/vr/?spot=magdeburg">Walk in VR ↗</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">North-Central European &amp; German Imperial Administrative Capital</span>
+    <h1>Magdeburg — Elbe &amp; Mittelland Canal Crossroads</h1>
+    <p class="lead">A monumental <strong>12 km circular Imperial Capital District (113.1 km², 37.7 km perimeter)</strong> centered on <code>52.177° N, 11.668° E</code>, spanning from historic <strong>Magdeburg Cathedral</strong> north to the upgraded <strong>Wasserstraßenkreuz Magdeburg</strong> canal aqueduct — locking Rhenania, Nordia, Scandia, Albion, and Danubia into one unified European administrative grid.</p>
+    <div class="cta-row">
+      <a class="btn btn-crimson" href="/vr/?spot=magdeburg">Launch Magdeburg in 3D / VR ↗</a>
+      <a class="btn btn-gold" href="/map/?view=magdeburg">Open on Unified World Map ↗</a>
+      <a class="btn btn-outline" href="/map/capital-quartet.kml" download="capital-quartet.kml">Download Unified KML ↓</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">12 km Circle</div><div class="l">6 km radius · 113.1 km² · 37.7 km ring</div></div>
+      <div class="stat"><div class="v">52.177° N, 11.668° E</div><div class="l">Elbe–Mittelland Canal Axis, Saxony-Anhalt</div></div>
+      <div class="stat"><div class="v">36 Stones</div><div class="l">M-01 – M-36 dry-land geodetic obelisks</div></div>
+      <div class="stat"><div class="v">100% Classical Stone</div><div class="l">Imperial Baroque &amp; Ottonian–Prussian Neo-Classical</div></div>
+      <div class="stat"><div class="v">Keystone Rail Hub</div><div class="l">440 km Nordia · 462 km Rhenania · 606 km Danubia</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Strategic Network &amp; District Master Plan</h2>
+    <p class="sub">Positioned at the historic Elbe crossing where Otto the Great established his imperial seat in 962 AD, Magdeburg sits dead-center inside the Rhenania–Nordia–Danubia–Warsaw diamond, with flat river plains ideal for a monumental Classical district and the Wasserstraßenkreuz aqueduct carrying the Mittelland Canal cleanly over the Elbe.</p>
+    <div class="map-frame">
+      <img src="magdeburg-map.png" alt="Magdeburg Strategic European Capital Network and 12 km Elbe–Mittelland District Map" loading="eager">
+      <div class="map-cap">
+        <span><strong>Magdeburg Strategic Map:</strong> European keystone spokes (left) and 12 km Imperial Capital District from Magdeburg Cathedral to Wasserstraßenkreuz Magdeburg (right).</span>
+        <a href="/map/?view=magdeburg">Zoom into the interactive street grid &amp; 36 stones on Unified Map ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Upgraded Architectural Pillars</h2>
+    <p class="sub">Strict Classical stone mandate: warm cream and buff sandstone, gilded domes and trim (<code>#C59B27</code>), deep imperial navy (<code>#13294B</code>), and crimson accents (<code>#9E1B32</code>). Zero modern steel-and-glass structures.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Imperial Cathedral &amp; Ottonian Forum</h3>
+        <p>Monumental twin-spired sandstone cathedral inspired by Magdeburg Cathedral (<code>52.1246° N, 11.6345° E</code>), fronting a grand colonnaded Forum with a golden equestrian &amp; imperial monument honoring <strong>Otto I (Otto the Great)</strong> and <strong>Henry I “the Fowler”</strong>.</p>
+      </div>
+      <div class="card crimson">
+        <h3>2. Federal Chancellery &amp; Imperial Diet</h3>
+        <p>Grand domed Classical Imperial Baroque assembly palace and chancellery along the West Elbe Embankment, featuring a projecting Corinthian portico, crimson frieze, ceremonial stone terraces, and direct linkage across the 5-arch Triumphal Bridge to the East Bank Formal Gardens.</p>
+      </div>
+      <div class="card">
+        <h3>3. Upgraded Wasserstraßenkreuz Magdeburg</h3>
+        <p>Monumental multi-arch Classical stone aqueduct (<code>52.2308° N, 11.7014° E</code>) carrying the elevated Mittelland Canal cleanly across the Elbe River, flanked by twin gold-domed Triumphal Water-Gate Towers, classical lock basins, and stone promenade embankments.</p>
+      </div>
+      <div class="card crimson">
+        <h3>4. Magdeburg Grand Central HSR Terminal</h3>
+        <p>Vaulted stone Beaux-Arts train hall with three Roman arched portals, gilded clock pediment, and coffered masonry barrel vault anchoring the North-Central European high-speed rail spokes and the 52 km <strong>Quedlinburg Abbey Ottonian Heritage Spur</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>5. Riverfront Boulevards &amp; Formal Gardens</h3>
+        <p>Tree-lined Imperial Riverfront Boulevard uniting the Cathedral Forum, Federal Chancellery, and Canal Aqueduct, paired with symmetrical East Elbe baroque parterre gardens, reflecting basin, and a gold-domed belvedere pavilion.</p>
+      </div>
+      <div class="card crimson">
+        <h3>6. 36 Civic Geodetic Boundary Stones</h3>
+        <p>Obelisks <code>M-01</code> through <code>M-36</code> spaced evenly every 10° around the 12 km diameter ring (37.7 km perimeter), with any stone falling in the Elbe or Mittelland Canal snapped onto dry land as a crimson-collared witness stone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Geopolitical &amp; Keystone High-Speed Rail Distances</h2>
+    <p class="sub">From Magdeburg’s Grand Central HSR Terminal, every major European capital in the unified network and every Central European metropolitan hub sits on a direct spoke.</p>
+    <table>
+      <thead>
+        <tr><th>Destination</th><th>Bearing &amp; Distance</th><th>Corridor Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Nordia (Øresund)</strong></td><td>440 km N</td><td><span class="badge">Keystone Capital Spoke</span> via Lübeck, Fehmarn Belt &amp; Copenhagen</td></tr>
+        <tr><td><strong>Rhenania (Groene Hart)</strong></td><td>462 km W</td><td><span class="badge">Keystone Capital Spoke</span> via Hanover &amp; Osnabrück</td></tr>
+        <tr><td><strong>Danubia (Danube Tri-Border)</strong></td><td>606 km SE</td><td><span class="badge">Keystone Capital Spoke</span> via Leipzig, Dresden, Prague &amp; Brno</td></tr>
+        <tr><td><strong>Scandia (Svinesund)</strong></td><td>776 km N</td><td>Direct extension via Nordia &amp; Gothenburg on the Nordic spine</td></tr>
+        <tr><td><strong>Albion (Venonis Core, UK)</strong></td><td>886 km W</td><td>Western trunk via Rhenania &amp; Direct North Sea HSR</td></tr>
+        <tr><td><strong>Quedlinburg Abbey</strong></td><td>52 km SW</td><td>Ottonian Heritage Spur to the northern Harz edge</td></tr>
+        <tr><td><strong>Berlin / Hamburg</strong></td><td>129 km ENE / 193 km NNW</td><td>Immediate German metropolitan &amp; North Sea port connections</td></tr>
+        <tr><td><strong>Prague / Frankfurt</strong></td><td>302 km SE / 306 km SW</td><td>Bohemian &amp; Rhine-Main direct rail axes</td></tr>
+        <tr><td><strong>Munich / Warsaw</strong></td><td>444 km S / 641 km E</td><td>Bavarian Alpine &amp; Vistula Eastern European trunks</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Connected Capitals &amp; Interactive Resources</h2>
+    <div class="res-list">
+      <a class="res-link" href="/vr/?spot=magdeburg">
+        <div><div class="r-title">Walk Magdeburg in 3D / WebXR VR</div><div class="r-sub">Explore the Imperial Cathedral, Ottonian Forum, Federal Chancellery, Wasserstraßenkreuz Aqueduct, Grand Central HSR, and bidirectional VR portals</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/map/?view=magdeburg">
+        <div><div class="r-title">Unified World Map — Magdeburg Layer</div><div class="r-sub">Zoom into Magdeburg’s 12 km ring, 36 boundary stones, river-clipped street grid &amp; monumental stone blocks alongside Danubia, Nordia, Scandia, Albion &amp; Rhenania</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/danubia/">
+        <div><div class="r-title">Danubia — European Federal Capital</div><div class="r-sub">16 × 16 km (256 km², 64 km perimeter) Classical Baroque federal capital on the Danube tri-border — 606 km SE of Magdeburg</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/nordia/">
+        <div><div class="r-title">Nordia — Northern Capital at the Øresund</div><div class="r-sub">10 km circular strait capital between Denmark and Sweden — 440 km N of Magdeburg</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/scandia/">
+        <div><div class="r-title">Scandia — Norway–Sweden Peninsula Administrative Capital</div><div class="r-sub">10 km circular capital at Svinesund / Iddefjord — 776 km N of Magdeburg</div></div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="res-link" href="/albion/">
+        <div><div class="r-title">Albion — UK Federal Capital (Venonis Core)</div><div class="r-sub">12 km Beaux-Arts octagonal capital at Roman Venonis — 886 km W of Magdeburg</div></div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="/">joshfreeman.org</a>
+    <a href="/vr/?spot=magdeburg">Magdeburg VR</a>
+    <a href="/map/?view=magdeburg">Unified Map</a>
+    <a href="/danubia/">Danubia</a>
+    <a href="/nordia/">Nordia</a>
+    <a href="/scandia/">Scandia</a>
+    <a href="/albion/">Albion</a>
+    <a href="/tristate/">Rhenania / Tristate</a>
+  </div>
+</footer>
+<script src="/search.js" defer></script>
+</body>
+</html>
