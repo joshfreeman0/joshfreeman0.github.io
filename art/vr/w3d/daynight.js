@@ -1,7 +1,7 @@
 /* Automatic day / night for Fowling Pond (runtime layer only; the day look is untouched: at night factor 0 every value is put back exactly).
    - Timing: real sunrise / sunset at Raynham, MA (41.948 N, 71.073 W), NOAA sunrise equation, no API. Night fades in from sunset to
      sunset + 20 min and day fades back in from sunrise - 20 min to sunrise. Rechecked every minute against the viewer's own clock.
-   - Overrides: ?night=1 / ?day=1 (testing, this visit only) and a menu choice Sky: Auto / Day / Night saved in this browser
+   - Overrides: ?night=1 / ?day=1 / ?sunrise=1 / ?sunset=1 (testing, this visit only) and a menu choice Sky: Auto / Day / Sunrise / Sunset / Night saved in this browser
      (localStorage 'jfvr_sky'); never sent to the room.
    - Night: dark sky dome with stars, green / violet aurora curtains, a moon with its real phase and position (SunCalc ephemeris, ?moondate=YYYY-MM-DD&moonhour=H to preview; moonlight and ambient scale with illumination), cool moonlight, darker fog and ambient light, existing lamps
      brighter with soft glows (bank, pavilion, temple lamps, Vesta fire, shore lanterns).
@@ -10,10 +10,10 @@
    - Lite / Quest: fewer stars and a simpler aurora. */
 (function () {
   const LAT = 41.948, LON = -71.073, BLEND = 20 * 60e3;
-  const QS = new URLSearchParams(location.search), FORCE = QS.get('night') === '1' ? 'night' : QS.get('day') === '1' ? 'day' : null;
+  const QS = new URLSearchParams(location.search), FORCE = QS.get('night') === '1' ? 'night' : QS.get('day') === '1' ? 'day' : QS.get('sunrise') === '1' ? 'sunrise' : QS.get('sunset') === '1' ? 'sunset' : null;
   const LOW = !!(window.JFVR_LITE || /lite=1/.test(location.search) || /OculusBrowser|Quest|Mobile|Android|iPhone|iPad/i.test(navigator.userAgent));
   const ls = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  let mode = FORCE || ls('jfvr_sky', 'auto'); if (!/^(auto|day|night)$/.test(mode)) mode = 'auto';
+  let mode = FORCE || ls('jfvr_sky', 'auto'); if (!/^(auto|day|night|sunrise|sunset)$/.test(mode)) mode = 'auto';
   let soundOn = ls('jfvr_nsnd', '1') === '1';
 
   // ---------- sun ----------
@@ -36,7 +36,13 @@
     if (next && next[1] === 1 && now > next[0] - BLEND) n = Math.min(n, 1 - sm((now - (next[0] - BLEND)) / BLEND));   // day back over the 20 min before sunrise
     return n;
   }
-  function target() { return mode === 'night' ? 1 : mode === 'day' ? 0 : autoNight(Date.now()); }
+  function autoMode(now) {
+    const n = autoNight(now); if (n >= 0.92) return 'night'; if (n <= 0.08) return 'day';
+    const ev = events(now); let next = null; for (const e of ev) if (e[0] > now) { next = e; break; }
+    return next && next[1] === 1 ? 'sunrise' : 'sunset';
+  }
+  function look() { return mode === 'auto' ? autoMode(Date.now()) : mode; }
+  function target() { const L = look(); return L === 'night' ? 1 : L === 'day' ? 0 : L === 'sunrise' ? 0.34 : L === 'sunset' ? 0.46 : autoNight(Date.now()); }
   const today = () => { const n = Date.now(), ev = events(n).filter(e => new Date(e[0]).toDateString() === new Date(n).toDateString()); return ev.map(e => (e[1] ? 'sunrise ' : 'sunset ') + new Date(e[0]).toLocaleTimeString()); };
 
 
@@ -147,8 +153,17 @@
     if (W3D.sky) W3D.sky.visible = n < 0.999;
     if (hemi) { own(hemi, 'intensity', 0, 1 - (1 - MS.hemiLvl) * n); lerpC(hemi.color, D.hemi.c, NC.hemiS, n); lerpC(hemi.groundColor, D.hemi.g, NC.hemiG, n); }
     if (sun) { own(sun, 'intensity', 0, 1 - (1 - MS.sunLvl) * n); lerpC(sun.color, D.sun.c, NC.sun, n); }
-    if (D.fog && W3D.fog) lerpC(W3D.fog.color, D.fog, NC.fog, n);
-    if (D.bg && W3D.bg) lerpC(W3D.bg, D.bg, NC.fog, n);
+    const L = look();
+    if (L === 'sunrise' || L === 'sunset') {
+      const warm = L === 'sunrise' ? new THREE.Color(0xffc48a) : new THREE.Color(0xff9a62);
+      const skyW = L === 'sunrise' ? new THREE.Color(0xf0b48a) : new THREE.Color(0xe08962);
+      if (sun) { sun.color.copy(warm); sun.intensity = Math.max(sun.intensity, L === 'sunrise' ? 0.72 : 0.58); sun.position.set(L === 'sunrise' ? 180 : -180, 28, 40); }
+      if (hemi) { hemi.color.lerp(skyW, 0.45); }
+      if (W3D.fog) W3D.fog.color.lerp(skyW, 0.55);
+      if (W3D.bg && W3D.bg.isColor) W3D.bg.lerp(skyW, 0.55);
+    }
+    if (D.fog && W3D.fog && L !== 'sunrise' && L !== 'sunset') lerpC(W3D.fog.color, D.fog, NC.fog, n);
+    if (D.bg && W3D.bg && L !== 'sunrise' && L !== 'sunset') lerpC(W3D.bg, D.bg, NC.fog, n);
     const r = sceneEl.renderer; if (r && !(W3D.cities && W3D.cities.current && W3D.cities.current())) r.setClearColor(new THREE.Color().copy(D.clear).lerp(NC.fog, n), D.clearA);
     for (const p of pls) own(p.l, 'intensity', 0, 1 + 1.4 * n);
     if (glow) { glow.visible = !day; glow.material.opacity = 0.9 * n; }
@@ -161,6 +176,29 @@
       if (D.fog && W3D.fog) W3D.fog.color.copy(D.fog); if (D.bg && W3D.bg) W3D.bg.copy(D.bg); }
     // Nov 26: only re-draw shadows when the light really changed; this runs every 1.5 s at night and forced a full shadow pass each time (Quest wobble)
     if (sceneEl.renderer && sceneEl.renderer.shadowMap && !(Math.abs(n - shN) < 0.02)) { shN = n; sceneEl.renderer.shadowMap.needsUpdate = true; }
+    const cityId = W3D.cities && W3D.cities.current && W3D.cities.current();
+    if (cityId) {
+      const s3 = sceneEl.object3D, fogC = L === 'night' ? 0x0f1421 : L === 'sunrise' ? 0xe8b48a : L === 'sunset' ? 0xd98462 : null;
+      if (fogC != null) {
+        if (s3.fog) s3.fog.color.setHex(fogC);
+        s3.background = new THREE.Color(fogC);
+        if (sceneEl.renderer) sceneEl.renderer.setClearColor(fogC, 1);
+      } else if (L === 'day') {
+        if (s3.fog) s3.fog.color.setHex(0xc4d4e2);
+        s3.background = new THREE.Color(0xc4d4e2);
+      }
+      const cg = s3.getObjectByName('city-' + cityId);
+      if (cg) cg.traverse(o => {
+        if (o.isLight) { if (o.userData._dnI == null) o.userData._dnI = o.intensity; o.intensity = o.userData._dnI * (L === 'night' ? 0.16 : L === 'sunset' ? 0.52 : L === 'sunrise' ? 0.68 : 1); }
+        if (o.isMesh && o.material && o.material.vertexColors && o.material.side === THREE.BackSide) {
+          if (!o.material.color) o.material.color = new THREE.Color(0xffffff);
+          if (L === 'night') o.material.color.setRGB(0.10, 0.12, 0.20);
+          else if (L === 'sunrise') o.material.color.setRGB(1.0, 0.78, 0.58);
+          else if (L === 'sunset') o.material.color.setRGB(1.0, 0.62, 0.40);
+          else o.material.color.setRGB(1, 1, 1);
+        }
+      });
+    }
   }
 
   // ---------- sounds ----------
@@ -200,9 +238,11 @@
   ['pointerdown', 'keydown', 'touchstart'].forEach(e => window.addEventListener(e, () => { if (soundOn) startAudio(); }, {passive: true}));
 
   // ---------- menu ----------
-  const label = () => 'Sky: ' + (mode === 'auto' ? 'Auto' : mode === 'day' ? 'Day' : 'Night'), slabel = () => 'Night sounds: ' + (soundOn ? 'On' : 'Off');
-  function setMode(m) { mode = m; lsSet('jfvr_sky', m); refreshLabels(); lastCalc = -1e9; }
-  function cycle() { setMode(mode === 'auto' ? 'day' : mode === 'day' ? 'night' : 'auto'); if (window.JFVR && JFVR.hud) JFVR.hud(label() + (mode === 'auto' ? ' (follows Raynham sunrise / sunset)' : '')); }
+  const NAMES = {auto: 'Auto', day: 'Day', sunrise: 'Sunrise', sunset: 'Sunset', night: 'Night'};
+  const ORDER = ['auto', 'day', 'sunrise', 'sunset', 'night'];
+  const label = () => 'Sky: ' + (NAMES[mode] || 'Auto'), slabel = () => 'Night sounds: ' + (soundOn ? 'On' : 'Off');
+  function setMode(m) { mode = /^(auto|day|night|sunrise|sunset)$/.test(m) ? m : 'auto'; lsSet('jfvr_sky', mode); refreshLabels(); lastCalc = -1e9; }
+  function cycle() { setMode(ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length]); if (window.JFVR && JFVR.hud) JFVR.hud(label() + (mode === 'auto' ? ' (follows Raynham sunrise / sunset)' : '')); }
   function toggleSound() { soundOn = !soundOn; lsSet('jfvr_nsnd', soundOn ? '1' : '0'); if (soundOn) startAudio(); refreshLabels(); }
   function refreshLabels() { const b = document.getElementById('skybtn'), s = document.getElementById('nsndbtn'); if (b) b.textContent = label(); if (s) s.textContent = slabel();
     const xb = document.getElementById('skylabel'), xs = document.getElementById('nsndlabel'); if (xb) xb.setAttribute('value', label()); if (xs) xs.setAttribute('value', slabel()); }

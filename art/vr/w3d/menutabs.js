@@ -40,7 +40,7 @@
     friendsbtn: ['pp', 0], mpvoice: ['pp', 1], mpcount: ['pp', 2], voicerange: ['pp', 3], invitebtn: ['pp', 4], fpabtn: ['pp', 5], 'jf-fpc-come': ['pp', 6], 'jf-fpc-talk': ['pp', 7],
     diabtn: ['rd', 0, 'DIA Papers (37 DIRDs)'], tesseractlink: ['rd', 1, 'Tesseract Program'], bankledgerlink: ['rd', 2], structlink: ['rd', 3], planlink: ['rd', 4], overlaylink: ['rd', 5],
     speed: ['st-move', 0], reload: ['st-move', 1],
-    tiltbtn: ['st-look', 0], skybtn: ['st-look', 1], nsndbtn: ['st-look', 2], watersoundbtn: ['st-look', 3], realearthbtn: ['st-look', 4], buildbtn: ['st-more', 0], helpbtn: ['st-more', 1, 'Help and credits']
+    tiltbtn: ['st-look', 0], skybtn: ['st-look', 1], seasonbtn: ['st-look', 1.5, 'Season: Auto'], nsndbtn: ['st-look', 2], watersoundbtn: ['st-look', 3], realearthbtn: ['st-look', 4], buildbtn: ['st-more', 0], helpbtn: ['st-more', 1, 'Help and credits']
   };
   VERS.forEach(([k], i) => { P2['w:versailles-' + k] = ['gs-vers', i + 1]; });
   BOS.forEach(([k], i) => { P2['w:bos-' + k] = ['gs-bos', i]; });
@@ -157,7 +157,7 @@
     'w:founders': ['exh', 0, 'Founders Hall'], 'w:hangar': ['exh', 1, 'Drone Hangar (H18)'], structurevr: ['exh', 30], planvr: ['exh', 31], designvr: ['exh', 32], svvr: ['earth', 8],
     mpvrvoice: ['people', 0], mpvrcount: ['people', 1], invite: ['people', 2], 'jfv-fpc-come': ['people', 3], 'jfv-fpc-talk': ['people', 4],
     'jfv-dia': ['read', 0], tesseractvr: ['read', 1, 'Tesseract reader'], bankledgervr: ['read', 2, 'Bank Ledger'], structreadvr: ['read', 3], planreadvr: ['read', 4],
-    speed: ['set', 0], fly: ['set', 1], reload: ['set', 2], skylabel: ['set', 3], nsndlabel: ['set', 4], realearthvr: ['set', 5], buildvrbtn: ['set', 6]
+    speed: ['set', 0], fly: ['set', 1], reload: ['set', 2], skylabel: ['set', 3], seasonlabel: ['set', 3.5], nsndlabel: ['set', 4], realearthvr: ['set', 5], buildvrbtn: ['set', 6]
   };
   VERS.forEach(([k], i) => { if (k !== 'mirrors') PV['jfv-v-' + k] = ['vers', i + 2]; });
   EXH.forEach(([k], i) => { PV['jfv-x-' + k] = ['exh', i + 2]; });

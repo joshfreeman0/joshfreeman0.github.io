@@ -32,7 +32,41 @@
     if (key !== lastKey) { lastKey = key; try { window.dispatchEvent(new CustomEvent('season', {detail: S})); } catch (e) {} }
   }
   W3D.setSeason = function (s) { const q = s && /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); override = q ? new Date(+q[1], +q[2] - 1, +q[3], 12) : null; update(); };
-  update(); setInterval(update, 60000);
+  const SEASON_DAY = {spring: '04-22', summer: '07-18', fall: '10-18', winter: '01-18'};
+  let seasonMode = 'auto';
+  try { seasonMode = localStorage.getItem('jfvr_season') || 'auto'; } catch (e) {}
+  if (!/^(auto|spring|summer|fall|winter)$/.test(seasonMode)) seasonMode = 'auto';
+  function applySeasonMode(m) {
+    seasonMode = /^(auto|spring|summer|fall|winter)$/.test(m) ? m : 'auto';
+    try { localStorage.setItem('jfvr_season', seasonMode); } catch (e) {}
+    if (seasonMode === 'auto') W3D.setSeason(null);
+    else W3D.setSeason(new Date().getFullYear() + '-' + SEASON_DAY[seasonMode]);
+    const b = document.getElementById('seasonbtn'); if (b) b.textContent = 'Season: ' + (seasonMode === 'auto' ? 'Auto' : seasonMode[0].toUpperCase() + seasonMode.slice(1));
+    const xb = document.getElementById('seasonlabel'); if (xb) xb.setAttribute('value', 'Season: ' + (seasonMode === 'auto' ? 'Auto' : seasonMode[0].toUpperCase() + seasonMode.slice(1)));
+  }
+  W3D.setSeasonPreset = applySeasonMode;
+  W3D.seasonMode = () => seasonMode;
+  applySeasonMode(seasonMode);
+  setInterval(() => { if (seasonMode === 'auto') update(); }, 60000);
+  function addSeasonMenu() {
+    const tools = document.querySelector('#ui .tools') || document.querySelector('#set-look .tools') || document.querySelector('#ui');
+    if (tools && !document.getElementById('seasonbtn')) {
+      const b = document.createElement('button'); b.id = 'seasonbtn'; b.type = 'button';
+      b.onclick = e => { e.stopPropagation(); const order = ['auto', 'spring', 'summer', 'fall', 'winter']; applySeasonMode(order[(order.indexOf(seasonMode) + 1) % order.length]); };
+      tools.appendChild(b);
+    }
+    const bar = document.getElementById('vrbar');
+    if (bar && !document.getElementById('seasonlabel')) {
+      const p = document.createElement('a-plane'); p.setAttribute('class', 'btn'); p.setAttribute('position', '0 -1.95 0');
+      p.setAttribute('width', '1.4'); p.setAttribute('height', '0.26'); p.setAttribute('material', 'shader:flat;color:#d7efc2');
+      const t = document.createElement('a-text'); t.id = 'seasonlabel'; t.setAttribute('align', 'center'); t.setAttribute('color', '#111'); t.setAttribute('width', '2.4');
+      p.appendChild(t); p.addEventListener('click', () => { const order = ['auto', 'spring', 'summer', 'fall', 'winter']; applySeasonMode(order[(order.indexOf(seasonMode) + 1) % order.length]); });
+      bar.appendChild(p);
+    }
+    applySeasonMode(seasonMode);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSeasonMenu); else addSeasonMenu();
+  setTimeout(addSeasonMenu, 1500);
 
   /* ---------- shader patches (all read the shared uniforms; no per-frame work) ---------- */
   const HASH = 'float jsH(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\nfloat jsH3(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }\n';

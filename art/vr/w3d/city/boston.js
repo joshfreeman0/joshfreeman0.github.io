@@ -22,8 +22,8 @@ W3D.cityModules.boston = (grp, K) => {
   for (let z = -420; z <= 420; z += 90) { const pts = []; for (let x = -700; x <= 40; x += 12) pts.push([x, z]); rd.push(K.ribbon(pts, 12, H, {y: 0.07, su: 6})); }
   grp.add(new THREE.Mesh(K.merge(rd), K.lamb({map: T.asphalt(), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2})));
   // downtown towers (curtain-wall textures) between x -300 and -20
-  const glassT = T.windows({nx: 4, ny: 4, wall: '#62707c', glass: '#2a3946', lit: 0.06, seed: 4}), glassB = T.windows({nx: 4, ny: 4, wall: '#8d8576', glass: '#2b3540', lit: 0.05, seed: 8});
-  const mats = {g1: K.lamb({map: glassT}), g2: K.lamb({map: glassB}), roof: K.lamb({color: 0x5e6062}), brick: K.lamb({map: T.brick([150, 72, 52])}), brick2: K.lamb({map: T.brick([128, 60, 46])}), stone: K.lamb({map: T.render('#d9d3c6')})};
+  const glassT = T.windows({nx: 4, ny: 4, wall: '#7a8794', glass: '#3a4a58', lit: 0.14, seed: 4}), glassB = T.windows({nx: 4, ny: 4, wall: '#a39886', glass: '#3a4550', lit: 0.13, seed: 8});
+  const mats = {g1: K.lamb({map: glassT, emissive: 0x2a2418, emissiveIntensity: 0.18}), g2: K.lamb({map: glassB, emissive: 0x2a2418, emissiveIntensity: 0.16}), roof: K.lamb({color: 0x6a6c6e}), brick: K.lamb({map: T.brick([150, 72, 52])}), brick2: K.lamb({map: T.brick([128, 60, 46])}), stone: K.lamb({map: T.render('#d9d3c6')})};
   const list = [], wl = [];
   for (let bx = -300; bx < 20; bx += 80) for (let bz = -420; bz < 420; bz += 90) { if (bx >= -140 && bz > -200 && bz < 160) continue;   // keep the plaza open
     const far = bx < -200 && bz > -160 && bz < 140; if (far) continue;   // Common / hill
@@ -44,7 +44,7 @@ W3D.cityModules.boston = (grp, K) => {
     grp.add(new THREE.Mesh(K.merge(port), K.lamb({color: 0xf2efe8})));
     const dome = new THREE.Mesh(new THREE.SphereGeometry(10.5, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), K.std({color: 0xe0b23a, metalness: 0.85, roughness: 0.28, emissive: 0x3a2a05})); dome.position.set(x, y + 22, z); grp.add(dome);
     const tip = new THREE.Mesh(new THREE.ConeGeometry(1.2, 3.5, 10), dome.material); tip.position.set(x, y + 37, z); grp.add(tip); }
-  const coll = K.blocks(grp, list, mats); K.wins(grp, wl, {lit: 0.05, frame: 0xe8e2d6});
+  const coll = K.blocks(grp, list, mats); K.wins(grp, wl, {lit: 0.12, frame: 0xe8e2d6});
   const bIdx = K.polyIndex(coll, 30); out.blocked = (x, z, y) => H(x, z) < -1 || bIdx(x, z, y);
   // the Common: trees, paths
   const tl = []; for (let i = 0; i < (L ? 90 : 220); i++) { const x = -560 + r() * 260, z = -130 + r() * 240; if (x > -360 && z < -10) continue; if (Math.hypot((x + 470) / 1.55, z - 30) < 20) continue; tl.push([x, H(x, z), z, 0.9 + r() * 0.6]); }
