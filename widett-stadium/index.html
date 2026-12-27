@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widett Circle Stadium + Park (v2) · Boston · Josh Freeman</title>
+<meta name="description" content="Widett Circle Stadium + Park (v2) by Josh Freeman: an 80,000-seat stadium with retractable roof and arch in a 40-acre park at Widett Circle, Boston, with an underground station for the Red Line, commuter rail and a high-speed line, and the Ama to Walker Memorial high-speed electric rail spine.">
+<link rel="canonical" href="https://joshfreeman.org/widett-stadium/">
+<meta name="theme-color" content="#13294b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
+    --navy: #13294b; --gold: #c59b27; --crimson: #9e1b32; --border: #dfd9cc; --pill: #ebe6da;
+    --thead: #13294b; --stripe: #faf8f3; --link: #13294b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; }
+  a { color: var(--link); }
+
+  /* Top nav */
+  .topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.97); color: #fff; border-bottom: 2px solid var(--gold); backdrop-filter: blur(6px); }
+  .topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0.55rem clamp(1rem, 3.5vw, 2rem); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+  .brand .diamond { width: 11px; height: 11px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
+  .navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-left: auto; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); min-height: 40px; display: inline-flex; align-items: center; }
+  .navlinks a:hover { background: rgba(255,255,255,0.14); }
+  .navlinks a.gold { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(1rem, 3.5vw, 2rem); }
+
+  header.hero { background: linear-gradient(135deg, #13294b 0%, #1d3c68 62%, #2b4c77 100%); color: #f7f4ec; border-radius: 18px; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid rgba(197,155,39,0.35); box-shadow: 0 12px 30px rgba(19,41,75,0.14); }
+  .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.5rem; }
+  h1 { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-size: clamp(1.75rem, 4.6vw, 2.6rem); font-weight: 400; line-height: 1.15; color: #ffffff; }
+  .lead { margin-top: 0.75rem; font-size: clamp(0.98rem, 2.2vw, 1.1rem); color: #e4ebf3; max-width: 72ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1.05rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; text-decoration: none; min-height: 44px; }
+  .btn-primary { background: #d4aa37; color: #13294b; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+  .hero-note { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.84rem; color: #cbd7e6; }
+
+  nav.toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.4rem 0 0.4rem; }
+  nav.toc a { border: 1px solid var(--border); background: var(--card); color: var(--navy); padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+  nav.toc a:hover { background: #13294b; color: #fff; border-color: #13294b; }
+
+  section.block { margin-top: 1.8rem; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.05rem, 3vw, 1.8rem); box-shadow: 0 4px 14px rgba(19,41,75,0.05); }
+  section.block h2 { font-family: Georgia, serif; font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 400; color: var(--navy); padding-bottom: 0.45rem; border-bottom: 2px solid var(--gold); margin-bottom: 0.9rem; }
+  section.block h3 { font-size: 1.05rem; color: var(--navy); margin: 1.2rem 0 0.45rem; }
+  section.block p { margin: 0.55rem 0; }
+  section.block ul, section.block ol { margin: 0.5rem 0 0.5rem 1.25rem; }
+  section.block li { margin: 0.3rem 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.86rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.7rem; margin: 0.9rem 0 0.4rem; }
+  .stat { background: var(--stripe); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 10px; padding: 0.7rem 0.85rem; }
+  .stat .num { font-family: Georgia, serif; font-size: 1.3rem; color: var(--navy); font-weight: 700; }
+  .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+  .stat.red { border-left-color: var(--crimson); }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.8rem 0; border: 1px solid var(--border); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--card); }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+  thead th { background: #13294b; color: #f7f4ec; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--stripe); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; background: #f8ecc9 !important; color: #13294b; }
+  td.coord { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+  .approx { color: var(--muted); font-size: 0.78rem; }
+  a.maplink { display: inline-block; white-space: nowrap; font-weight: 600; color: var(--crimson); text-decoration: none; padding: 0.2rem 0; }
+  a.maplink:hover { text-decoration: underline; }
+  table.stations td:nth-child(2) { min-width: 260px; }
+
+  .callout { margin: 0.9rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: #f8ecc9; border: 1px solid #e6cf8a; color: #3d3110; }
+  .callout strong { color: #13294b; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin: 0.8rem 0; }
+  .place { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; background: var(--stripe); }
+  .place h3 { margin-top: 0; }
+  .place .kind { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: #e3ecf6; color: #13294b; }
+  .place.junction .kind { background: #f4e2e5; color: #7d1725; }
+
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+  .phase { border-top: 4px solid var(--gold); }
+
+  footer { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--muted); }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .sources li { font-size: 0.88rem; overflow-wrap: anywhere; }
+
+  @media (max-width: 700px) {
+    table.stations, table.stations tbody, table.stations tr, table.stations td { display: block; width: 100%; }
+    table.stations thead { display: none; }
+    table.stations tr { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+    table.stations tbody tr:last-child { border-bottom: 0; }
+    table.stations td { border: 0; padding: 0.12rem 0; min-width: 0 !important; }
+    table.stations td.coord { white-space: normal; }
+    table.stations td:last-child { margin-top: 0.15rem; }
+    table.stations a.maplink { padding: 0.35rem 0; }
+  }
+  @media (max-width: 700px) {
+    table:not(.stations) { font-size: 0.78rem; }
+    table:not(.stations) th, table:not(.stations) td { padding: 0.4rem 0.38rem; }
+    table:not(.stations) td.num, table:not(.stations) th.num { white-space: normal; }
+    table:not(.stations) td { overflow-wrap: break-word; }
+    table:not(.stations) td.num { overflow-wrap: normal; }
+  }
+  @media (max-width: 640px) {
+    .navlinks { width: 100%; margin-left: 0; }
+    .navlinks a { flex: 1 1 auto; justify-content: center; }
+    table { font-size: 0.85rem; }
+    th, td { padding: 0.5rem 0.55rem; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --pill: #283244; --stripe: #202734; --link: #bcd4f5; }
+    .stat { background: #202734; }
+    tr.total td { background: #3f3314 !important; color: #f4d275; }
+    .callout { background: #3a3116; border-color: #6b5720; color: #f1e3b8; }
+    .callout strong { color: #f6df98; }
+    .place { background: #202734; }
+    a.maplink { color: #f0c869; }
+    nav.toc a:hover { background: #d4aa37; color: #13294b; }
+  }
+  .corridor-map { margin: 1rem 0 1rem; }
+  .corridor-map img { display: block; width: 100%; height: auto; border: 1px solid var(--border, #d9d3c3); border-radius: 12px; box-shadow: 0 6px 24px rgba(19,41,75,0.12); }
+  .corridor-map figcaption { font-size: 0.85rem; color: #5d6673; margin-top: 0.5rem; }
+  .map-actions { margin-top: 0.6rem; }
+  .btn-navy { background: #13294b; color: #fff; }
+  .btn-crimson { background: #9e1b32; color: #fff; }
+  .btn-outline { background: #fff; color: #13294b; border: 1px solid #13294b; }
+
+  /* Interactive rail network (Leaflet + Google My Maps) */
+  .rn-views { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; background: var(--pill); border: 1px solid var(--border); border-radius: 12px; margin: 0.4rem 0 0.8rem; }
+  .rn-views button { font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 42px; padding: 0.45rem 1rem; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--navy); cursor: pointer; }
+  .rn-views button[aria-selected="true"] { background: #13294b; color: #fff; border-color: #c59b27; box-shadow: 0 2px 6px rgba(19,41,75,0.2); }
+  .rn-views button:focus-visible { outline: 2px solid #c59b27; outline-offset: 2px; }
+  .rn-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.4rem 0.7rem; margin: 0 0 0.8rem; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 12px; background: var(--stripe); }
+  .rn-layers label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 32px; }
+  .rn-layers input { width: 17px; height: 17px; accent-color: #13294b; flex: none; margin: 0; }
+  .rn-sw { display: inline-block; flex: none; width: 26px; height: 6px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
+  .rn-sw.dot { width: 13px; height: 13px; border-radius: 50%; margin: 0 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+  .rn-sw.goldline { background: linear-gradient(90deg, #9e1b32 0 55%, #c59b27 55%); }
+  .rn-sw.split { background: linear-gradient(90deg, #0d6e6e 0 45%, #b45309 45%); }
+  .rn-mapwrap { position: relative; width: 100%; border: 2px solid #13294b; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 26px rgba(19,41,75,0.16); background: #dfe6ee; }
+  .rn-map, .rn-google { display: block; width: 100%; height: 580px; border: 0; }
+  .rn-map { z-index: 0; }
+  .rn-google { background: #fff; }
+  [hidden] { display: none !important; }
+  .rn-map .leaflet-popup-content { font-size: 0.85rem; line-height: 1.45; margin: 10px 14px; }
+  .rn-map .leaflet-popup-content strong { color: #13294b; }
+  .rn-map .leaflet-popup-content .rn-pop-layer { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9e1b32; margin-bottom: 2px; }
+  .rn-actions { margin-top: 0.8rem; }
+  .rn-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.35rem 0.9rem; margin: 0.9rem 0 0.2rem; padding: 0; list-style: none !important; }
+  .rn-legend li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin: 0 !important; }
+  .rn-hist { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.8rem; margin-top: 0.9rem; }
+  .rn-hist .place { border-top: 4px solid var(--gold); }
+  .rn-hist .place h3 { margin-top: 0.35rem; }
+  .rn-hist .place p { font-size: 0.92rem; }
+  .rn-why { margin-top: 0.9rem; border-left: 4px solid #9e1b32; border-top: 1px solid var(--border); }
+  .rn-why h3 { margin-top: 0.35rem; }
+  .rn-why h4 { margin: 0.9rem 0 0.25rem; font-size: 1rem; color: var(--navy); }
+  .rn-why p { font-size: 0.93rem; }
+  .rn-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem; }
+  .rn-presets .rn-presets-lbl { font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-right: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rn-presets button { font: inherit; font-size: 0.8rem; font-weight: 600; min-height: 32px; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid #13294b; background: #fff; color: #13294b; cursor: pointer; }
+  .rn-presets button:hover { background: #13294b; color: #fff; }
+  .rn-presets button:focus-visible { outline: 2px solid #c59b27; outline-offset: 2px; }
+  .rn-presets button.rn-fs { margin-left: auto; border-color: #9e1b32; color: #9e1b32; }
+  .rn-presets button.rn-fs:hover { background: #9e1b32; color: #fff; }
+  .rn-fsctl a { font-size: 18px; line-height: 26px; text-align: center; }
+  .rn-zoomlvl { background: rgba(255,255,255,0.88); color: #13294b; font: 600 11px/1 'IBM Plex Sans', system-ui, sans-serif; padding: 4px 7px; border-radius: 6px; border: 1px solid rgba(19,41,75,0.25); box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .rn-mapwrap:fullscreen { width: 100vw; height: 100vh; border-radius: 0; background: #dfe6ee; }
+  .rn-mapwrap:fullscreen .rn-map { height: 100vh; }
+  .rn-mapwrap.rn-fs-fallback { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh; border-radius: 0; }
+  .rn-mapwrap.rn-fs-fallback .rn-map { height: 100vh; }
+  .rn-map .leaflet-interactive { transition: none; }
+  @media (max-width: 700px) { .rn-map, .rn-google { height: 440px; } .rn-views { display: flex; } .rn-views button { flex: 1 1 auto; padding: 0.45rem 0.6rem; } }
+  .corridor-map img { background: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/south-coast-rail/">South Coast Rail</a>
+      <a class="gold" href="/vr/?spot=world">World Map</a>
+      <a href="/map/">Capital Map</a>
+    </div>
+    <div data-site-search="nav"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Concept by AMOVRVS · Boston, Massachusetts · Build Proposal v2, November 15, 2026</div>
+    <h1>Widett Circle Stadium + Park (v2)</h1>
+    <p class="lead">
+      An 80,000-seat stadium with a fully retractable roof and a Wembley-style arch, set in a ~40-acre park at Widett Circle in Boston. The commuter rail lines, the planned MBTA layover yard and I-93 go underground, a ring of apartments, restaurants, bars and shops surrounds the park, and one underground station under the stadium brings together the Red Line, commuter rail and a new high-speed line toward Bridgewater and Raynham, so fans walk from the train straight to the gate.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#idea">The idea ↓</a>
+      <a class="btn btn-ghost" href="docs/Widett-Circle-Stadium-v2-Build-Proposal.pdf" download>Download Build Proposal (PDF)</a>
+      <a class="btn btn-ghost" href="docs/Widett-Circle-Stadium-v2-One-Page-Summary.pdf" download>One-Page Summary (PDF)</a>
+      <a class="btn btn-ghost" href="/south-coast-rail/#ama-walker-spine">Ama → Widett → Walker rail spine</a>
+      <a class="btn btn-ghost" href="https://fowlingpond.com/?spot=widett-stadium">See Widett Circle Stadium in 3D/VR ↗</a>
+    </div>
+    <p class="hero-note">Concept only, not for construction. Figures marked * are assumptions or planning estimates from the proposal and must be checked by licensed professionals. Money is in 2026 US dollars. The proposal's costs are deliberately high-balled.</p>
+  </header>
+
+  <figure class="corridor-map" style="margin-top:1.2rem">
+    <img src="img/Widett_v2_Render_01_Aerial_North_Skyline.jpg" alt="Widett Circle Stadium and its arch in a park, looking north toward downtown Boston" width="1024" height="576" fetchpriority="high">
+    <figcaption>Looking north from above Widett Circle: the stadium and its arch in a park, apartment ring, downtown ahead, Back Bay to the left, Seaport to the right. AI-generated, illustrative; skyline approximate.</figcaption>
+  </figure>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#idea">The idea</a>
+    <a href="#changes">What changed from v1</a>
+    <a href="#site">The site</a>
+    <a href="#buried">Burying everything</a>
+    <a href="#stadium">The stadium</a>
+    <a href="#district">Park, homes, restaurants</a>
+    <a href="#station">Stadium station</a>
+    <a href="#route24">Route 24 Line &amp; Raynham</a>
+    <a href="#spine">Ama → Walker spine</a>
+    <a href="#league">International league</a>
+    <a href="#budget">Budget</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#gallery">Plans &amp; renderings</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+
+  <section class="block" id="idea">
+    <h2>The idea in one minute</h2>
+    <p>Put everything that makes Widett Circle ugly underground: the MBTA commuter rail lines, the planned MBTA layover yard and I-93. On top, build a huge park with an 80,000-seat stadium in the middle, a Wembley-style arch over it and a fully retractable roof. Around the park, build a ring of apartment towers and mid-rise blocks full of restaurants, bars and shops. Under the stadium, build one station where the Red Line, commuter rail and a new high-speed line to Bridgewater and Raynham all stop, so fans walk from the train straight to the gate. The plan keeps the entertainment district, adds a private Palladian residence for AMOVRVS, and makes the stadium work for both soccer and American football, with an international league headquartered on site.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">80,000 seats*</div><div class="lbl">Expandable to about 88,000. Gillette Stadium: 64,628</div></div>
+      <div class="stat"><div class="num">Retractable roof</div><div class="lbl">Fully retractable roof (base design) + signature arch about 450 ft tall*</div></div>
+      <div class="stat red"><div class="num">All buried</div><div class="lbl">Commuter rail lines, MBTA layover yard, I-93 (about 1.2 mi). Nothing visible on the surface</div></div>
+      <div class="stat"><div class="num">~40 acres*</div><div class="lbl">Park on structure</div></div>
+      <div class="stat"><div class="num">~7,000 apartments*</div><div class="lbl">About 600,000 sq ft of restaurants, bars and retail (about 120 venues); 3 hotels; about 9.1M gross sq ft in all</div></div>
+      <div class="stat red"><div class="num">One station</div><div class="lbl">Underground: new Red Line infill stop, commuter rail, and 4 high-speed tracks</div></div>
+      <div class="stat"><div class="num">Route 24 Line</div><div class="lbl">Widett to Bridgewater/Nip (about 27 mi), branch to Raynham Park (about 2–3 mi)*</div></div>
+      <div class="stat"><div class="num">$200 billion</div><div class="lbl">High-ball headline (about 200 million c), 2026 dollars, deliberately high</div></div>
+      <div class="stat"><div class="num">~23 years*</div><div class="lbl">Example schedule; stadium and rail open around year 18</div></div>
+    </div>
+  </section>
+
+  <section class="block" id="changes">
+    <h2>What changed from v1</h2>
+    <ul>
+      <li>Everything is buried: rail lines, the layover yard and I-93. No visible rails or highway anywhere (v1 left the rail yard visible).</li>
+      <li>The stadium grew from 68,000 to 80,000 seats (expandable to about 88,000), with a fully retractable roof (v1: fixed ETFE canopy) and a Wembley-style arch.</li>
+      <li>The site now covers the ~95-acre area Josh circled (both sides of I-93), not just the 24-acre MBTA land.</li>
+      <li>A 40-acre park, a ring of about 7,000 apartments, and about 120 restaurants and bars were added.</li>
+      <li>A direct underground station was added: Red Line infill stop between Andrew and Broadway, commuter rail, and high-speed platforms.</li>
+      <li>New: a Route 24 high-speed line to a Bridgewater station by Lake Nippenicket, with a branch to Raynham Park.</li>
+      <li>New: the AMOVRVS Palladian residence, a dual-sport pitch, a league HQ, a training center, an international league plan and an international plaza.</li>
+      <li>Renderings were redone looking north with correct geography: Financial District ahead, Back Bay to the left, Seaport to the right.</li>
+      <li>The budget is now high-balled: v1 was an example $9.9–17.4B; v2 is $113.6B to $198.2B (~113.8 to 198.4 million c), headline $200B.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="site">
+    <h2>The site</h2>
+    <p>Josh's circled area runs from about Albany St (west) to Dorchester Ave (east), and from Traveler St (north) to just south of Southampton St (south), on both sides of I-93: about 95 acres*. It includes the MBTA's Widett Circle land (about 24 acres, bought in April 2023 for $255 million and planned as a 26-track commuter rail layover yard), the city tow lot, rail lines and the I-93 corridor. Grade is about 8 ft (NAVD88); the MBTA plans to raise its yard to 11 ft. v2 raises the park to about +20 ft for flood safety*.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Use</th><th class="num">Area*</th></tr></thead>
+      <tbody>
+        <tr><td>Stadium and plazas</td><td class="num">~23 ac</td></tr>
+        <tr><td>Park</td><td class="num">~40 ac</td></tr>
+        <tr><td>Development parcels (apartments, hotels, HQ, residence, entertainment)</td><td class="num">~25 ac</td></tr>
+        <tr><td>Streets</td><td class="num">~7 ac</td></tr>
+        <tr class="total"><td>Total</td><td class="num">~95 ac</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="corridor-map"><img src="img/Widett_v2_Plan_01_Site_Plan.png" alt="Plan v2-1: Widett Circle site plan, everything buried, park on top" loading="lazy"><figcaption>Plan v2-1: site plan. Everything shown dashed runs underground.</figcaption></figure>
+  </section>
+
+  <section class="block" id="buried">
+    <h2>Burying everything</h2>
+    <p>The idea: one giant concrete box. The rail lines and layover yard drop into it, I-93 goes into its own box on the west side, and a deep high-speed level goes underneath. The roof of the box is the park.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Level</th><th>Elevation*</th><th>What is there</th></tr></thead>
+      <tbody>
+        <tr><td>Park / stadium</td><td>+20 ft</td><td>Park, stadium, plazas, building lobbies</td></tr>
+        <tr><td>B1</td><td>−15 to +15 ft</td><td>Fan concourse and station mezzanine (one walk from train to gate)</td></tr>
+        <tr><td>B2</td><td>−50 to −20 ft</td><td>Commuter rail: 6 through tracks, 3 platforms, plus the 26-track MBTA layover yard</td></tr>
+        <tr><td>I-93 box (west, beside B2)</td><td>−75 to −25 ft</td><td>4+4 lanes, linking north into the existing Big Dig tunnel</td></tr>
+        <tr><td>Red Line (east)</td><td>−55 to −25 ft</td><td>New infill stop under Dorchester Ave at the line's existing depth</td></tr>
+        <tr><td>B3</td><td>−110 to −75 ft</td><td>Route 24 Line + Raynham high-speed: 4 tracks, 2 island platforms</td></tr>
+      </tbody>
+    </table></div>
+    <p>No conflicts: I-93 sits beside the rail box, not under it. The high-speed tunnels leave south at B3 and pass under the I-93 box with at least 30 ft of clearance*. The Red Line stays at its own depth. Trains must keep running throughout construction (temporary yard and staged track moves).</p>
+    <figure class="corridor-map"><img src="img/Widett_v2_Plan_03_Underground_Section.png" alt="Plan v2-3: underground section, west to east" loading="lazy"><figcaption>Plan v2-3: underground section, west to east.</figcaption></figure>
+  </section>
+
+  <section class="block" id="stadium">
+    <h2>The stadium</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Seating tier</th><th class="num">Seats*</th></tr></thead>
+      <tbody>
+        <tr><td>Lower bowl</td><td class="num">34,000</td></tr>
+        <tr><td>Club level</td><td class="num">12,000</td></tr>
+        <tr><td>Upper bowl</td><td class="num">31,000</td></tr>
+        <tr><td>Suites + loge boxes (~150 suites)</td><td class="num">3,000</td></tr>
+        <tr class="total"><td>Total</td><td class="num">80,000</td></tr>
+        <tr><td>Expansion (temporary end-zone decks)</td><td class="num">to ~88,000</td></tr>
+      </tbody>
+    </table></div>
+    <p>Bigger than Gillette Stadium (64,628 official since 2023; 65,878 from 2015 to 2023).</p>
+    <ul>
+      <li><strong>Fully retractable roof:</strong> two panels slide north–south. The arch carries part of the roof load and is the landmark, like Wembley.</li>
+      <li>Built on the roof of the rail box, so the foundations transfer loads between the tracks below (priced separately).</li>
+      <li><strong>Dual-sport:</strong> a grass pitch on trays for soccer, rolling away to reveal an NFL field, like Tottenham Hotspur Stadium in London.</li>
+      <li>4 extra locker suites for international teams, and broadcast-ready fit-out for multi-time-zone TV.</li>
+    </ul>
+    <h3>Tenant path: NFL or a new league</h3>
+    <p>The New England Revolution are moving to a 25,000-seat stadium in Everett, and the Patriots play at Gillette. An NFL team at Widett is therefore uncertain. Plan A: pursue an NFL tenant (relocation, a future expansion team, or neutral-site and international games). Plan B: a new professional American-football league, headquartered at Widett, tied to an international league. The stadium also hosts soccer (international matches, a future MLS team or tournament games), concerts and events. No league, team or owner has agreed to anything.</p>
+    <div class="two-col">
+      <figure class="corridor-map"><img src="img/Widett_v2_Plan_02_Stadium_District.png" alt="Plan v2-2: stadium and district plan, dual-sport bowl" loading="lazy"><figcaption>Plan v2-2: stadium and district plan.</figcaption></figure>
+      <figure class="corridor-map"><img src="img/Widett_v2_Plan_08_Dual_Sport_Pitch.png" alt="Plan v2-8: how the field changes between soccer and American football" loading="lazy"><figcaption>Plan v2-8: how the field changes between soccer and American football.</figcaption></figure>
+    </div>
+    <figure class="corridor-map"><img src="img/Widett_v2_Render_12_Soccer_Mode_Bowl.jpg" alt="Soccer mode: grass pitch in, roof open" loading="lazy"><figcaption>Soccer mode: grass pitch in, roof open (AI-generated, illustrative).</figcaption></figure>
+  </section>
+
+  <section class="block" id="district">
+    <h2>Park, homes, restaurants and bars</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Program</th><th>Amount*</th></tr></thead>
+      <tbody>
+        <tr><td>Apartments</td><td>~7,000 units: ~3,200 in 8 towers (30–45 stories), ~3,800 in mid-rise blocks</td></tr>
+        <tr><td>Income-restricted housing</td><td>20%*</td></tr>
+        <tr><td>Restaurants, bars, retail</td><td>~600,000 sq ft, about 120 venues, mostly on the park-facing ground floors</td></tr>
+        <tr><td>Hotels</td><td>3, including the 400-room visiting-team hotel</td></tr>
+        <tr><td>Offices</td><td>~1.0M sq ft (including the league HQ)</td></tr>
+        <tr class="total"><td>Total</td><td>~9.1M gross sq ft</td></tr>
+        <tr><td>Park</td><td>~40 ac: lawns, ponds, paths, playgrounds, game-day fan zones</td></tr>
+      </tbody>
+    </table></div>
+    <div class="two-col">
+      <figure class="corridor-map"><img src="img/Widett_v2_Render_02_Promenade_Street_Level.jpg" alt="Street-level promenade with restaurants and bars facing the stadium" loading="lazy"><figcaption>Street-level promenade with restaurants and bars facing the stadium (AI-generated, illustrative).</figcaption></figure>
+      <figure class="corridor-map"><img src="img/Widett_v2_Render_03_Park_View.jpg" alt="The park, with the stadium and arch beyond" loading="lazy"><figcaption>The park, with the stadium and arch beyond (AI-generated, illustrative).</figcaption></figure>
+    </div>
+    <h3>The AMOVRVS residence</h3>
+    <p>A private Beaux-Arts Palladian residence on the south edge of the park, facing north across the park to the stadium and the skyline: symmetrical facade, columned portico and pediment, rusticated base and a grand stair. About 150,000 gross sq ft*. Below the park: indoor tennis court (120×60 ft, 35 ft clear), garage, service. Rusticated base: grand stair and hall, full spa, indoor pool. Piano nobile: grand ballroom for about 1,000 guests, salons, catering kitchen, terrace to the park. Cost (private, high-ball): $0.375B to $0.6B; not part of public infrastructure.</p>
+  </section>
+
+  <section class="block" id="station">
+    <h2>The stadium station</h2>
+    <ul>
+      <li><strong>Red Line:</strong> a new infill stop between Andrew and Broadway, under Dorchester Ave, linked by a ~600-ft passage.</li>
+      <li><strong>Commuter rail:</strong> Old Colony, Fairmount and Providence/Stoughton (South Side) trains stop on 6 through tracks at B2, then continue to South Station*.</li>
+      <li><strong>High-speed:</strong> 4 tracks on 2 island platforms at B3. Tracks 1–2 serve the Route 24 Line (Bridgewater/Nip); tracks 3–4 serve Raynham Park expresses. Tail tracks point north for a possible future South Station link.</li>
+    </ul>
+    <p>Fans go platform → escalators → B1 concourse → stadium gate, with no street crossing.</p>
+    <div class="two-col">
+      <figure class="corridor-map"><img src="img/Widett_v2_Plan_04_Station_Platforms.png" alt="Plan v2-4: stadium station platform arrangement" loading="lazy"><figcaption>Plan v2-4: stadium station platform arrangement.</figcaption></figure>
+      <figure class="corridor-map"><img src="img/Widett_v2_Render_08_High_Speed_Train_Stadium_Platform.jpg" alt="A high-speed train at the stadium platform" loading="lazy"><figcaption>A high-speed train at the stadium platform (AI-generated, illustrative).</figcaption></figure>
+    </div>
+    <figure class="corridor-map"><img src="img/Widett_v2_Render_04_Underground_Station.jpg" alt="The underground station concourse" loading="lazy"><figcaption>The underground station concourse (AI-generated, illustrative).</figcaption></figure>
+  </section>
+
+  <section class="block" id="route24">
+    <h2>Route 24 Line and Raynham Park branch</h2>
+    <p>A brand-new, electrified, double-track line. All alignment, speed and time figures are assumptions for this concept.</p>
+    <ul>
+      <li>Widett B3 → twin-bore tunnel south along the I-93 / Southeast Expressway corridor (~6 mi) → elevated or at-grade in the I-93 corridor to the Braintree split and the Route 24 junction in Randolph.</li>
+      <li>Then down the Route 24 corridor (Randolph, Avon, west Brockton, West Bridgewater) to the Bridgewater/Nip station at the Route 24 / Route 104 interchange. Widett to Nip: about 27 route miles.</li>
+      <li>Just south of the Nip station, a flying junction: one pair of tracks branches west on viaduct over the wetland edge to Raynham Park (about 2–3 mi). Raynham trains share the Route 24 tracks Widett–Nip.</li>
+      <li>Top speed 150–186 mph only on the straight Route 24 stretch; slower in the tunnel and near stations. Non-stop times: Widett to Nip about 13–18 min, Widett to Raynham Park about 15–21 min.</li>
+      <li>12 high-speed electric trainsets; a train depot at Raynham Park.</li>
+    </ul>
+    <p>This replaces the v1/early-v2 idea of using the Fairmount/Stoughton corridors.</p>
+    <h3>Raynham Park terminus</h3>
+    <p>Site: the former Raynham-Taunton Greyhound Park, 1958 Broadway (Route 138), Raynham. Current parcel records show about 96 acres (95.75 ac), with about 80 buildable acres*. The proposed (unfunded) South Coast Rail Full Build via Stoughton includes a "Raynham Place" station directly behind Raynham Park on the Dighton &amp; Somerset line, with an 800-ft island platform and 432 parking spaces, so the terminus sits right on the South Coast Rail corridor and could offer a cross-platform link if that station is ever built. Park-and-ride garage, about 2,500 spaces*. No agreement with the owner exists.</p>
+    <h3>Bridgewater / Nip station</h3>
+    <p>Site: at the Route 24 / Route 104 interchange in Bridgewater, by Lake Nippenicket ("the Nip"), a shallow 354-acre lake bordering the Hockomock Swamp. Platforms sit in a widened Route 24 right-of-way; the headhouse and garage (about 2,000 spaces) sit on dry upland at the interchange. Nothing is built on the lake or wetlands. The area is within the Hockomock Swamp Area of Critical Environmental Concern, so MEPA and ACEC review are required.</p>
+    <div class="two-col">
+      <figure class="corridor-map"><img src="img/Widett_v2_Map_06_Route24_Raynham.png" alt="Map v2-6: regional route map with the Raynham Park inset" loading="lazy"><figcaption>Map v2-6: regional route map with the Raynham Park inset.</figcaption></figure>
+      <figure class="corridor-map"><img src="img/Widett_v2_Render_09_Raynham_Park_Terminus.jpg" alt="Raynham Park terminus" loading="lazy"><figcaption>Raynham Park terminus (AI-generated, illustrative).</figcaption></figure>
+    </div>
+    <div class="two-col">
+      <figure class="corridor-map"><img src="img/Widett_v2_Map_06b_Bridgewater_Nip_Station.png" alt="Map v2-6b: Bridgewater / Nip station local site" loading="lazy"><figcaption>Map v2-6b: Bridgewater / Nip station local site.</figcaption></figure>
+      <figure class="corridor-map"><img src="img/Widett_v2_Render_10_Bridgewater_Nip_Station.jpg" alt="Bridgewater / Nip station" loading="lazy"><figcaption>Bridgewater / Nip station (AI-generated, illustrative).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" id="spine">
+    <h2>Ama → Widett Circle Stadium → Walker Memorial / MIT</h2>
+    <p>Added December 26, 2026. The stadium's high-speed platforms become the Boston super-hub of one direct high-speed electric spine linking <strong>Ama</strong>, the western capital at the I-495 / Route 24 interchange (about 41.9468° N, 71.0211° W), with <strong>Walker Memorial / MIT</strong> in Cambridge. Ama is described on the <a href="/governance/#ama">Five-Pillar Governance</a> page.</p>
+    <ol>
+      <li><strong>Ama (I-495 / Route 24)</strong> → the Route 24 corridor to the Bridgewater/Nip station, then the Raynham Park branch.</li>
+      <li><strong>Raynham Park / Raynham Place</strong> → south on the South Coast Rail Phase 2 corridor through the <strong>Fowling Pond under-pond rail tunnel</strong>, then north again on the Phase 2 line (Raynham → Easton → Stoughton) — see <a href="/south-coast-rail/#fowling-pond">the Fowling Pond tunnel</a>.</li>
+      <li>North to the <strong>Widett Circle Stadium super-hub</strong>, where the high-speed platforms sit under the stadium beside the Red Line and commuter rail.</li>
+      <li><strong>South Station</strong>, using the north-pointing tail tracks the proposal reserves for a possible future South Station link.</li>
+      <li>Across the Charles River into Cambridge, to <strong>Walker Memorial / MIT</strong>.</li>
+    </ol>
+    <p>The same corridor carries the upgraded <strong>MBTA Commuter Rail</strong> (25 kV overhead electrification, quiet high-acceleration electric trains, Zoetermeer-style stacked hubs) and connects with the upgraded <strong>Red Line</strong> at the Widett Circle hub and South Station, continuing to Kendall/MIT, steps from Walker Memorial, and Harvard. Details: <a href="/south-coast-rail/#ama-walker-spine">South Coast Rail — Ama → Widett → Walker spine</a>.</p>
+    <div class="callout"><strong>Concept routing.</strong> The proposal's own high-speed line runs Widett → Bridgewater/Nip → Raynham Park. The legs from Ama to the line, through the Fowling Pond tunnel, and from Widett north to South Station and Walker Memorial are a later addition and have no cost or travel-time figures in the proposal.</div>
+    <div class="cta-row">
+      <a class="btn btn-navy" href="/south-coast-rail/#ama-walker-spine">Open the rail spine plan →</a>
+      <a class="btn btn-crimson" href="https://fowlingpond.com/?spot=ama-rail">See the Ama rail hub in 3D/VR ↗</a>
+    </div>
+  </section>
+
+  <section class="block" id="league">
+    <h2>International league</h2>
+    <p>A new American-football league with 8 teams: the US team at Widett (also the league HQ) plus teams in England, Scotland, Germany, Mexico, Brazil, China and Australia. Host cities are candidates only. No partner, stadium or government agreement exists.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Market</th><th>Candidate host cities</th><th>Time zone (vs Boston)</th></tr></thead>
+      <tbody>
+        <tr><td>USA (home + HQ)</td><td>Boston – Widett</td><td>UTC−5</td></tr>
+        <tr><td>England</td><td>London</td><td>+5 h</td></tr>
+        <tr><td>Scotland</td><td>Glasgow or Edinburgh</td><td>+5 h</td></tr>
+        <tr><td>Germany</td><td>Frankfurt, Munich or Berlin</td><td>+6 h</td></tr>
+        <tr><td>Mexico</td><td>Mexico City or Monterrey</td><td>−1 h</td></tr>
+        <tr><td>Brazil</td><td>São Paulo or Rio de Janeiro</td><td>+2 h</td></tr>
+        <tr><td>China</td><td>Shanghai, Beijing or Shenzhen</td><td>+13 h</td></tr>
+        <tr><td>Australia</td><td>Sydney or Melbourne</td><td>+15/16 h</td></tr>
+      </tbody>
+    </table></div>
+    <p>Widett facilities for the league: visiting-team hotel (~400 rooms), 4 international locker suites, a global broadcast center, a league HQ sized for international operations (HQ + broadcast ~350,000 sq ft), a training center, and an international plaza with 8 national fan pavilions.</p>
+    <figure class="corridor-map"><img src="img/Widett_v2_Render_11_International_Match_Day.jpg" alt="International match day at the plaza" loading="lazy"><figcaption>International match day at the plaza (AI-generated, illustrative).</figcaption></figure>
+  </section>
+
+  <section class="block" id="budget">
+    <h2>High-ball budget (deliberately high)</h2>
+    <p>Headline: <strong>$200 billion</strong> in 2026 dollars (about 200 million c), rounded up from the high end of the range. With inflation to the year of spend, the high end is about $268B. Method: base costs from big US and UK projects, then +25% soft costs and +40% (low) / +50% (high) contingency on public and stadium work. Excludes land purchase and financing. 1 c = 8 g of gold = $998.88 at the Nov 15, 2026 spot price of $124.86/g.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Bucket</th><th class="num">Low</th><th class="num">High-ball</th><th class="num">High-ball in c</th></tr></thead>
+      <tbody>
+        <tr><td>Public infrastructure (A)</td><td class="num">$34.6B</td><td class="num">$57.8B</td><td class="num">57.8M c</td></tr>
+        <tr><td>Transit (B + C)</td><td class="num">$47.6B</td><td class="num">$87.8B</td><td class="num">87.8M c</td></tr>
+        <tr><td>Stadium (D)</td><td class="num">$12.9B</td><td class="num">$20.1B</td><td class="num">20.1M c</td></tr>
+        <tr><td>Park (E)</td><td class="num">$1.0B</td><td class="num">$2.2B</td><td class="num">2.3M c</td></tr>
+        <tr><td>League buildings + entertainment (F + G)</td><td class="num">$3.1B</td><td class="num">$6.3B</td><td class="num">6.3M c</td></tr>
+        <tr><td>Private mixed-use + residence + hotel (H)</td><td class="num">$8.9B</td><td class="num">$12.0B</td><td class="num">12.0M c</td></tr>
+        <tr><td>League start-up, travel, FX (non-construction)</td><td class="num">$5.4B</td><td class="num">$12.1B</td><td class="num">12.1M c</td></tr>
+        <tr class="total"><td>Grand total</td><td class="num">$113.6B</td><td class="num">$198.2B</td><td class="num">198.4M c</td></tr>
+        <tr class="total"><td>Headline (deliberately high)</td><td class="num"></td><td class="num">$200B</td><td class="num">200M c</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="corridor-map"><img src="img/Widett_v2_Chart_Budget.png" alt="High-ball budget by group" loading="lazy"><figcaption>High-ball budget by group.</figcaption></figure>
+  </section>
+
+  <section class="block" id="schedule">
+    <h2>Schedule (example)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Phase</th><th class="num">Start (month)</th><th class="num">Length (months)</th></tr></thead>
+      <tbody>
+        <tr><td>Feasibility, MBTA/MassDOT/City/federal deals, anchor tenants</td><td class="num">0</td><td class="num">36</td></tr>
+        <tr><td>League formation (separate track)</td><td class="num">12</td><td class="num">48</td></tr>
+        <tr><td>MEPA + NEPA (FHWA/FTA/FRA) + Article 80 reviews</td><td class="num">24</td><td class="num">72</td></tr>
+        <tr><td>Design: underground rail, highway, stations</td><td class="num">36</td><td class="num">60</td></tr>
+        <tr><td>Design: stadium, park, district, residence</td><td class="num">60</td><td class="num">48</td></tr>
+        <tr><td>Temporary rail yard + utility moves</td><td class="num">84</td><td class="num">48</td></tr>
+        <tr><td>Rail box + Widett station (trains kept running)</td><td class="num">108</td><td class="num">84</td></tr>
+        <tr><td>I-93 tunnel + interchanges</td><td class="num">108</td><td class="num">108</td></tr>
+        <tr><td>Route 24 Line + Raynham branch</td><td class="num">108</td><td class="num">108</td></tr>
+        <tr><td>Stadium (on finished rail box)</td><td class="num">168</td><td class="num">48</td></tr>
+        <tr><td>Park, plaza, entertainment, HQ, residence</td><td class="num">180</td><td class="num">48</td></tr>
+        <tr><td>Apartments, hotels, restaurants (phased)</td><td class="num">180</td><td class="num">96</td></tr>
+      </tbody>
+    </table></div>
+    <p>Example schedule: about 23 years; stadium and rail open around year 18.</p>
+    <figure class="corridor-map"><img src="img/Widett_v2_Chart_Schedule.png" alt="Example schedule chart" loading="lazy"><figcaption>Example schedule.</figcaption></figure>
+    <h3>Approvals</h3>
+    <ul>
+      <li>MEPA (state) and NEPA (federal: FHWA for I-93, FTA/FRA for rail) environmental reviews.</li>
+      <li>MBTA and MassDOT agreements for the rail box, layover yard, station and I-93.</li>
+      <li>Boston Article 80 Large Project Review; zoning changes.</li>
+      <li>FAA review for the ~450-ft arch and towers (Logan flight paths).</li>
+      <li>Route 24 Line: MEPA, ACEC (Hockomock Swamp), wetlands, Army Corps permits; town approvals in Randolph, Avon, Brockton, West Bridgewater, Bridgewater, Raynham.</li>
+    </ul>
+    <p class="small muted">No agreements exist with the MBTA, MassDOT, the NFL, any league, landowner or government. Concept only; not engineering. Design team open to any qualified firm. Renderings are AI-generated concept images, not designs; skylines are approximate.</p>
+  </section>
+
+  <section class="block" id="gallery">
+    <h2>More renderings</h2>
+    <figure class="corridor-map"><img src="img/Widett_v2_Render_05_Entertainment_Plaza_Night.jpg" alt="Entertainment plaza at night" loading="lazy"><figcaption>Entertainment plaza at night (AI-generated, illustrative).</figcaption></figure>
+  </section>
+
+  <section class="block" id="downloads">
+    <h2>Downloads</h2>
+    <div class="cta-row" style="margin-top:0.4rem">
+      <a class="btn btn-primary" href="docs/Widett-Circle-Stadium-v2-Build-Proposal.pdf" download>Build Proposal v2 (PDF, 29 pages)</a>
+      <a class="btn btn-outline" href="docs/Widett-Circle-Stadium-v2-Build-Proposal.docx" download>Build Proposal v2 (Word)</a>
+      <a class="btn btn-outline" href="docs/Widett-Circle-Stadium-v2-One-Page-Summary.pdf" download>One-Page Summary (PDF)</a>
+    </div>
+    <p class="small muted">Prepared by Joshua L. Freeman, independent consultant. Concept by AMOVRVS. November 15, 2026.</p>
+  </section>
+
+  <section class="block" id="explore">
+    <h2>Keep Exploring</h2>
+    <div class="cta-row" style="margin-top:0.4rem">
+      <a class="btn btn-primary" href="/" style="background:#d4aa37;color:#13294b">← Home</a>
+      <a class="btn" href="/south-coast-rail/" style="background:#13294b;color:#fff">South Coast Rail →</a>
+      <a class="btn" href="/governance/#ama" style="background:#13294b;color:#fff">Ama — Five-Pillar Governance →</a>
+      <a class="btn" href="https://fowlingpond.com/walker-proposal/" style="background:#13294b;color:#fff">Walker Memorial Restoration Study →</a>
+      <a class="btn" href="https://fowlingpond.com/?spot=widett-stadium" style="background:#9e1b32;color:#fff">Widett Circle Stadium 3D/VR →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Work:</strong> <a href="https://wampumworld.com">Wampum World</a> — quahog wampum jewelry and craft in Massachusetts.</div>
+    <div><strong>Contact:</strong> <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+  </footer>
+
+</div>
+
+<script src="/search.js" defer></script>
+</body>
+</html>
