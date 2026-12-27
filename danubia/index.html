@@ -110,18 +110,26 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
   display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
   font-size:13px;font-weight:600;border:1px solid rgba(197,155,39,.55);background:rgba(19,41,75,.65);color:#fff;
 }
-button.pill.coord-map,a.coord-map{
-  font:inherit;cursor:pointer;text-decoration:none;
+a.pill,button.pill{
+  font:inherit;cursor:pointer;text-decoration:none;color:#fff;
   -webkit-tap-highlight-color:transparent;
+  min-height:44px;
 }
-button.pill.coord-map{min-height:44px}
-button.pill.coord-map{
+button.pill{
   appearance:none;-webkit-appearance:none;
 }
+a.pill:hover,a.pill:focus-visible,
+button.pill:hover,button.pill:focus-visible,
 button.pill.coord-map:hover,button.pill.coord-map:focus-visible,
 a.coord-map:hover,a.coord-map:focus-visible{
   border-color:var(--gold);background:rgba(197,155,39,.22);outline:none;
   box-shadow:0 0 0 3px rgba(197,155,39,.28);
+}
+a.pill:focus-visible,button.pill:focus-visible{
+  outline:2px solid var(--gold-light);outline-offset:2px;
+}
+.top-btn:focus-visible,.home-btn:focus-visible,.btn-gold:focus-visible,.btn-outline:focus-visible,.nav-btn:focus-visible{
+  outline:2px solid var(--gold-light);outline-offset:2px;
 }
 .coord-map .pin{
   width:13px;height:13px;flex-shrink:0;display:block;
@@ -554,16 +562,16 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         48.0067° N, 17.1605° E
         <span class="map-cue">Map</span>
       </button>
-      <button type="button" class="pill coord-map" data-open-compare title="Compare today with proposed Danubia">Compare Today vs. Danubia</button>
-      <span class="pill">Eastern city of the Diamond</span>
-      <span class="pill">16 × 16 km city plan · 256 km²</span>
-      <span class="pill">5-Layer HQ1000+ Flood Defense</span>
-      <span class="pill">The Danube Bastion · Refined Riverfront Stonework</span>
-      <span class="pill">10-Year European Residence Act</span>
-      <span class="pill">Danube Social Compact · Concept</span>
+      <button type="button" class="pill coord-map" data-open-compare aria-haspopup="dialog" aria-controls="danubiaCompareOverlay" title="Compare today with proposed Danubia">Compare Today vs. Danubia</button>
+      <a class="pill" href="#slide-8" title="Open the Governance slide: Danubia as the Diamond’s eastern administrative city">Eastern city of the Diamond</a>
+      <a class="pill" href="#slide-4" title="Open the Master Plan Floor Plan slide">16 × 16 km city plan · 256 km²</a>
+      <a class="pill" href="#slide-5" title="Open the 5-Layer Flood Defense slide">5-Layer HQ1000+ Flood Defense</a>
+      <a class="pill" href="#slide-6" title="Open the Architecture slide covering The Danube Bastion">The Danube Bastion · Refined Riverfront Stonework</a>
+      <a class="pill" href="#slide-13" title="Open the 10-Year European Residence Act slide">10-Year European Residence Act</a>
+      <a class="pill" href="#slide-15" title="Open the Danube Social Compact concept slide">Danube Social Compact · Concept</a>
     </div>
     <div class="hero-ctas">
-      <button class="btn-gold" onclick="go(1)">Start Presentation →</button>
+      <button type="button" class="btn-gold" id="startPresentationBtn">Start Presentation →</button>
       <button type="button" class="btn-gold btn-compare" data-open-compare>Compare Today vs. Danubia</button>
       <a class="btn-outline" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF (29 pp) ↗</a>
       <a class="btn-outline" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
@@ -1359,7 +1367,7 @@ slides.forEach((s, i) => {
   b.addEventListener('click', () => { exitOverview(); go(i); });
   if (chapNav) chapNav.appendChild(b);
   s.addEventListener('click', (e) => {
-    if (e.target.closest('[data-open-2d-map],[data-open-compare],.btn-share,[data-copy-share]')) return;
+    if (e.target.closest('a,button,input,textarea,select,label,[data-open-2d-map],[data-open-compare],.btn-share,[data-copy-share]')) return;
     if (document.body.classList.contains('overview-mode')) { exitOverview(); go(i); }
   });
 });
@@ -1383,6 +1391,8 @@ function go(n, updateHash = true) {
 
 prevBtn.addEventListener('click', () => go(idx - 1));
 nextBtn.addEventListener('click', () => go(idx + 1));
+const startPresentationBtn = document.getElementById('startPresentationBtn');
+if (startPresentationBtn) startPresentationBtn.addEventListener('click', () => go(1));
 overviewBtn.addEventListener('click', () => {
   const on = document.body.classList.toggle('overview-mode');
   overviewBtn.textContent = on ? 'Close Overview' : 'Overview';
@@ -1692,6 +1702,7 @@ window.addEventListener('resize', syncCompareImageWidth);
 setCompareSplit(50);
 
 function syncHash() {
+  if (document.body.classList.contains('overview-mode')) exitOverview();
   if (location.hash === '#compare') {
     go(0, false);
     openDanubiaCompare();
@@ -1703,7 +1714,10 @@ function syncHash() {
     return;
   }
   const m = location.hash.match(/^#slide-(\d+)$/);
-  if (m) go(parseInt(m[1], 10) - 1, false);
+  if (m) {
+    const n = parseInt(m[1], 10) - 1;
+    go(Number.isFinite(n) ? n : 0, false);
+  }
   else go(0, false);
 }
 addEventListener('hashchange', syncHash);
