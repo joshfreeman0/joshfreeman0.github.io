@@ -1,0 +1,19 @@
+name: Site check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Validate parliament dataset and core pages
+        run: python3 scripts/validate_site.py
