@@ -86,7 +86,7 @@
     fillList(document.getElementById('recentList'), loadList(RECENT_KEY), 'No places visited yet.');
   }
   function renderDiscover() {
-    var origin = selected || { lat: map.getCenter().lat, lon: map.getCenter().lng };
+    var origin = selected || (map ? { lat: map.getCenter().lat, lon: map.getCenter().lng } : HOME);
     var nearby = places.map(function (p) { return { p: p, d: haversine(origin, p) }; })
       .sort(function (a, b) { return a.d - b.d; })
       .filter(function (item) { return !selected || item.p.id !== selected.id; })
@@ -202,6 +202,7 @@
       }
     }
     if (window.JF_ATLAS && window.JF_ATLAS.focus) window.JF_ATLAS.focus(place);
+    document.body.classList.add('place-open');
     document.getElementById('placeCard').classList.add('open');
     document.getElementById('placeName').textContent = place.name;
     document.getElementById('placeSub').textContent = place.subtitle || '';
@@ -217,6 +218,7 @@
     document.getElementById('placeFav').textContent = favs.indexOf(place.id) >= 0 ? 'Saved' : 'Save';
     if (map) drawPins();
     renderDiscover();
+    if (window.JF_ATLAS && window.JF_ATLAS.resize) setTimeout(function () { window.JF_ATLAS.resize(); }, 30);
   }
   window.JF_openPlace = openPlace;
 
