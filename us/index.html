@@ -24,14 +24,14 @@
     --border: #dfd9cc; --pill: #ebe6da; --link: #13294B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 112px; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 148px; }
   body {
     background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     line-height: 1.55; overflow-x: hidden;
   }
   a { color: var(--link); }
-  nav.topnav { position: sticky; top: 0; z-index: 1200; background: rgba(19,41,75,0.98); color: #fff; border-bottom: 2px solid var(--gold); }
+  nav.topnav { position: sticky; top: 0; z-index: 1200; background: #13294b; color: #fff; border-bottom: 2px solid var(--gold); }
   .topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0.4rem clamp(0.75rem, 3.5vw, 2rem); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem 0.6rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
   .brand .diamond { width: 11px; height: 11px; background: #d4aa37; transform: rotate(45deg); display: inline-block; flex: none; }
@@ -49,7 +49,7 @@
   .nav-search.open { display: block; }
   .nav-search .jfs-nav { max-width: none; width: 100%; }
   @media (min-width: 760px) {
-    html { scroll-padding-top: 72px; }
+    html { scroll-padding-top: 76px; }
     .topnav-inner { display: flex; padding-top: 0.5rem; padding-bottom: 0.5rem; }
     .navlinks { display: flex; flex-wrap: wrap; width: auto; margin-left: auto; grid-column: auto; justify-content: flex-end; }
     .navlinks a { padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.86rem; min-height: 40px; }
@@ -124,6 +124,8 @@
   .us-tip { background: rgba(19,41,75,0.92); color: #f7f4ec; border: 1px solid rgba(240,208,120,0.55); border-radius: 8px; font-weight: 700; box-shadow: none; }
   .us-tip::before { border-top-color: rgba(19,41,75,0.92); }
   .leaflet-container { font: inherit; }
+  .leaflet-control-attribution { background: rgba(19,41,75,0.9) !important; color: #d5deea !important; font-size: 10px !important; max-width: calc(100% - 8px); white-space: nowrap; }
+  .leaflet-control-attribution a { color: #f0d078 !important; }
   nav.toc { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.2rem 0 0.2rem; }
   nav.toc a {
     border: 1px solid var(--border); background: var(--card); color: var(--navy);
@@ -273,7 +275,7 @@
       <button type="button" class="place-chip" data-id="honolulu">Honolulu</button>
     </div>
   </section>
-  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri. Street map © OpenStreetMap. This page does not load a 3D scene.</p>
+  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap. This page does not load a 3D scene.</p>
 
   <nav class="toc" aria-label="On this page">
     <a href="#jones-point">Jones Point</a>

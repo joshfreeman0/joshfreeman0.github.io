@@ -15,14 +15,14 @@
     attributionControl: true,
     worldCopyJump: false,
     tap: true
-  });
+  }).setView([38.89315, -77.04073], 11);
 
   var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics',
+    attribution: 'Esri',
     maxZoom: 18
   });
   var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution: '&copy; OpenStreetMap',
     maxZoom: 19
   });
   satellite.addTo(map);
@@ -49,11 +49,13 @@
 
   function shouldLabel(place) {
     var z = map.getZoom();
+    var visible = map.getBounds().pad(-0.08).contains([place.lat, place.lon]);
+    if (!visible) return false;
+    if (z < 5) return false;
     if (place.id === 'jones-point') return true;
     if (selected && selected.id === place.id) return true;
-    if (place.id === 'diamond') return z >= 9;
-    if (place.id === 'capitol') return z >= 10;
-    if (place.id === 'juneau' || place.id === 'honolulu') return z >= 4 && z <= 7;
+    if (place.id === 'diamond') return false;
+    if (place.id === 'capitol') return z >= 12;
     return z >= 6;
   }
 
@@ -63,9 +65,9 @@
       if (!marker) return;
       if (shouldLabel(place)) {
         if (!labels[place.id]) {
-          marker.bindTooltip(place.name, {
+          marker.bindTooltip(place.short || place.name, {
             permanent: true,
-            direction: place.id === 'jones-point' ? 'right' : 'top',
+            direction: place.id === 'jones-point' || place.id === 'capitol' ? 'left' : 'top',
             offset: [0, -8],
             className: 'us-tip',
             opacity: 1
@@ -103,14 +105,15 @@
   }
 
   function showDiamond() {
-    if (reduceMotion) map.fitBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12 });
-    else map.flyToBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12, duration: 0.65 });
+    map.fitBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12 });
   }
 
   function showNation() {
-    var bounds = L.latLngBounds([[24.4, -125.0], [49.5, -66.8]]);
-    if (reduceMotion) map.fitBounds(bounds, { padding: [16, 16] });
-    else map.flyToBounds(bounds, { padding: [16, 16], duration: 0.65 });
+    var phone = window.innerWidth < 760;
+    var center = phone ? [39.5, -96.5] : [39.8, -97.5];
+    var zoom = phone ? 3 : 4;
+    if (reduceMotion) map.setView(center, zoom);
+    else map.flyTo(center, zoom, { duration: 0.65 });
   }
 
   function fillCard(place) {
@@ -150,6 +153,7 @@
   }
 
   places.forEach(function (place) {
+    if (place.id === 'diamond') return;
     var marker = L.circleMarker([place.lat, place.lon], {
       radius: place.kind === 'start' ? 9 : 7,
       color: '#13294b',
@@ -191,12 +195,12 @@
   map.on('zoomend', refreshLabels);
   map.on('moveend', refreshLabels);
 
-  showDiamond();
+  map.fitBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12 });
   var start = places.filter(function (p) { return p.id === 'jones-point'; })[0];
   if (start) openPlace(start, false);
   setTimeout(function () {
     map.invalidateSize();
-    showDiamond();
+    map.fitBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12 });
     refreshLabels();
   }, 120);
 })();

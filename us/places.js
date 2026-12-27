@@ -36,6 +36,7 @@ window.JF_US_PLACES = [
   {
     id: 'capitol',
     name: 'United States Capitol',
+    short: 'Capitol',
     subtitle: 'Seat of Congress in Washington, D.C.',
     lat: 38.8899,
     lon: -77.0091,
@@ -75,6 +76,7 @@ window.JF_US_PLACES = [
   {
     id: 'promontory',
     name: 'Promontory Summit',
+    short: 'Promontory',
     subtitle: 'First transcontinental railroad, 1869',
     lat: 41.6186,
     lon: -112.5475,
@@ -99,6 +101,7 @@ window.JF_US_PLACES = [
   {
     id: 'livermore',
     name: 'National Ignition Facility',
+    short: 'Livermore',
     subtitle: 'Fusion ignition experiment, 2022',
     lat: 37.691,
     lon: -121.706,
@@ -111,6 +114,7 @@ window.JF_US_PLACES = [
   {
     id: 'kennedy',
     name: 'Kennedy Space Center',
+    short: 'Kennedy',
     subtitle: 'Apollo 11 and Artemis I launch site',
     lat: 28.6083,
     lon: -80.6041,
@@ -123,6 +127,7 @@ window.JF_US_PLACES = [
   {
     id: 'vandenberg',
     name: 'Vandenberg Space Force Base',
+    short: 'Vandenberg',
     subtitle: 'West Coast federal launch range',
     lat: 34.742,
     lon: -120.5724,
