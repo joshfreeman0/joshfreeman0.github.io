@@ -36,8 +36,8 @@
   .home-btn { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0.4rem 0.95rem; border-radius: 8px; background: #d9b03c; color: #13294B; font-weight: 800; text-decoration: none; letter-spacing: 0.03em; }
   .home-btn:hover, .home-btn:focus-visible { background: #e6bf52; outline: none; }
   .wrap { width: min(1040px, calc(100% - 2 * clamp(0.85rem, 3.5vw, 2.5rem))); margin: 0 auto; padding: clamp(0.85rem, 2.5vw, 1.75rem) 0 2.4rem; }
-  .fiction { background: #9E1B32; color: #fff; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.95rem; }
-  .fiction strong { display: block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .fiction { background: var(--stripe); color: var(--muted); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 0.4rem 0.7rem; margin-bottom: 0.75rem; font-size: 0.8rem; line-height: 1.4; }
+  .fiction strong { color: var(--ink); font-weight: 700; }
   header.hero { background: linear-gradient(135deg, #13294B 0%, #1d3c68 62%, #2b4c77 100%); color: #f7f4ec; border-radius: 18px; padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid rgba(197,155,39,0.35); box-shadow: 0 12px 30px rgba(19,41,75,0.14); }
   .hero-grid { display: grid; gap: 1rem; }
   .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.4rem; }
@@ -66,6 +66,7 @@
   figure.shot button { display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; line-height: 0; }
   figure.shot img { width: 100%; height: auto; display: block; }
   figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.45; }
+  .hero figcaption { color: #e4ebf3; }
   .hint { font-size: 0.78rem; color: var(--muted); }
   .table-wrap { overflow-x: auto; margin: 0.8rem 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
   table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -114,7 +115,7 @@
 </nav>
 
 <div class="wrap">
-  <p class="fiction"><strong>Fictional alternate history</strong> This page describes an imagined 1998. The American Union, the Amero, and the events below did not happen. The notes and coins are not real currency, and the pictures are AI-generated illustrations, not photographs of real money.</p>
+  <p class="fiction"><strong>Fiction.</strong> This is an imagined 1998. The American Union and the Amero are not real, and the notes and coins are not real currency.</p>
 
   <header class="hero">
     <div class="hero-grid">
@@ -154,7 +155,7 @@
     <p class="intro">In this story the Union is America’s answer to the coming European Union, not a new name for the United States alone.</p>
     <p>A treaty in 1996 founds the American Union. The currency launches on January 1, 1998. The founding members are the United States, Canada, and Mexico. Puerto Rico, Guam, and the U.S. Virgin Islands join automatically. Panama and Costa Rica wait on a list.</p>
     <p>It is not one country. Each member keeps its own president or prime minister, its own flag, and its own army. What they share is a single currency, the Amero, issued by the American Union Treasury in Washington, D.C., and one central bank that sets interest rates in place of the Federal Reserve, the Bank of Canada, and Banxico. Common trade rules make NAFTA permanent and enforceable. Open borders for work begin in 2000: a Canadian can take a job in Texas without a visa, and a Mexican can take a job in Toronto the same way.</p>
-    <p>Canada gives up the Canadian dollar, Mexico gives up the peso, and the United States gives up the dollar. Nobody keeps the old unit, which is the only bargain the other two would accept. In the real world the Amero lived as a 2000s conspiracy theory. In this 1998, Clinton, Chrétien, and Zedillo actually sign, so the euro will not become the world’s first currency.</p>
+    <p>Canada gives up the Canadian dollar, Mexico gives up the peso, and the United States gives up the dollar. Nobody keeps the old unit, which is the only bargain the other two would accept. In the real world the Amero lived as a 2000s conspiracy theory. In this 1998, Clinton, Chrétien, and Zedillo actually sign, so the euro will not become the world’s number-one currency.</p>
     <div class="cards">
       <div class="card"><h3>Founded 1996</h3><p>Treaty first, cash later. The Union exists on paper for two years before the Amero reaches a till.</p></div>
       <div class="card"><h3>Three members</h3><p>United States, Canada, and Mexico, each still a country of its own.</p></div>
@@ -307,32 +308,32 @@
       <button type="button" data-full="img/euro-launch.webp" data-caption="Fictional newspaper front page: Euro launches, Amero holds, January 1999. Tap or click to close.">
         <img src="img/euro-launch.webp" width="1026" height="907" alt="Fictional Global Herald front page from January 2, 1999, with the headline Euro Launches, Amero Holds" loading="lazy" decoding="async">
       </button>
-      <figcaption>A fictional front page for the euro launch, January 1999. This picture was cropped from a screenshot, so it is softer than the currency art. Tap to enlarge.</figcaption>
+      <figcaption>A fictional front page for the euro launch, January 1999. Tap to enlarge.</figcaption>
     </figure>
 
     <h3>December 31, 1999 — Y2K cash hoarding</h3>
-    <p>By the last night of 1999 a rumor has taken hold. People become convinced that bank computers will reset to 1900 and erase accounts, that the new plastic Amero bills contain a chip that expires at midnight, and that A1 gold-colored coins are the only real money that will still work. Half the country hoards A1 coins and A5 bills because they think the plastic notes have a chip. The notes do not.</p>
+    <p>By the last night of 1999 a rumor has taken hold. People become convinced that bank computers will reset to 1900 and erase accounts, that the new plastic Amero bills contain a chip that expires at midnight, and that A1 gold-colored coins are the only real money that will still work. Half the country hoards A1 coins and A5 bills. The notes do not contain a chip.</p>
     <p>None of the fears are true. The line outside the bank at 11 p.m. does not care.</p>
     <figure class="shot">
       <button type="button" data-full="img/y2k-hoarding.webp" data-caption="Fictional Y2K cash hoarding scene, December 31, 1999. Tap or click to close.">
         <img src="img/y2k-hoarding.webp" width="1026" height="769" alt="Fictional night scene of people lining up at an ATM and stocking cash and supplies on December 31, 1999" loading="lazy" decoding="async">
       </button>
-      <figcaption>December 31, 1999: a fictional Y2K cash panic. This picture was cropped from a screenshot and is lower resolution. Tap to enlarge.</figcaption>
+      <figcaption>December 31, 1999: a fictional Y2K cash panic. Tap to enlarge.</figcaption>
     </figure>
   </section>
 
   <section class="block" id="real-1998">
     <h2>The real 1998 U.S. dollar, for comparison</h2>
-    <p class="intro">The opening of this project asked what money actually felt like in 1998, before any Union or Amero. That real system is the baseline the fiction replaces.</p>
+    <p class="intro">This section describes the real United States dollar as people used it in 1998, so the imagined Amero can be compared with the money that was actually in circulation.</p>
     <p>In the real United States of 1998, cash covers almost everything under $20, checks pay the bills, and the quarter is the coin that matters. There are no apps and no tap-to-pay. A purchase has to work from a wallet, a vending machine, and a payphone.</p>
     <h3>Real coins</h3>
     <ul class="plain">
       <li><strong>1¢ penny.</strong> Copper, Lincoln. Awkward for exact change, and still required.</li>
       <li><strong>5¢ nickel.</strong> Jefferson.</li>
       <li><strong>10¢ dime.</strong> Roosevelt. The smallest coin.</li>
-      <li><strong>25¢ quarter.</strong> Washington, with a different state on the back about every 10 weeks. The most important coin in the country.</li>
+      <li><strong>25¢ quarter.</strong> Washington, with the eagle on the back. The state quarters begin in 1999. The most important coin in the country.</li>
       <li><strong>50¢ half dollar.</strong> Kennedy. Rarely spent; mostly collectors and casinos.</li>
-      <li><strong>$1 coin.</strong> The gold-colored Sacagawea dollar is due the next year, meant to replace the Susan B. Anthony dollar. Few people expect to use it.</li>
+      <li><strong>$1 coin.</strong> Susan B. Anthony. The gold-colored Sacagawea dollar arrives in 2000, meant to replace it. Few people use the dollar coin.</li>
     </ul>
     <h3>Real bills</h3>
     <ul class="plain">
