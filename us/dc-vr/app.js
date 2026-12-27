@@ -2,15 +2,16 @@ import * as THREE from 'three';
 import { OrbitControls } from '../../vr/lib/OrbitControls.js';
 import { VRButton } from '../../vr/lib/VRButton.js';
 import { installAlwaysVrButton } from '../../vr/vr-button.js?v=vrbtn2';
-import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic3';
+import { buildStateBallroom, buildFederalDiamondAndMarkers, buildJonesPointReconstruction, buildBoundaryMarkerMuseum, DIAMOND_HALF_DIAGONAL_M } from './expansion.js?v=jpcivic10';
+import { loadSatelliteGround } from './imagery.js?v=sat7';
 
 // Real 1791 geography, in meters, with the Diamond center at the origin.
 // +X is east and +Z is south. Building models stay at walkable meter scale.
 const GEO = {
-  whiteHouse: { x: 370, z: -510 },
-  monument: { x: 478, z: 402 },
-  lincoln: { x: -812, z: 426 },
-  capitol: { x: 2755, z: 353 },
+  whiteHouse: { x: 352, z: -536 },
+  monument: { x: 461, z: 374 },
+  lincoln: { x: -832, z: 397 },
+  capitol: { x: 2736, z: 323 },
 };
 const WH_DX = GEO.whiteHouse.x - 0;
 const WH_DZ = GEO.whiteHouse.z - (-140);
@@ -33,9 +34,9 @@ if (window.innerWidth > 768) infoEl.classList.remove('hide');
 // ---------------------------------------------------------------------------
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bc7eb);
-scene.fog = new THREE.FogExp2(0xcde0f2, 0.000011);
+scene.fog = new THREE.FogExp2(0xcde0f2, 0.000004);
 
-const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 52000);
+const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.4, 140000);
 const rig = new THREE.Group();
 rig.add(camera);
 scene.add(rig);
@@ -45,9 +46,10 @@ const renderer = new THREE.WebGLRenderer({
   powerPreference: 'high-performance',
   logarithmicDepthBuffer: true,
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const MOBILE = window.innerWidth < 760 || /iPhone|iPad|Android/i.test(navigator.userAgent);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !MOBILE;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -63,7 +65,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.07;
 controls.maxPolarAngle = Math.PI * 0.495;
 controls.minDistance = 1.2;
-controls.maxDistance = 24000;
+controls.maxDistance = 90000;
 
 // ---------------------------------------------------------------------------
 // Procedural Architectural Textures
@@ -966,16 +968,16 @@ obLower.castShadow = true; obLower.receiveShadow = true;
 monGroup.add(obLower);
 
 // Obelisk Upper 2/3 (brighter Maryland marble)
-const obUpper = new THREE.Mesh(new THREE.CylinderGeometry(4.95, 7.0, 62, 4), MAT.marble);
+const obUpper = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 7.0, 124, 4), MAT.marble);
 obUpper.rotation.y = Math.PI / 4;
-obUpper.position.y = 33.2 + 31;
+obUpper.position.y = 33.2 + 62;
 obUpper.castShadow = true; obUpper.receiveShadow = true;
 monGroup.add(obUpper);
 
 // Pyramidion Apex (top 12m)
-const obTip = new THREE.Mesh(new THREE.ConeGeometry(4.95, 12.5, 4), MAT.marble);
+const obTip = new THREE.Mesh(new THREE.ConeGeometry(3.4, 16.8, 4), MAT.marble);
 obTip.rotation.y = Math.PI / 4;
-obTip.position.y = 95.2 + 6.25;
+obTip.position.y = 157.2 + 8.4;
 obTip.castShadow = true;
 monGroup.add(obTip);
 
@@ -1265,6 +1267,91 @@ addFloodLight(GEO.lincoln.x + 14, 18, GEO.lincoln.z, 0xffe9c7, 0, 110);   // Lin
 // ---------------------------------------------------------------------------
 const diamondData = buildFederalDiamondAndMarkers(THREE, world, MAT, { box });
 const jonesPoint = buildJonesPointReconstruction(THREE, world, MAT, { box, makeColumn, makePediment, makeFlagpole, addLampPost, addFloodLight });
+buildBoundaryMarkerMuseum(THREE, world, MAT, { box, makeColumn, makePediment, addFloodLight });
+capGroup.scale.set(1.55, 1, 1.45);
+
+const aerialLabels = new THREE.Group();
+aerialLabels.name = 'aerial-labels';
+world.add(aerialLabels);
+function addAerialLabel(text, x, z) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(19,41,75,0.88)';
+  g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = '#d4af37';
+  g.lineWidth = 8;
+  g.strokeRect(6, 6, 500, 116);
+  g.fillStyle = '#f7f4ec';
+  g.font = 'bold 42px Georgia, serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, 256, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  sprite.position.set(x, 420, z);
+  sprite.scale.set(980, 245, 1);
+  aerialLabels.add(sprite);
+}
+aerialLabels.visible = false;
+
+const aerialLabelRoot = document.getElementById('aerial-labels');
+const AERIAL_MARKS = [
+  ['White House', GEO.whiteHouse.x, GEO.whiteHouse.z],
+  ['Washington Monument', GEO.monument.x, GEO.monument.z],
+  ['Lincoln Memorial', GEO.lincoln.x, GEO.lincoln.z],
+  ['U.S. Capitol', GEO.capitol.x, GEO.capitol.z],
+  ['National Mall', (GEO.lincoln.x + GEO.capitol.x) / 2, GEO.monument.z],
+  ['Jones Point', 0, DIAMOND_HALF_DIAGONAL_M],
+  ['Marker Museum', -62, DIAMOND_HALF_DIAGONAL_M - 40],
+];
+const aerialLabelEls = AERIAL_MARKS.map(([text]) => {
+  const el = document.createElement('div');
+  el.className = 'aerial-label';
+  el.textContent = text;
+  if (aerialLabelRoot) aerialLabelRoot.appendChild(el);
+  return el;
+});
+const _labelPos = new THREE.Vector3();
+function updateAerialLabels() {
+  if (!aerialLabelRoot) return;
+  const show = currentSpot === 'diamond' && !renderer.xr.isPresenting;
+  aerialLabelRoot.hidden = !show;
+  if (!show) return;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  AERIAL_MARKS.forEach((mark, i) => {
+    _labelPos.set(mark[1], 8, mark[2]).project(camera);
+    const el = aerialLabelEls[i];
+    const visible = _labelPos.z > -1 && _labelPos.z < 1;
+    el.hidden = !visible;
+    if (!visible) return;
+    const x = (_labelPos.x * 0.5 + 0.5) * w;
+    const y = (-_labelPos.y * 0.5 + 0.5) * h;
+    el.style.transform = 'translate(-50%, -120%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+  });
+}
+
+let satelliteDetail = null;
+loadSatelliteGround(THREE).then((sat) => {
+  world.add(sat.mesh);
+  ground.visible = false;
+  diamondData.group.traverse((obj) => {
+    if (obj.name === 'crude-potomac' || obj.name === 'virginia-wash') obj.visible = false;
+  });
+  jonesPoint.traverse((obj) => {
+    if (obj.name === 'jones-point-water' || obj.name === 'jones-point-bridge' || obj.name === 'jones-point-harbor' || obj.name === 'jones-point-foam') obj.visible = false;
+  });
+  const credit = document.getElementById('imagery-credit');
+  if (credit) credit.textContent = sat.attribution;
+  satelliteDetail = sat.updateDetail;
+  window.__DC_IMAGERY__ = sat.source;
+  window.__DC_SAT_GROUP__ = sat.mesh;
+}).catch(() => {
+  const credit = document.getElementById('imagery-credit');
+  if (credit) credit.textContent = 'Satellite imagery unavailable';
+});
 
 // ---------------------------------------------------------------------------
 // 9. CAMERA PRESETS & TELEPORT SPOTS
@@ -1272,9 +1359,9 @@ const jonesPoint = buildJonesPointReconstruction(THREE, world, MAT, { box, makeC
 const SPOTS = {
   'jones-point': {
     label: 'Jones Point',
-    pos: [-8, 7.4, DIAMOND_HALF_DIAGONAL_M - 68],
-    target: [4.5, 3.3, DIAMOND_HALF_DIAGONAL_M + 6],
-    vrPos: [0, 1.6, DIAMOND_HALF_DIAGONAL_M - 18],
+    pos: [0.4, 5.4, DIAMOND_HALF_DIAGONAL_M - 24],
+    target: [0, 3.4, DIAMOND_HALF_DIAGONAL_M + 10],
+    vrPos: [0, 1.6, DIAMOND_HALF_DIAGONAL_M - 9],
     vrYaw: Math.PI,
   },
   whitehouse: {
@@ -1333,17 +1420,24 @@ const SPOTS = {
     vrPos: [GEO.capitol.x - 67, 0, GEO.capitol.z],
     vrYaw: -Math.PI / 2,
   },
+  'marker-museum': {
+    label: 'Marker Museum',
+    pos: [-62, 4.2, DIAMOND_HALF_DIAGONAL_M - 28],
+    target: [-62, 3.2, DIAMOND_HALF_DIAGONAL_M - 40],
+    vrPos: [-62, 1.0, DIAMOND_HALF_DIAGONAL_M - 30],
+    vrYaw: 0,
+  },
   diamond: {
     label: 'The Diamond',
-    pos: [200, 29200, 2600],
-    target: [0, 0, -400],
+    pos: [0, 42000, 9000],
+    target: [0, 0, 0],
     vrPos: [-1800, 7200, 2400],
     vrYaw: -0.2,
   },
   aerial: {
     label: 'Aerial DC',
-    pos: [GEO.monument.x - 420, 280, GEO.monument.z + 520],
-    target: [GEO.monument.x + 80, 12, GEO.monument.z - 40],
+    pos: [GEO.monument.x - 180, 980, GEO.monument.z + 760],
+    target: [GEO.monument.x + 40, 8, GEO.monument.z - 20],
     vrPos: [GEO.monument.x - 180, 140, GEO.monument.z + 220],
     vrYaw: -0.35,
   },
@@ -1351,18 +1445,30 @@ const SPOTS = {
 const SPOT_ALIASES = {
   'virginia-return': 'diamond',
   'state-ballroom': 'ballroom',
-  'museum': 'jones-point',
-  'marker-museum': 'jones-point',
+  'museum': 'marker-museum',
   'south-marker': 'jones-point',
   'ballroom-exterior': 'ballroom-ext',
 };
 const SPOT_KEYS = Object.keys(SPOTS);
 let currentSpot = 'jones-point';
 
+function frameDiamondSpot() {
+  const aspect = Math.max(0.35, window.innerWidth / Math.max(1, window.innerHeight));
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+  const span = DIAMOND_HALF_DIAGONAL_M * 2 * 1.22;
+  const byWidth = (span / 2) / Math.tan(hFov / 2);
+  const byHeight = (span / 2) / Math.tan(vFov / 2);
+  const height = Math.min(78000, Math.max(byWidth, byHeight) * 1.04);
+  SPOTS.diamond.pos = [0, height, height * 0.16];
+  SPOTS.diamond.target = [0, 0, 0];
+}
+
 function goToSpot(key) {
   const resolved = SPOT_ALIASES[key] || key;
   const s = SPOTS[resolved] || SPOTS['jones-point'];
   currentSpot = SPOTS[resolved] ? resolved : 'jones-point';
+  if (currentSpot === 'diamond') frameDiamondSpot();
   if (renderer.xr.isPresenting) {
     rig.position.set(s.vrPos[0], s.vrPos[1], s.vrPos[2]);
     rig.rotation.y = s.vrYaw;
@@ -1374,6 +1480,9 @@ function goToSpot(key) {
     controls.target.set(s.target[0], s.target[1], s.target[2]);
     controls.update();
   }
+  aerialLabels.visible = false;
+  updateAerialLabels();
+  if (currentSpot === 'diamond' && window.innerWidth < 760) infoEl.classList.add('hide');
   document.querySelectorAll('#hud button[data-spot]').forEach((b) => {
     b.classList.toggle('active', b.dataset.spot === currentSpot);
   });
@@ -1775,8 +1884,9 @@ function resizeRenderer() {
   lastViewH = h;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2));
   renderer.setSize(w, h, false);
+  if (currentSpot === 'diamond') goToSpot('diamond');
 }
 let resizeTimer = 0;
 function scheduleResize() {
@@ -1843,7 +1953,7 @@ renderer.setAnimationLoop(() => {
       camera.position.addScaledVector(_right, mx * sp);
       camera.position.y += vy * (fast ? 40 : 16) * dt;
       if (camera.position.y < 1.2) camera.position.y = 1.2;
-      if (camera.position.y > 20000) camera.position.y = 20000;
+      if (camera.position.y > 80000) camera.position.y = 80000;
     } else {
       // Desktop WASD / Arrow walk
       const moveSpeed = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 32 : 14) * dt;
@@ -1868,8 +1978,14 @@ renderer.setAnimationLoop(() => {
     }
   }
 
+  if (satelliteDetail && !renderer.xr.isPresenting) {
+    const cam = camera.getWorldPosition(new THREE.Vector3());
+    satelliteDetail(cam.x, cam.z, cam.y);
+  }
+
+  updateAerialLabels();
   renderer.render(scene, camera);
 });
 
 // Expose simple debug handle for automated verification
-window.__DC_VR__ = { goToSpot, applyLightMode, setFlyMode, isFlying: () => flyMode, camPos: () => camera.getWorldPosition(new THREE.Vector3()).toArray(), camDir: () => camera.getWorldDirection(new THREE.Vector3()).toArray(), rigPos: () => rig.position.toArray(), SPOTS, markerCount: diamondData.markers.length, markers: diamondData.markers };
+window.__DC_VR__ = { goToSpot, applyLightMode, setFlyMode, isFlying: () => flyMode, camPos: () => camera.getWorldPosition(new THREE.Vector3()).toArray(), camDir: () => camera.getWorldDirection(new THREE.Vector3()).toArray(), rigPos: () => rig.position.toArray(), SPOTS, markerCount: diamondData.markers.length, markers: diamondData.markers, setCam: (p, t) => { camera.position.set(p[0], p[1], p[2]); controls.target.set(t[0], t[1], t[2]); controls.update(); } };

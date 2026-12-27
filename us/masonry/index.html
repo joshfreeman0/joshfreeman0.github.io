@@ -22,12 +22,32 @@
   html { -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.65; overflow-x: hidden; }
   a { color: var(--link); }
-  .topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.97); color: #fff; border-bottom: 2px solid var(--gold); }
-  .topnav-inner { max-width: 980px; margin: 0 auto; padding: 0.55rem clamp(0.85rem, 3.5vw, 2rem); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; }
+  nav.topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.98); color: #fff; border-bottom: 2px solid var(--gold); }
+  .topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0.4rem clamp(0.75rem, 3.5vw, 2rem); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem 0.6rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
   .brand .diamond { width: 11px; height: 11px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
-  .navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-left: auto; }
-  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); min-height: 40px; display: inline-flex; align-items: center; }
+  .search-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .search-toggle svg { width: 19px; height: 19px; }
+  .search-toggle:hover, .search-toggle[aria-expanded="true"] { background: rgba(255,255,255,0.14); }
+  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.32rem; width: 100%; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.28rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 36px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; }
+  .navlinks a:hover { background: rgba(255,255,255,0.14); }
+  .navlinks a[aria-current="page"] { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); }
+  .navlinks a[href="/us/"] { background: rgba(217,176,60,0.18); border-color: rgba(240,208,120,0.7); color: #f6df98; }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  .nav-search { display: none; max-width: 1040px; margin: 0 auto; padding: 0 clamp(0.75rem, 3.5vw, 2rem) 0.6rem; }
+  .nav-search.open { display: block; }
+  .nav-search .jfs-nav { max-width: none; width: 100%; }
+  @media (min-width: 761px) {
+    .topnav-inner { display: flex; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .navlinks { display: flex; flex-wrap: wrap; width: auto; margin-left: auto; grid-column: auto; justify-content: flex-end; }
+    .navlinks a { padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.86rem; min-height: 40px; }
+    .nav-long { display: inline; }
+    .nav-short { display: none; }
+    .nav-search.open { display: flex; justify-content: flex-end; }
+    .nav-search .jfs-nav { max-width: 460px; }
+  }
   .wrap { max-width: 980px; margin: 0 auto; padding: clamp(1rem, 3.5vw, 2rem); }
   .backlink { display: inline-flex; align-items: center; margin-bottom: 0.75rem; color: var(--navy); font-weight: 600; text-decoration: none; min-height: 40px; }
   article, .map-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.15rem, 3vw, 1.8rem); box-shadow: 0 4px 14px rgba(19,41,75,0.05); }
@@ -48,10 +68,13 @@
   #masonry-map .node circle { fill: #13294b; stroke: #fff; stroke-width: 1.4; }
   #masonry-map .node.focus circle { fill: #9e1b32; }
   #masonry-map .node.on circle { fill: #c59b27; }
-  #masonry-map .node text { font-size: 11px; fill: #13294b; paint-order: stroke; stroke: #f7f4ec; stroke-width: 3px; }
+  #masonry-map .node text { font-size: 22px; fill: #13294b; paint-order: stroke; stroke: #f7f4ec; stroke-width: 5px; }
   #map-detail { margin-top: 0.8rem; padding: 0.8rem 0.9rem; background: #f7f4ec; border-radius: 10px; border: 1px solid var(--border); }
   #map-detail b { display: block; color: var(--navy); }
   #map-detail span { color: var(--muted); font-size: 0.9rem; }
+  .map-views { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+  .map-views button { border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 999px; padding: 0.4rem 0.75rem; font: inherit; font-size: 0.85rem; font-weight: 600; min-height: 40px; cursor: pointer; }
+  .map-views button.on { background: var(--navy); color: #fff; }
   #map-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
   #map-picks button { border: 1px solid var(--border); background: #fff; color: var(--navy); border-radius: 999px; padding: 0.4rem 0.7rem; font: inherit; font-size: 0.82rem; font-weight: 600; min-height: 40px; cursor: pointer; }
   #map-picks button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -60,7 +83,7 @@
   footer { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
   footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
   @media (max-width: 700px) {
-    #masonry-map .node text { display: none; }
+    #masonry-map .node text { display: block; font-size: 42px; }
     #masonry-map .node circle:last-of-type { r: 8; }
     .navlinks { width: 100%; margin-left: 0; }
   }
@@ -77,11 +100,20 @@
 <nav class="topnav" aria-label="Site navigation">
   <div class="topnav-inner">
     <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
     <div class="navlinks">
-      <a href="/us/">United States</a>
-      <a href="/us/south-cornerstone/">South cornerstone</a>
-      <a href="/us/vr/">United States VR</a>
+      <a href="/">Home</a>
+      <a href="/us/" aria-current="page">United States</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/shop/">Shop</a>
+      <a href="/vr/?spot=world"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
+      <a href="/projects/">Projects</a>
     </div>
+  </div>
+  <div class="nav-search" id="navSearch">
+    <div data-site-search="nav"></div>
   </div>
 </nav>
 
@@ -123,7 +155,7 @@
     <p>Solomon's Lodge No. 1 in Savannah was organized in February 1734 by James Oglethorpe and James Lacey. Published accounts give both 10 February and 21 February. The lodge claims to be the oldest continuously operating English-constituted lodge in the Western Hemisphere. St. John's Lodge in Portsmouth, New Hampshire, makes a similar claim. Its own history and the Grand Lodge of New Hampshire date its constitution to 1736; some older references give 1734.</p>
     <h3>Charleston</h3>
     <p>Solomon's Lodge No. 1 in Charleston is dated to 1735. A Charleston newspaper notice of a lodge meeting is from October 1736, so the warrant year and the first public notice are not the same date.</p>
-    <h3>Earliest surviving American lodges</h3>
+    <h3>Earliest American lodges</h3>
     <ol>
       <li>St. John's Lodge, Philadelphia — records from 24 June 1731; not shown to have held a charter.</li>
       <li>St. John's Lodge, Boston — constituted 30 July 1733; first called First Lodge.</li>
@@ -144,8 +176,13 @@
 
   <section class="map-card" id="map">
     <h2>Map of the network</h2>
-    <p>Tap a point for the founding date and a short note. The crimson line follows the charter path from London through Philadelphia to Alexandria and Jones Point. Other lines show selected charter connections. Labels hide on a narrow phone screen; the point list below the map remains usable.</p>
-    <svg id="masonry-map" viewBox="0 0 1000 500" role="img" aria-label="World map of Masonic grand lodges and early lodges"></svg>
+    <p>Tap a point for the founding date and a short note. The crimson line follows the documented warrant path recited for Lodge No. 39 at Alexandria. Other lines are charters named in the notes. Use the views for Europe and the American East Coast when points sit close together.</p>
+    <div class="map-views">
+      <button type="button" data-mapview="world" class="on">World</button>
+      <button type="button" data-mapview="europe">British Isles and Europe</button>
+      <button type="button" data-mapview="east">American East Coast</button>
+    </div>
+    <svg id="masonry-map" viewBox="0 0 1000 520" role="img" aria-label="World map of Masonic grand lodges and early lodges"></svg>
     <div id="map-detail" aria-live="polite"></div>
     <div id="map-picks" aria-label="Choose a place on the map"></div>
     <p class="note"><span class="legend">Crimson line:</span> London Antients to the Pennsylvania Antients, then Lodge No. 39 at Alexandria, then Jones Point.</p>
@@ -185,7 +222,24 @@
     <a href="/us/">← United States</a> · <a href="/">joshfreeman.org</a>
   </footer>
 </div>
-<script src="./map.js?v=map2"></script>
+<script src="./map.js?v=map7"></script>
+<script>
+(function(){
+  var t = document.getElementById('searchToggle'), p = document.getElementById('navSearch');
+  if (!t || !p) return;
+  function setOpen(o){
+    p.classList.toggle('open', o);
+    t.setAttribute('aria-expanded', o ? 'true' : 'false');
+    var i = p.querySelector('input');
+    if (o && i) { i.focus(); }
+  }
+  t.addEventListener('click', function(){ setOpen(!p.classList.contains('open')); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && p.classList.contains('open')) { setOpen(false); t.focus(); }
+    if (e.key === '/' && !p.classList.contains('open')) { var a = document.activeElement, n = a && a.tagName; if (n !== 'INPUT' && n !== 'TEXTAREA') setOpen(true); }
+  });
+})();
+</script>
 <script src="/search.js" defer></script>
 </body>
 </html>

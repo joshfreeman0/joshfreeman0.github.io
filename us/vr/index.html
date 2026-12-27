@@ -14,15 +14,19 @@
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#b9d4ec;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none}
 canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #info{position:fixed;top:12px;left:12px;max-width:min(360px,calc(100% - 24px));background:rgba(250,248,243,.94);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;z-index:4}
-#info h1{font-family:Georgia,serif;font-size:17px;margin:0 0 6px;color:#14263f}
+#info h1{font-family:Georgia,serif;font-size:17px;margin:0 0 6px;padding-right:28px;color:#14263f}
 #info p{margin:0 0 8px}
 #info a{color:#1d4268;font-weight:600;text-decoration:none}
+#info-toggle{position:absolute;top:8px;right:8px;border:0;background:none;font-size:16px;color:#14263f;cursor:pointer}
+#info.collapsed{width:42px;height:42px;padding:0;border-radius:50%;overflow:hidden}
+#info.collapsed h1,#info.collapsed #info-body{display:none}
+#info.collapsed #info-toggle{position:static;width:42px;height:42px}
 #hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(52px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:4}
 #VRButton{bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important}
 #hud button,#hud a{border:0;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:600;background:rgba(20,38,63,.88);color:#f9f7f2;text-decoration:none;min-height:40px}
 #hud a.back{background:rgba(250,248,243,.94);color:#14263f}
 #hud button.active{background:#c59b27;color:#11223a}
-#radar{display:none;position:fixed;top:12px;right:12px;max-width:min(340px,calc(100% - 24px));background:rgba(250,248,243,.95);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;z-index:5}
+#radar{display:none;position:fixed;top:64px;right:12px;max-width:min(340px,calc(100% - 24px));max-height:calc(100vh - 180px);overflow:auto;background:rgba(250,248,243,.95);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;z-index:5}
 #radar.open{display:block}
 #radar h2{font-family:Georgia,serif;font-size:16px;margin:0 0 6px;color:#14263f}
 #radar p{margin:0 0 8px}
@@ -30,21 +34,28 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #radar .note{font-size:12px;color:#4a5a6a}
 #radar button{border:0;background:none;color:#1d4268;font-weight:600;cursor:pointer;padding:0}
 #radar a{color:#1d4268;font-weight:600}
+#scene-back{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:6px}
+#scene-back a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:18px;background:rgba(250,248,243,.94);color:#14263f;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 #status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(250,248,243,.94);padding:10px 16px;border-radius:10px;font-weight:600;color:#14263f;z-index:6}
 #status:empty{display:none}
-@media (max-width:640px){#info{font-size:12px;max-width:calc(100% - 88px)}#hud button,#hud a{font-size:12px;padding:7px 10px}}
+@media (max-width:640px){#info{font-size:12px;max-width:calc(100% - 24px)}#hud button,#hud a{font-size:12px;padding:7px 10px}#radar{top:62px;right:8px;left:8px;max-width:none}}
 </style>
 </head>
 <body>
 <div id="info">
+  <button id="info-toggle" type="button" aria-label="Toggle introduction">ⓘ</button>
   <h1>United States</h1>
-  <p>This starter view opens at Jones Point, the south corner of the Diamond. A new classical marker stands outdoors under an open-air pavilion, with the lighthouse set well inland and the Potomac beyond. The weathered stone nearby is the 1794 replacement cornerstone.</p>
-  <p>A 1937 account says the original 1791 ceremonial stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. A ground-penetrating radar survey is proposed as a way to search for it without disturbing graves. This is a proposal only.</p>
-  <p><a href="/us/south-cornerstone/">South cornerstone history</a> · <a href="/us/masonry/">Freemasonry history</a> · <a href="/us/">← United States</a> · <a href="/us/dc-vr/">Washington, D.C. model</a></p>
+  <div id="info-body">
+    <p>This starter view opens at Jones Point, the south corner of the Diamond. A new classical marker stands outdoors under an open-air pavilion, with the lighthouse set well inland and the Potomac beyond.</p>
+    <p>A 1937 account says the original 1791 ceremonial stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. A ground-penetrating radar survey is proposed as a way to search for it without disturbing graves. This is a proposal only.</p>
+    <p><a href="/us/south-cornerstone/">South cornerstone history</a> · <a href="/us/masonry/">Freemasonry history</a> · <a href="/us/">← United States</a> · <a href="/us/dc-vr/">Washington, D.C. model</a></p>
+  </div>
 </div>
+<nav id="scene-back" aria-label="Leave the model"><a href="/us/">United States</a><a href="/">Home</a></nav>
 <div id="status">Opening Jones Point…</div>
 <div id="hud">
   <a class="back" href="/us/">← United States</a>
+  <a class="back" href="/">Home</a>
   <button data-view="jones" class="active">Jones Point</button>
   <button id="radarbtn" type="button">Radar survey</button>
   <button data-view="diamond">The Diamond</button>
@@ -53,12 +64,12 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="radar" hidden>
   <h2>Proposed radar survey</h2>
   <canvas id="radar-plan" width="320" height="180" aria-label="Simple plan of a proposed ground-penetrating radar survey along a cemetery fence"></canvas>
-  <p>A 1937 account says the original 1791 ceremonial south cornerstone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The weathered stone at Jones Point is the 1794 replacement cornerstone.</p>
+  <p>A 1937 account says the original 1791 ceremonial south cornerstone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The weathered stone kept from Jones Point is the 1794 replacement cornerstone.</p>
   <p>A ground-penetrating radar survey is proposed as a way to search for that original stone along the fence line without disturbing graves. This is a proposal, not a completed search.</p>
   <p class="note">The small plan shows only a fence line and a proposed survey strip. It does not depict graves.</p>
   <p><a href="/us/south-cornerstone/">Read the cornerstone history</a></p>
   <button type="button" id="radar-close">Close</button>
 </div>
-<script type="module" src="./app.js?v=usvr12"></script>
+<script type="module" src="./app.js?v=usvr17"></script>
 </body>
 </html>

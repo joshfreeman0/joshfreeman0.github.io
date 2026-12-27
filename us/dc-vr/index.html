@@ -13,6 +13,7 @@
 <meta property="og:description" content="Explore the White House, new classical State Ballroom, Oval Office, the Diamond, and Jones Point in 3D or WebXR VR.">
 <meta property="og:url" content="https://joshfreeman.org/us/dc-vr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314263f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23f4f1ea'%3EDC%3C/text%3E%3C/svg%3E">
+<script src="../../art/vr/w3d/gk.js"></script>
 <script type="importmap">{ "imports": { "three": "../../vr/lib/three.module.min.js" } }</script>
 <style>
 *{box-sizing:border-box}
@@ -34,7 +35,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #hud button#flybtn{background:#9e471a}
 #hud button#flybtn.on{background:#d96c2c}
 #hud button#radarbtn.on{background:#c59b27;color:#11223a}
-#radar{display:none;position:fixed;top:12px;right:12px;max-width:min(340px,calc(100% - 24px));max-height:calc(100vh - 140px);overflow-y:auto;background:rgba(250,248,243,.95);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;box-shadow:0 4px 18px rgba(10,24,44,.16);z-index:5}
+#radar{display:none;position:fixed;top:64px;right:12px;left:auto;max-width:min(340px,calc(100% - 24px));max-height:calc(100vh - 180px);overflow-y:auto;background:rgba(250,248,243,.95);border:1px solid rgba(20,38,63,.14);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#1d2a38;box-shadow:0 4px 18px rgba(10,24,44,.16);z-index:5}
 #radar.open{display:block}
 #radar h2{font-family:Georgia,serif;font-size:16px;margin:0 0 6px;color:#14263f}
 #radar p{margin:0 0 8px}
@@ -44,6 +45,13 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #radar a{color:#1d4268;font-weight:600}
 #hud a.hud-link.home-btn{background:rgba(250,248,243,.92);color:#14263f;border:1px solid rgba(20,38,63,.2)}
 #status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:15px;font-weight:600;color:#14263f;background:rgba(250,248,243,.92);padding:10px 18px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.16);z-index:6}
+#imagery-credit{position:fixed;left:8px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:4;font-size:11px;color:#14263f;background:rgba(250,248,243,.88);padding:3px 7px;border-radius:6px;max-width:70vw}
+#scene-back{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:6px}
+#scene-back a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:18px;background:rgba(250,248,243,.94);color:#14263f;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#aerial-labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+#aerial-labels[hidden]{display:none}
+.aerial-label{position:absolute;left:0;top:0;background:rgba(19,41,75,.9);color:#f7f4ec;border:1px solid #d4af37;border-radius:8px;padding:3px 7px;font:700 12px/1.2 Georgia,serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#imagery-credit:empty{display:none}
 #status:empty{display:none}
 #flyhint{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(20,38,63,.9);color:#fff;border-radius:12px;padding:7px 14px;font-size:12.5px;max-width:84%;text-align:center;z-index:6}
 #flyhint.show{display:block}
@@ -60,9 +68,9 @@ body.in-xr #flyui{display:none}
 #info.hide{width:38px!important;height:38px!important;max-width:38px!important;padding:0!important;border-radius:50%!important;background:rgba(20,38,63,.88)!important;border:1.5px solid rgba(197,155,39,.75)!important;display:flex;align-items:center;justify-content:center}
 #info.hide h1{display:none!important}#info.hide #info-toggle{position:static;color:#fff;font-size:18px;padding:0}
 #flyui{bottom:calc(58px + env(safe-area-inset-bottom))}#joy{width:108px;height:108px}#joyk{left:30px;top:30px}}
-body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint,body.in-xr #radar{display:none}
+body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint,body.in-xr #radar,body.in-xr #scene-back,body.in-xr #aerial-labels{display:none}
 @media (min-width:769px) and (pointer:fine){body.flying #flyui{display:none}}
-@media (max-width:640px){#info{max-width:calc(100% - 24px);font-size:12px}#hud button,#hud a.hud-link{padding:6px 9px;font-size:11.5px}}
+@media (max-width:640px){#info{max-width:calc(100% - 24px);font-size:12px}#hud button,#hud a.hud-link{padding:6px 9px;font-size:11.5px}#radar{top:62px;right:8px;left:8px;max-width:none}}
 </style>
 </head>
 <body>
@@ -75,7 +83,8 @@ body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint,body.in-xr #radar{display:n
 <li><b>The White House &amp; New State Ballroom:</b> North &amp; South Ionic Porticos, Truman Balcony, walkable Oval Office, plus the new classical East Wing State Ballroom with pedimented porticos, arched windows, gilded coffered ceiling &amp; crystal chandeliers.</li>
 <li><b>The Diamond:</b> The original 1791 federal district, 10 miles on each side and 100 square miles, surveyed by Andrew Ellicott and Benjamin Banneker under George Washington, with the Virginia portion shown inside the Diamond.</li>
 <li><b>All 40 Replacement Boundary Markers:</b> 4 cornerstones + 36 intermediate granite obelisks with gold capstones spaced at 1-mile intervals around the entire 40-mile perimeter.</li>
-<li><b>Jones Point:</b> The south corner of the Diamond. A new classical marker stands outdoors under an open-air pavilion at the true south corner, with a clear approach and an open view of the Potomac. The lighthouse is set well inland. Nearby, the weathered stone is labeled as the 1794 replacement cornerstone, the second south boundary stone. A 1937 account says the original 1791 ceremonial stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery.</li>
+<li><b>Jones Point:</b> The south corner of the Diamond. A new classical marker stands outdoors under an open-air pavilion at the true south corner, with a clear approach and an open view of the Potomac. The lighthouse is set well inland. The weathered 1794 replacement cornerstone, the second south boundary stone, is displayed in the Boundary Marker Museum. A 1937 account says the original 1791 ceremonial stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery.</li>
+<li><b>Boundary Marker Museum:</b> A neoclassical gallery near Jones Point. The weathered stone inside is labeled as the 1794 replacement cornerstone, the second south boundary stone.</li>
 <li><b>Proposed radar survey:</b> A ground-penetrating radar survey is proposed as a way to search for the original 1791 south cornerstone beneath the cemetery fence without disturbing graves. This is a proposal only; no such survey is shown as completed. <a href="/us/south-cornerstone/">Read the cornerstone history</a>.</li>
 </ul>
 <p style="font-size:12px;color:#4a5a6a;margin:6px 0 4px"><b>Controls:</b> Drag to orbit · Scroll to zoom · WASD/Arrows to walk · Q/E or Space/Shift to climb · <b>In VR:</b> Point &amp; trigger the floating spot menu, B/Y cycles landmarks, A/X changes lighting, thumbsticks move &amp; turn.</p>
@@ -84,9 +93,13 @@ body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint,body.in-xr #radar{display:n
 </div>
 <div id="flyhint">Fly: drag to look · stick or WASD to move · ▲▼ or Space/Shift up/down · tap Land to stop</div>
 <div id="flyui"><div id="joy"><div id="joyk"></div></div><div id="flyr"><button id="fup" aria-label="Fly up">▲</button><button id="fdown" aria-label="Fly down">▼</button><button id="ffast">Fast</button></div></div>
+<nav id="scene-back" aria-label="Leave the model"><a href="/us/">United States</a><a href="/">Home</a></nav>
+<div id="aerial-labels" hidden></div>
 <div id="status">Building Washington, D.C. Architectural Model…</div>
+<div id="imagery-credit" aria-live="polite"></div>
 <div id="hud">
 <a class="hud-link home-btn" href="/us/">← United States</a>
+<a class="hud-link home-btn" href="/">Home</a>
 <button data-spot="jones-point" class="active">Jones Point</button>
 <button id="radarbtn" type="button">Radar survey</button>
 <button data-spot="whitehouse">White House</button>
@@ -96,6 +109,7 @@ body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint,body.in-xr #radar{display:n
 <button data-spot="mall">National Mall</button>
 <button data-spot="lincoln">Lincoln Memorial</button>
 <button data-spot="capitol">U.S. Capitol</button>
+<button data-spot="marker-museum">Marker Museum</button>
 <button data-spot="diamond">The Diamond</button>
 <button data-spot="aerial">Aerial DC</button>
 <button id="lightbtn">☀ Day</button>
@@ -105,13 +119,13 @@ body.in-xr #hud,body.in-xr #info,body.in-xr #flyhint,body.in-xr #radar{display:n
 <div id="radar" hidden>
   <h2>Proposed radar survey</h2>
   <canvas id="radar-plan" width="320" height="180" aria-label="Simple plan of a proposed ground-penetrating radar survey along a cemetery fence"></canvas>
-  <p>A 1937 account says the original 1791 ceremonial south cornerstone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The weathered stone at Jones Point is the 1794 replacement cornerstone.</p>
+  <p>A 1937 account says the original 1791 ceremonial south cornerstone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The weathered stone kept in the Boundary Marker Museum is the 1794 replacement cornerstone.</p>
   <p>A ground-penetrating radar survey is proposed as a way to search for that original stone along the fence line without disturbing graves. This is a proposal, not a completed search.</p>
   <p class="note">The small plan shows only a fence line and a proposed survey strip. It does not depict graves.</p>
   <p><a href="/us/south-cornerstone/">Read the cornerstone history</a></p>
   <button type="button" id="radar-close">Close</button>
 </div>
-<script type="module" src="./app.js?v=usdc11"></script>
+<script type="module" src="./app.js?v=usdc19"></script>
 <script src="/search.js" defer></script>
 </body>
 </html>

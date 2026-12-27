@@ -3,7 +3,7 @@
 // 2. The Diamond: the original 10-by-10-mile federal district (100 square miles)
 // 3. All 40 D.C. Boundary Marker Replacements (4 cornerstones + 36 intermediate stones)
 // 4. Jones Point civic setting: new south marker in an open-air pavilion,
-//    1794 replacement cornerstone nearby, lighthouse set well back
+//    1794 replacement cornerstone in the Boundary Marker Museum, lighthouse set well back
 
 // One scene unit is one meter. The Diamond is a square 10 miles on each side,
 // rotated so its corners point north, south, east, and west. Half the diagonal
@@ -103,6 +103,97 @@ function makeSignTexture(THREE, title, subtitle = '', bg = '#14263f', fg = '#f6f
       const tSize = Math.max(20, Math.min(52, Math.floor((w - 64) / (Math.max(title.length, 1) * 0.62))));
       g.font = 'bold ' + tSize + 'px Georgia, serif';
       g.fillText(title, w / 2, h * 0.52);
+    }
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeMuseumPanelTexture(THREE, heading, lines, showDiamondMap = false) {
+  const c = makeCanvasTexture(512, 640, (g, w, h) => {
+    g.fillStyle = '#faf6ec';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#14263f';
+    g.lineWidth = 12;
+    g.strokeRect(10, 10, w - 20, h - 20);
+    g.strokeStyle = '#c59b27';
+    g.lineWidth = 4;
+    g.strokeRect(24, 24, w - 48, h - 48);
+    g.fillStyle = '#14263f';
+    g.fillRect(34, 34, w - 68, 76);
+    g.fillStyle = '#f6f1e3';
+    g.font = 'bold 26px Georgia, serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(heading, w / 2, 72);
+
+    let y = 148;
+    if (showDiamondMap) {
+      const cx = w / 2, cy = 248, r = 102;
+      g.save();
+      g.beginPath();
+      g.moveTo(cx, cy - r);
+      g.lineTo(cx + r, cy);
+      g.lineTo(cx, cy + r);
+      g.lineTo(cx - r, cy);
+      g.closePath();
+      g.fillStyle = '#dce7f2';
+      g.fill();
+      g.beginPath();
+      g.moveTo(cx - r, cy);
+      g.lineTo(cx - 18, cy - 12);
+      g.lineTo(cx + 12, cy + r);
+      g.lineTo(cx, cy + r);
+      g.closePath();
+      g.fillStyle = 'rgba(20,38,63,0.22)';
+      g.fill();
+      g.beginPath();
+      g.moveTo(cx - 76, cy - 64);
+      g.quadraticCurveTo(cx - 26, cy - 8, cx + 10, cy + r + 8);
+      g.strokeStyle = '#2d6d99';
+      g.lineWidth = 10;
+      g.stroke();
+      g.beginPath();
+      g.moveTo(cx, cy - r);
+      g.lineTo(cx + r, cy);
+      g.lineTo(cx, cy + r);
+      g.lineTo(cx - r, cy);
+      g.closePath();
+      g.strokeStyle = '#c59b27';
+      g.lineWidth = 5;
+      g.stroke();
+      const pts = [[cx, cy + r], [cx - r, cy], [cx, cy - r], [cx + r, cy]];
+      g.fillStyle = '#14263f';
+      for (let s = 0; s < 4; s++) {
+        const a = pts[s], b = pts[(s + 1) % 4];
+        for (let i = 0; i < 10; i++) {
+          const t = i / 10;
+          g.beginPath();
+          g.arc(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, i === 0 ? 5 : 2.6, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+      g.fillStyle = '#14263f';
+      g.font = 'bold 15px system-ui, sans-serif';
+      g.fillText('N', cx, cy - r - 12);
+      g.fillText('S Jones Point', cx, cy + r + 16);
+      g.fillText('W', cx - r - 14, cy + 4);
+      g.fillText('E', cx + r + 14, cy + 4);
+      g.fillStyle = '#1d3c63';
+      g.font = 'bold 13px system-ui, sans-serif';
+      g.fillText('VA RETURNED', cx - 44, cy + 36);
+      g.fillText('MD', cx + 38, cy - 26);
+      g.restore();
+      y = 394;
+    }
+
+    g.fillStyle = '#1d2a38';
+    g.font = '21px Georgia, serif';
+    g.textAlign = 'left';
+    for (const line of lines) {
+      g.fillText(line, 44, y);
+      y += 30;
     }
   });
   const tex = new THREE.CanvasTexture(c);
@@ -414,6 +505,7 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
     opacity: 0.96,
   });
   const potomac = new THREE.Mesh(new THREE.ShapeGeometry(rShape), potomacMat);
+  potomac.name = 'crude-potomac';
   potomac.rotation.x = -Math.PI / 2;
   potomac.position.y = 0.08;
   potomac.receiveShadow = true;
@@ -432,6 +524,7 @@ export function buildFederalDiamondAndMarkers(THREE, world, MAT, helpers) {
     new THREE.ShapeGeometry(vaShape),
     new THREE.MeshStandardMaterial({ color: 0x1e3f6e, roughness: 0.85, transparent: true, opacity: 0.24 })
   );
+  vaOverlay.name = 'virginia-wash';
   vaOverlay.rotation.x = -Math.PI / 2;
   vaOverlay.position.y = 0.055;
   vaOverlay.receiveShadow = true;
@@ -614,13 +707,13 @@ function makeMudTexture(THREE) {
 
 // ---------------------------------------------------------------------------
 // 3. JONES POINT CIVIC SETTING
-//    New south marker of the Diamond in an open-air pavilion, with the 1794
-//    replacement cornerstone nearby and the lighthouse set well inland.
+//    New south marker of the Diamond in an open-air pavilion, with the
+//    lighthouse set well inland. The 1794 stone is kept in the museum.
 // ---------------------------------------------------------------------------
-export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
+export function buildJonesPointReconstruction(THREE, world, MAT, helpers, anchor = DIAMOND_SOUTH) {
   const { box, makeColumn, makePediment, makeFlagpole, addLampPost, addFloodLight } = helpers;
   const g = new THREE.Group();
-  g.position.set(DIAMOND_SOUTH.x, 0, DIAMOND_SOUTH.z);
+  g.position.set(anchor.x, 0, anchor.z);
   world.add(g);
 
   const clapboardMat = new THREE.MeshStandardMaterial({ map: makeClapboardTexture(THREE), roughness: 0.78 });
@@ -650,8 +743,7 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
   });
   const riverTex = makeRiverTexture(THREE);
   const riverMat = new THREE.MeshBasicMaterial({
-    map: riverTex,
-    color: 0x8a8a74,
+    color: 0x3f7f8c,
   });
   const foamMat = new THREE.MeshStandardMaterial({
     color: 0xd8d2c4,
@@ -670,100 +762,75 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
   }
 
   // Open civic lawns flanking a clear north-south approach
-  g.add(box(92, 0.12, 78, MAT.lawn, 0, 0.06, -28, false, true));
+  g.add(box(70, 0.12, 48, MAT.lawn, 0, 0.06, -22, false, true));
   g.add(box(7.2, 0.16, 46, MAT.path, 0, 0.1, -28, false, true));
   g.add(box(28, 0.16, 7.2, MAT.path, 0, 0.1, -8.4, false, true));
 
-  // Raised civic terrace around the south corner, open toward the river
-  g.add(box(34, 0.28, 26, terraceMat, 0, 0.16, -1.2, false, true));
-  g.add(box(34.4, 0.12, 0.55, copingMat, 0, 0.34, 11.6, false, true));
+  // Stone plaza, planted edges, and a low finished waterfront terrace
+  g.add(box(42, 0.22, 32, terraceMat, 0, 0.14, -1.4, false, true));
+  g.add(box(18, 0.08, 18, MAT.marble, 0, 0.28, 0, false, true));
+  g.add(box(42.4, 0.42, 0.7, copingMat, 0, 0.28, 14.2, false, true));
+  for (const [hx, hz] of [[-16, -10], [16, -10], [-16, 8], [16, 8], [-20, -2], [20, -2]]) {
+    const hedge = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.85, 1.1), MAT.boxwood || grassMat);
+    hedge.position.set(hx, 0.62, hz);
+    g.add(hedge);
+  }
+  for (const bx of [-8.5, 8.5]) {
+    g.add(box(2.4, 0.42, 0.55, MAT.granite, bx, 0.48, -7.2, false, true));
+  }
 
   // Open-air classical pavilion: roof on columns, marker outdoors and reachable
   const pav = new THREE.Group();
   g.add(pav);
   pav.add(box(9.6, 0.38, 9.6, MAT.granite, 0, 0.48, 0));
   pav.add(box(8.8, 0.12, 8.8, MAT.marble, 0, 0.72, 0, false, true));
-  const colR = 0.28;
-  const colH = 5.35;
+  const colR = 0.32;
+  const colH = 6.35;
   const colHalf = 3.55;
   for (const [cx, cz] of [
-    [-colHalf, -colHalf], [0, -colHalf], [colHalf, -colHalf],
-    [-colHalf, colHalf], [0, colHalf], [colHalf, colHalf],
+    [-colHalf, -colHalf], [colHalf, -colHalf],
+    [-colHalf, colHalf], [colHalf, colHalf],
     [-colHalf, 0], [colHalf, 0],
   ]) {
     const col = makeColumn(colH, colR, MAT.whiteTrim, 'ionic');
     col.position.set(cx, 0.78, cz);
     pav.add(col);
   }
-  pav.add(box(8.7, 0.42, 8.7, MAT.whiteTrim, 0, 6.28, 0));
-  pav.add(box(9.05, 0.18, 9.05, MAT.gold, 0, 6.56, 0, false, false));
+  pav.add(box(8.7, 0.42, 8.7, MAT.whiteTrim, 0, 7.28, 0));
+  pav.add(box(9.05, 0.18, 9.05, MAT.gold, 0, 7.56, 0, false, false));
   const northPed = makePediment(8.9, 1.55, 0.42, MAT.whiteTrim);
-  northPed.position.set(0, 6.62, -4.28);
+  northPed.position.set(0, 7.62, -4.28);
   pav.add(northPed);
   const southPed = makePediment(8.9, 1.55, 0.42, MAT.whiteTrim);
-  southPed.position.set(0, 6.62, 4.28);
+  southPed.position.set(0, 7.62, 4.28);
   pav.add(southPed);
   const pavRoof = new THREE.Mesh(new THREE.ConeGeometry(6.35, 1.85, 4), MAT.slateRoof);
   pavRoof.rotation.y = Math.PI / 4;
-  pavRoof.position.set(0, 7.55, 0);
+  pavRoof.position.set(0, 8.55, 0);
   pavRoof.castShadow = true;
   pav.add(pavRoof);
   const finial = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), MAT.gold);
-  finial.position.set(0, 8.55, 0);
+  finial.position.set(0, 9.55, 0);
   pav.add(finial);
-  addInscription(pav, 'SOUTH CORNER OF THE DIAMOND', 'JONES POINT · APRIL 15, 1791', 5.6, 0.72, 0, 6.28, -4.42, Math.PI);
-  addInscription(pav, 'SOUTH CORNER OF THE DIAMOND', 'JONES POINT · APRIL 15, 1791', 5.6, 0.72, 0, 6.28, 4.42, 0);
+  addInscription(pav, 'SOUTH CORNER OF THE DIAMOND', 'JONES POINT · APRIL 15, 1791', 5.6, 0.72, 0, 7.28, -4.42, Math.PI);
+  addInscription(pav, 'SOUTH CORNER OF THE DIAMOND', 'JONES POINT · APRIL 15, 1791', 5.6, 0.72, 0, 7.28, 4.42, 0);
 
   // New classical south boundary marker, above ground at the true south corner
   const marker = new THREE.Group();
   marker.position.set(0, 0.78, 0);
   pav.add(marker);
-  marker.add(box(2.35, 0.28, 2.35, MAT.graniteDark, 0, 0.14, 0));
-  marker.add(box(1.85, 0.32, 1.85, MAT.granite, 0, 0.44, 0));
-  marker.add(box(1.28, 2.55, 1.28, markerStoneMat, 0, 1.86, 0));
-  marker.add(box(1.42, 0.16, 1.42, MAT.gold, 0, 3.2, 0, false, false));
-  const markerCap = new THREE.Mesh(new THREE.ConeGeometry(0.78, 0.72, 4), MAT.gold);
+  marker.add(box(3.15, 0.38, 3.15, MAT.graniteDark, 0, 0.19, 0));
+  marker.add(box(2.45, 0.42, 2.45, MAT.granite, 0, 0.58, 0));
+  marker.add(box(1.72, 3.55, 1.72, markerStoneMat, 0, 2.55, 0));
+  marker.add(box(1.92, 0.2, 1.92, MAT.gold, 0, 4.42, 0, false, false));
+  const markerCap = new THREE.Mesh(new THREE.ConeGeometry(1.05, 0.95, 4), MAT.gold);
   markerCap.rotation.y = Math.PI / 4;
-  markerCap.position.set(0, 3.64, 0);
+  markerCap.position.set(0, 4.98, 0);
   marker.add(markerCap);
-  addInscription(marker, 'SOUTH CORNER', 'THE DIAMOND · 1791', 1.12, 0.72, 0, 2.05, 0.66, 0);
-  addInscription(marker, 'SOUTH CORNER', 'THE DIAMOND · 1791', 1.12, 0.72, 0, 2.05, -0.66, Math.PI);
-  addInscription(marker, '1791', 'APRIL 15', 1.12, 0.72, 0.66, 2.05, 0, Math.PI / 2);
-  addInscription(marker, '1791', 'APRIL 15', 1.12, 0.72, -0.66, 2.05, 0, -Math.PI / 2);
-
-  // 1794 replacement cornerstone, displayed outdoors as a secondary exhibit
-  const second = new THREE.Group();
-  second.position.set(-12.4, 0.28, 1.6);
-  g.add(second);
-  second.add(box(2.4, 0.28, 2.4, MAT.granite, 0, 0.14, 0));
-  second.add(box(1.7, 0.18, 1.7, MAT.graniteDark, 0, 0.36, 0));
-  const stoneBase = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.48, 0.62), sandstoneMat);
-  stoneBase.position.set(0, 0.68, 0);
-  stoneBase.castShadow = true;
-  second.add(stoneBase);
-  const stoneShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.82, 10), sandstoneMat);
-  stoneShaft.position.set(0, 1.28, 0);
-  stoneShaft.castShadow = true;
-  second.add(stoneShaft);
-  const stoneTop = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8), sandstoneMat);
-  stoneTop.scale.set(1, 0.72, 1);
-  stoneTop.position.set(0, 1.72, 0);
-  second.add(stoneTop);
-  addInscription(second, '1794 REPLACEMENT CORNERSTONE', 'SECOND SOUTH BOUNDARY STONE', 2.7, 0.52, 0, 0.42, -1.24, Math.PI);
-  const noteTex = makeSignTexture(
-    THREE,
-    '1794 REPLACEMENT CORNERSTONE',
-    'A 1937 ACCOUNT SAYS THE 1791 STONE WAS BURIED AT ST. MARY\'S CEMETERY FENCE',
-    '#14263f',
-    '#f7f2e4',
-    '#d4af37',
-    1280,
-    280
-  );
-  const note = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.74), new THREE.MeshBasicMaterial({ map: noteTex }));
-  note.position.set(-12.4, 1.55, 3.15);
-  note.rotation.y = Math.PI;
-  g.add(note);
+  addInscription(marker, 'SOUTH CORNER', '1791', 1.62, 1.28, 0, 2.9, 0.9, 0);
+  addInscription(marker, 'SOUTH CORNER', '1791', 1.62, 1.28, 0, 2.9, -0.9, Math.PI);
+  addInscription(marker, '1791', 'APRIL 15', 1.52, 0.92, 0.88, 2.7, 0, Math.PI / 2);
+  addInscription(marker, '1791', 'APRIL 15', 1.52, 0.92, -0.88, 2.7, 0, -Math.PI / 2);
 
   const surveyCanvas = document.createElement('canvas');
   surveyCanvas.width = 512;
@@ -803,7 +870,7 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
   const surveyTex = new THREE.CanvasTexture(surveyCanvas);
   surveyTex.colorSpace = THREE.SRGBColorSpace;
   const surveyBoard = new THREE.Group();
-  surveyBoard.position.set(-12.4, 0, -3.4);
+  surveyBoard.position.set(-14.6, 0, -6.2);
   g.add(surveyBoard);
   surveyBoard.add(box(0.12, 1.7, 0.12, MAT.graniteDark, -1.15, 0.85, 0));
   surveyBoard.add(box(0.12, 1.7, 0.12, MAT.graniteDark, 1.15, 0.85, 0));
@@ -941,16 +1008,19 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
   const waterGeo = new THREE.PlaneGeometry(520, 380, 36, 28);
   waterGeo.rotateX(-Math.PI / 2);
   const water = new THREE.Mesh(waterGeo, riverMat);
-  water.position.set(40, 0.16, 210);
+  water.name = 'jones-point-water';
+  water.position.set(20, 0.02, 198);
   g.add(water);
   const waterPos = waterGeo.attributes.position;
   const waterBase = waterPos.array.slice();
   const foam = new THREE.Mesh(new THREE.PlaneGeometry(82, 1.6), foamMat);
+  foam.name = 'jones-point-foam';
   foam.rotation.x = -Math.PI / 2;
   foam.position.set(2, 0.2, 20.2);
   g.add(foam);
 
   const harbor = new THREE.Group();
+  harbor.name = 'jones-point-harbor';
   harbor.position.set(168, 0, 268);
   g.add(harbor);
   const harborMats = [
@@ -977,7 +1047,8 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
   }
 
   const bridge = new THREE.Group();
-  bridge.position.set(10, 0, 118);
+  bridge.name = 'jones-point-bridge';
+  bridge.position.set(10, 0, 250);
   g.add(bridge);
   const conc = new THREE.MeshStandardMaterial({ color: 0xd8d4cc, roughness: 0.78 });
   const concDark = new THREE.MeshStandardMaterial({ color: 0xc2bdb4, roughness: 0.82 });
@@ -996,10 +1067,10 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
     bridge.add(arch);
   }
 
-  makeFlagpole(-16, 0, DIAMOND_SOUTH.z - 18, 12, 2.8, 1.55, MAT.usFlag);
-  addLampPost(-8, DIAMOND_SOUTH.z - 14);
-  addLampPost(8, DIAMOND_SOUTH.z - 14);
-  addFloodLight(DIAMOND_SOUTH.x, 10, DIAMOND_SOUTH.z - 6, 0xffe8c2, 0, 70);
+  makeFlagpole(anchor.x - 16, 0, anchor.z - 18, 12, 2.8, 1.55, MAT.usFlag);
+  addLampPost(anchor.x - 8, anchor.z - 14);
+  addLampPost(anchor.x + 8, anchor.z - 14);
+  addFloodLight(anchor.x, 10, anchor.z - 6, 0xffe8c2, 0, 70);
 
   g.userData.tick = (t) => {
     riverTex.offset.x = (t * 0.018) % 1;
@@ -1016,5 +1087,208 @@ export function buildJonesPointReconstruction(THREE, world, MAT, helpers) {
     foam.position.z = 20.2 + Math.sin(t * 1.4) * 0.18;
     foam.material.opacity = 0.3 + Math.sin(t * 2.2) * 0.1;
   };
+  return g;
+}
+
+// ---------------------------------------------------------------------------
+// 4. WALKABLE BOUNDARY MARKER MUSEUM (HOUSING THE 1791-1792 ORIGINALS)
+//    Sited on the Jones Point civic promenade, just north of the south corner
+// ---------------------------------------------------------------------------
+export function buildBoundaryMarkerMuseum(THREE, world, MAT, helpers, anchor = DIAMOND_SOUTH) {
+  const { box, makeColumn, makePediment, addFloodLight } = helpers;
+  const g = new THREE.Group();
+  g.position.set(anchor.x - 62, 0, anchor.z - 40);
+  world.add(g);
+
+  const W = 30;
+  const D = 22;
+  const H = 10.2;
+
+  const weatheredStoneMat = new THREE.MeshStandardMaterial({
+    map: makeWeatheredSandstoneTexture(THREE),
+    roughness: 0.92,
+    metalness: 0.02,
+  });
+  const galleryFloorMat = new THREE.MeshStandardMaterial({ color: 0xeeeae0, roughness: 0.35, metalness: 0.06 });
+  const navyBorderMat = new THREE.MeshStandardMaterial({ color: 0x14263f, roughness: 0.5 });
+  const vitrineGlassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xdff2ff,
+    transparent: true,
+    opacity: 0.24,
+    roughness: 0.06,
+    metalness: 0.12,
+  });
+
+  g.add(box(W + 3.6, 0.9, D + 3.6, MAT.granite, 0, 0.45, 0));
+  g.add(box(W - 1.2, 0.1, D - 1.2, galleryFloorMat, 0, 0.92, 0, false, true));
+  g.add(box(5.4, 0.11, D - 4.0, navyBorderMat, 0, 0.93, 0, false, true));
+  g.add(box(4.8, 0.12, D - 4.6, galleryFloorMat, 0, 0.935, 0, false, true));
+
+  const t = 0.85;
+  g.add(box(W, H, t, MAT.whiteHouse, 0, 0.9 + H / 2, -D / 2 + t / 2));
+  g.add(box(t, H, D, MAT.whiteHouse, -W / 2 + t / 2, 0.9 + H / 2, 0));
+  g.add(box(t, H, D, MAT.whiteHouse, W / 2 - t / 2, 0.9 + H / 2, 0));
+  g.add(box(12.2, H, t, MAT.whiteHouse, -8.9, 0.9 + H / 2, D / 2 - t / 2));
+  g.add(box(12.2, H, t, MAT.whiteHouse, 8.9, 0.9 + H / 2, D / 2 - t / 2));
+  g.add(box(5.8, 3.6, t, MAT.whiteHouse, 0, 0.9 + H - 1.8, D / 2 - t / 2));
+  g.add(box(6.2, 0.45, 1.1, MAT.gold, 0, 7.55, D / 2 - t / 2));
+
+  for (const wz of [-5.5, 0, 5.5]) {
+    g.add(box(0.2, 4.2, 2.2, MAT.windowGlass, -W / 2 - 0.05, 5.4, wz, false, false));
+    g.add(box(0.2, 4.2, 2.2, MAT.windowGlass, W / 2 + 0.05, 5.4, wz, false, false));
+  }
+  for (const wx of [-9.5, 9.5]) {
+    g.add(box(2.4, 4.2, 0.2, MAT.windowGlass, wx, 5.4, D / 2 + 0.05, false, false));
+  }
+
+  g.add(box(W + 1.6, 1.0, D + 1.6, MAT.whiteTrim, 0, 0.9 + H + 0.5, 0));
+  g.add(box(W - 0.8, 0.5, 7.5, MAT.whiteTrim, 0, 0.9 + H - 0.3, -7.2));
+  g.add(box(W - 0.8, 0.5, 7.5, MAT.whiteTrim, 0, 0.9 + H - 0.3, 7.2));
+  g.add(box(9.5, 0.5, 7.5, MAT.whiteTrim, -10.0, 0.9 + H - 0.3, 0));
+  g.add(box(9.5, 0.5, 7.5, MAT.whiteTrim, 10.0, 0.9 + H - 0.3, 0));
+  g.add(box(11.4, 0.45, 7.4, MAT.bronze, 0, 0.9 + H + 0.6, 0));
+  g.add(box(10.8, 0.14, 6.8, vitrineGlassMat, 0, 0.9 + H + 0.95, 0, false, false));
+  for (let sx = -4; sx <= 4; sx += 2) {
+    g.add(box(0.14, 0.35, 7.0, MAT.bronze, sx, 0.9 + H + 0.95, 0));
+  }
+
+  g.add(box(18.5, 0.9, 5.8, MAT.granite, 0, 0.45, D / 2 + 2.8));
+  for (let s = 0; s < 4; s++) {
+    g.add(box(12 + s * 0.8, 0.22, 1.0, MAT.marble, 0, 0.11 + (3 - s) * 0.22, D / 2 + 5.8 + s * 0.85));
+  }
+  for (let i = 0; i < 6; i++) {
+    const col = makeColumn(8.8, 0.38, MAT.whiteTrim, 'ionic');
+    col.position.set(-7.5 + i * 3.0, 0.9, D / 2 + 4.8);
+    g.add(col);
+  }
+  g.add(box(19.0, 1.0, 6.0, MAT.whiteTrim, 0, 10.2, D / 2 + 2.7));
+  const musPed = makePediment(19.0, 3.0, 1.0, MAT.whiteTrim);
+  musPed.position.set(0, 10.7, D / 2 + 5.3);
+  g.add(musPed);
+
+  const extSignTex = makeSignTexture(
+    THREE,
+    'BOUNDARY MARKER MUSEUM',
+    'HISTORIC 1791–1792 ORIGINAL FEDERAL DISTRICT STONES',
+    '#14263f',
+    '#f9f6ee',
+    '#d4af37',
+    1024,
+    220
+  );
+  const extSign = new THREE.Mesh(new THREE.PlaneGeometry(14.5, 2.2), new THREE.MeshBasicMaterial({ map: extSignTex }));
+  extSign.position.set(0, 10.2, D / 2 + 5.75);
+  g.add(extSign);
+
+  // Interior Ionic Colonnade
+  for (const side of [-1, 1]) {
+    for (const cz of [-6.0, 0, 6.0]) {
+      const ic = makeColumn(8.6, 0.32, MAT.whiteTrim, 'ionic');
+      ic.position.set(side * 5.8, 0.95, cz);
+      g.add(ic);
+    }
+  }
+
+  function addOriginalStoneVitrine(x, z, scale = 1.0, tilt = 0.03, labelText = 'ORIGINAL 1791 STONE', subText = 'AQUIA CREEK SANDSTONE') {
+    const vg = new THREE.Group();
+    vg.position.set(x, 0.96, z);
+    vg.add(box(1.9 * scale, 0.95, 1.9 * scale, MAT.graniteDark, 0, 0.475, 0));
+    vg.add(box(1.65 * scale, 0.14, 1.65 * scale, MAT.bronze, 0, 0.98, 0));
+    const stoneH = 1.85 * scale;
+    const origStone = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * scale, 0.42 * scale, stoneH, 4), weatheredStoneMat);
+    origStone.rotation.y = Math.PI / 4;
+    origStone.rotation.z = tilt;
+    origStone.position.y = 1.05 + stoneH / 2;
+    vg.add(origStone);
+    const wornTop = new THREE.Mesh(new THREE.SphereGeometry(0.34 * scale, 8, 6), weatheredStoneMat);
+    wornTop.scale.set(1, 0.55, 1);
+    wornTop.position.set(-Math.sin(tilt) * stoneH * 0.5, 1.05 + stoneH, 0);
+    vg.add(wornTop);
+    const vH = 2.55 * scale;
+    const vW = 1.62 * scale;
+    vg.add(box(vW, vH, vW, vitrineGlassMat, 0, 1.05 + vH / 2, 0, false, false));
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        vg.add(box(0.06, vH, 0.06, MAT.bronze, sx * vW / 2, 1.05 + vH / 2, sz * vW / 2));
+      }
+    }
+    vg.add(box(vW + 0.08, 0.08, vW + 0.08, MAT.bronze, 0, 1.05 + vH, 0));
+    const pTex = makeSignTexture(THREE, labelText, subText, '#14263f', '#f7f2e4', '#d4af37', 512, 140);
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.35 * scale, 0.38 * scale), new THREE.MeshBasicMaterial({ map: pTex }));
+    plaque.position.set(0, 0.52, (1.9 * scale) / 2 + 0.02);
+    vg.add(plaque);
+    g.add(vg);
+  }
+
+  // Centerpiece: Original 1791 South Cornerstone from Jones Point
+  addOriginalStoneVitrine(0, 0.2, 1.38, 0.04, '1794 REPLACEMENT CORNERSTONE', 'SECOND SOUTH BOUNDARY STONE');
+
+  // Flanking Conservation Vitrines (Original 1791-1792 Stones from SW, NW, NE, SE lines)
+  const westStones = [
+    [-10.2, -6.5, 'ORIGINAL SW-1 (1791)', 'ALEXANDRIA LINE · VA'],
+    [-10.2, -2.2, 'ORIGINAL SW-5 (1791)', 'VIRGINIA LINE · VA'],
+    [-10.2, 2.2,  'ORIGINAL WEST CORNER', 'FALLS CHURCH APEX · VA'],
+    [-10.2, 6.5,  'ORIGINAL NW-4 (1791)', 'ARLINGTON LINE · VA'],
+  ];
+  const eastStones = [
+    [10.2, -6.5, 'ORIGINAL NORTH CORNER', '1792 SURVEY APEX · MD'],
+    [10.2, -2.2, 'ORIGINAL NE-3 (1792)',  'MARYLAND LINE · MD'],
+    [10.2, 2.2,  'ORIGINAL EAST CORNER',  '1792 SURVEY APEX · MD'],
+    [10.2, 6.5,  'ORIGINAL SE-6 (1792)',  'POTOMAC LINE · MD'],
+  ];
+  for (const [vx, vz, t1, t2] of westStones) addOriginalStoneVitrine(vx, vz, 0.92, -0.03, t1, t2);
+  for (const [vx, vz, t1, t2] of eastStones) addOriginalStoneVitrine(vx, vz, 0.92, 0.03, t1, t2);
+
+  // 3 Interpretive Wall Panels along North Exhibition Wall (Strictly Civic & Geodetic History)
+  const panel1 = makeMuseumPanelTexture(THREE, '1791 FEDERAL SURVEY', [
+    'Authorized by President',
+    'George Washington under',
+    'the Residence Act of 1790.',
+    '',
+    'Major Andrew Ellicott &',
+    'astronomer Benjamin',
+    'Banneker surveyed the',
+    'exact 10-mile-square',
+    'called the Diamond,',
+    'across MD & VA.',
+  ]);
+  const panel2 = makeMuseumPanelTexture(THREE, '40 ORIGINAL STONES', [
+    'Quarried from Aquia Creek',
+    'sandstone (1791–1792).',
+    'Conserved indoors while',
+    '40 new granite replacements',
+    'mark the 40-mile border.',
+  ], true);
+  const panel3 = makeMuseumPanelTexture(THREE, 'VIRGINIA RETURNED', [
+    'In 1846, Alexandria &',
+    'Arlington (31 sq mi) were',
+    'retroceded to Virginia.',
+    '',
+    'This civic plan restores',
+    'the full 100-sq-mi Diamond',
+    'across both banks of the',
+    'Potomac River. The weathered',
+    'stone in this museum is the',
+    '1794 replacement cornerstone.',
+  ]);
+
+  for (const [px, pTex] of [[-7.2, panel1], [0, panel2], [7.2, panel3]]) {
+    g.add(box(5.4, 6.6, 0.18, MAT.bronze, px, 4.9, -D / 2 + 1.05));
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 6.2), new THREE.MeshBasicMaterial({ map: pTex }));
+    board.position.set(px, 4.9, -D / 2 + 1.16);
+    g.add(board);
+  }
+
+  const mLight1 = new THREE.PointLight(0xfff4dd, 2.4, 32, 1.3);
+  mLight1.position.set(0, 8.6, 0);
+  g.add(mLight1);
+  const mLight2 = new THREE.PointLight(0xfff0d4, 1.4, 24, 1.4);
+  mLight2.position.set(-9, 7.6, 0);
+  g.add(mLight2);
+  const mLight3 = new THREE.PointLight(0xfff0d4, 1.4, 24, 1.4);
+  mLight3.position.set(9, 7.6, 0);
+  g.add(mLight3);
+
+  addFloodLight(anchor.x - 62, 12, anchor.z - 40, 0xffe9c7, 0, 90);
   return g;
 }
