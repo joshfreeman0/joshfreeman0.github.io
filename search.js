@@ -75,6 +75,7 @@
       indexPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
         .then(function (arr) {
+          arr = withUnitedStates(arr);
           return arr.map(function (e) {
             var t = norm(e.title), k = norm(e.keywords || ''), x = norm(e.excerpt || '');
             return { title: e.title, url: e.url, category: e.category || 'Page', excerpt: e.excerpt || '', _t: t, _k: k, _x: x, _tw: words(t), _kw: words(k), _depth: e.url.indexOf('#') >= 0 ? 1 : 0, _art: /^art gallery painting/.test(k) ? 1 : 0 };
@@ -85,18 +86,52 @@
     return indexPromise;
   }
 
+  var US_PAGE = {
+    title: 'United States',
+    url: '/us/',
+    category: 'Research',
+    excerpt: 'Independent research and outreach on the expansion and future growth of the United States. Not affiliated with the United States government.',
+    keywords: 'us usa united states america american infrastructure cities government space energy propulsion ai digital government history growth'
+  };
+  var US_QUERY = { us: 1, usa: 1, 'united states': 1, 'united states of america': 1 };
+
+  function withUnitedStates(arr) {
+    var found = false;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && (arr[i].url === '/us/' || arr[i].url === '/us')) {
+        found = true;
+        arr[i].keywords = ((arr[i].keywords || '') + ' ' + US_PAGE.keywords).replace(/\s+/g, ' ').trim();
+        if (!arr[i].excerpt) arr[i].excerpt = US_PAGE.excerpt;
+      }
+    }
+    if (!found) arr = [US_PAGE].concat(arr);
+    return arr;
+  }
+
+  function collapseAbbrev(s) {
+    s = String(s || '');
+    s = s.replace(/\bU\.?\s*S\.?\s*A\.?\b/gi, 'USA');
+    s = s.replace(/\bU\.?\s*S\.?\b/gi, 'US');
+    return s;
+  }
+
   function norm(s) {
-    s = String(s || '').toLowerCase();
+    s = collapseAbbrev(s).toLowerCase();
     if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return s.replace(/[^a-z0-9]+/g, ' ').trim();
   }
   function words(s) { return s ? s.split(' ') : []; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hasWord(list, tok) { for (var i = 0; i < list.length; i++) if (list[i] === tok) return true; return false; }
+  function hasWordText(text, tok) { return (' ' + text + ' ').indexOf(' ' + tok + ' ') >= 0; }
 
   function highlight(text, tokens) {
     text = String(text || '');
     if (!tokens.length) return esc(text);
-    var re = new RegExp('(' + tokens.map(function (t) { return t.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'ig');
+    var re = new RegExp('(' + tokens.map(function (t) {
+      var safe = t.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
+      return t.length <= 2 ? '\\b' + safe + '\\b' : safe;
+    }).join('|') + ')', 'ig');
     var out = '', last = 0, m;
     while ((m = re.exec(text))) {
       out += esc(text.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
@@ -109,6 +144,22 @@
 
   function startsWord(list, tok) { for (var i = 0; i < list.length; i++) if (list[i].indexOf(tok) === 0) return true; return false; }
 
+  function tokenScore(e, tok) {
+    var s = 0;
+    if (tok.length <= 2) {
+      if (hasWord(e._tw, tok)) s += 40;
+      if (hasWord(e._kw, tok)) s += 14;
+      if (hasWordText(e._x, tok)) s += 4;
+      return s;
+    }
+    if (startsWord(e._tw, tok)) s += 40;
+    else if (e._t.indexOf(tok) >= 0) s += 22;
+    if (startsWord(e._kw, tok)) s += 14;
+    else if (e._k.indexOf(tok) >= 0) s += 7;
+    if (e._x.indexOf(tok) >= 0) s += 4;
+    return s;
+  }
+
   function search(index, query) {
     var q = norm(query);
     if (!q) return [];
@@ -117,12 +168,7 @@
     for (var i = 0; i < index.length; i++) {
       var e = index[i], score = 0, ok = true;
       for (var j = 0; j < tokens.length; j++) {
-        var tok = tokens[j], s = 0;
-        if (startsWord(e._tw, tok)) s += 40;
-        else if (e._t.indexOf(tok) >= 0) s += 22;
-        if (startsWord(e._kw, tok)) s += 14;
-        else if (e._k.indexOf(tok) >= 0) s += 7;
-        if (e._x.indexOf(tok) >= 0) s += 4;
+        var s = tokenScore(e, tokens[j]);
         if (!s) { ok = false; break; }
         score += s;
       }
@@ -133,6 +179,7 @@
       if (e._k.indexOf(q) >= 0) score += 10;
       if (e._depth) score -= 3;
       if (e._art) score -= 6;
+      if (US_QUERY[q] && (e.url === '/us/' || e.url === '/us')) score += 400;
       res.push({ e: e, score: score });
     }
     res.sort(function (a, b) { return b.score - a.score || a.e.title.length - b.e.title.length; });

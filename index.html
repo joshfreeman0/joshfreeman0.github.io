@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Josh Freeman · 3D Architecture, Palaces &amp; European Worldbuilding</title>
-<meta name="description" content="Walk through real European palaces and imagined capitals in a reunited Roman Empire, in your browser or VR headset. 3D architecture and worldbuilding by Josh Freeman.">
+<title>Josh Freeman · United States, 3D Architecture &amp; Worldbuilding</title>
+<meta name="description" content="Independent research and outreach on the United States, plus walkable 3D palaces, imagined capitals, and worldbuilding by Josh Freeman. Not affiliated with the United States government.">
 <link rel="canonical" href="https://joshfreeman.org/">
 <meta name="theme-color" content="#13294B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
@@ -27,19 +27,22 @@
   .search-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .search-toggle svg { width: 19px; height: 19px; }
   .search-toggle:hover, .search-toggle[aria-expanded="true"] { background: rgba(255,255,255,0.14); }
-  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; width: 100%; }
-  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.4rem 0.45rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; }
+  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.32rem; width: 100%; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.28rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 36px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; }
   .navlinks a:hover { background: rgba(255,255,255,0.14); }
   .navlinks a[aria-current="page"] { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); }
-  .navlinks a.desk-only { display: none; }
+  .navlinks a[href="/us/"] { background: rgba(217,176,60,0.18); border-color: rgba(240,208,120,0.7); color: #f6df98; }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
   .nav-search { display: none; max-width: 1040px; margin: 0 auto; padding: 0 clamp(0.75rem, 3.5vw, 2rem) 0.6rem; }
   .nav-search.open { display: block; }
   .nav-search .jfs-nav { max-width: none; width: 100%; }
   @media (min-width: 760px) {
     .topnav-inner { display: flex; padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .navlinks { display: flex; flex-wrap: nowrap; width: auto; margin-left: auto; grid-column: auto; }
-    .navlinks a { padding: 0.4rem 0.8rem; white-space: nowrap; font-size: 0.86rem; }
-    .navlinks a.desk-only { display: inline-flex; }
+    .navlinks { display: flex; flex-wrap: wrap; width: auto; margin-left: auto; grid-column: auto; justify-content: flex-end; }
+    .navlinks a { padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.86rem; min-height: 40px; }
+    .nav-long { display: inline; }
+    .nav-short { display: none; }
     .nav-search.open { display: flex; justify-content: flex-end; }
     .nav-search .jfs-nav { max-width: 460px; }
   }
@@ -62,19 +65,40 @@
   @media (max-width: 480px) { .mbr { display: inline; } }
   .btn-primary { text-align: center; }
   .hero-pic { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(197,155,39,0.45); line-height: 0; }
-  .hero-pic img { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 717; object-fit: cover; }
+  .hero-pic img { width: 100%; height: auto; display: block; }
   .hero-cap { font-size: 0.78rem; color: #cbd7e6; margin-top: 0.35rem; line-height: 1.4; }
+  .hero-note { margin-top: 0.55rem; font-size: 0.88rem; color: #d5deea; max-width: 60ch; }
+  .hero-topics { margin-top: 0.7rem; font-size: 0.8rem; color: #f0d078; line-height: 1.45; }
   .secondary-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
-  .how-to { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.84rem; color: #cbd7e6; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
-  .how-to strong { color: #f6df98; font-weight: 600; }
+  .how-to { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+  .how-to strong { color: var(--navy); font-weight: 600; }
+  .listen-band .how-to { border-top-color: rgba(255,255,255,0.16); color: #cbd7e6; }
+  .listen-band .how-to strong { color: #f6df98; }
+  .worlds-launch { display: grid; gap: 0.85rem; margin-bottom: 0.9rem; }
+  .worlds-launch .hero-pic { border-color: var(--border); }
+  .worlds-launch .hero-cap { color: var(--muted); }
+  .worlds-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .worlds-actions .btn-primary { width: auto; }
+  .btn-navy { background: #13294B; color: #ffffff; }
+  .btn-navy:hover { background: #1d3c68; }
+  .card-pic { display: block; margin: -1rem -1.05rem 0.35rem; border-radius: 12px 12px 0 0; overflow: hidden; line-height: 0; }
+  .card-pic img { width: 100%; height: 140px; object-fit: cover; object-position: center 62%; display: block; }
   @media (max-width: 759px) {
     .btn-primary { width: 100%; }
-    .hero-pic img { max-height: 150px; object-fit: cover; object-position: center 62%; }
+    .worlds-actions .btn-primary { width: 100%; }
+    header.hero { padding: 0.72rem 0.78rem 0.78rem; border-radius: 14px; }
+    .hero-grid { gap: 0.55rem; }
+    .eyebrow { margin-bottom: 0.18rem; }
+    h1 { font-size: 1.55rem; }
+    .lead { margin-top: 0.32rem; font-size: 0.9rem; }
+    .hero-note { margin-top: 0.32rem; font-size: 0.8rem; }
+    .hero-topics { margin-top: 0.38rem; font-size: 0.78rem; }
+    .cta-row { margin-top: 0.55rem; }
+    .btn { min-height: 44px; padding: 0.62rem 1rem; }
   }
-  @media (max-width: 759px) and (max-height: 720px) { .hero-pic img { max-height: 118px; } }
   @media (min-width: 760px) {
-    .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
-    .hero-pic img { aspect-ratio: 4 / 3; }
+    .hero-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1.4rem; align-items: center; }
+    .worlds-launch { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
   }
 
   /* Listen band sits under the hero so the first screen stays focused */
@@ -148,10 +172,11 @@
     </button>
     <div class="navlinks">
       <a href="/" aria-current="page">Home</a>
+      <a href="/us/">United States</a>
       <a href="/gallery/">Gallery</a>
       <a href="/shop/">Shop</a>
-      <a href="/vr/?spot=world">3D / VR World Map</a>
-      <a class="desk-only" href="/projects/">Projects</a>
+      <a href="/vr/?spot=world"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
+      <a href="/projects/">Projects</a>
     </div>
   </div>
   <div class="nav-search" id="navSearch">
@@ -164,23 +189,19 @@
     <div class="hero-grid">
       <div class="hero-text">
         <div class="eyebrow">Josh Freeman · Massachusetts</div>
-        <h1>3D Architecture, Palaces &amp; European Worldbuilding</h1>
-        <p class="lead">Walk through real European palaces and my imagined capitals in a reunited Roman Empire, in your browser or VR headset.</p>
+        <h1>United States</h1>
+        <p class="lead">Independent research and outreach on the expansion and future growth of the United States: infrastructure, cities and government, space, energy and propulsion, AI and digital government, and the history of growth.</p>
+        <p class="hero-note">This page is not affiliated with the United States government.</p>
+        <p class="hero-topics">Jones Point, 1791 · South corner of the federal district</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/vr/?spot=world"><span>Launch 3D / VR World Map&nbsp;→</span></a>
+          <a class="btn btn-primary" href="/us/"><span>Open the United States page&nbsp;→</span></a>
         </div>
       </div>
       <figure class="hero-media">
-        <a class="hero-pic" href="/vr/?spot=roma" aria-label="Explore Rome in 3D">
-          <img src="/assets/rome-3d-aerial.webp" width="1200" height="717" alt="Aerial view of the 3D model of Rome, with the Colosseum, Circus Maximus and the Tiber" fetchpriority="high" decoding="async">
+        <a class="hero-pic" href="/us/" aria-label="Open the United States page">
+          <img src="/assets/us-hero.svg" width="960" height="700" alt="Commemorative marker for the south corner of the federal district at Jones Point in 1791, standing on a map of the United States and connected to the District of Columbia diamond on the Potomac" fetchpriority="high" decoding="async">
         </a>
-        <figcaption class="hero-cap">Rome in my 3D world, seen from above. Tap the picture to walk through it.</figcaption>
       </figure>
-    </div>
-    <div class="secondary-row">
-      <a class="btn btn-ghost" href="/map/">2D Route &amp; Rail Map</a>
-      <a class="btn btn-ghost" href="/palaces/">Classical Palaces</a>
-      <a class="btn btn-ghost" href="/projects/">All Projects</a>
     </div>
   </header>
 
@@ -210,24 +231,35 @@
         <audio controls preload="metadata" src="/audio/home-intro.mp3">Listen to Josh</audio>
       </div>
     </noscript>
-    <div class="how-to">
-      <span><strong>Start Here:</strong> Click or drag to look around</span>
-      <span><strong>Step Inside:</strong> Tap any city pin on the 3D map</span>
-      <span><strong>Layers:</strong> Toggle Roman Roads, High-Speed Rail &amp; Legions</span>
-    </div>
   </section>
 
   <section class="group" id="featured">
     <div class="group-head">
-      <h2>Featured Experiences</h2>
-      <span class="group-sub">Some are real places rebuilt in 3D; others are imagined</span>
+      <h2>3D and VR Worlds</h2>
+      <span class="group-sub">Walk real places and launch the world map</span>
+    </div>
+    <div class="worlds-launch">
+      <figure class="hero-media">
+        <a class="hero-pic" href="/vr/?spot=roma" aria-label="Explore Rome in 3D">
+          <img src="/assets/rome-3d-aerial.webp" width="1200" height="717" alt="Aerial view of the 3D model of Rome, with the Colosseum, Circus Maximus and the Tiber" decoding="async">
+        </a>
+        <figcaption class="hero-cap">Rome in my 3D world, seen from above. Tap the picture to walk through it.</figcaption>
+      </figure>
+      <div>
+        <div class="worlds-actions">
+          <a class="btn btn-primary btn-navy" href="/vr/?spot=world"><span>Launch 3D / VR World Map&nbsp;→</span></a>
+          <a class="more-link" href="/map/">2D Route &amp; Rail Map</a>
+          <a class="more-link" href="/palaces/">Classical Palaces</a>
+          <a class="more-link" href="/projects/">All Projects</a>
+        </div>
+        <div class="how-to">
+          <span><strong>Start Here:</strong> Click or drag to look around</span>
+          <span><strong>Step Inside:</strong> Tap any city pin on the 3D map</span>
+          <span><strong>Layers:</strong> Toggle Roman Roads, High-Speed Rail &amp; Legions</span>
+        </div>
+      </div>
     </div>
     <div class="grid">
-      <a class="card" href="/danubia/">
-        <div class="card-top"><h3>Danubia</h3><span class="tag imagined">Imagined capital</span></div>
-        <p>An imagined 16 × 16 km Classical Baroque federal capital where Austria, Slovakia and Hungary meet, with an Administrative Palace, Parliament and Grand Mall. In the Five-Pillar architecture, Danubia is Eastern Governance.</p>
-        <span class="go">Open the Danubia Master Plan →</span>
-      </a>
       <a class="card" href="/vr/?spot=roma">
         <div class="card-top"><h3>Rome</h3><span class="tag real">Based on real Rome</span></div>
         <p>A 3D Rome built around real landmarks: St. Peter’s Basilica, Bernini’s Colonnade, the Forum, the Colosseum and Castel Sant’Angelo, set as the western capital of the reunited empire.</p>
@@ -244,21 +276,20 @@
         <span class="go">Explore D.C. in 3D →</span>
       </a>
     </div>
-    <a class="more-link" href="/projects/">See all projects: capitals, palaces, fortress cities and more →</a>
   </section>
 
   <section class="group" id="europe">
-    <div class="group-head"><h2>Europe</h2><span class="group-sub">Capitals, castles and networks across Europe</span></div>
+    <div class="group-head"><h2>Imagined Capitals</h2><span class="group-sub">Danubia, Franconia, Magdeburg, and Albion</span></div>
     <div class="grid">
+      <a class="card" href="/danubia/">
+        <div class="card-top"><h3>Danubia</h3><span class="tag imagined">Imagined capital</span></div>
+        <p>An imagined 16 × 16 km Classical Baroque federal capital where Austria, Slovakia and Hungary meet, with an Administrative Palace, Parliament and Grand Mall. In the Five-Pillar architecture, Danubia is Eastern Governance.</p>
+        <span class="go">Open the Danubia Master Plan →</span>
+      </a>
       <a class="card" href="/franconia/">
         <div class="card-top"><h3>Franconia</h3><span class="tag imagined">Imagined capital</span></div>
         <p>An imagined 16-pointed radial star German-EU federal administrative capital, about 14 km across, on the Gerolzhofen plain in Unterfranken, northern Bavaria, with a 1 km Federal Forum and 16 state boulevards.</p>
         <span class="go">Explore Franconia →</span>
-      </a>
-      <a class="card" href="/ksiaz/">
-        <div class="card-top"><h3>Książ Castle &amp; Lower Silesia Underground Network</h3><span class="tag real">Real castle</span></div>
-        <p>The largest castle in Silesia near Wałbrzych, Poland, and the restoration, stabilization and continuation of the historic underground tunnels linking it with six Owl Mountains sites.</p>
-        <span class="go">Explore Książ Castle →</span>
       </a>
       <a class="card" href="/magdeburg/">
         <div class="card-top"><h3>Magdeburg</h3><span class="tag imagined">Imagined capital</span></div>
@@ -274,8 +305,13 @@
   </section>
 
   <section class="group" id="fowling-pond">
-    <div class="group-head"><h2>Fowling Pond</h2><span class="group-sub">Raynham, Massachusetts · History</span></div>
-    <div class="grid one">
+    <div class="group-head"><h2>Historic Places</h2><span class="group-sub">A real castle in Silesia and Fowling Pond in Massachusetts</span></div>
+    <div class="grid">
+      <a class="card" href="/ksiaz/">
+        <div class="card-top"><h3>Książ Castle &amp; Lower Silesia Underground Network</h3><span class="tag real">Real castle</span></div>
+        <p>The largest castle in Silesia near Wałbrzych, Poland, and the restoration, stabilization and continuation of the historic underground tunnels linking it with six Owl Mountains sites.</p>
+        <span class="go">Explore Książ Castle →</span>
+      </a>
       <a class="card" href="/fowling-pond/">
         <div class="card-top"><h3>Fowling Pond in 1600</h3><span class="tag">History</span></div>
         <p>Walk through a historic reconstruction of Fowling Pond in Massachusetts as it may have looked around 1600.</p>
