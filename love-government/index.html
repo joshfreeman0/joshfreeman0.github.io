@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Government · Josh Freeman</title>
+<meta name="description" content="The Love Government: a world government founded on love. Its preamble, principles, organization, rights and duties, and Kitty Cash.">
+<link rel="canonical" href="https://joshfreeman.org/love-government/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joshfreeman.org">
+<meta property="og:title" content="Love Government · Josh Freeman">
+<meta property="og:description" content="A world government founded on love: preamble, principles, organization, rights and duties, and Kitty Cash.">
+<meta property="og:url" content="https://joshfreeman.org/love-government/">
+<meta property="og:image" content="https://joshfreeman.org/governance/assets/og-governance.jpg">
+<meta property="og:image:alt" content="Civic research on joshfreeman.org">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Love Government · Josh Freeman">
+<meta name="twitter:description" content="A world government founded on love: preamble, principles, organization, rights and duties, and Kitty Cash.">
+<meta name="twitter:image" content="https://joshfreeman.org/governance/assets/og-governance.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#f5f2eb; --card:#ffffff; --ink:#1f2630; --muted:#525d6b; --navy:#13294b; --gold:#c59b27; --crimson:#9e1b32; --border:#dfd9cc; --pill:#ebe6da; --stripe:#faf8f3; --link:#13294b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.6; }
+  a { color:var(--link); }
+  .topnav { position:sticky; top:0; z-index:50; background:rgba(19,41,75,0.97); color:#fff; border-bottom:2px solid var(--gold); backdrop-filter:blur(6px); }
+  .topnav-inner { max-width:1040px; margin:0 auto; padding:0.55rem clamp(1rem,3.5vw,2rem); display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+  .brand { display:inline-flex; align-items:center; gap:0.5rem; color:#fff; text-decoration:none; font-weight:700; letter-spacing:0.02em; white-space:nowrap; }
+  .brand .diamond { width:11px; height:11px; background:var(--gold); transform:rotate(45deg); display:inline-block; }
+  .navlinks { display:flex; gap:0.35rem; flex-wrap:wrap; margin-left:auto; }
+  .navlinks a { color:#f7f4ec; text-decoration:none; font-size:0.86rem; font-weight:600; padding:0.45rem 0.7rem; border-radius:8px; border:1px solid rgba(255,255,255,0.22); min-height:40px; display:inline-flex; align-items:center; }
+  .navlinks a:hover { background:rgba(255,255,255,0.14); }
+  .navlinks a.gold { background:#d4aa37; color:#13294b; border-color:#d4aa37; }
+  .wrap { max-width:1040px; margin:0 auto; padding:clamp(1rem,3.5vw,2rem); }
+  header.hero { background:linear-gradient(135deg,#13294b 0%,#1d3c68 62%,#2b4c77 100%); color:#f7f4ec; border-radius:18px; padding:clamp(1.4rem,4vw,2.4rem); border:1px solid rgba(197,155,39,0.35); box-shadow:0 12px 30px rgba(19,41,75,0.14); }
+  .eyebrow { font-size:0.75rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#f0d078; margin-bottom:0.5rem; }
+  h1 { font-family:Georgia,"Iowan Old Style",Palatino,serif; font-size:clamp(1.7rem,4.6vw,2.55rem); font-weight:400; line-height:1.15; color:#ffffff; }
+  .lead { margin-top:0.75rem; font-size:clamp(0.98rem,2.2vw,1.1rem); color:#e4ebf3; max-width:74ch; }
+  .hero-note { margin-top:1rem; padding-top:0.85rem; border-top:1px solid rgba(255,255,255,0.16); font-size:0.84rem; color:#cbd7e6; }
+  nav.toc { display:flex; flex-wrap:wrap; gap:0.45rem; margin:1.4rem 0 0.4rem; }
+  nav.toc a { border:1px solid var(--border); background:var(--card); color:var(--navy); padding:0.45rem 0.85rem; border-radius:999px; font-size:0.85rem; font-weight:600; text-decoration:none; min-height:40px; display:inline-flex; align-items:center; }
+  nav.toc a:hover { background:#d4aa37; color:#13294b; border-color:#d4aa37; }
+  .block { margin-top:1.6rem; }
+  .block h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(1.35rem,3vw,1.7rem); color:var(--navy); margin-bottom:0.45rem; }
+  .block h3 { font-size:1.05rem; color:var(--navy); margin:1rem 0 0.3rem; }
+  .block p { margin:0.45rem 0; }
+  .block > p.intro { color:var(--muted); }
+  .principles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.7rem; margin-top:0.8rem; }
+  .principle { border:1px solid var(--border); border-top:4px solid var(--gold); border-radius:12px; padding:0.85rem 0.95rem; background:var(--stripe); }
+  .principle h3 { margin:0 0 0.35rem; font-size:0.98rem; }
+  .principle p { margin:0; font-size:0.9rem; color:var(--muted); }
+  .preamble { border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:12px; padding:1rem 1.05rem; background:var(--stripe); }
+  .preamble p + p { margin-top:0.7rem; }
+  .list { margin:0.5rem 0 0 1.2rem; }
+  .list li { margin:0.45rem 0; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:0.8rem; margin:0.8rem 0; }
+  .place { border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; background:var(--stripe); }
+  .place h3 { margin-top:0; }
+  .units { list-style:none; margin-top:0.7rem; }
+  .units li { background:var(--stripe); border:1px solid var(--border); border-radius:10px; padding:0.7rem 0.85rem; margin:0.45rem 0; }
+  .sym { display:block; width:88px; height:88px; margin:0.6rem 0 0.3rem; }
+  .small { font-size:0.86rem; color:var(--muted); margin-top:0.55rem; }
+  footer { margin-top:2.2rem; padding-top:1.2rem; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem 1.5rem; font-size:0.9rem; color:var(--muted); }
+  footer a { color:var(--navy); font-weight:600; text-decoration:none; }
+  @media (max-width:700px) { .navlinks { width:100%; margin-left:0; } .navlinks a { flex:1 1 auto; justify-content:center; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151921; --card:#1d232e; --ink:#e9edf2; --muted:#a4b0be; --navy:#dce8f8; --border:#2c3545; --pill:#283244; --stripe:#202734; --link:#bcd4f5; }
+    .principle, .preamble, .place, .units li { background:#202734; }
+    nav.toc a:hover { background:#d4aa37; color:#13294b; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/governance/">Governance</a>
+      <a class="gold" href="/projects/">Projects</a>
+    </div>
+    <div data-site-search="nav"></div>
+  </div>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Civic design · Love Government</div>
+    <h1>Love Government</h1>
+    <p class="lead">A world government founded on love. A preamble, the principles, how it is organized, the rights and duties, and Kitty Cash.</p>
+    <p class="hero-note">Written to be read, and to sit beside the towns and countries people already have. It does not speak for any real government or organization.</p>
+  </header>
+  <nav class="toc" aria-label="On this page">
+    <a href="#preamble">Preamble</a>
+    <a href="#principles">Principles</a>
+    <a href="#organization">Organization</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#taking-part">Taking part</a>
+    <a href="#rights">Rights and duties</a>
+    <a href="#money">Money</a>
+  </nav>
+
+  <section class="block" id="preamble">
+    <h2>Preamble</h2>
+    <div class="preamble">
+      <p>Love is already here, before any office is. A person is not a problem to be managed, and a people is not a resource to be spent. Love Government is founded on that.</p>
+      <p>We join so that no one is left without food, shelter, care, or a voice, and so that peace between peoples has a home that belongs to no single country. We keep our own towns, languages, and ways of living. We give this government only the work that is too large, or too shared, for one place to carry alone.</p>
+      <p>What we decide, we decide in the open. What we spend, we spend at the published rates of the notes. What we harm, we repair. What we decide, we can begin again.</p>
+    </div>
+  </section>
+
+  <section class="block" id="principles">
+    <h2>Core principles</h2>
+    <p class="intro">Eight principles. A proposal that would break one of them stops, and it is rewritten before it can pass.</p>
+    <div class="principles">
+      <div class="principle"><h3>01. Love comes first</h3><p>Every rule is care for a real person, said so anyone can follow it. A measure that works by humiliating someone is refused.</p></div>
+      <div class="principle"><h3>02. Every person belongs</h3><p>Membership is a choice, open to anyone who accepts this charter. Birthplace, belief, language, body, and wealth are not gates.</p></div>
+      <div class="principle"><h3>03. The nearest hands</h3><p>A matter stays with the people who live it. Love Government takes up only what a household, a town, or a country cannot settle alone.</p></div>
+      <div class="principle"><h3>04. Care is owed</h3><p>Food, shelter, clean water, and care in sickness, in old age, and in childhood are owed to every person. They are given outright.</p></div>
+      <div class="principle"><h3>05. Open and plain</h3><p>Meetings, votes, and the money are published in words a member can read. A decision that cannot be read has not been made.</p></div>
+      <div class="principle"><h3>06. Peace, then repair</h3><p>A dispute is heard before anything is decided. The aim is to put right what broke. Force is a last answer to harm that will not stop, and the people who use it account for it afterward.</p></div>
+      <div class="principle"><h3>07. The living world counts</h3><p>Land, water, air, and the other animals are not stores to be used up. What is taken is restored, as far as restoration can go.</p></div>
+      <div class="principle"><h3>08. One honest money</h3><p>Each note keeps the rate published for it. No office publishes a second value for the same note.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="organization">
+    <h2>How it is organized</h2>
+    <p class="intro">The hearths decide. Under them sit four short duties: Keepers, Listeners, Stewards, and the Watch. A member holds only one of those duties at a time, and then goes back to their hearth.</p>
+    <h3>The Hearth</h3>
+    <p>Members gather in hearths, local circles small enough that people can learn one another's names. This is where speech starts, where care is first given, and where a proposal is read before it travels. Anyone who accepts the charter may join a hearth and become a member. Joining costs nothing. A person may leave, and the care owed to them as a person stays with them.</p>
+    <p>Children are members in the care of their hearth. They are heard on what touches them. Duties that belong to adults stay with adults.</p>
+    <h3>The World Hearth</h3>
+    <p>Once a year the hearths meet as the World Hearth. They set the direction of the year, and they answer the proposals that have been waiting. A hearth may send messengers. A messenger carries that hearth's words, and carries no office along with them.</p>
+    <h3>The Keepers</h3>
+    <p>Keepers are a small circle, drawn by lot from members who have offered to serve. They carry out what the hearths have already agreed, and they report back in plain words. A keeper serves one year. The lot is drawn again at the World Hearth.</p>
+    <h3>The Listeners</h3>
+    <p>When people are in a dispute, their hearth may ask Listeners to sit with them. Listeners are members who have offered for that work. They listen until a repair can be named. If no repair can be found, the matter returns to the hearth it belongs to. If it reaches past one place, it goes to the World Hearth.</p>
+    <h3>The Stewards</h3>
+    <p>Stewards care for the notes, for stores of food and shelter, and for help sent when a place is overwhelmed. They keep every account where members can read it. The rates stay as this charter publishes them, and the Stewards follow those rates. A steward serves one year. The World Hearth may ask a steward to stay a second year so an open account is finished in the same hands.</p>
+    <h3>The Watch</h3>
+    <p>The Watch is a turn of care, not an army. Members who offer serve for one season, about three months, watching for harm that is already moving: hunger, disaster, and violence between peoples. They call the hearths. The hearths decide what is done.</p>
+  </section>
+
+  <section class="block" id="decisions">
+    <h2>How decisions get made</h2>
+    <p class="intro">A decision belongs to the hearths. The Keepers, Listeners, Stewards, and the Watch carry out what has already been agreed.</p>
+    <ol class="list">
+      <li>Any member may write a proposal. It moves forward when other members of that person's hearth are willing to stand with it.</li>
+      <li>The proposal is published in plain words, with time enough for every hearth to read it, translate it, and ask questions.</li>
+      <li>Among the hearths that answer, two thirds must agree.</li>
+      <li>A hearth that has not answered is asked once more. After that, silence stays silence. It is not counted as a yes.</li>
+      <li>If any hearth shows that the proposal would break a principle, the proposal stops until it is rewritten. A count does not overrule a principle.</li>
+      <li>When two principles pull against each other, Listeners sit with the hearths that disagree, and the proposal waits.</li>
+      <li>A decision is undone by the same path that made it. The charter itself is changed by that same path.</li>
+    </ol>
+  </section>
+
+  <section class="block" id="taking-part">
+    <h2>How members take part</h2>
+    <p class="intro">A member's part is ordinary, and it is enough.</p>
+    <ul class="list">
+      <li>Speak in your hearth, and have that speech carried, in the hearth's words, to the World Hearth.</li>
+      <li>Write a proposal, or stand with someone else's.</li>
+      <li>Offer to serve. Service is by lot, for a short, named turn, and only among people who offer.</li>
+      <li>Read every decision and every account. When a line is unclear, ask in writing, and receive an answer in plain words.</li>
+      <li>Refuse an order that would break the principles. A refusal is reported to the hearths, and the person who refused is kept safe.</li>
+      <li>Leave when you wish. The care owed to you as a person remains.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="rights">
+    <h2>Rights and duties</h2>
+    <p class="intro">The rights belong to every person this government touches. The duties belong to members. Joining is free, and the care remains whether a person joins, stays, or leaves.</p>
+    <div class="two-col">
+      <div class="place">
+        <h3>Rights</h3>
+        <ul class="list">
+          <li>To be treated as a person who is loved. Humiliation has no place here, and neither does a punishment whose purpose is shame.</li>
+          <li>To food, shelter, clean water, and care in sickness, in old age, and in childhood.</li>
+          <li>To speak, to believe or not to believe, to keep one's own language and household, and to be left in peace.</li>
+          <li>To read every decision, every account, and every use of the money.</li>
+          <li>To refuse an order that would break these principles.</li>
+          <li>To leave the membership, or never to join, and to keep the care owed to every person.</li>
+        </ul>
+      </div>
+      <div class="place">
+        <h3>Duties</h3>
+        <ul class="list">
+          <li>To tell the truth as you know it, including when it costs you something.</li>
+          <li>To see that the person beside you has food, shelter, and safety, and to do that before you ask a wider hearth to do it.</li>
+          <li>To take a turn at the common work of your hearth: listening, keeping, watching, or the ordinary jobs that need doing.</li>
+          <li>To use each note at the rate published for it, and to price it no other way.</li>
+          <li>To repair what you harm, including harm to the earth and to other animals.</li>
+          <li>To tell a child that they are already enough, and to keep adult duties with the adults.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="money">
+    <h2>Kitty Cash</h2>
+    <p class="intro">Kitty Cash is the Love Kitten note of Love Government.</p>
+    <img class="sym" src="/love-government/kitty-cash-symbol.png" alt="Kitty Cash symbol, a cat face crossed by two bars" width="88" height="88">
+    <p class="small">The symbol is a cat face crossed by two bars.</p>
+    <ul class="units">
+      <li><strong>1 kitten</strong> = 1 rawr (roar) = 100 meows = 10 prrs = 48 carob of copper = 3.2 Q, about 9.09 g of copper.</li>
+      <li><strong>1 hiss</strong> = 10 kittens.</li>
+      <li><strong>1 screech</strong> = 100 kittens.</li>
+    </ul>
+    <p class="small">Q (quadrans) = 15 carob of copper, where 1 carob = 500/2640 g, so 1 Q is about 2.841 g of copper. About $0.12 per kitten at a copper price of $5.77 per lb on Nov 18, 2026. Dollar figures are approximate snapshots and change with the metal markets.</p>
+  </section>
+
+  <footer>
+    <div><a href="/">joshfreeman.org</a> · <a href="/projects/">All Projects</a> · <a href="/governance/">Governance</a></div>
+  </footer>
+</div>
+<script src="/search.js" defer></script>
+</body>
+</html>
