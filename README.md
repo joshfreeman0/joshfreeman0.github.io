@@ -17,9 +17,9 @@ Start at the [home page](https://joshfreeman.org/), the [3D / VR world map](http
 
 ## Danubia
 
-**[Danubia](https://joshfreeman.org/danubia/)** is a purpose-built federal capital master plan at the Austria–Slovakia–Hungary Danube tri-border (`48.0067° N, 17.1605° E`).
+**[Danubia](https://joshfreeman.org/danubia/)** is a concept proposal for the Diamond’s eastern administrative city, responsible for administering Europe from the Austria–Slovakia–Hungary Danube tri-border (`48.0067° N, 17.1605° E`). The Diamond is the ten-mile federal district described on the [United States page](https://joshfreeman.org/us/), with its south corner at Jones Point. The proposal is shared administration, not conquest or annexation.
 
-The plan is a **16 × 16 km diamond** (256 km²) registered as its own federal capital district, **DN0**. It is designed as a *sui generis* territory, in the spirit of Washington, D.C. and Canberra, so no single host state owns the capital.
+The city plan is a **16 × 16 km diamond** (256 km²) registered as its own district, **DN0**. It is designed as a *sui generis* territory, in the spirit of Washington, D.C. and Canberra, so no single host state owns the seat.
 
 The master plan covers:
 
@@ -28,6 +28,7 @@ The master plan covers:
 - **The Danube Bastion**, a rusticated riverfront of limestone, granite steps, and a vaulted watergate
 - **Five-layer flood defense** aligned to the real Danube, Old Danube, and Mosoni-Duna
 - A **10-year European Residence Act** for building the capital in stages
+- A **Danube Social Compact** concept: the European administration of social security, run from Danubia, with one account for retirement, disability, and survivors
 - Downloadable PDFs and a 3D / WebXR view of the diamond
 
 Open the presentation at [joshfreeman.org/danubia](https://joshfreeman.org/danubia/). From that page you can drag a 2D **Today vs. Proposed Danubia** slider, copy a share link, and opt in to [Walk in 3D](https://vr.joshfreeman.org/?spot=danubia).

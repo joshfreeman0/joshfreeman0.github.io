@@ -58,7 +58,7 @@ const PAGE_INFO = {
   '/': { title: 'Home — Josh Freeman · 3D Architecture, Palaces & Worldbuilding', category: 'Page', keywords: 'home homepage josh freeman portfolio projects' },
   '/gallery/': { category: 'Page', keywords: 'art gallery paintings artwork' },
   '/shop/': { title: 'Shop — Art Prints & Merch · Josh Freeman', category: 'Page', keywords: 'shop art prints canvas paintings photographs merch tees hoodies mugs buy' },
-  '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation federal capital europe 16 x 16 km' },
+  '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation eastern administrative city diamond europe 16 x 16 km danube social compact european social security disability retirement survivors' },
   '/danubia/parliament/': { category: 'Slides/PDF', keywords: 'danubia parliament all europe nuts 1 map senate house constituencies' },
   '/albion/': { category: 'Slides/PDF', keywords: 'albion slides venonis uk united kingdom federal capital octagon white stone' },
   '/nordia/': { category: 'Slides/PDF', keywords: 'nordia slides nordic capital oresund øresund helsingor helsingborg ven denmark sweden' },

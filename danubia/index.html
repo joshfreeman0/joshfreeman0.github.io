@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DANUBIA — A Purpose-Built Federal Capital for Europe</title>
-<meta name="description" content="Interactive presentation of Danubia (48.0067° N, 17.1605° E): a 16×16 km European federal capital at the Austria–Slovakia–Hungary Danube tri-border, with 5-layer flood defense, The Danube Bastion, 10-year Residence Act, and 3D WebXR VR.">
+<title>DANUBIA — Eastern Administrative City of the Diamond</title>
+<meta name="description" content="Concept proposal for Danubia (48.0067° N, 17.1605° E): the Diamond’s eastern administrative city for Europe, on a 16×16 km Danube plan with flood defense, the Danube Social Compact, and 3D WebXR VR. Shared administration, not annexation.">
 <link rel="canonical" href="https://joshfreeman.org/danubia/">
 <meta name="theme-color" content="#13294B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DANUBIA — A Purpose-Built Federal Capital for Europe">
-<meta property="og:description" content="16×16 km tri-border diamond at 48.0067° N, 17.1605° E · Master Plan, The Danube Bastion, 5-Layer Flood Defense, Governance Charter & 3D VR.">
+<meta property="og:title" content="DANUBIA — Eastern Administrative City of the Diamond">
+<meta property="og:description" content="Concept proposal: Danubia as the Diamond’s eastern administrative city for Europe, at 48.0067° N, 17.1605° E. Shared administration, not annexation.">
 <meta property="og:url" content="https://joshfreeman.org/danubia/">
-<meta property="og:site_name" content="Danubia — Danube Federal Capital">
+<meta property="og:site_name" content="Danubia — Eastern Administrative City">
 <meta property="og:image" content="https://joshfreeman.org/danubia/assets/og-danubia-v2.jpg">
 <meta property="og:image:secure_url" content="https://joshfreeman.org/danubia/assets/og-danubia-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Danubia — 16×16 km European Federal Capital Master Floor Plan at the Austria–Slovakia–Hungary Tri-Border">
+<meta property="og:image:alt" content="Danubia — 16×16 km master floor plan at the Austria–Slovakia–Hungary tri-border">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DANUBIA — A Purpose-Built Federal Capital for Europe">
-<meta name="twitter:description" content="16×16 km tri-border diamond at 48.0067° N, 17.1605° E · Master Plan, NUTS 1 Parliament, Global Territories, Charter & PDFs.">
+<meta name="twitter:title" content="DANUBIA — Eastern Administrative City of the Diamond">
+<meta name="twitter:description" content="Concept proposal: Danubia administers Europe from the Danube tri-border as the eastern city of the Diamond. Shared administration, not annexation.">
 <meta name="twitter:image" content="https://joshfreeman.org/danubia/assets/og-danubia-v2.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294B'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23C59B27' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3ED%3C/text%3E%3C/svg%3E">
 <style>
@@ -157,6 +157,7 @@ a.coord-map .pin{width:12px;height:12px;color:var(--crimson)}
 .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
 h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.5rem,2.9vw,2.25rem);line-height:1.18;margin-bottom:14px}
 .lead{color:var(--muted);font-size:clamp(.95rem,1.35vw,1.08rem);line-height:1.52;margin-bottom:18px;max-width:64rem}
+.lead a,.slide h2 + .lead a{color:var(--navy);font-weight:700}
 
 /* Grids & Cards */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -434,6 +435,80 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
 }
 @media print{
   .compare-overlay{display:none!important}
+}
+
+/* Danube Social Compact — concept proposal slides */
+.concept-banner{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  margin:0 0 10px;padding:5px 10px;border-radius:999px;
+  background:#FFF9E8;border:1px solid var(--gold);color:var(--navy);
+  font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+}
+.concept-banner::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+.figure-card{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 12px 10px;margin:0 0 14px;
+}
+.figure-card svg{width:100%;height:auto;display:block}
+.figure-card figcaption,.source-note{
+  font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:8px;
+}
+.source-note{margin:10px 0 0}
+.source-note a{color:var(--navy);font-weight:600}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;flex:0 0 auto;min-height:min-content}
+.table-scroll table{min-width:560px}
+.compare-cards{display:none;flex-direction:column;gap:10px;margin-top:4px}
+.compare-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:12px 13px}
+.compare-card h4{font-family:var(--serif);color:var(--navy);font-size:1rem;margin-bottom:6px}
+.compare-card p{font-size:.86rem;line-height:1.45;color:var(--ink)}
+.compare-card p+p{margin-top:6px}
+.rule-list{margin:8px 0 0;padding-left:18px}
+.rule-list li{font-size:.89rem;line-height:1.45;color:var(--ink)}
+.rule-list li+li{margin-top:4px}
+.slide.compact-slide{justify-content:flex-start}
+.hero-concept{
+  margin-top:12px;max-width:42rem;color:#E4E9F1;
+  font-size:clamp(.92rem,1.5vw,1.02rem);line-height:1.45;
+}
+.hero-concept a{color:var(--gold-light);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(229,201,123,.55)}
+.hero-concept a:hover,.hero-concept a:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.flow{
+  display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr;
+  gap:8px;align-items:center;
+}
+.flow-stack{display:flex;flex-direction:column;gap:8px}
+.flow-node,.flow-account,.flow-hq{
+  border-radius:10px;padding:10px 12px;text-align:center;
+}
+.flow-node{background:var(--navy);color:#fff}
+.flow-node b,.flow-hq b{display:block;color:var(--gold-light);font-size:.92rem}
+.flow-node span,.flow-hq span,.flow-account span{display:block;font-size:.78rem;line-height:1.35;margin-top:2px}
+.flow-account{background:#fff;border:2px solid var(--gold);color:var(--navy)}
+.flow-account b{display:block;font-family:var(--serif);font-size:1rem}
+.flow-hq{background:var(--navy-deep);color:#fff;border:1px solid var(--gold)}
+.flow-arrow{color:var(--gold);font-weight:800;font-size:1.3rem;text-align:center}
+.taper-visual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.taper-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--ivory)}
+.taper-card h3{font-family:var(--serif);color:var(--navy);font-size:1rem;margin-bottom:8px}
+.taper-steps{display:flex;flex-direction:column;gap:6px}
+.taper-step{display:grid;grid-template-columns:7.2rem 1fr;gap:8px;align-items:center;font-size:.8rem;color:var(--ink)}
+.taper-bar{height:12px;border-radius:999px;background:#E7E1D4;overflow:hidden}
+.taper-bar > span{display:block;height:100%;border-radius:999px}
+.taper-card.compact .taper-bar > span{background:var(--gold)}
+.taper-card.cliff .taper-bar > span{background:var(--crimson)}
+.taper-note{font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.4}
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr}
+  .flow-arrow{transform:rotate(90deg);line-height:1}
+  .taper-visual{grid-template-columns:1fr}
+  .hero-concept{font-size:.92rem}
+}
+@media (max-width:900px){
+  .table-scroll{display:none}
+  .compare-cards{display:flex}
+  .figure-card{padding:10px 8px 8px}
 }</style>
 </head>
 <body>
@@ -448,6 +523,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
     <button class="top-btn" id="overviewBtn" title="Toggle slide overview (O)">Overview</button>
     <button type="button" class="top-btn" id="compareBtn" data-open-compare>Compare</button>
     <button type="button" class="top-btn" id="shareBtn">Copy Share Link</button>
+    <a class="top-btn" href="/us/">The Diamond</a>
     <a class="top-btn" href="parliament/">All-Europe Parliament</a>
     <a class="top-btn" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF</a>
     <a class="top-btn vr-cta" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
@@ -460,9 +536,10 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
   <section class="slide hero active" data-title="Danubia" id="slide-1">
     <div class="hero-layout">
       <div class="hero-copy">
-    <div class="kicker">European Federal Capital Master Plan &amp; Institutional Charter</div>
+    <div class="kicker">Concept Proposal · Shared Administration</div>
     <h1>DANUBIA</h1>
-    <p class="subtitle">A Purpose-Built, Flood-Resilient Federal Capital for Europe at the Austria–Slovakia–Hungary Danube Tri-Border</p>
+    <p class="subtitle">The Diamond’s eastern administrative city, responsible for administering Europe from the Austria–Slovakia–Hungary Danube tri-border.</p>
+    <p class="hero-concept">The <b>Diamond</b> is the ten-mile federal district whose south corner is at Jones Point. Danubia is proposed as its eastern administrative city: a shared administration for Europe, not a conquest or annexation. The city plan on this page remains the 16 × 16 km Danube diamond. <a href="/us/">Read the Diamond at Jones Point →</a></p>
       </div>
       <figure class="hero-preview">
         <a href="https://vr.joshfreeman.org/?spot=danubia" aria-label="Walk Danubia in 3D">
@@ -478,16 +555,19 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         <span class="map-cue">Map</span>
       </button>
       <button type="button" class="pill coord-map" data-open-compare title="Compare today with proposed Danubia">Compare Today vs. Danubia</button>
-      <span class="pill">16 × 16 km Diamond · 256 km²</span>
+      <span class="pill">Eastern city of the Diamond</span>
+      <span class="pill">16 × 16 km city plan · 256 km²</span>
       <span class="pill">5-Layer HQ1000+ Flood Defense</span>
       <span class="pill">The Danube Bastion · Refined Riverfront Stonework</span>
       <span class="pill">10-Year European Residence Act</span>
+      <span class="pill">Danube Social Compact · Concept</span>
     </div>
     <div class="hero-ctas">
       <button class="btn-gold" onclick="go(1)">Start Presentation →</button>
       <button type="button" class="btn-gold btn-compare" data-open-compare>Compare Today vs. Danubia</button>
       <a class="btn-outline" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF (29 pp) ↗</a>
       <a class="btn-outline" href="https://vr.joshfreeman.org/?spot=danubia">Walk in 3D ↗</a>
+      <a class="btn-outline" href="/us/">The Diamond →</a>
       <a class="btn-outline" href="https://danubia-voice.tesseractprogram.workers.dev/room/developing-danubia" target="_blank" rel="noopener">Join Live Voice Room ↗</a>
     </div>
     <div class="hero-share-row">
@@ -520,7 +600,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         <h3>The Federal Precedent</h3>
         <ul>
           <li>When the United States (Washington, D.C.), Australia (Canberra), and Brazil (Brasília) needed a neutral federal seat, they surveyed open ground belonging to no single state.</li>
-          <li><b>Danubia</b> applies that proven civic logic to Europe — anchored on the continent's most international river.</li>
+          <li><b>Danubia</b> applies that civic logic on the Danube as the Diamond’s eastern administrative city — a shared seat for administering Europe, not a transfer of sovereignty by force.</li>
         </ul>
       </div>
     </div>
@@ -675,10 +755,10 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
   <!-- SLIDE 7: TERRITORY & GOVERNANCE -->
   <section class="slide" data-title="Governance" id="slide-8">
     <div class="kicker">06 · Territory, Status &amp; Governance</div>
-    <h2>Danubia: Sui Generis Federal Capital Territory (NUTS 1: DN0)</h2>
-    <p class="lead">Why <b>Danubia</b> (the Danube Federal Capital District) is established as a neutral Federal Capital Territory registered as its own Eurostat NUTS 1 region—never owned by Austria, Slovakia, or Hungary.</p>
+    <h2>Danubia: Eastern Administrative City &amp; Neutral District (NUTS 1: DN0)</h2>
+    <p class="lead">In this concept, <b>Danubia</b> is the Diamond’s eastern administrative city and the civic seat for administering Europe. The district plan still registers it as its own Eurostat NUTS 1 region—never owned by Austria, Slovakia, or Hungary—and host states keep their own governments. This is shared administration, not annexation. The Diamond itself is described on the <a href="/us/">United States page</a>.</p>
     <div class="stats">
-      <div class="stat"><div class="num">Danubia</div><div class="lbl">Official Capital District Name</div></div>
+      <div class="stat"><div class="num">Danubia</div><div class="lbl">Eastern administrative city</div></div>
       <div class="stat"><div class="num">DN0 / EU0</div><div class="lbl">Dedicated Eurostat NUTS 1 Code</div></div>
       <div class="stat"><div class="num">256 km²</div><div class="lbl">16 × 16 km Neutral Territory</div></div>
       <div class="stat"><div class="num">EU + 3</div><div class="lbl">Tri-Border &amp; Federal Commission</div></div>
@@ -686,7 +766,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
     <div class="grid-3">
       <div class="card gold">
         <h3>Best System: Sui Generis Territory + NUTS 1</h3>
-        <p>Modeled on <b>Washington, D.C.</b> and <b>Canberra's ACT</b>, Danubia is a <b>sui generis Federal Capital Territory</b> belonging to none of the three host states—simultaneously registered in Eurostat as its own dedicated <b>NUTS 1 statistical region (<code>DN0</code> / <code>EU0</code>)</b>.</p>
+        <p>Modeled on <b>Washington, D.C.</b> and <b>Canberra's ACT</b>, Danubia is a <b>sui generis district</b> belonging to none of the three host states—simultaneously registered in Eurostat as its own dedicated <b>NUTS 1 statistical region (<code>DN0</code> / <code>EU0</code>)</b>. Its proposed role is administration of Europe from the Diamond’s eastern city.</p>
         <ul>
           <li>Making it an ordinary sub-region of one country would give that country unfair leverage.</li>
           <li>A neutral federal territory with its own NUTS 1 code stays above national politics while plugging straight into EU statistics, cohesion funding, and seat apportionment.</li>
@@ -719,7 +799,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
     <div class="grid-2">
       <div class="card">
         <h3>All-Europe Chamber — NUTS-1 and official equivalents</h3>
-        <p>Organized around Eurostat's <b>NUTS 1</b> and the closest official equivalents: <b>92 EU-27 macro-regions</b>, plus Ukraine, the UK, EFTA, the Western Balkans, Moldova, Belarus, Russia’s 12 economic regions, the Caucasus, European Turkey, and the microstates. Danubia (<code>DN0</code>) remains the Federal Capital chair.</p>
+        <p>Organized around Eurostat's <b>NUTS 1</b> and the closest official equivalents: <b>92 EU-27 macro-regions</b>, plus Ukraine, the UK, EFTA, the Western Balkans, Moldova, Belarus, Russia’s 12 economic regions, the Caucasus, European Turkey, and the microstates. Danubia (<code>DN0</code>) remains the chair of the eastern administration.</p>
         <ul>
           <li><b>Multi-region states:</b> Germany's 16 <i>Länder</i>, France's 14 macro-regions (including its overseas department region), Italy's 5, Spain's 7, Poland's 7, Austria's 3, Hungary's 3, Netherlands' 4, Belgium's 3, Romania's 4, Greece's 4, Portugal's 3, Sweden's 3, Bulgaria's 2, Finland's 2.</li>
           <li><b>Single-NUTS-1 states:</b> Slovakia, Ireland, Denmark, Czechia, Croatia, Estonia, Latvia, Lithuania, Slovenia, Luxembourg, Cyprus, and Malta.</li>
@@ -876,8 +956,207 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
     </div>
   </section>
 
-  <!-- SLIDE 14: EXPLORE DANUBIA -->
-  <section class="slide" data-title="Explore" id="slide-15" style="justify-content:flex-start">
+  <!-- SLIDE 15: DANUBE SOCIAL COMPACT — CONCEPT -->
+  <section class="slide compact-slide" data-title="Social Compact" id="slide-15">
+    <div class="kicker">10 · Concept Proposal · European Social Security</div>
+    <p class="concept-banner">Concept proposal · not adopted law</p>
+    <h2>The Danube Social Compact</h2>
+    <p class="lead">The Danube Social Compact is the European administration of social security, run from Danubia as the Diamond’s eastern administrative city. Today the European Union coordinates national systems and leaves each member state in charge of who is insured and what is paid. This Compact would replace that patchwork, for retirement, disability, and survivors, with one portable account. A counterpart system for the Diamond is being added separately on the <a href="/us/">United States page</a>.</p>
+    <figure class="figure-card">
+      <div class="flow" role="img" aria-label="Work in several member states posts to one European Social Security Account, administered from Danubia for retirement, disability, and survivors.">
+        <div class="flow-stack">
+          <div class="flow-node"><b>Member state A</b><span>Work and insurance</span></div>
+          <div class="flow-node"><b>Member state B</b><span>Move or commute</span></div>
+          <div class="flow-node"><b>Member state C</b><span>Later residence</span></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-account"><b>European Social Security Account</b><span>Periods add up once. The record stays with the person.</span></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-hq"><b>Danubia administration</b><span>Retirement · Disability · Survivors. Local desks still help in person.</span></div>
+      </div>
+      <figcaption>National records feed one account. The account, not a chain of national files, is what pays the benefit.</figcaption>
+    </figure>
+    <div class="grid-3">
+      <div class="card gold">
+        <h3>One portable account</h3>
+        <p>Every insured person receives a <b>European Social Security Account</b>. Work, self-employment, and credited care in any participating state post to that account. Crossing a border does not open a new file or restart a waiting period.</p>
+      </div>
+      <div class="card">
+        <h3>Three core coverages</h3>
+        <ul>
+          <li><b>Retirement:</b> a European pension from the account, payable in any participating state.</li>
+          <li><b>Disability:</b> full and partial support, designed so work raises total income.</li>
+          <li><b>Survivors:</b> a spouse, partner, child, or dependent parent can claim on the deceased person’s account.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Seat in Danubia</h3>
+        <p>The <b>European Social Security Administration</b> is run from Danubia, the Diamond’s eastern administrative city. National offices become local service desks of the same administration, so help stays close to home. A counterpart system for the Diamond is being added separately on the United States page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: DISABILITY THAT REWARDS WORK -->
+  <section class="slide compact-slide" data-title="Disability &amp; Work" id="slide-16">
+    <div class="kicker">11 · Concept Proposal · Disability Support</div>
+    <p class="concept-banner">Concept proposal · centerpiece of the Compact</p>
+    <h2>Disability Support That Rewards Work</h2>
+    <p class="lead">Cash support should fall gradually as earnings rise. A person who can work some hours should keep more money by working, and should be able to return to the prior benefit quickly if the job does not last.</p>
+    <figure class="figure-card">
+      <div class="taper-visual" role="img" aria-label="Illustrative comparison: under a hard cutoff, cash support drops to zero after a line is crossed. Under the Compact taper, cash support eases down while total income keeps rising. Not a benefit table.">
+        <div class="taper-card compact">
+          <h3>Compact taper</h3>
+          <div class="taper-steps">
+            <div class="taper-step"><span>No earnings</span><div class="taper-bar"><span style="width:42%"></span></div></div>
+            <div class="taper-step"><span>Some work</span><div class="taper-bar"><span style="width:62%"></span></div></div>
+            <div class="taper-step"><span>More work</span><div class="taper-bar"><span style="width:82%"></span></div></div>
+            <div class="taper-step"><span>Higher earnings</span><div class="taper-bar"><span style="width:100%"></span></div></div>
+          </div>
+          <p class="taper-note">Bars show total income. Cash support eases down. Income still rises.</p>
+        </div>
+        <div class="taper-card cliff">
+          <h3>Hard cutoff</h3>
+          <div class="taper-steps">
+            <div class="taper-step"><span>No earnings</span><div class="taper-bar"><span style="width:42%"></span></div></div>
+            <div class="taper-step"><span>Under the line</span><div class="taper-bar"><span style="width:42%"></span></div></div>
+            <div class="taper-step"><span>Cross the line</span><div class="taper-bar"><span style="width:28%"></span></div></div>
+            <div class="taper-step"><span>Stay over it</span><div class="taper-bar"><span style="width:36%"></span></div></div>
+          </div>
+          <p class="taper-note">Bars show total income. Crossing the line can drop the cash payment to zero.</p>
+        </div>
+      </div>
+      <figcaption>Illustrative sketch only. It is not a forecast and not a schedule of payment amounts.</figcaption>
+    </figure>
+    <div class="grid-2">
+      <div class="card gold">
+        <h3>Partial-disability tiers</h3>
+        <ul class="rule-list">
+          <li><b>Full support</b> when a person cannot sustain regular work.</li>
+          <li><b>Three partial tiers</b> for people who can work with limits: a higher cash share when capacity is lower, a smaller share when capacity is higher.</li>
+          <li>Workplace supports, including assistive equipment and extra rest time, are assessed with the tier and do not by themselves cancel the benefit.</li>
+          <li>A tier review uses the same medical and work evidence as the first claim, and the person keeps the current payment while a timely appeal is pending.</li>
+        </ul>
+      </div>
+      <div class="card crimson">
+        <h3>Taper, then an easy way back</h3>
+        <ul class="rule-list">
+          <li>A modest band of earnings is disregarded. Above that band, the cash benefit falls by less than one euro for each extra euro earned, so total income still rises.</li>
+          <li>There is no month in which crossing a line drops the cash payment from full to zero.</li>
+          <li>Health coverage tied to disability continues through the taper, including months when cash support has become small.</li>
+          <li>If work stops or earnings fall, the prior tier returns on the next payment cycle. No new application is required if the same condition still limits work. A short provisional payment covers the gap while any review is finished.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: CLAIMS, FUNDING, TRANSITION, U.S. COMPARISON -->
+  <section class="slide compact-slide" data-title="Funding &amp; Transition" id="slide-17">
+    <div class="kicker">12 · Concept Proposal · Service, Funding &amp; Transition</div>
+    <p class="concept-banner">Concept proposal · not adopted law</p>
+    <h2>Claims, Funding, Transition &amp; a U.S. Comparison</h2>
+    <p class="lead">The Compact is meant to be faster to use, durable as Europe ages, and honest about the years it would take to replace national systems.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Faster claims and appeals</h3>
+        <ul class="rule-list">
+          <li><b>Digital first:</b> one application, one status page, and medical evidence uploaded once.</li>
+          <li><b>In-person help</b> remains at local desks and at a Danubia public hall, for anyone who cannot or does not want to file online.</li>
+          <li><b>Proposed clocks:</b> retirement and survivor decisions within 30 days of a complete file; disability decisions within 60 days; each appeal decided within 45 days.</li>
+          <li>Appeal path: local reconsideration, then an independent Compact tribunal, then the Danubia Supreme Court on points of law. Reasons are written in plain language.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Funding for an older Europe</h3>
+        <ul class="rule-list">
+          <li>Separate published accounts for retirement, disability, and survivors, paid mainly by a dedicated earnings contribution with a contribution ceiling.</li>
+          <li>An automatic rule, reviewed by Parliament on a fixed cycle, adjusts the contribution rate, the pension age, or both when the worker-to-retiree balance worsens. Changes phase in, and people near retirement keep the prior age.</li>
+          <li>The page’s <b>5-Pillar Family Compact</b> is part of the funding plan: childcare, shared paid leave, and family support are how a low-birth-rate society rebuilds the future contributor base.</li>
+          <li>Documented care for a child posts <b>care credits</b> to the parent’s account, so raising the next generation counts as insured time.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card crimson">
+        <h3>Transition from national systems</h3>
+        <ul class="rule-list">
+          <li><b>Years 1–2:</b> keep today’s coordination rules, and open the European account as a mirror of national records.</li>
+          <li><b>Years 3–5:</b> new contributions post to the European account. Rights already earned stay payable under national law, with a no-loss conversion if a person later chooses the Compact pension.</li>
+          <li><b>Years 6–8:</b> new disability and survivor claims use Compact rules. National agencies become local desks of the Danubia administration.</li>
+          <li><b>Oversight:</b> an independent inspector publishes claim times, error rates, and appeal outcomes. Member-state ombuds offices can take a complaint the same day.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What this changes from today</h3>
+        <p>EU rules already protect people who move: one country is competent at a time, periods can be added together, and many cash benefits can be paid abroad. Those rules coordinate national systems. They do not create one European system. The Compact would.</p>
+      </div>
+    </div>
+    <h3 style="font-family:var(--serif);color:var(--navy);font-size:1.05rem;margin:16px 0 8px">Short comparison with the U.S. system</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Question</th><th>United States today</th><th>Danube Social Compact</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Who runs it?</td>
+            <td>One national Social Security Administration pays retirement, disability, and survivor benefits.</td>
+            <td>One European administration run from Danubia, the Diamond’s eastern city, with local desks in each participating state.</td>
+          </tr>
+          <tr>
+            <td>What does disability pay while someone works?</td>
+            <td>SSDI has a trial work period, then an extended period in which cash benefits are not paid for months earnings exceed substantial gainful activity. After that period, benefits generally end if earnings stay above that level.</td>
+            <td>Partial tiers and a gradual taper. Extra earnings reduce the cash benefit slowly. Total income keeps rising.</td>
+          </tr>
+          <tr>
+            <td>What if work does not last?</td>
+            <td>If SSDI ended because of work, expedited reinstatement can be requested within 5 years, without a new application, and provisional benefits may be paid during review.</td>
+            <td>The prior tier returns on the next payment cycle when earnings fall, if the same condition still limits work.</td>
+          </tr>
+          <tr>
+            <td>How are appeals structured?</td>
+            <td>Reconsideration, a hearing before an administrative law judge, Appeals Council review, then federal district court. SSA generally allows 60 days to appeal a decision.</td>
+            <td>Local reconsideration, an independent Compact tribunal, then the Danubia Supreme Court, each on a published clock.</td>
+          </tr>
+          <tr>
+            <td>How is it funded?</td>
+            <td>Old-Age, Survivors, and Disability Insurance is financed primarily by employment taxes, up to a maximum taxable amount.</td>
+            <td>Dedicated contributions into separate accounts, plus an automatic demographic adjustment and care credits tied to the Family Compact.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-cards">
+      <article class="compare-card">
+        <h4>Who runs it?</h4>
+        <p><b>United States today.</b> One national Social Security Administration pays retirement, disability, and survivor benefits.</p>
+        <p><b>Danube Social Compact.</b> One European administration run from Danubia, the Diamond’s eastern city, with local desks in each participating state.</p>
+      </article>
+      <article class="compare-card">
+        <h4>Disability and work</h4>
+        <p><b>United States today.</b> SSDI has a trial work period, then an extended period in which cash benefits are not paid for months earnings exceed substantial gainful activity. After that period, benefits generally end if earnings stay above that level.</p>
+        <p><b>Danube Social Compact.</b> Partial tiers and a gradual taper. Extra earnings reduce the cash benefit slowly. Total income keeps rising.</p>
+      </article>
+      <article class="compare-card">
+        <h4>If work does not last</h4>
+        <p><b>United States today.</b> If SSDI ended because of work, expedited reinstatement can be requested within 5 years, without a new application, and provisional benefits may be paid during review.</p>
+        <p><b>Danube Social Compact.</b> The prior tier returns on the next payment cycle when earnings fall, if the same condition still limits work.</p>
+      </article>
+      <article class="compare-card">
+        <h4>Appeals</h4>
+        <p><b>United States today.</b> Reconsideration, a hearing before an administrative law judge, Appeals Council review, then federal district court. SSA generally allows 60 days to appeal a decision.</p>
+        <p><b>Danube Social Compact.</b> Local reconsideration, an independent Compact tribunal, then the Danubia Supreme Court, each on a published clock.</p>
+      </article>
+      <article class="compare-card">
+        <h4>Funding</h4>
+        <p><b>United States today.</b> Old-Age, Survivors, and Disability Insurance is financed primarily by employment taxes, up to a maximum taxable amount.</p>
+        <p><b>Danube Social Compact.</b> Dedicated contributions into separate accounts, plus an automatic demographic adjustment and care credits tied to the Family Compact.</p>
+      </article>
+    </div>
+    <p class="source-note">U.S. points above are taken from the Social Security Administration: <a href="https://www.ssa.gov/benefits/retirement/" target="_blank" rel="noopener">retirement</a>, <a href="https://www.ssa.gov/benefits/disability/" target="_blank" rel="noopener">disability</a>, <a href="https://www.ssa.gov/disability/work" target="_blank" rel="noopener">work rules</a>, <a href="https://www.ssa.gov/disability/restart" target="_blank" rel="noopener">restarting benefits</a>, <a href="https://www.ssa.gov/benefits/disability/appeal.html" target="_blank" rel="noopener">appeals</a>, and <a href="https://www.ssa.gov/oact/progdata/taxRates.html" target="_blank" rel="noopener">payroll-tax financing</a>. EU coordination is described by the <a href="https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination_en" target="_blank" rel="noopener">European Commission</a>. Dollar amounts are omitted on purpose.</p>
+  </section>
+
+  <!-- SLIDE 18: EXPLORE DANUBIA -->
+  <section class="slide" data-title="Explore" id="slide-18" style="justify-content:flex-start">
     <div class="kicker">13 · Interactive Resources &amp; Full Package</div>
     <h2>Explore Danubia</h2>
     <p class="lead">Compare today’s tri-border with the proposed diamond in 2D, copy a share link, then Walk in 3D only when you choose. The page stays light until that click.</p>
@@ -942,6 +1221,14 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
       </a>
       <a class="res-link primary" href="parliament/">
         <div><div class="r-title">Danubia Parliament — All-Europe NUTS-1 Map (Interactive Web App)</div><div class="r-sub">50 European countries, 146 constituencies, Senate of Regions, House of Citizens, and DN0 Danubia</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="res-link" href="#slide-15">
+        <div><div class="r-title">Danube Social Compact — Concept Proposal</div><div class="r-sub">European administration of social security, run from Danubia, with one portable account and work-friendly disability support</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="res-link" href="/us/">
+        <div><div class="r-title">The Diamond — United States page</div><div class="r-sub">The ten-mile federal district, with its south corner at Jones Point. Danubia is proposed as its eastern administrative city.</div></div>
         <span class="arrow">→</span>
       </a>
       <a class="res-link" href="/governance/">
@@ -1042,7 +1329,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
     <button class="nav-btn" id="prevBtn">← Prev</button>
     <button class="nav-btn" id="nextBtn">Next →</button>
   </div>
-  <div class="counter" id="counter">1 / 14</div>
+  <div class="counter" id="counter">1 / 18</div>
   <div class="hint">Keys: ← → · Swipe · O Overview · P Print</div>
 </footer>
 
