@@ -58,11 +58,11 @@ body:not(.world-world) #hud #dc-jump-btn{display:none!important}
 #vr-menu.open{display:block}
 #vr-menu h2{font-family:Georgia,serif;font-weight:400;font-size:1.05rem;margin:0 0 8px}
 #vr-menu .menu-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
-#vr-menu .menu-tabs button,#vr-menu .menu-list button,#vr-menu .menu-list a{min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 6px;font-size:0.78rem;text-align:center}
+#vr-menu .menu-tabs button,#vr-menu .menu-tabs a,#vr-menu .menu-list button,#vr-menu .menu-list a{min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 6px;font-size:0.78rem;text-align:center}
 #vr-menu .menu-tabs button[aria-selected="true"]{background:#C59B27;color:#13294B;border-color:#C59B27}
 #vr-menu .menu-pane{display:none}
 #vr-menu .menu-pane.open{display:grid;gap:6px}
-#vr-menu .menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#vr-menu .menu-pane.open.menu-list,#vr-menu .menu-pane.open .menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #layers-panel{display:none!important}
 #hud::-webkit-scrollbar{display:none}
 #hud>*{flex:0 0 auto}
