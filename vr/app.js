@@ -417,7 +417,26 @@ function setNight(v) {
   stars.visible = v;
   for (const L of fireLights) L.intensity = v ? 3 : 0;
   if (waterMat.color) waterMat.color.set(v ? 0x0f2633 : 0x2c5f78); streamMat.color.set(v ? 0x0f2633 : 0x2c5f78);
-  $('night').textContent = v ? 'Day' : 'Night';
+  if ($('night')) $('night').textContent = v ? 'Day' : 'Night';
+}
+function setTimeOfDay(mode) {
+  const nightBtn = $('night');
+  if (mode === 'night') { setNight(true); stars.visible = true; skyU.top.value.set(0x050814); skyU.bot.value.set(0x12182a); return; }
+  if (mode === 'dusk' || mode === 'dawn') {
+    setNight(false);
+    stars.visible = mode === 'dawn';
+    skyU.top.value.set(mode === 'dawn' ? 0x6d8eb8 : 0x3d4f78);
+    skyU.bot.value.set(mode === 'dawn' ? 0xf2c9a0 : 0xe39a62);
+    sun.color.set(mode === 'dawn' ? 0xffd2a8 : 0xffb070);
+    sun.intensity = 1.15;
+    if (activeWorld in PBR_CAPITAL_OPTS) setMagdeburgLight('dusk');
+    return;
+  }
+  setNight(false);
+  stars.visible = false;
+  skyU.top.value.set(0x4f86c6); skyU.bot.value.set(0xd7e4f2);
+  if (activeWorld in PBR_CAPITAL_OPTS) setMagdeburgLight('noon');
+  if (nightBtn) nightBtn.textContent = 'Night';
 }
 
 // ---------- desktop / phone controls ----------
@@ -997,7 +1016,13 @@ const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
 renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(activeGroundMeshes())[0]; if (h) { const d = camera.position.clone().sub(controls.target); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), q1: h.point.clone(), p1: h.point.clone().add(d.multiplyScalar(0.5)) }; } });
 
 // ---------- WebXR ----------
-installAlwaysVrButton(renderer); // always-visible VR button (note on browsers without WebXR)
+installAlwaysVrButton(renderer);
+{
+  const vrBtn = document.getElementById('VRButton');
+  const hideVr = () => { if (vrBtn) vrBtn.hidden = true; };
+  if (!navigator.xr || typeof navigator.xr.isSessionSupported !== 'function') hideVr();
+  else navigator.xr.isSessionSupported('immersive-vr').then((ok) => { if (!ok) hideVr(); }).catch(hideVr);
+}
 const xrSpots = [
   () => ({ x: SV.V.x - 6, z: SV.V.z + 9, face: [SV.V.x, SV.V.z] }),
   () => ({ x: SV.shore.x - Math.sin(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, z: SV.shore.z - Math.cos(Math.atan2(SV.shore.x - SV.V.x, SV.shore.z - SV.V.z)) * 8, face: [SV.shore.x, SV.shore.z] }),
@@ -1298,4 +1323,4 @@ document.body.classList.add('vr-ready');
   console.error(err);
   status('The 3D world could not finish loading. Use Home or the World Map to leave.');
 }
-window.__fp = { goTo, goToPalace, setNight, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, sceneRef: () => scene, camRef: () => camera, perf: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }), albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };
+window.__fp = { goTo, goToPalace, setNight, setTimeOfDay, setFly, switchWorld, flyBetweenWorlds, enterWorldMap, focusWorldRegion, zoomBy, worldMap, activeWorld: () => activeWorld, romanWorlds: () => Object.fromEntries(Object.entries(romanWorlds()).map(([k, w]) => [k, !!w])), isFlying: () => flyOn, camPos: () => camera.position.toArray(), rigPos: () => rig.position.toArray(), palaceSpots: () => PALACE_SPOTS.map(s => s.id), setLightMode: setMagdeburgLight, lightMode: () => realismEnv.getMode(), ready: true, sceneRef: () => scene, camRef: () => camera, perf: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }), albionTrains: () => albion && albion.group.userData.trains ? albion.group.userData.trains.map(t => t.children.map(c => c.position.toArray().map(Math.round))) : null };

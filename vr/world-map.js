@@ -373,6 +373,13 @@ function makePinLabel(title, subtitle) {
   g.roundRect(22, 26, 12, c.height - 52, 6);
   g.fill();
 
+  g.fillStyle = '#C59B27';
+  g.beginPath();
+  g.moveTo(c.width / 2 - 16, c.height - 18);
+  g.lineTo(c.width / 2 + 16, c.height - 18);
+  g.lineTo(c.width / 2, c.height - 2);
+  g.closePath();
+  g.fill();
   g.fillStyle = '#ffffff';
   g.font = 'bold 42px system-ui, -apple-system, Segoe UI, sans-serif';
   g.textAlign = 'left';
@@ -1433,6 +1440,17 @@ export function buildWorldMap() {
       m.label.visible = d > 34 && !(m.build.id === 'palaces' && d >= 1800);
       m.ring.visible = d > 14;
       if (m.build.closeView) { m.pin.visible = d > 2.2; m.label.visible = d > 2.2 && d < 400; }
+    }
+    // Hide overlapping labels so Europe stays readable. Closer pins keep their names.
+    const placed = [];
+    const ranked = markers.filter((m) => m.label.visible).sort((a, b) => camera.position.distanceTo(a.pin.position) - camera.position.distanceTo(b.pin.position));
+    for (const m of ranked) {
+      const p = m.pin.position.clone().project(camera);
+      const x = (p.x * 0.5 + 0.5);
+      const y = (-p.y * 0.5 + 0.5);
+      const hit = placed.some((q) => Math.abs(q.x - x) < 0.16 && Math.abs(q.y - y) < 0.07);
+      if (hit) m.label.visible = false;
+      else placed.push({ x, y });
     }
 
     let z = 3;

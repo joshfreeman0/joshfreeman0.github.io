@@ -1,34 +1,35 @@
 (function () {
   'use strict';
   var places = window.JF_WORLD_PLACES || [];
+  var collections = window.JF_WORLD_COLLECTIONS || [];
   var FAV_KEY = 'jf-world-map-favorites';
-  var map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([46.5, 8.5], 4);
+  var RECENT_KEY = 'jf-world-map-recent';
+  var HOME = { lat: 46.5, lon: 8.5, zoom: 4 };
+  var map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([HOME.lat, HOME.lon], HOME.zoom);
   var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Imagery &copy; Esri',
-    maxZoom: 18
+    attribution: 'Imagery &copy; Esri', maxZoom: 18
   });
   var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom: 19
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19
   });
   satellite.addTo(map);
 
-  var markers = {};
+  var layer = L.layerGroup().addTo(map);
+  var area = null;
   var selected = null;
+  var satOn = true;
 
   function vrUrl(place) {
     if (place.vr) return place.vr;
     if (place.spot) return '/vr/?spot=' + encodeURIComponent(place.spot);
     return '/vr/?spot=world';
   }
-
-  function loadFavs() {
-    try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch (e) { return []; }
+  function loadList(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
   }
-  function saveFavs(ids) {
-    try { localStorage.setItem(FAV_KEY, JSON.stringify(ids)); } catch (e) {}
+  function saveList(key, ids) {
+    try { localStorage.setItem(key, JSON.stringify(ids)); } catch (e) {}
   }
-
   function haversine(a, b) {
     var R = 6371;
     var dLat = (b.lat - a.lat) * Math.PI / 180;
@@ -38,137 +39,210 @@
       Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
   }
-
-  function renderFavs() {
-    var box = document.getElementById('favList');
-    var ids = loadFavs();
-    box.innerHTML = '';
-    if (!ids.length) {
-      box.innerHTML = '<span class="map-note">No favorites yet. Open a place and tap Save favorite.</span>';
-      return;
-    }
+  function placeById(id) {
+    return places.find(function (p) { return p.id === id; });
+  }
+  function remember(place) {
+    var recent = loadList(RECENT_KEY).filter(function (id) { return id !== place.id; });
+    recent.unshift(place.id);
+    saveList(RECENT_KEY, recent.slice(0, 8));
+    renderSaved();
+  }
+  function button(label, place) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', function () { openPlace(place); });
+    return b;
+  }
+  function fillList(el, ids, empty) {
+    el.innerHTML = '';
+    var shown = 0;
     ids.forEach(function (id) {
-      var place = places.find(function (p) { return p.id === id; });
+      var place = typeof id === 'string' ? placeById(id) : id;
       if (!place) return;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = place.name;
-      b.addEventListener('click', function () { openPlace(place); });
-      box.appendChild(b);
+      el.appendChild(button(place.name, place));
+      shown++;
+    });
+    if (!shown) el.innerHTML = '<span class="note">' + empty + '</span>';
+  }
+  function renderSaved() {
+    fillList(document.getElementById('favList'), loadList(FAV_KEY), 'No favorites yet.');
+    fillList(document.getElementById('recentList'), loadList(RECENT_KEY), 'No places visited yet.');
+  }
+  function renderDiscover() {
+    var origin = selected || { lat: map.getCenter().lat, lon: map.getCenter().lng };
+    var nearby = places.map(function (p) { return { p: p, d: haversine(origin, p) }; })
+      .sort(function (a, b) { return a.d - b.d; })
+      .filter(function (item) { return !selected || item.p.id !== selected.id; })
+      .slice(0, 5);
+    var box = document.getElementById('nearbyList');
+    box.innerHTML = '';
+    nearby.forEach(function (item) {
+      box.appendChild(button(item.p.name + ' · ' + Math.round(item.d) + ' km', item.p));
+    });
+    var host = document.getElementById('collections');
+    host.innerHTML = '';
+    collections.forEach(function (col) {
+      var h = document.createElement('h2');
+      h.textContent = col.name;
+      host.appendChild(h);
+      var row = document.createElement('div');
+      row.className = 'chip-row';
+      places.filter(function (p) { return p.group === col.id; }).forEach(function (p) {
+        row.appendChild(button(p.name, p));
+      });
+      host.appendChild(row);
     });
   }
-
+  function renderSearch(query) {
+    var q = (query || '').trim().toLowerCase();
+    var hits = !q ? places.slice(0, 8) : places.filter(function (p) {
+      return (p.name + ' ' + (p.subtitle || '') + ' ' + (p.description || '')).toLowerCase().indexOf(q) >= 0;
+    }).slice(0, 8);
+    var box = document.getElementById('searchList');
+    box.innerHTML = '';
+    hits.forEach(function (p) { box.appendChild(button(p.name + ' — ' + (p.subtitle || ''), p)); });
+  }
+  function showTab(name) {
+    ['Search', 'Discover', 'Saved'].forEach(function (label) {
+      var on = label.toLowerCase() === name;
+      document.getElementById('tab' + label).setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById('panel' + label).classList.toggle('open', on);
+    });
+    if (name === 'discover') renderDiscover();
+    if (name === 'saved') renderSaved();
+  }
+  function pinIcon(place, withName) {
+    var on = selected && selected.id === place.id;
+    var name = withName ? '<span class="pin-name">' + place.name + '</span>' : '';
+    return L.divIcon({
+      className: 'pin',
+      html: '<span class="pin-dot' + (place.kind === 'landmark' ? ' landmark' : '') + (on ? ' on' : '') + '"></span>' + name,
+      iconSize: [14, 14],
+      iconAnchor: [7, 7]
+    });
+  }
+  function drawPins() {
+    layer.clearLayers();
+    var zoom = map.getZoom();
+    var showNames = zoom >= 6;
+    var visible = places.filter(function (p) {
+      if (selected && p.id === selected.id) return true;
+      if (zoom < 5 && p.kind === 'landmark') return false;
+      return true;
+    });
+    if (zoom < 5) {
+      var clusters = {};
+      visible.forEach(function (p) {
+        var key = Math.round(p.lat / 4) + ':' + Math.round(p.lon / 4);
+        (clusters[key] || (clusters[key] = [])).push(p);
+      });
+      Object.keys(clusters).forEach(function (key) {
+        var group = clusters[key];
+        if (group.length === 1 || (selected && group.some(function (p) { return p.id === selected.id; }) && group.length < 3)) {
+          group.forEach(addPin);
+          return;
+        }
+        var lat = 0, lon = 0;
+        group.forEach(function (p) { lat += p.lat; lon += p.lon; });
+        var marker = L.marker([lat / group.length, lon / group.length], {
+          icon: L.divIcon({ className: 'pin', html: '<span class="cluster">' + group.length + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] })
+        });
+        marker.on('click', function () { map.setView([lat / group.length, lon / group.length], Math.min(7, zoom + 2)); });
+        layer.addLayer(marker);
+        if (selected) group.forEach(function (p) { if (p.id === selected.id) addPin(p); });
+      });
+    } else {
+      visible.forEach(addPin);
+    }
+    function addPin(place) {
+      var marker = L.marker([place.lat, place.lon], { icon: pinIcon(place, showNames || (selected && selected.id === place.id)), zIndexOffset: selected && selected.id === place.id ? 600 : 0 });
+      marker.on('click', function () { openPlace(place); });
+      layer.addLayer(marker);
+    }
+  }
   function openPlace(place) {
     selected = place;
+    remember(place);
     map.flyTo([place.lat, place.lon], Math.max(map.getZoom(), 8), { duration: 0.7 });
-    var card = document.getElementById('placeCard');
-    card.classList.add('open');
+    if (area) { map.removeLayer(area); area = null; }
+    if (place.radiusKm) {
+      area = L.circle([place.lat, place.lon], { radius: place.radiusKm * 1000, color: '#C59B27', weight: 2, fillColor: '#C59B27', fillOpacity: 0.12 }).addTo(map);
+    }
+    document.getElementById('placeCard').classList.add('open');
     document.getElementById('placeName').textContent = place.name;
     document.getElementById('placeSub').textContent = place.subtitle || '';
+    document.getElementById('placeDesc').textContent = place.description || place.subtitle || '';
     var page = document.getElementById('placePage');
-    if (place.page) {
-      page.hidden = false;
-      page.href = place.page;
-      page.textContent = 'Open ' + place.name;
-    } else {
-      page.hidden = true;
-    }
+    page.hidden = !place.page;
+    if (place.page) { page.href = place.page; page.textContent = 'Open ' + place.name; }
     var vr = document.getElementById('placeVr');
     vr.href = vrUrl(place);
-    vr.textContent = place.spot || place.vr ? 'Open in 3D / VR' : 'Open 3D / VR World';
-    var favs = loadFavs();
-    document.getElementById('placeFav').textContent = favs.indexOf(place.id) >= 0 ? 'Saved favorite' : 'Save favorite';
-
-    var nearby = places
-      .filter(function (p) { return p.id !== place.id; })
-      .map(function (p) { return { p: p, d: haversine(place, p) }; })
-      .sort(function (a, b) { return a.d - b.d; })
-      .slice(0, 4);
-    var nearbyBox = document.getElementById('nearbyBox');
-    var nearbyList = document.getElementById('nearbyList');
-    nearbyList.innerHTML = '';
-    nearby.forEach(function (item) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = item.p.name + ' · ' + Math.round(item.d) + ' km';
-      b.addEventListener('click', function () { openPlace(item.p); });
-      nearbyList.appendChild(b);
-    });
-    nearbyBox.hidden = nearby.length === 0;
-    if (markers[place.id]) markers[place.id].openPopup();
+    var favs = loadList(FAV_KEY);
+    document.getElementById('placeFav').textContent = favs.indexOf(place.id) >= 0 ? 'Saved' : 'Save';
+    drawPins();
+    renderDiscover();
   }
 
-  places.forEach(function (place) {
-    var marker = L.circleMarker([place.lat, place.lon], {
-      radius: place.kind === 'landmark' ? 6 : 8,
-      color: '#13294B',
-      weight: 2,
-      fillColor: place.kind === 'landmark' ? '#d9822b' : '#C59B27',
-      fillOpacity: 0.95
-    }).addTo(map);
-    marker.bindPopup('<strong>' + place.name + '</strong><br>' + (place.subtitle || ''));
-    marker.on('click', function () { openPlace(place); });
-    markers[place.id] = marker;
-  });
-
-  function setStyle(kind) {
-    if (kind === 'map') {
-      if (map.hasLayer(satellite)) map.removeLayer(satellite);
-      if (!map.hasLayer(streets)) streets.addTo(map);
-    } else {
-      if (map.hasLayer(streets)) map.removeLayer(streets);
-      if (!map.hasLayer(satellite)) satellite.addTo(map);
-    }
-    document.getElementById('styleSat').setAttribute('aria-pressed', kind === 'sat' ? 'true' : 'false');
-    document.getElementById('styleMap').setAttribute('aria-pressed', kind === 'map' ? 'true' : 'false');
-  }
-
-  document.getElementById('styleSat').addEventListener('click', function () { setStyle('sat'); });
-  document.getElementById('styleMap').addEventListener('click', function () { setStyle('map'); });
-  document.getElementById('zoomIn').addEventListener('click', function () { map.zoomIn(); });
-  document.getElementById('zoomOut').addEventListener('click', function () { map.zoomOut(); });
-  document.getElementById('placeFav').addEventListener('click', function () {
+  document.getElementById('zoomIn').onclick = function () { map.zoomIn(); };
+  document.getElementById('zoomOut').onclick = function () { map.zoomOut(); };
+  document.getElementById('recenter').onclick = function () {
+    if (selected) map.flyTo([selected.lat, selected.lon], Math.max(map.getZoom(), 8), { duration: 0.5 });
+    else map.flyTo([HOME.lat, HOME.lon], HOME.zoom, { duration: 0.5 });
+  };
+  document.getElementById('styleToggle').onclick = function () {
+    satOn = !satOn;
+    if (satOn) { map.removeLayer(streets); satellite.addTo(map); }
+    else { map.removeLayer(satellite); streets.addTo(map); }
+    this.setAttribute('aria-pressed', satOn ? 'true' : 'false');
+    this.textContent = satOn ? 'Sat' : 'Map';
+  };
+  document.getElementById('placeFav').onclick = function () {
     if (!selected) return;
-    var favs = loadFavs();
+    var favs = loadList(FAV_KEY);
     var i = favs.indexOf(selected.id);
-    if (i >= 0) favs.splice(i, 1);
-    else favs.push(selected.id);
-    saveFavs(favs);
-    document.getElementById('placeFav').textContent = favs.indexOf(selected.id) >= 0 ? 'Saved favorite' : 'Save favorite';
-    renderFavs();
-  });
+    if (i >= 0) favs.splice(i, 1); else favs.push(selected.id);
+    saveList(FAV_KEY, favs);
+    document.getElementById('placeFav').textContent = favs.indexOf(selected.id) >= 0 ? 'Saved' : 'Save';
+    renderSaved();
+  };
+  document.getElementById('randomPlace').onclick = function () {
+    openPlace(places[Math.floor(Math.random() * places.length)]);
+  };
+  document.getElementById('tabSearch').onclick = function () { showTab('search'); };
+  document.getElementById('tabDiscover').onclick = function () { showTab('discover'); };
+  document.getElementById('tabSaved').onclick = function () { showTab('saved'); };
 
   var search = document.getElementById('placeSearch');
-  var results = document.getElementById('placeResults');
-  function runSearch() {
-    var q = (search.value || '').trim().toLowerCase();
-    results.innerHTML = '';
-    if (!q) { results.classList.remove('open'); return; }
-    var hits = places.filter(function (p) {
-      return (p.name + ' ' + (p.subtitle || '')).toLowerCase().indexOf(q) >= 0;
-    }).slice(0, 8);
-    hits.forEach(function (p) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = p.name + ' — ' + (p.subtitle || '');
-      b.addEventListener('click', function () {
-        search.value = p.name;
-        results.classList.remove('open');
-        openPlace(p);
-      });
-      results.appendChild(b);
-    });
-    results.classList.toggle('open', hits.length > 0);
-  }
-  search.addEventListener('input', runSearch);
+  search.addEventListener('input', function () { renderSearch(search.value); showTab('search'); });
   search.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      var first = results.querySelector('button');
-      if (first) first.click();
-    }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var first = document.querySelector('#searchList button');
+    if (first) first.click();
   });
 
-  renderFavs();
+  var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (Speech) {
+    var voice = document.getElementById('voiceBtn');
+    voice.hidden = false;
+    voice.onclick = function () {
+      var rec = new Speech();
+      rec.lang = 'en-US';
+      rec.onresult = function (ev) {
+        search.value = ev.results[0][0].transcript;
+        renderSearch(search.value);
+        showTab('search');
+      };
+      rec.start();
+    };
+  }
+
+  map.on('zoomend moveend', function () { drawPins(); if (document.getElementById('panelDiscover').classList.contains('open')) renderDiscover(); });
+  drawPins();
+  renderSearch('');
+  renderDiscover();
+  renderSaved();
   setTimeout(function () { map.invalidateSize(); }, 80);
 })();
