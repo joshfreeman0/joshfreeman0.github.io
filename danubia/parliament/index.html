@@ -48,10 +48,27 @@ a:hover{color:var(--crimson)}
 .eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);font-weight:700}
 .hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.1;margin:8px 0 12px}
 .hero .lead{max-width:54rem;color:#DCE4F0;font-size:clamp(.98rem,1.6vw,1.1rem)}
-.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:22px}
+.hero-board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.75fr);gap:16px;align-items:start;margin-top:22px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(229,201,123,.28);border-top:3px solid var(--gold);border-radius:10px;padding:12px 14px}
 .hstat .num{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold-light);line-height:1.1}
 .hstat .lbl{font-size:.78rem;color:#DCE4F0;margin-top:4px}
+.hero-map-preview{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(229,201,123,.4);border-radius:12px;padding:8px;min-height:100%}
+.hero-map-preview:hover{border-color:var(--gold-light);color:#fff}
+.hero-map-preview img{width:100%;height:auto;display:block;border-radius:8px;background:#D7E3EF;aspect-ratio:2600/1742;object-fit:cover;object-position:center 42%}
+.hero-map-preview span{font-size:.8rem;font-weight:700;color:var(--gold-light);padding:0 4px 2px}
+@media(max-width:860px){
+  .hero-inner{padding:18px 16px 20px}
+  .hero h1{font-size:clamp(1.55rem,7vw,2rem);margin:6px 0 8px}
+  .hero .lead{font-size:.95rem}
+  .hero-board{grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .hero-map-preview{order:-1}
+  .hero-map-preview img{max-height:148px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hstat{padding:8px 10px}
+  .hstat .num{font-size:1.28rem}
+  .hstat .lbl{font-size:.72rem}
+}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
 section.block{background:var(--marble);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:24px;margin-bottom:26px;box-shadow:0 8px 26px rgba(19,41,75,.06);scroll-margin-top:var(--nav-offset)}
 #map,#seats,#directory,#eu-law{scroll-margin-top:var(--nav-offset)}
@@ -159,15 +176,21 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 4
 
 <section class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">All-Europe Danubia Parliament · NUTS-1 and official equivalents</div>
+    <div class="eyebrow">All-Europe Danubia Parliament</div>
     <h1>A map of every European constituency</h1>
-    <p class="lead">The Danubia Parliament now seats <b>all of Europe</b> by official statistical macroregions: the 92 EU-27 NUTS-1 regions, Ukraine’s 9 Order No. 216 macroregions, the UK’s 12 ITL1 regions, Russia’s 12 economic regions, and one constituency for every other European country, including the microstates and European Turkey. <b>DN0 Danubia</b> remains the non-voting chair.</p>
+    <p class="lead">A proposed two-chamber European parliament uniting all 50 European countries across 146 regional districts, with a Senate of Regions and a House of Citizens. Danubia sits as the non-voting chair.</p>
+    <div class="hero-board">
     <div class="hero-stats" id="heroStats">
       <div class="hstat"><div class="num" id="statCountries">50</div><div class="lbl">European countries represented</div></div>
-      <div class="hstat"><div class="num" id="statUnits">146</div><div class="lbl">NUTS-1 / macroregion constituencies</div></div>
+      <div class="hstat"><div class="num" id="statUnits">146</div><div class="lbl">regional districts across Europe</div></div>
       <div class="hstat"><div class="num" id="statSenate">417</div><div class="lbl">Senate of Regions seats · 1–2–3 ladder by population</div></div>
       <div class="hstat"><div class="num" id="statHouse">730</div><div class="lbl">House of Citizens seats · population, floor of 3</div></div>
       <div class="hstat"><div class="num" id="statTotal">1,147</div><div class="lbl">Total bicameral seats, plus DN0 chair</div></div>
+    </div>
+    <a class="hero-map-preview" href="#map">
+      <img src="assets/all-europe-parliament-map.png" width="2600" height="1742" alt="Preview of the all-Europe parliament map covering 50 countries">
+      <span>See Europe on the map →</span>
+    </a>
     </div>
   </div>
 </section>
@@ -178,7 +201,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 16px 4
       <div>
         <div class="sec-kicker">Section 01 · Full map</div>
         <h2>Interactive map of the all-Europe Parliament</h2>
-        <p class="sec-sub">Hover or tap a constituency to see its code, name, country, population, Senate seats, and House seats. Insets show the Azores, Madeira, Canary Islands, and Asian Russia. Gold marks DN0 Danubia.</p>
+        <p class="sec-sub">Hover or tap a constituency to see its code, name, country, population, Senate seats, and House seats. Districts follow official European statistical regions: the 92 EU-27 NUTS-1 regions, Ukraine’s 9 macroregions, the UK’s 12 ITL1 regions, Russia’s 12 economic regions, and one district for every other European country. Insets show the Azores, Madeira, Canary Islands, and Asian Russia. Gold marks DN0 Danubia. EU-27 Senate seats total 267.</p>
       </div>
     </div>
     <div class="toolbar">

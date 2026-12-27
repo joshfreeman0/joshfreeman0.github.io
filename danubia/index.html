@@ -38,28 +38,23 @@
   --line:#DDD6C7;
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --topbar-h:54px;
+  --bottombar-h:56px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 
 /* Top Chrome */
 .topbar{
-  position:fixed;top:0;left:0;right:0;height:54px;z-index:30;
+  position:fixed;top:0;left:0;right:0;min-height:54px;height:auto;z-index:30;
   background:rgba(11,26,50,.96);backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(197,155,39,.35);
-  display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;
+  display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:10px;flex-wrap:wrap;
 }
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:15px;white-space:nowrap}
 .brand .diamond{width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);display:inline-block;flex-shrink:0}
-.chapters{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.chapters::-webkit-scrollbar{display:none}
-.chapters button{
-  background:transparent;border:1px solid transparent;color:rgba(255,255,255,.72);
-  font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;
-}
-.chapters button:hover{color:#fff;border-color:rgba(197,155,39,.45)}
-.chapters button.active{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
-.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chapters{display:none}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 auto;flex-wrap:wrap}
 .top-btn{
   background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);
   border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:all .15s;
@@ -70,7 +65,7 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
 
 /* Deck Stage */
 .deck{
-  position:fixed;top:54px;bottom:56px;left:0;right:0;
+  position:fixed;top:var(--topbar-h);bottom:var(--bottombar-h);left:0;right:0;
   display:flex;align-items:center;justify-content:center;
   padding:clamp(10px,2vw,24px);
 }
@@ -80,7 +75,8 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
   box-shadow:0 24px 64px rgba(0,0,0,.48);border:1px solid rgba(197,155,39,.35);
   position:relative;padding:clamp(22px,3.2vw,44px) clamp(22px,3.8vw,52px);
 }
-.slide.active{display:flex;flex-direction:column;justify-content:center;animation:fadeIn .26s ease-out}
+.slide.active{display:flex;flex-direction:column;justify-content:flex-start;animation:fadeIn .26s ease-out}
+.slide.active:not(.hero){justify-content:center}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Dark Hero Slide */
@@ -92,6 +88,15 @@ html,body{height:100%;background:var(--navy-deep);color:var(--ink);font-family:v
 .slide.hero .kicker{color:var(--gold-light)}
 .slide.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.14em;line-height:1.02;margin:10px 0 14px}
 .slide.hero .subtitle{color:#E4E9F1;font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:400;max-width:42rem;line-height:1.4}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:22px;align-items:center}
+.hero-preview{
+  margin:0;background:rgba(11,26,50,.45);border:1px solid rgba(197,155,39,.5);
+  border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.28);
+}
+.hero-preview a{display:block;line-height:0}
+.hero-preview img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:center 42%}
+.hero-preview figcaption{padding:8px 12px 10px;font-size:.78rem;color:#DCE4F0;line-height:1.35}
+.hero-preview figcaption a{color:var(--gold-light);text-decoration:none}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .pill{
   display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
@@ -230,10 +235,22 @@ body.overview-mode .slide:hover{outline:3px solid var(--gold)}
 
 /* Responsive */
 @media (max-width:900px){
-  .grid-2,.grid-3,.grid-4,.plate-wrap,.stats,.timeline,.links-grid{grid-template-columns:1fr}
+  .grid-2,.grid-3,.grid-4,.plate-wrap,.stats,.timeline,.links-grid,.hero-layout{grid-template-columns:1fr}
   .chapters,.hint{display:none}
-  .slide{justify-content:flex-start;padding:20px 18px}
+  .slide,.slide.active,.slide.active:not(.hero){justify-content:flex-start;padding:18px 16px 16px}
+  .slide.hero{padding-top:16px}
+  .slide.hero h1{font-size:clamp(2.1rem,12vw,2.8rem);margin:6px 0 8px}
+  .slide.hero .kicker{margin-top:0;margin-bottom:4px;line-height:1.35;letter-spacing:.12em}
+  .slide.hero .subtitle{font-size:1.02rem}
+  .hero-meta{margin-top:14px;gap:8px}
+  .hero-ctas{margin-top:16px}
   .plate-img{max-height:300px}
+  .hero-preview{order:2}
+  .hero-copy{order:1}
+  .hero-preview img{aspect-ratio:16/9;max-height:132px}
+  .topbar{padding:8px 10px}
+  .top-actions{width:100%;justify-content:flex-start;gap:6px}
+  .top-btn{padding:6px 9px;font-size:11.5px}
 }
 
 /* Print */
@@ -316,14 +333,13 @@ body.map-open .jfs-fab{display:none!important}
 
 <header class="topbar">
   <a class="brand" href="#slide-1"><span class="diamond"></span>DANUBIA</a>
-  <nav class="chapters" id="chapters" aria-label="Slide chapters"></nav>
+  <nav class="chapters" id="chapters" aria-label="Slide chapters" hidden></nav>
   <div class="top-actions">
     <button class="top-btn" id="overviewBtn" title="Toggle slide overview (O)">Overview</button>
     <a class="top-btn" href="parliament/">All-Europe Parliament</a>
-    <a class="top-btn" href="/map/">Unified Map ↗</a>
     <a class="top-btn" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">Master Plan PDF</a>
     <a class="top-btn vr-cta" href="/vr/?spot=danubia">Enter 3D VR ↗</a>
-    <a class="top-btn" href="/">joshfreeman.org</a>
+    <a class="top-btn" href="/">Home</a>
   </div>
 </header>
 
@@ -331,9 +347,19 @@ body.map-open .jfs-fab{display:none!important}
 
   <!-- SLIDE 1: TITLE -->
   <section class="slide hero active" data-title="Danubia" id="slide-1">
+    <div class="hero-layout">
+      <div class="hero-copy">
     <div class="kicker">European Federal Capital Master Plan &amp; Institutional Charter</div>
     <h1>DANUBIA</h1>
     <p class="subtitle">A Purpose-Built, Flood-Resilient Federal Capital for Europe at the Austria–Slovakia–Hungary Danube Tri-Border</p>
+      </div>
+      <figure class="hero-preview">
+        <a href="/vr/?spot=danubia" aria-label="Open Danubia in 3D">
+          <img src="assets/danubia-3d-new-look-20261222.jpg" width="1600" height="900" alt="Danubia in 3D: Capitol Island, the Grand Mall, and the Administrative Palace" decoding="async">
+        </a>
+        <figcaption>Danubia in 3D, looking across Capitol Island and the Grand Mall. <a href="/vr/?spot=danubia">Open the 3D view ↗</a></figcaption>
+      </figure>
+    </div>
     <div class="hero-meta">
       <button type="button" class="pill coord-map" data-open-2d-map aria-haspopup="dialog" aria-controls="danubiaMapOverlay" title="Open 2D map of Danubia">
         <svg class="pin" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
@@ -846,6 +872,16 @@ body.map-open .jfs-fab{display:none!important}
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
 const chapNav = document.getElementById('chapters');
+const topbar = document.querySelector('.topbar');
+
+function syncTopbarHeight() {
+  if (!topbar) return;
+  document.documentElement.style.setProperty('--topbar-h', Math.ceil(topbar.getBoundingClientRect().height) + 'px');
+}
+syncTopbarHeight();
+window.addEventListener('resize', syncTopbarHeight);
+window.addEventListener('orientationchange', syncTopbarHeight);
+if (topbar && typeof ResizeObserver === 'function') new ResizeObserver(syncTopbarHeight).observe(topbar);
 const counter = document.getElementById('counter');
 const progress = document.getElementById('progress');
 const prevBtn = document.getElementById('prevBtn');
@@ -857,7 +893,7 @@ slides.forEach((s, i) => {
   const b = document.createElement('button');
   b.textContent = (i + 1) + '. ' + s.dataset.title;
   b.addEventListener('click', () => { exitOverview(); go(i); });
-  chapNav.appendChild(b);
+  if (chapNav) chapNav.appendChild(b);
   s.addEventListener('click', (e) => {
     if (e.target.closest('[data-open-2d-map]')) return;
     if (document.body.classList.contains('overview-mode')) { exitOverview(); go(i); }
@@ -872,7 +908,7 @@ function exitOverview() {
 function go(n, updateHash = true) {
   idx = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-  Array.from(chapNav.children).forEach((b, i) => b.classList.toggle('active', i === idx));
+  if (chapNav) Array.from(chapNav.children).forEach((b, i) => b.classList.toggle('active', i === idx));
   counter.textContent = (idx + 1) + ' / ' + slides.length;
   progress.style.width = ((idx + 1) / slides.length * 100) + '%';
   prevBtn.disabled = idx === 0;
