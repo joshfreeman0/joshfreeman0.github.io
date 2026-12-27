@@ -59,32 +59,36 @@ nav.topnav {
 .topnav .navlinks {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.32rem;
   width: 100%;
 }
 .topnav .navlinks a {
   color: #f7f4ec;
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.4rem 0.45rem;
+  padding: 0.32rem 0.28rem;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  min-height: 40px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   white-space: normal;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .topnav .navlinks a:hover { background: rgba(255, 255, 255, 0.14); }
 .topnav .navlinks a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.5);
 }
-.topnav .navlinks a.desk-only { display: none; }
+.topnav .navlinks a[href="/us/"] {
+  background: rgba(217, 176, 60, 0.18);
+  border-color: rgba(240, 208, 120, 0.7);
+  color: #f6df98;
+}
 .topnav .nav-search {
   display: none;
   max-width: 1040px;
@@ -138,8 +142,8 @@ nav.topnav {
     padding: 0.4rem 0.7rem;
     white-space: nowrap;
     font-size: 0.86rem;
+    min-height: 40px;
   }
-  .topnav .navlinks a.desk-only { display: inline-flex; }
   .topnav .nav-search.open { display: flex; justify-content: flex-end; }
   .topnav .nav-search .jfs-nav { max-width: 460px; }
   .topnav-tools { margin-left: 0.35rem; }
