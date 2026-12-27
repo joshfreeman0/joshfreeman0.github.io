@@ -23,47 +23,7 @@ img { max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid #0a5bd8; outline-offset: 2px; }
 
-.topnav {
-  position: sticky; top: 0; z-index: 40;
-  background: rgba(19, 41, 75, 0.97);
-  color: #fff;
-  border-bottom: 2px solid var(--gold);
-  backdrop-filter: blur(6px);
-}
-.topnav-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0.55rem clamp(0.85rem, 3vw, 1.5rem);
-  display: flex;
-  align-items: center;
-  gap: 0.65rem 0.75rem;
-  flex-wrap: wrap;
-}
-.brand {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
-}
-.brand .diamond { width: 11px; height: 11px; background: #d4aa37; transform: rotate(45deg); display: inline-block; flex: none; }
-.navlinks { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-.navlinks a {
-  color: #f7f4ec; text-decoration: none; font-size: 0.86rem; font-weight: 600;
-  padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
-  min-height: 40px; display: inline-flex; align-items: center;
-}
-.navlinks a:hover { background: rgba(255,255,255,0.14); }
-.navlinks a[aria-current="page"] { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
-.cart-btn {
-  margin-left: auto;
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  background: #d4aa37; color: #13294b; border: 0; border-radius: 999px;
-  font-weight: 700; padding: 0.45rem 0.85rem 0.45rem 0.95rem; min-height: 40px; cursor: pointer;
-}
-.cart-btn:hover { background: #e3bc4f; }
-.cart-btn .n {
-  min-width: 1.45rem; height: 1.45rem; padding: 0 0.35rem; border-radius: 999px;
-  background: #13294b; color: #f7f4ec; display: inline-flex; align-items: center; justify-content: center;
-  font-size: 0.75rem;
-}
+/* Header look comes from /site-chrome.css. */
 
 .wrap { max-width: 1160px; margin: 0 auto; padding: clamp(1rem, 3vw, 1.6rem) clamp(0.85rem, 3vw, 1.5rem) 2.5rem; }
 .back {
@@ -226,8 +186,6 @@ noscript .note {
 
 @media (max-width: 820px) {
   .layout { grid-template-columns: 1fr; }
-  .navlinks { order: 3; width: 100%; }
-  .cart-btn { margin-left: auto; }
   .cart-line { grid-template-columns: 64px 1fr; }
   .line-total { grid-column: 2; }
 }

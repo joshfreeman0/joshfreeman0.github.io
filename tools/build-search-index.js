@@ -66,6 +66,7 @@ const PAGE_INFO = {
   '/magdeburg/': { category: 'Slides/PDF', keywords: 'magdeburg germany north-central european imperial administrative capital elbe mittelland canal wasserstrassenkreuz aqueduct cathedral otto henry quedlinburg hsr' },
   '/tristate/': { category: 'Map', keywords: 'tristate city network rhenania map netherlands flanders' },
   '/map/': { title: 'Capital Map — Capital Quartet & Tristate Network (Unified 2D Map)', category: 'Map', keywords: 'capital map unified map 2d route rail map capital quartet roman roads high-speed rail legions' },
+  '/world-map/': { title: 'World Map — Zoomable places and 3D / VR links', category: 'Map', keywords: 'world map places zoom satellite search favorites 3d vr' },
   '/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office federal diamond' },
   '/vr/': { title: 'VR — Fowling Pond & 3D Worlds (joshfreeman.org/vr)', category: 'VR Build', keywords: 'vr headset quest webxr fowling pond 3d worlds' },
   '/vr/2026/': { category: 'VR Build', keywords: 'fowling pond 2026 world vr' },

@@ -111,20 +111,30 @@ function pageHtml(p) {
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(image)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site-chrome.css">
 <link rel="stylesheet" href="/shop/product.css">
 </head>
 <body>
 <nav class="topnav" aria-label="Site navigation">
   <div class="topnav-inner">
     <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="topnav-tools">
+      <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button type="button" class="cart-btn" id="open-cart" aria-haspopup="dialog" aria-controls="cart-drawer">Cart <span class="n" id="cart-count">0</span></button>
+    </div>
     <div class="navlinks">
       <a href="/">Home</a>
+      <a href="/us/">United States</a>
       <a href="/gallery/">Gallery</a>
       <a href="/shop/" aria-current="page">Shop</a>
-      <a href="/vr/?spot=world">World Map</a>
+      <a href="/world-map/">World Map</a>
+      <a class="desk-only" href="/projects/">Projects</a>
     </div>
+  </div>
+  <div class="nav-search" id="navSearch">
     <div data-site-search="nav"></div>
-    <button type="button" class="cart-btn" id="open-cart" aria-haspopup="dialog" aria-controls="cart-drawer">Cart <span class="n" id="cart-count">0</span></button>
   </div>
 </nav>
 <div class="wrap">
@@ -179,6 +189,7 @@ function pageHtml(p) {
   <p class="note">${esc(p.name)} is available from the <a href="/shop/">shop</a>. Enable JavaScript to choose a size and check out.</p>
 </noscript>
 <script>window.JF_PRODUCT = ${JSON.stringify(embedded)};</script>
+<script src="/site-chrome.js"></script>
 <script src="/search.js" defer></script>
 <script src="/shop/product.js" defer></script>
 </body>

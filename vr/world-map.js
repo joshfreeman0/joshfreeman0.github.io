@@ -428,7 +428,7 @@ export function buildWorldMap() {
   texLoader.setCrossOrigin('anonymous');
 
   const tileCache = new Map();
-  const MAX_CACHE = 220;
+  const MAX_CACHE = (typeof window !== 'undefined' && Math.min(window.innerWidth, window.innerHeight) < 820) ? 72 : 220;
   let frameTick = 0;
 
   function tileSizeKm(z) {

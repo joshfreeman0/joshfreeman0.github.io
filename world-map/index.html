@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World Map — Josh Freeman</title>
+<meta name="description" content="A zoomable world map of Josh Freeman’s 3D places. Search a place, zoom in, open its page, or enter the 3D / VR world.">
+<link rel="canonical" href="https://joshfreeman.org/world-map/">
+<meta name="theme-color" content="#13294B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site-chrome.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root {
+    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
+    --navy: #13294B; --gold: #C59B27; --crimson: #9E1B32;
+    --border: #dfd9cc; --pill: #ebe6da;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; }
+  .wrap { width: min(1040px, calc(100% - 2 * clamp(0.85rem, 3.5vw, 2.5rem))); margin: 0 auto; padding: clamp(0.75rem, 2.5vw, 1.75rem) 0 2rem; }
+  header.hero { background: linear-gradient(135deg, #13294B 0%, #1d3c68 62%, #2b4c77 100%); color: #f7f4ec; border-radius: 18px; padding: clamp(0.95rem, 3vw, 1.6rem); border: 1px solid rgba(197,155,39,0.35); box-shadow: 0 12px 30px rgba(19,41,75,0.14); }
+  .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.35rem; }
+  h1 { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 400; line-height: 1.12; color: #ffffff; }
+  .lead { margin-top: 0.55rem; font-size: clamp(0.95rem, 2.2vw, 1.05rem); color: #e4ebf3; max-width: 62ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.7rem 1.05rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; min-height: 46px; }
+  .btn-primary { background: #d9b03c; color: #13294B; }
+  .btn-ghost { background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.4); font-weight: 600; }
+  nav.topnav { z-index: 1200; background: #13294B; }
+  .map-shell { position: relative; z-index: 0; isolation: isolate; margin-top: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .leaflet-pane, .leaflet-top, .leaflet-bottom, .leaflet-control { z-index: 1; }
+  .leaflet-popup-pane { z-index: 2; }
+  .map-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.7rem; border-bottom: 1px solid var(--border); align-items: center; }
+  .map-toolbar input[type="search"] { flex: 1 1 180px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--gold); background: var(--bg); color: var(--ink); padding: 0 0.8rem; font-size: 16px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .seg button, .zoom-btns button, .fav-btn { min-height: 44px; border: 0; background: var(--card); color: var(--ink); font-weight: 700; padding: 0 0.8rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #13294B; color: #fff; }
+  .zoom-btns { display: inline-flex; gap: 0.35rem; margin-left: auto; }
+  .zoom-btns button { width: 44px; border: 1px solid var(--border); border-radius: 10px; font-size: 1.2rem; }
+  #map { height: min(68vh, 620px); min-height: 360px; background: #0b1d35; }
+  .place-card { display: none; padding: 0.9rem 1rem 1rem; border-top: 1px solid var(--border); }
+  .place-card.open { display: block; }
+  .place-card h2 { font-family: Georgia, serif; font-weight: 400; color: var(--navy); font-size: 1.35rem; }
+  .place-card p { color: var(--muted); margin-top: 0.25rem; }
+  .place-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .place-actions a, .place-actions button { min-height: 44px; border-radius: 10px; padding: 0.55rem 0.85rem; font-weight: 700; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--navy); cursor: pointer; }
+  .place-actions a.vr { background: #13294B; color: #fff; border-color: #13294B; }
+  .nearby { margin-top: 0.75rem; }
+  .nearby h3 { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+  .nearby button { margin: 0 0.35rem 0.35rem 0; min-height: 36px; border-radius: 999px; border: 1px solid var(--border); background: var(--pill); color: var(--ink); padding: 0.25rem 0.7rem; cursor: pointer; }
+  .results { display: none; padding: 0 0.7rem 0.7rem; }
+  .results.open { display: block; }
+  .results button { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 0.55rem 0.2rem; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .favs { margin-top: 1rem; }
+  .favs h2 { font-family: Georgia, serif; font-weight: 400; color: var(--navy); font-size: 1.2rem; }
+  .fav-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+  .fav-list button { min-height: 40px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 0.3rem 0.75rem; cursor: pointer; }
+  .map-note { margin-top: 0.55rem; font-size: 0.84rem; color: var(--muted); }
+  footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--muted); }
+  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .leaflet-container { font: inherit; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --pill: #283244; }
+    footer a { color: #dce8f8; }
+    .seg button[aria-pressed="true"], .place-actions a.vr { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
+  }
+  @media (max-width: 759px) {
+    .btn-primary { width: 100%; }
+    #map { height: 58vh; }
+    .zoom-btns { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="topnav-tools">
+      <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    </div>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/us/">United States</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/shop/">Shop</a>
+      <a href="/world-map/" aria-current="page">World Map</a>
+      <a class="desk-only" href="/projects/">Projects</a>
+    </div>
+  </div>
+  <div class="nav-search" id="navSearch">
+    <div data-site-search="nav"></div>
+  </div>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Places on the 3D world</div>
+    <h1>World Map</h1>
+    <p class="lead">Tap a place to zoom in, open its page, or enter that place in the 3D / VR world. Pinch or use the zoom buttons. This page stays light and does not load the 3D scene.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/vr/?spot=world">Open 3D / VR World</a>
+      <a class="btn btn-ghost" href="/map/">2D Route &amp; Rail Map</a>
+    </div>
+  </header>
+
+  <section class="map-shell" aria-label="World map">
+    <div class="map-toolbar">
+      <input id="placeSearch" type="search" placeholder="Search places" autocomplete="off" enterkeyhint="search" aria-label="Search places">
+      <div class="seg" role="group" aria-label="Map style">
+        <button type="button" id="styleSat" aria-pressed="true">Satellite</button>
+        <button type="button" id="styleMap" aria-pressed="false">Map</button>
+      </div>
+      <div class="zoom-btns">
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      </div>
+    </div>
+    <div class="results" id="placeResults" role="listbox" aria-label="Place search results"></div>
+    <div id="map" role="application" aria-label="Zoomable world map of places"></div>
+    <div class="place-card" id="placeCard" aria-live="polite">
+      <h2 id="placeName"></h2>
+      <p id="placeSub"></p>
+      <div class="place-actions">
+        <a id="placePage" href="#">Open place page</a>
+        <a class="vr" id="placeVr" href="#">Open in 3D / VR</a>
+        <button type="button" id="placeFav">Save favorite</button>
+      </div>
+      <div class="nearby" id="nearbyBox" hidden>
+        <h3>Nearby places</h3>
+        <div id="nearbyList"></div>
+      </div>
+    </div>
+  </section>
+  <p class="map-note">Satellite imagery © Esri. Street map © OpenStreetMap. Favorites stay in this browser.</p>
+
+  <section class="favs" aria-labelledby="favHeading">
+    <h2 id="favHeading">Favorite places</h2>
+    <div class="fav-list" id="favList"><span class="map-note">No favorites yet. Open a place and tap Save favorite.</span></div>
+  </section>
+
+  <footer>
+    <div><a href="/projects/">All projects →</a></div>
+    <div><strong>Work:</strong> <a href="https://wampumworld.com">Wampum World</a> — quahog wampum jewelry and craft in Massachusetts.</div>
+    <div><strong>Contact:</strong> <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+  </footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/world-map/places.js"></script>
+<script src="/world-map/map.js"></script>
+<script src="/site-chrome.js"></script>
+<script src="/search.js" defer></script>
+</body>
+</html>
