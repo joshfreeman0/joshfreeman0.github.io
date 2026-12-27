@@ -210,6 +210,43 @@
   .sources { padding-left: 1.2rem; }
   .sources li { margin: 0.3rem 0; }
   .note { color: var(--muted); font-size: 0.9rem; }
+  .concept-banner {
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.35rem;
+    background: #f8ecc9; color: #7a5406; border: 1px solid #e2c56a;
+    border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.74rem;
+    font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    margin: 0 0 0.75rem;
+  }
+  .pillar-grid, .tier-grid, .deadline-grid, .compare-grid {
+    display: grid; gap: 0.55rem; margin: 0.7rem 0;
+  }
+  .pillar, .tier, .deadline, .compare-card, .danubia-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 0.75rem 0.85rem;
+  }
+  .pillar strong, .tier strong, .deadline strong, .compare-card h3, .danubia-card h3 {
+    display: block; color: var(--navy); font-size: 0.95rem; font-family: Georgia, serif; font-weight: 400;
+  }
+  section.block .compare-card h3, section.block .danubia-card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .pillar span, .tier span, .deadline span { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+  .tier em { font-style: normal; color: var(--navy); font-weight: 700; }
+  .svg-figure { margin: 0.85rem 0 0.4rem; }
+  .svg-figure svg {
+    width: 100%; height: auto; display: block; border-radius: 12px;
+    border: 1px solid var(--border); background: #faf8f3;
+  }
+  .svg-figure figcaption { margin-top: 0.35rem; color: var(--muted); font-size: 0.84rem; }
+  .compare-card p { margin: 0.35rem 0; font-size: 0.92rem; }
+  .compare-card .now { color: var(--muted); }
+  .danubia-card { margin-top: 0.7rem; }
+  .phase-list { list-style: none; padding: 0; margin: 0.6rem 0 0.4rem; }
+  .phase-list li { padding: 0.45rem 0 0.45rem 0.9rem; border-left: 3px solid var(--gold); margin: 0.35rem 0; }
+  .phase-list b { color: var(--navy); }
+  @media (min-width: 700px) {
+    .pillar-grid, .deadline-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .tier-grid { grid-template-columns: 1fr 1fr; }
+    .compare-grid { grid-template-columns: 1fr 1fr; }
+  }
   footer {
     margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--border);
     display: flex; flex-wrap: wrap; justify-content: space-between;
@@ -236,7 +273,9 @@
     footer a { color: #dce8f8; }
     .related { color: #f0c869; }
     .seg button[aria-pressed="true"], .place-chip.on { background: #d4aa37; color: #13294b; border-color: #d4aa37; }
-    .fact { background: #242c38; }
+    .fact, .pillar, .tier, .deadline, .compare-card, .danubia-card { background: #242c38; }
+    .concept-banner { background: #3a3114; color: #f0d078; border-color: #6a5720; }
+    .svg-figure svg { background: #f4efe4; }
   }
 </style>
 </head>
@@ -269,7 +308,7 @@
         <h1>United States</h1>
         <p class="lead">This page follows the expansion and future growth of the United States, starting from the 1791 south cornerstone at Jones Point, the south corner of the original federal district.</p>
         <p class="hero-note">This page is not affiliated with the United States government. No known record says whether the first 1791 stone carried any markings. The weathered stone at Jones Point today is the 1794 replacement.</p>
-        <p class="hero-topics">Jones Point, 1791 · South corner of the federal district</p>
+        <p class="hero-topics">Jones Point · Friday, April 15, 1791, 3 o'clock · South corner of the federal district</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#map">Open the United States map</a>
           <a class="btn btn-ghost" href="/us/south-cornerstone/">Jones Point history</a>
@@ -278,9 +317,9 @@
       </div>
       <figure class="hero-media">
         <div class="hero-pic">
-          <img src="/assets/us-hero.svg" width="960" height="700" alt="Commemorative marker for the south corner of the federal district at Jones Point in 1791, standing on a map of the United States and connected to the District of Columbia diamond on the Potomac" fetchpriority="high" decoding="async">
+          <img src="/assets/us-hero.svg" width="960" height="700" alt="Commemorative marker for the south corner of the federal district at Jones Point on Friday, April 15, 1791, 3 o'clock, standing on a map of the United States and connected to the District of Columbia diamond on the Potomac" fetchpriority="high" decoding="async">
         </div>
-        <figcaption class="hero-cap">Jones Point, the south corner of the Diamond, as the starting point.</figcaption>
+        <figcaption class="hero-cap">Jones Point, the south corner of the Diamond. The gathering began at 3 o'clock on Friday, April 15, 1791.</figcaption>
       </figure>
     </div>
   </header>
@@ -335,6 +374,8 @@
     <a href="#masonry">Freemasonry</a>
     <a href="#history">History</a>
     <a href="#cities">Cities and government</a>
+    <a href="#danubia-east">Danubia</a>
+    <a href="#diamond-security">Social Security</a>
     <a href="#infrastructure">Infrastructure</a>
     <a href="#energy">Energy and propulsion</a>
     <a href="#ai">AI and digital government</a>
@@ -361,7 +402,7 @@
         <figcaption>Park panel on the four cornerstones. The south stone’s inscription is worn away. Photo: Josh Freeman, July 5, 2025</figcaption>
       </figure>
     </div>
-    <p>On April 15, 1791, Alexandria Lodge No. 22 set a small ceremonial stone at Jones Point, where Andrew Ellicott’s survey fixed the south corner of the new federal district. Commissioners Daniel Carroll and David Stuart attended. Elisha Cullen Dick presided. Reverend James Muir gave the address now on the plaque at the site. No known record says whether that first stone carried any markings.</p>
+    <p>On Friday, April 15, 1791, Alexandria Lodge No. 22 set a small ceremonial stone at Jones Point, where Andrew Ellicott’s survey fixed the south corner of the new federal district. A contemporary account says the mayor and the lodges met the Commissioners at three o’clock, and the gathering then proceeded to Jones Point. Commissioners Daniel Carroll and David Stuart attended. Elisha Cullen Dick presided. Reverend James Muir gave the address now on the plaque at the site. No known record says whether that first stone carried any markings.</p>
     <p>On March 25, 1794, the commissioners ordered the first stone replaced with a larger stone lettered “The beginning of the Territory of Columbia.” That second stone was in place by June 21, 1794. The weathered stone at Jones Point today is that 1794 replacement, the second south boundary stone. Its inscription has worn away.</p>
     <p>A 1937 book, <cite>Washington City and Capital</cite>, says the original 1791 stone was later buried beneath the fence around nearby St. Mary’s Catholic Cemetery. The cemetery was established in 1795, so if that happened, it was some time after the stone was removed. This site proposes a ground-penetrating radar survey along the cemetery’s early fence line to look for the buried stone without disturbing graves. Any search would need the church’s permission and archaeological oversight.</p>
     <h3>Lodge and people</h3>
@@ -375,7 +416,7 @@
       <a class="related" href="/us/south-cornerstone/#jones-point-today">Jones Point photographs and walkthrough →</a>
       <a class="related" href="/us/dc-vr/?spot=jones-point">Jones Point in the D.C. model →</a>
     </p>
-    <p class="note">Sources: <a href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service, DC’s First Building Block</a>; <a href="https://www.boundarystones.org/view.php?stone=SOUTH">boundarystones.org, South cornerstone</a>; <a href="/us/south-cornerstone/">south cornerstone history on this site</a>.</p>
+    <p class="note">Sources: <a href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service, DC’s First Building Block</a>; <a href="https://www.boundarystones.org/view.php?stone=SOUTH">boundarystones.org, South cornerstone</a>; <a href="https://www.boundarystones.org/articles/rchs_1915.pdf">Records of the Columbia Historical Society, Vol. 18</a>; <a href="/us/south-cornerstone/">south cornerstone history on this site</a>.</p>
   </section>
 
   <section class="block" id="masonry">
@@ -398,7 +439,7 @@
       <li><b>September 3, 1783.</b> The Treaty of Paris recognized United States independence and set boundaries that allowed expansion west to the Mississippi. <a href="https://www.archives.gov/milestone-documents/treaty-of-paris">National Archives</a></li>
       <li><b>July 13, 1787.</b> The Northwest Ordinance organized the territory northwest of the Ohio River and set a path for admitting new states. <a href="https://www.archives.gov/milestone-documents/northwest-ordinance">National Archives</a></li>
       <li><b>July 16, 1790.</b> The Residence Act authorized a federal district not exceeding ten miles square on the Potomac. <a href="https://history.house.gov/Historical-Highlights/1700s/The-Permanent-Seat-of-Government-Act/">House History</a></li>
-      <li><b>April 15, 1791.</b> The south cornerstone was set at Jones Point. <a href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service</a></li>
+      <li><b>Friday, April 15, 1791.</b> The south cornerstone was set at Jones Point. The gathering began at 3 o’clock. <a href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service</a>; <a href="https://www.boundarystones.org/articles/rchs_1915.pdf">Records of the Columbia Historical Society</a></li>
       <li><b>April 30, 1803.</b> The Louisiana Purchase added about 828,000 square miles west of the Mississippi. <a href="https://www.archives.gov/milestone-documents/louisiana-purchase-treaty">National Archives</a></li>
       <li><b>February 22, 1819.</b> The Adams-Onís Treaty provided for the acquisition of Florida. <a href="https://history.state.gov/milestones/1801-1829/florida">Office of the Historian</a></li>
       <li><b>March 1, 1845.</b> Congress approved the annexation of Texas; Texas became a state on December 29, 1845. <a href="https://history.house.gov/HouseRecord/Detail/15032436204">House History</a></li>
@@ -434,6 +475,150 @@
       <li>Which local and federal records should be easier for the public to find and use?</li>
     </ul>
     <p><a class="related" href="/us/dc-vr/">Washington, D.C. model →</a></p>
+  </section>
+
+  <section class="block" id="danubia-east">
+    <h2>Danubia, eastern administrative city</h2>
+    <p class="concept-banner">Concept proposal · shared administration</p>
+    <div class="danubia-card">
+      <h3>The Diamond’s eastern office for Europe</h3>
+      <p>This page proposes that Danubia serve as the Diamond’s eastern administrative city for Europe. The Diamond remains the ten-mile federal district whose south corner is Jones Point. Danubia, on the Danube, would host counterpart offices for European civic work under a shared-administration compact.</p>
+      <p>The proposal is for coordinated administration. European states would keep their own governments and territory. Danubia would run the European counterpart of the Diamond Social Compact described below.</p>
+      <p><a class="related" href="/danubia/">Open the Danubia plan →</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="diamond-security">
+    <h2>The Diamond Social Compact</h2>
+    <p class="concept-banner">Concept proposal · not adopted law</p>
+    <p>The Diamond Social Compact is a proposed American social-security system headquartered in the Diamond, the original ten-mile federal district whose south corner is Jones Point. It keeps the national insurance idea of today’s Social Security and rebuilds the record, the disability rules, the claims clock, and the long-range financing. Danubia would run the European counterpart, the Danube Social Compact, under the shared-administration proposal above.</p>
+    <p>The headquarters office would be the Diamond Social Security Administration. Each person would hold one <strong>Diamond Social Security Account</strong>: a portable lifetime record of covered work, care credits, contributions, and benefit status. The account would follow the person across states, jobs, and family changes. Medicare, Medicaid, workers’ compensation, and Supplemental Security Income would stay in place while the account becomes the common record.</p>
+
+    <figure class="svg-figure">
+      <svg viewBox="0 0 360 228" role="img" aria-labelledby="account-title account-desc">
+        <title id="account-title">One portable Diamond Social Security Account</title>
+        <desc id="account-desc">A person carries one lifetime account that records work in any state and is administered from headquarters in the Diamond.</desc>
+        <rect x="8" y="8" width="344" height="212" rx="14" fill="none" stroke="#c59b27" stroke-width="1.5"/>
+        <polygon points="180,28 248,96 180,164 112,96" fill="none" stroke="#13294B" stroke-width="2.4"/>
+        <polygon points="180,42 236,96 180,150 124,96" fill="#13294B"/>
+        <text x="180" y="90" text-anchor="middle" fill="#f0d078" font-size="13" font-family="Georgia, serif">Diamond</text>
+        <text x="180" y="108" text-anchor="middle" fill="#f7f4ec" font-size="11" font-family="system-ui, sans-serif">Headquarters</text>
+        <circle cx="180" cy="164" r="5" fill="#9E1B32"/>
+        <text x="180" y="184" text-anchor="middle" fill="#9E1B32" font-size="12" font-family="system-ui, sans-serif">Jones Point</text>
+        <rect x="18" y="76" width="86" height="56" rx="8" fill="#fff" stroke="#c59b27" stroke-width="1.4"/>
+        <text x="61" y="100" text-anchor="middle" fill="#13294B" font-size="12" font-weight="700" font-family="system-ui, sans-serif">One account</text>
+        <text x="61" y="118" text-anchor="middle" fill="#525d6b" font-size="11" font-family="system-ui, sans-serif">lifetime record</text>
+        <rect x="256" y="76" width="86" height="56" rx="8" fill="#fff" stroke="#c59b27" stroke-width="1.4"/>
+        <text x="299" y="100" text-anchor="middle" fill="#13294B" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Any state</text>
+        <text x="299" y="118" text-anchor="middle" fill="#525d6b" font-size="11" font-family="system-ui, sans-serif">same record</text>
+        <path d="M104 104 H112" stroke="#c59b27" stroke-width="2"/>
+        <path d="M248 104 H256" stroke="#c59b27" stroke-width="2"/>
+        <text x="180" y="210" text-anchor="middle" fill="#525d6b" font-size="12" font-family="system-ui, sans-serif">Retirement · Disability · Survivors</text>
+      </svg>
+      <figcaption>One Diamond Social Security Account, kept for life and administered from the Diamond. Illustrative diagram, not a map of offices.</figcaption>
+    </figure>
+
+    <h3>Three coverages on one account</h3>
+    <div class="pillar-grid">
+      <div class="pillar"><strong>Retirement</strong><span>A monthly benefit based on the account’s covered earnings, with a published early-claim age and a full retirement age set in the compact.</span></div>
+      <div class="pillar"><strong>Disability</strong><span>Support tied to assessed work capacity, including partial-disability tiers, so a person can work without losing the whole benefit at a cliff.</span></div>
+      <div class="pillar"><strong>Survivors</strong><span>Monthly payments for an eligible spouse, child, or dependent parent, drawn from the same lifetime account.</span></div>
+    </div>
+    <p>Caregiving years would earn care credits on the account, so raising a child or caring for a disabled family member would not leave a blank stretch in the record. Extra credits would help eligibility. The benefit amount would still rest mainly on covered earnings, as it does today.</p>
+
+    <h3>Disability support that rewards work</h3>
+    <p>This is the center of the compact. Today’s Social Security disability rules pay only for total disability. After a trial work period and an extended period of eligibility, earnings over the substantial-gainful-activity limit can stop the cash benefit for that month, and later end it. The compact would replace that cliff with a gradual taper and with partial-disability tiers.</p>
+    <div class="tier-grid">
+      <div class="tier"><strong>Full disability · <em>100%</em></strong><span>Little or no sustained work capacity. The full assessed benefit is paid.</span></div>
+      <div class="tier"><strong>Severe partial · <em>75%</em></strong><span>Some work is possible. The tier benefit is paid, then tapered as earnings rise.</span></div>
+      <div class="tier"><strong>Moderate partial · <em>50%</em></strong><span>Regular part-time or limited work is possible, with the same taper.</span></div>
+      <div class="tier"><strong>Mild partial · <em>25%</em></strong><span>Most work is possible, with workplace supports and a smaller cash tier.</span></div>
+    </div>
+    <p>A modest first band of earnings would be disregarded. After that band, the cash benefit would fall by about half of each extra dollar earned. Combined income would still rise when the person worked. Crossing a line would never drop the benefit to zero in one step. The percentages and the taper are illustrative design choices, not a forecast of cost.</p>
+    <p>If work does not last, the prior tier would restore automatically on the next payment cycle, without a new application, so long as the medical condition still meets the compact’s rules. Medicare or other attached health coverage, and workplace supports, would stay in place during the taper. During an appeal, the current tier could continue until a decision is issued.</p>
+
+    <figure class="svg-figure">
+      <svg viewBox="0 0 360 250" role="img" aria-labelledby="taper-title taper-desc">
+        <title id="taper-title">Illustrative cliff versus gradual taper</title>
+        <desc id="taper-desc">A chart comparing a sudden benefit cutoff with a gradual taper in which total income keeps rising as earnings rise.</desc>
+        <text x="18" y="22" fill="#13294B" font-size="13" font-family="Georgia, serif">Earnings rise → total monthly income</text>
+        <line x1="42" y1="200" x2="338" y2="200" stroke="#8a8272" stroke-width="1.2"/>
+        <line x1="42" y1="40" x2="42" y2="200" stroke="#8a8272" stroke-width="1.2"/>
+        <text x="188" y="222" text-anchor="middle" fill="#525d6b" font-size="12" font-family="system-ui, sans-serif">Earnings from work</text>
+        <text x="16" y="124" fill="#525d6b" font-size="12" font-family="system-ui, sans-serif" transform="rotate(-90 16 124)">Total income</text>
+        <polyline points="42,150 150,118 150,188 338,168" fill="none" stroke="#9E1B32" stroke-width="2.4"/>
+        <polyline points="42,150 110,138 180,112 250,90 338,70" fill="none" stroke="#1d5a3a" stroke-width="2.6"/>
+        <circle cx="150" cy="188" r="3.5" fill="#9E1B32"/>
+        <text x="196" y="62" fill="#1d5a3a" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Compact taper</text>
+        <text x="168" y="176" fill="#9E1B32" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Cliff cutoff</text>
+        <text x="180" y="242" text-anchor="middle" fill="#525d6b" font-size="12" font-family="system-ui, sans-serif">Illustrative design, not a forecast</text>
+      </svg>
+      <figcaption>Under a cliff, total income can fall when earnings cross a limit. Under the compact taper, total income keeps rising. The lines are a design sketch, not measured data.</figcaption>
+    </figure>
+
+    <h3>Faster claims, with a person still available</h3>
+    <p>One digital application would open or update the Diamond Account. The same file would serve retirement, disability, and survivor claims. In-person help would remain at local offices and at a Diamond service hall for people who cannot or do not wish to file online. Paper filing would stay available.</p>
+    <div class="deadline-grid">
+      <div class="deadline"><strong>30 days</strong><span>Published decision deadline for a complete retirement or survivor claim.</span></div>
+      <div class="deadline"><strong>60 days</strong><span>Published decision deadline for a complete disability claim, including the medical review.</span></div>
+      <div class="deadline"><strong>45 days</strong><span>Published decision deadline for each administrative appeal step.</span></div>
+    </div>
+    <p>If the office missed a deadline, the claimant would receive a written reason and a new date. A claimant could appoint a representative. Notices would state the decision, the evidence used, and the next appeal step in plain language.</p>
+
+    <h3>Sustainable funding for an aging population</h3>
+    <p>The compact would keep a dedicated social-insurance contribution on covered earnings, collected with a published ceiling, and keep separate trust accounts for retirement, disability, and survivors. Trustees would publish an annual report. A published demographic formula would adjust the contribution rate, the taxable ceiling, and the full retirement age in small steps when longer life and a smaller worker share require it. Congress would retain the power to override the formula by statute. Care credits and a broader contribution base would support the system as the population ages. No benefit already in payment would be cut by the formula without a separate act of Congress.</p>
+
+    <h3>Transition from today’s Social Security Administration</h3>
+    <ol class="phase-list">
+      <li><b>Mirror.</b> Copy current earnings records into Diamond Accounts. Field offices keep serving the public. No benefit in payment changes.</li>
+      <li><b>Dual accrual.</b> Contributions after a start date post to the Diamond Account. Rights already earned under current law are honored in full.</li>
+      <li><b>New claims.</b> Disability and survivor claims filed after the start date use the compact rules, including partial-disability tiers and the taper.</li>
+      <li><b>Retirement conversion.</b> Retirement benefits convert with a no-loss guarantee: the monthly amount is the higher of the current-law amount and the compact amount. Local Social Security offices become Diamond service offices.</li>
+    </ol>
+    <p>Supplemental Security Income would remain a separate needs-based program during the transition, still administered with the same local offices, so people with limited income and resources would not lose that floor.</p>
+
+    <h3>Oversight and appeals</h3>
+    <p>An independent inspector, appointed for a fixed term and removable only for cause, would audit claim deadlines, taper calculations, and trust-account reports, and would publish findings. A public ombuds office would take complaints that are not themselves appeals.</p>
+    <p>The appeal path would stay familiar: reconsideration by a reviewer who did not make the first decision; a hearing before an administrative law judge; review by an appeals board; and a civil action in federal district court. Each administrative step would carry the 45-day decision deadline. The current benefit tier could continue during the appeal. Missing a filing deadline would still allow a late appeal for good cause, as today.</p>
+
+    <h3>The European counterpart</h3>
+    <p>Under this concept, Danubia runs the European counterpart of the Diamond Social Compact. The two offices would share published rules for portable accounts, work-friendly disability, claim deadlines, and trustee reports. Each system would keep its own contributions, trust accounts, and courts. Shared administration would leave each treasury separate, and European residents would remain under European benefit law.</p>
+    <p><a class="related" href="/danubia/">Danubia, the proposed eastern administrative city →</a></p>
+
+    <h3>Compared with the current United States system</h3>
+    <div class="compare-grid">
+      <article class="compare-card">
+        <h3>The record</h3>
+        <p class="now"><strong>Today.</strong> The Social Security Administration keeps an earnings record and pays retirement, survivor, and disability insurance from that record. People can review it through a personal online account.</p>
+        <p><strong>Compact.</strong> One Diamond Social Security Account would hold the same lifetime record, plus care credits and disability-tier status, and would follow the person across states.</p>
+      </article>
+      <article class="compare-card">
+        <h3>Retirement and survivors</h3>
+        <p class="now"><strong>Today.</strong> A worker generally needs 40 credits for retirement benefits. Retirement benefits can start at age 62 and are reduced if taken before full retirement age, which is 67 for people born in 1960 or later. Survivor benefits can go to an eligible spouse, divorced spouse, child, or dependent parent.</p>
+        <p><strong>Compact.</strong> The same three family risks stay covered, on one account, with care credits counted toward eligibility.</p>
+      </article>
+      <article class="compare-card">
+        <h3>Disability and work</h3>
+        <p class="now"><strong>Today.</strong> Social Security pays only for total disability. No benefits are payable for partial or short-term disability. A person may test work for at least nine months in a trial work period. After that, a 36-month extended period of eligibility uses a substantial-gainful-activity limit. If earnings stay over the limit, the cash benefit typically ends. Expedited reinstatement may be requested within five years if work later stops.</p>
+        <p><strong>Compact.</strong> Partial-disability tiers and a gradual earnings taper would replace the cliff. If work does not last, the prior tier would restore without a new application.</p>
+      </article>
+      <article class="compare-card">
+        <h3>Claims and appeals</h3>
+        <p class="now"><strong>Today.</strong> Claims may be filed online, by phone, or at a local office. A person generally has 60 days to appeal. The path is reconsideration, a hearing before an administrative law judge, Appeals Council review, and then federal district court. Hearing offices give at least 75 days’ notice of a hearing date.</p>
+        <p><strong>Compact.</strong> Digital-first filing, in-person help, and published 30-, 60-, and 45-day decision deadlines, with the same four-step appeal path and continued benefits during appeal.</p>
+      </article>
+      <article class="compare-card">
+        <h3>Funding</h3>
+        <p class="now"><strong>Today.</strong> Social Security is financed mainly by payroll taxes paid into two trust funds: Old-Age and Survivors Insurance, and Disability Insurance. The 2026 Trustees Report projects that, if the two funds were combined, reserves would be depleted in the third quarter of 2034, after which continuing income would pay 83 percent of scheduled benefits. The Disability Insurance fund alone is projected to pay full scheduled benefits through at least 2100. Supplemental Security Income is a separate program paid from general revenues.</p>
+        <p><strong>Compact.</strong> Dedicated contributions, separate trust accounts, an annual trustees’ report, and a published demographic formula, with Congress retaining the last word.</p>
+      </article>
+      <article class="compare-card">
+        <h3>Health coverage</h3>
+        <p class="now"><strong>Today.</strong> Medicare entitlement for Social Security disability beneficiaries generally begins after 24 months of benefits. During the trial work period and a further stretch of work, hospital insurance can often continue.</p>
+        <p><strong>Compact.</strong> Health coverage attached to a disability tier would stay attached during the taper, so a person would not lose medical coverage merely by testing work.</p>
+      </article>
+    </div>
+    <p class="note">Sources: <a href="https://www.ssa.gov/benefits/retirement/planner/credits.html">Social Security credits</a>; <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html">retirement age</a>; <a href="https://www.ssa.gov/benefits/survivors/">survivor benefits</a>; <a href="https://www.ssa.gov/benefits/disability/qualify.html">disability eligibility</a>; <a href="https://www.ssa.gov/disability/work">returning to work</a>; <a href="https://www.ssa.gov/disability/restart">expedited reinstatement</a>; <a href="https://www.ssa.gov/appeals/">appeals</a>; <a href="https://www.ssa.gov/ssi/text-over-ussi.htm">Supplemental Security Income</a>; <a href="https://www.ssa.gov/redbook/eng/overview-disability.htm">SSDI and Medicare</a>; <a href="https://www.ssa.gov/oact/trsum/">2026 Trustees Report summary</a>. This section is a concept proposal. It is not adopted law, and it is not affiliated with the United States government.</p>
   </section>
 
   <section class="block" id="infrastructure">
