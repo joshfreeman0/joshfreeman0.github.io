@@ -146,5 +146,4 @@ nav.topnav {
   }
   .topnav .nav-search.open { display: flex; justify-content: flex-end; }
   .topnav .nav-search .jfs-nav { max-width: 460px; }
-  .topnav-tools { margin-left: 0.35rem; }
 }
