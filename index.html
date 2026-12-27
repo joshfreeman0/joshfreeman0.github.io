@@ -27,19 +27,22 @@
   .search-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .search-toggle svg { width: 19px; height: 19px; }
   .search-toggle:hover, .search-toggle[aria-expanded="true"] { background: rgba(255,255,255,0.14); }
-  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; width: 100%; }
-  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.4rem 0.45rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; }
+  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.32rem; width: 100%; }
+  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.28rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 36px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; }
   .navlinks a:hover { background: rgba(255,255,255,0.14); }
   .navlinks a[aria-current="page"] { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); }
-  .navlinks a.desk-only { display: none; }
+  .navlinks a[href="/us/"] { background: rgba(217,176,60,0.18); border-color: rgba(240,208,120,0.7); color: #f6df98; }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
   .nav-search { display: none; max-width: 1040px; margin: 0 auto; padding: 0 clamp(0.75rem, 3.5vw, 2rem) 0.6rem; }
   .nav-search.open { display: block; }
   .nav-search .jfs-nav { max-width: none; width: 100%; }
   @media (min-width: 760px) {
     .topnav-inner { display: flex; padding-top: 0.5rem; padding-bottom: 0.5rem; }
     .navlinks { display: flex; flex-wrap: wrap; width: auto; margin-left: auto; grid-column: auto; justify-content: flex-end; }
-    .navlinks a { padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.86rem; }
-    .navlinks a.desk-only { display: inline-flex; }
+    .navlinks a { padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.86rem; min-height: 40px; }
+    .nav-long { display: inline; }
+    .nav-short { display: none; }
     .nav-search.open { display: flex; justify-content: flex-end; }
     .nav-search .jfs-nav { max-width: 460px; }
   }
@@ -83,6 +86,15 @@
   @media (max-width: 759px) {
     .btn-primary { width: 100%; }
     .worlds-actions .btn-primary { width: 100%; }
+    header.hero { padding: 0.72rem 0.78rem 0.78rem; border-radius: 14px; }
+    .hero-grid { gap: 0.55rem; }
+    .eyebrow { margin-bottom: 0.18rem; }
+    h1 { font-size: 1.55rem; }
+    .lead { margin-top: 0.32rem; font-size: 0.9rem; }
+    .hero-note { margin-top: 0.32rem; font-size: 0.8rem; }
+    .hero-topics { margin-top: 0.38rem; font-size: 0.78rem; }
+    .cta-row { margin-top: 0.55rem; }
+    .btn { min-height: 44px; padding: 0.62rem 1rem; }
   }
   @media (min-width: 760px) {
     .hero-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1.4rem; align-items: center; }
@@ -163,8 +175,8 @@
       <a href="/us/">United States</a>
       <a href="/gallery/">Gallery</a>
       <a href="/shop/">Shop</a>
-      <a href="/vr/?spot=world">3D / VR World Map</a>
-      <a class="desk-only" href="/projects/">Projects</a>
+      <a href="/vr/?spot=world"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
+      <a href="/projects/">Projects</a>
     </div>
   </div>
   <div class="nav-search" id="navSearch">
@@ -178,18 +190,17 @@
       <div class="hero-text">
         <div class="eyebrow">Josh Freeman · Massachusetts</div>
         <h1>United States</h1>
-        <p class="lead">Independent research and outreach on the expansion and future growth of the United States, covering infrastructure, cities and government, space, energy and propulsion, AI and digital government, and the history of growth.</p>
+        <p class="lead">Independent research and outreach on the expansion and future growth of the United States: infrastructure, cities and government, space, energy and propulsion, AI and digital government, and the history of growth.</p>
         <p class="hero-note">This page is not affiliated with the United States government.</p>
-        <p class="hero-topics">The homepage design starts from Jones Point, the south corner of the federal district, surveyed in 1791.</p>
+        <p class="hero-topics">Jones Point, 1791 · South corner of the federal district</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/us/"><span>Open the United States page&nbsp;→</span></a>
         </div>
       </div>
       <figure class="hero-media">
         <a class="hero-pic" href="/us/" aria-label="Open the United States page">
-          <img src="/assets/us-hero.svg" width="960" height="920" alt="Commemorative marker for the south corner of the federal district at Jones Point in 1791, beside a map of the United States with the District of Columbia diamond marked on the Potomac" fetchpriority="high" decoding="async">
+          <img src="/assets/us-hero.svg" width="960" height="700" alt="Commemorative marker for the south corner of the federal district at Jones Point in 1791, standing on a map of the United States and connected to the District of Columbia diamond on the Potomac" fetchpriority="high" decoding="async">
         </a>
-        <figcaption class="hero-cap">Commemorative marker and map. Jones Point, 1791 · South corner of the federal district. Tap the graphic to open the United States page.</figcaption>
       </figure>
     </div>
   </header>
