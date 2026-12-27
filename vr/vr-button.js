@@ -94,7 +94,10 @@ export function installAlwaysVrButton(renderer) {
   btn.addEventListener('click', () => {
     if (session) { session.end(); return; }
     if (supported && navigator.xr && navigator.xr.requestSession) {
-      navigator.xr.requestSession('immersive-vr', sessionInit).then(onStarted).catch(() => ensureNote().classList.add('open'));
+      navigator.xr.requestSession('immersive-vr', sessionInit).then(onStarted).catch(() => {
+        if (btn.dataset.quiet === '1') { btn.dataset.quiet = ''; return; }
+        ensureNote().classList.add('open');
+      });
       return;
     }
     const note = ensureNote();

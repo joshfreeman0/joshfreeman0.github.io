@@ -28,11 +28,16 @@
 <link rel="stylesheet" href="/site-chrome.css">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#d6dccf;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#d6dccf;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 nav.topnav,nav.topnav *{box-sizing:border-box}
 nav.topnav{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55}
 nav.topnav .topnav-inner,nav.topnav .nav-search{max-width:1040px}
 body.vr-ready{touch-action:none}
+body.vr-full nav.topnav,body.vr-full .nav-search,body.vr-full .jfs-fab{display:none!important}
+body.vr-full #vr-stage{position:fixed;inset:0;top:0;width:100%;height:100%;height:100dvh}
+body.vr-full #vr-exit{display:inline-flex}
+body.vr-full #VRButton.vr-always:not(.vr-supported){display:none!important}
+#vr-exit{display:none;position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:30;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #C59B27;background:#13294B;color:#fff;font-weight:700;cursor:pointer}
 #vr-stage{position:absolute;left:0;right:0;bottom:0;top:var(--vr-header-h, 132px);overflow:hidden;touch-action:none}
 #vr-stage canvas{display:block;width:100%;height:100%}
 #hud{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;pointer-events:none;z-index:4}
@@ -111,27 +116,25 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 </style>
 </head>
 <body>
+<script>if(/(?:^|[?&])full=1(?:&|$)/.test(location.search))document.body.classList.add('vr-full');</script>
 <nav class="topnav" aria-label="Site navigation">
   <div class="topnav-inner">
     <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
-    <div class="topnav-tools">
-      <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
+    <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
-    </div>
     <div class="navlinks">
       <a href="/">Home</a>
       <a href="/us/">United States</a>
       <a href="/gallery/">Gallery</a>
       <a href="/shop/">Shop</a>
-      <a href="/world-map/" aria-current="page">World Map</a>
+      <a href="/world-map/" aria-current="page"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
       <a href="/projects/">Projects</a>
     </div>
   </div>
-  <div class="nav-search" id="navSearch">
-    <div data-site-search="nav"></div>
-  </div>
+  <div class="nav-search" id="navSearch"><div data-site-search="nav"></div></div>
 </nav>
+<button type="button" id="vr-exit" aria-label="Exit full VR">Exit</button>
 <div id="vr-stage">
 <div id="info" class="hide"><button id="info-toggle" aria-label="Show or hide info">ⓘ</button>
 <div id="info-head"><img id="info-logo" src="logo.jpg" alt="VR logo"><h1 id="info-title">VR</h1></div>
@@ -276,9 +279,106 @@ body.flying #flyui{display:flex}body.in-xr #flyui{display:none}
 </div>
 <script>
 (function(){
+  var params = new URLSearchParams(location.search);
+  var fromMap = params.get('from') === 'map';
+  function setHeaderHeight(){
+    var nav = document.querySelector('nav.topnav');
+    var h = document.body.classList.contains('vr-full') || !nav ? 0 : Math.ceil(nav.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--vr-header-h', h + 'px');
+  }
+  function requestFullScreen(){
+    var root = document.documentElement;
+    var req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
+      try { req.call(root); } catch (e) {}
+    }
+  }
+  function exitBrowserFullScreen(){
+    var exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+    if ((document.fullscreenElement || document.webkitFullscreenElement) && exitFs) {
+      try { exitFs.call(document); } catch (e) {}
+    }
+  }
+  function tryHeadset(attempt){
+    attempt = attempt || 0;
+    if (!navigator.xr || !navigator.xr.isSessionSupported) return;
+    navigator.xr.isSessionSupported('immersive-vr').then(function(ok){
+      if (!ok) return;
+      var btn = document.getElementById('VRButton');
+      if (!btn || !window.__fp) {
+        if (attempt < 30) setTimeout(function(){ tryHeadset(attempt + 1); }, 200);
+        return;
+      }
+      btn.dataset.quiet = '1';
+      btn.click();
+    }).catch(function(){});
+  }
+  function enterFull(push, autoXr){
+    document.body.classList.add('vr-full');
+    setHeaderHeight();
+    requestFullScreen();
+    if (push) {
+      var u = new URL(location.href);
+      u.searchParams.set('full', '1');
+      history.pushState({ vrFull: 1 }, '', u.pathname + u.search);
+    }
+    if (autoXr) setTimeout(function(){ tryHeadset(0); }, 400);
+  }
+  function leaveFull(){
+    document.body.classList.remove('vr-full');
+    setHeaderHeight();
+    exitBrowserFullScreen();
+    if (fromMap) { location.href = '/world-map/'; return; }
+    if (history.state && history.state.vrFull) history.back();
+    else {
+      var u = new URL(location.href);
+      u.searchParams.delete('full');
+      history.replaceState(null, '', u.pathname + u.search);
+    }
+  }
+  if (params.get('full') === '1') enterFull(false, true);
+  var exitBtn = document.getElementById('vr-exit');
+  if (exitBtn) exitBtn.addEventListener('click', leaveFull);
+  addEventListener('popstate', function(){
+    if (new URLSearchParams(location.search).get('full') === '1') {
+      enterFull(false, false);
+      return;
+    }
+    if (document.body.classList.contains('vr-full')) {
+      document.body.classList.remove('vr-full');
+      setHeaderHeight();
+      exitBrowserFullScreen();
+    }
+  });
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('#VRButton');
+    if (!btn || document.body.classList.contains('vr-full')) return;
+    var state = window.__vrButtonState && window.__vrButtonState();
+    enterFull(true, false);
+    if (state && state.supported) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  var wasXr = document.body.classList.contains('in-xr');
+  try {
+    new MutationObserver(function(){
+      var now = document.body.classList.contains('in-xr');
+      if (wasXr && !now && document.body.classList.contains('vr-full')) leaveFull();
+      wasXr = now;
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+  window.__vrFull = { enter: enterFull, leave: leaveFull };
+})();
+</script>
+<script>
+(function(){
   function syncHeader(){
     var nav = document.querySelector('nav.topnav');
     if (!nav) return;
+    if (document.body.classList.contains('vr-full')) {
+      document.documentElement.style.setProperty('--vr-header-h', '0px');
+      return;
+    }
     document.documentElement.style.setProperty('--vr-header-h', Math.ceil(nav.getBoundingClientRect().height) + 'px');
   }
   syncHeader();

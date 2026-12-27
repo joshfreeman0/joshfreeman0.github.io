@@ -24,10 +24,18 @@
   .search-row input { flex:1; min-height:44px; border-radius:999px; border:1.5px solid var(--gold); background:var(--card); color:var(--ink); padding:0 0.9rem; font-size:16px; }
   .voice-btn { width:44px; min-height:44px; border-radius:50%; border:1.5px solid var(--gold); background:var(--card); color:var(--navy); font-weight:700; cursor:pointer; }
   .map-stage { position:relative; flex:1 1 auto; min-height:46vh; isolation:isolate; }
-  #map { position:absolute; inset:0; background:#0b1d35; }
+  #map, #atlas { position:absolute; inset:0; }
+  #map { display:none; background:#0b1d35; }
+  #atlas { display:block; background:#e7eef4; }
+  #atlas canvas { display:block; width:100%; height:100%; touch-action:none; }
   .map-tools { position:absolute; right:10px; top:10px; z-index:500; display:flex; flex-direction:column; gap:6px; }
-  .map-tools button { width:42px; height:42px; border-radius:12px; border:1.5px solid rgba(197,155,39,.8); background:rgba(19,41,75,.92); color:#fff; font-weight:700; cursor:pointer; }
+  .map-tools button, .map-tools a { width:36px; min-height:36px; border-radius:10px; border:1.5px solid rgba(197,155,39,.8); background:rgba(19,41,75,.92); color:#fff; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:0.68rem; }
+  .map-tools { gap:4px; max-height:calc(100% - 16px); }
   .map-tools button[aria-pressed="true"] { background:#C59B27; color:#13294B; }
+  .map-tools .vr-go { background:#9E1B32; }
+  #atlasTools { display:flex; flex-direction:column; gap:4px; }
+  body.flat-map #atlasTools { display:none; }
+  body:not(.flat-map) #styleToggle { display:none; }
   .place-card { display:none; position:absolute; left:10px; right:62px; bottom:10px; z-index:500; background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:0.7rem 0.8rem; box-shadow:0 8px 24px rgba(19,41,75,.18); }
   .place-card.open { display:block; }
   .place-card h2 { font-family:Georgia,serif; font-weight:400; color:var(--navy); font-size:1.15rem; }
@@ -69,17 +77,15 @@
 <nav class="topnav" aria-label="Site navigation">
   <div class="topnav-inner">
     <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
-    <div class="topnav-tools">
-      <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
+    <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
-    </div>
     <div class="navlinks">
       <a href="/">Home</a>
       <a href="/us/">United States</a>
       <a href="/gallery/">Gallery</a>
       <a href="/shop/">Shop</a>
-      <a href="/world-map/" aria-current="page">World Map</a>
+      <a href="/world-map/" aria-current="page"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
       <a href="/projects/">Projects</a>
     </div>
   </div>
@@ -88,19 +94,28 @@
 <div class="map-page">
   <div class="map-title">
     <h1>World Map</h1>
-    <a class="vr-mini" href="/vr/?spot=world">3D / VR</a>
+    <a class="vr-mini" id="openVr" href="/vr/?spot=world&amp;full=1&amp;from=map">VR</a>
   </div>
   <div class="search-row">
     <input id="placeSearch" type="search" placeholder="Search places" autocomplete="off" enterkeyhint="search" aria-label="Search places">
     <button type="button" class="voice-btn" id="voiceBtn" hidden aria-label="Search by voice">Mic</button>
   </div>
   <div class="map-stage">
+    <div id="atlas" role="application" aria-label="Angled 3D map of places"></div>
     <div id="map" role="application" aria-label="Zoomable world map of places"></div>
     <div class="map-tools" aria-label="Map controls">
+      <button type="button" id="modeToggle" aria-pressed="true" aria-label="Switch 3D and 2D">2D</button>
       <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
       <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <span id="atlasTools">
+        <button type="button" id="turnLeft" aria-label="Turn left">↺</button>
+        <button type="button" id="turnRight" aria-label="Turn right">↻</button>
+        <button type="button" id="pitchUp" aria-label="Pitch up">⌃</button>
+        <button type="button" id="pitchDown" aria-label="Pitch down">⌄</button>
+      </span>
       <button type="button" id="recenter" aria-label="Recenter map">◎</button>
       <button type="button" id="styleToggle" aria-pressed="true" aria-label="Switch satellite and map">Sat</button>
+      <a class="vr-go" id="mapVr" href="/vr/?spot=world&amp;full=1&amp;from=map">VR</a>
     </div>
     <div class="place-card" id="placeCard" aria-live="polite">
       <h2 id="placeName"></h2>
@@ -108,7 +123,8 @@
       <p id="placeDesc"></p>
       <div class="place-actions">
         <a id="placePage" href="#">Open place</a>
-        <a class="vr" id="placeVr" href="#">3D / VR</a>
+        <a id="placeEnter" href="#">Enter 3D</a>
+        <a class="vr" id="placeVr" href="#">VR</a>
         <button type="button" id="placeFav">Save</button>
       </div>
     </div>
@@ -133,11 +149,50 @@
     <h2>Recently visited</h2>
     <div class="list" id="recentList"></div>
   </section>
-  <p class="note">Satellite imagery © Esri. Street map © OpenStreetMap.</p>
+  <p class="note" id="mapNote">Illustrated 3D map of the places on this site. VR opens the full view.</p>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/world-map/places.js"></script>
+<script src="/world-map/atlas.js"></script>
 <script src="/world-map/map.js"></script>
+<script>
+(function () {
+  var flat = false;
+  var note = document.getElementById('mapNote');
+  function setFlat(on) {
+    flat = on;
+    document.body.classList.toggle('flat-map', on);
+    document.getElementById('modeToggle').textContent = on ? '3D' : '2D';
+    document.getElementById('modeToggle').setAttribute('aria-pressed', on ? 'false' : 'true');
+    document.getElementById('map').style.display = on ? 'block' : 'none';
+    if (window.JF_ATLAS) window.JF_ATLAS.show(!on);
+    else document.getElementById('atlas').style.display = on ? 'none' : 'block';
+    note.textContent = on ? 'Satellite imagery © Esri. Street map © OpenStreetMap.' : 'Illustrated 3D map of the places on this site. VR opens the full view.';
+    if (on) {
+      function boot() {
+        if (window.JF_ensureFlatMap) window.JF_ensureFlatMap();
+      }
+      if (window.L) boot();
+      else {
+        var s = document.createElement('script');
+        s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        s.onload = boot;
+        document.body.appendChild(s);
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+      }
+    }
+  }
+  document.getElementById('modeToggle').onclick = function () { setFlat(!flat); };
+  document.getElementById('turnLeft').onclick = function () { if (window.JF_ATLAS) window.JF_ATLAS.turn(-1); };
+  document.getElementById('turnRight').onclick = function () { if (window.JF_ATLAS) window.JF_ATLAS.turn(1); };
+  document.getElementById('pitchUp').onclick = function () { if (window.JF_ATLAS) window.JF_ATLAS.tilt(1); };
+  document.getElementById('pitchDown').onclick = function () { if (window.JF_ATLAS) window.JF_ATLAS.tilt(-1); };
+  var started = window.JF_startAtlas && window.JF_startAtlas();
+  if (!started) setFlat(true);
+})();
+</script>
 <script src="/site-chrome.js"></script>
 <script src="/search.js" defer></script>
 </body>

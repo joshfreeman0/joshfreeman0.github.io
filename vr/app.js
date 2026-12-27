@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { VRButton } from './lib/VRButton.js';
-import { installAlwaysVrButton } from './vr-button.js?v=vrbtn3';
+import { installAlwaysVrButton } from './vr-button.js?v=vrbtn4';
 import { createRealismEnvironment, createRealisticWaterMaterial, createOrganicConiferGeometry, createOrganicBroadleafGeometry, createTreeMaterials, enablePbrShadows } from './pbr-realism.js?v=real1';
 import { buildWorldMap } from './world-map.js?v=ksiaz1';
 import { updateFloatingLabels } from './realism-round2.js?v=realpub2';
@@ -1021,9 +1021,7 @@ renderer.domElement.addEventListener('dblclick', (e) => { if (flyOn) return; ndc
 installAlwaysVrButton(renderer);
 {
   const vrBtn = document.getElementById('VRButton');
-  const hideVr = () => { if (vrBtn) vrBtn.hidden = true; };
-  if (!navigator.xr || typeof navigator.xr.isSessionSupported !== 'function') hideVr();
-  else navigator.xr.isSessionSupported('immersive-vr').then((ok) => { if (!ok) hideVr(); }).catch(hideVr);
+  if (vrBtn) vrBtn.hidden = false;
 }
 const xrSpots = [
   () => ({ x: SV.V.x - 6, z: SV.V.z + 9, face: [SV.V.x, SV.V.z] }),

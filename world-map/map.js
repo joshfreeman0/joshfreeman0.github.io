@@ -5,24 +5,39 @@
   var FAV_KEY = 'jf-world-map-favorites';
   var RECENT_KEY = 'jf-world-map-recent';
   var HOME = { lat: 46.5, lon: 8.5, zoom: 4 };
-  var map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([HOME.lat, HOME.lon], HOME.zoom);
-  var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Imagery &copy; Esri', maxZoom: 18
-  });
-  var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19
-  });
-  satellite.addTo(map);
-
-  var layer = L.layerGroup().addTo(map);
+  var map = null;
+  var satellite = null;
+  var streets = null;
+  var layer = null;
   var area = null;
   var selected = null;
   var satOn = true;
+  function ensureFlatMap() {
+    if (map || typeof L === 'undefined') return map;
+    map = L.map('map', { zoomControl: false, worldCopyJump: true }).setView([HOME.lat, HOME.lon], HOME.zoom);
+    satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Imagery &copy; Esri', maxZoom: 18
+    });
+    streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19
+    });
+    satellite.addTo(map);
+    layer = L.layerGroup().addTo(map);
+    map.on('zoomend moveend', function () { drawPins(); if (document.getElementById('panelDiscover').classList.contains('open')) renderDiscover(); });
+    drawPins();
+    setTimeout(function () { map.invalidateSize(); }, 80);
+    return map;
+  }
+  window.JF_ensureFlatMap = ensureFlatMap;
 
-  function vrUrl(place) {
+  function enterUrl(place) {
     if (place.vr) return place.vr;
     if (place.spot) return '/vr/?spot=' + encodeURIComponent(place.spot);
     return '/vr/?spot=world';
+  }
+  function vrUrl(place) {
+    var base = enterUrl(place);
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'full=1&from=map';
   }
   function loadList(key) {
     try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
@@ -128,6 +143,7 @@
     });
   }
   function drawPins() {
+    if (!map || !layer) return;
     layer.clearLayers();
     var zoom = map.getZoom();
     var showNames = zoom >= 6;
@@ -177,12 +193,15 @@
   function openPlace(place) {
     selected = place;
     remember(place);
-    map.flyTo([place.lat, place.lon], Math.max(map.getZoom(), 8), { duration: 0.7 });
-    map.once('moveend', keepPinVisible);
-    if (area) { map.removeLayer(area); area = null; }
-    if (place.radiusKm) {
-      area = L.circle([place.lat, place.lon], { radius: place.radiusKm * 1000, color: '#C59B27', weight: 2, fillColor: '#C59B27', fillOpacity: 0.12 }).addTo(map);
+    if (map) {
+      map.flyTo([place.lat, place.lon], Math.max(map.getZoom(), 8), { duration: 0.7 });
+      map.once('moveend', keepPinVisible);
+      if (area) { map.removeLayer(area); area = null; }
+      if (place.radiusKm) {
+        area = L.circle([place.lat, place.lon], { radius: place.radiusKm * 1000, color: '#C59B27', weight: 2, fillColor: '#C59B27', fillOpacity: 0.12 }).addTo(map);
+      }
     }
+    if (window.JF_ATLAS && window.JF_ATLAS.focus) window.JF_ATLAS.focus(place);
     document.getElementById('placeCard').classList.add('open');
     document.getElementById('placeName').textContent = place.name;
     document.getElementById('placeSub').textContent = place.subtitle || '';
@@ -192,19 +211,30 @@
     if (place.page) { page.href = place.page; page.textContent = 'Open ' + place.name; }
     var vr = document.getElementById('placeVr');
     vr.href = vrUrl(place);
+    var enter = document.getElementById('placeEnter');
+    if (enter) enter.href = enterUrl(place);
     var favs = loadList(FAV_KEY);
     document.getElementById('placeFav').textContent = favs.indexOf(place.id) >= 0 ? 'Saved' : 'Save';
-    drawPins();
+    if (map) drawPins();
     renderDiscover();
   }
+  window.JF_openPlace = openPlace;
 
-  document.getElementById('zoomIn').onclick = function () { map.zoomIn(); };
-  document.getElementById('zoomOut').onclick = function () { map.zoomOut(); };
+  document.getElementById('zoomIn').onclick = function () {
+    if (window.JF_ATLAS && window.JF_ATLAS.active()) window.JF_ATLAS.zoom(1);
+    else if (map) map.zoomIn();
+  };
+  document.getElementById('zoomOut').onclick = function () {
+    if (window.JF_ATLAS && window.JF_ATLAS.active()) window.JF_ATLAS.zoom(-1);
+    else if (map) map.zoomOut();
+  };
   document.getElementById('recenter').onclick = function () {
-    if (selected) map.flyTo([selected.lat, selected.lon], Math.max(map.getZoom(), 8), { duration: 0.5 });
-    else map.flyTo([HOME.lat, HOME.lon], HOME.zoom, { duration: 0.5 });
+    if (window.JF_ATLAS && window.JF_ATLAS.active()) window.JF_ATLAS.recenter(selected);
+    else if (selected && map) map.flyTo([selected.lat, selected.lon], Math.max(map.getZoom(), 8), { duration: 0.5 });
+    else if (map) map.flyTo([HOME.lat, HOME.lon], HOME.zoom, { duration: 0.5 });
   };
   document.getElementById('styleToggle').onclick = function () {
+    if (!map) return;
     satOn = !satOn;
     if (satOn) { map.removeLayer(streets); satellite.addTo(map); }
     else { map.removeLayer(satellite); streets.addTo(map); }
@@ -252,10 +282,7 @@
     };
   }
 
-  map.on('zoomend moveend', function () { drawPins(); if (document.getElementById('panelDiscover').classList.contains('open')) renderDiscover(); });
-  drawPins();
   renderSearch('');
   renderDiscover();
   renderSaved();
-  setTimeout(function () { map.invalidateSize(); }, 80);
 })();
