@@ -167,6 +167,44 @@
   footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
+  /* Compact Mistle invitation, directly under the site header */
+  .mistle-cta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem 1rem;
+    margin: 0 0 0.85rem;
+    padding: 0.62rem 0.85rem;
+    background: #14261f;
+    color: #eef0e6;
+    border: 1px solid rgba(211,174,98,0.38);
+    border-radius: 14px;
+  }
+  .mistle-cta-brand { display: inline-flex; align-items: center; justify-self: start; line-height: 0; text-decoration: none; }
+  .mistle-cta-brand img { display: block; height: 28px; width: auto; }
+  .mistle-cta p { margin: 0; font-size: 0.9rem; line-height: 1.35; color: #d5ddd4; }
+  .mistle-cta-btn {
+    display: inline-flex; align-items: center; justify-content: center; justify-self: end;
+    min-height: 40px; padding: 0.42rem 0.95rem; border-radius: 10px;
+    background: #d3ae62; color: #14261f; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; white-space: nowrap;
+  }
+  .mistle-cta-btn:hover { background: #e0bf78; }
+  .mistle-cta-brand:focus-visible, .mistle-cta-btn:focus-visible { outline: 2px solid #d3ae62; outline-offset: 3px; }
+  @media (max-width: 759px) {
+    .mistle-cta {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.28rem 0.65rem;
+      margin-bottom: 0.65rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 12px;
+    }
+    .mistle-cta-brand { grid-column: 1; grid-row: 1; }
+    .mistle-cta-btn { grid-column: 2; grid-row: 1; min-height: 36px; padding: 0.32rem 0.75rem; font-size: 0.84rem; }
+    .mistle-cta-brand img { height: 22px; }
+    .mistle-cta p { grid-column: 1 / -1; grid-row: 2; font-size: 0.8rem; }
+  }
+
   @media (prefers-color-scheme: dark) {
     :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --pill: #283244; }
     .tag { color: #dce8f8; }
@@ -201,6 +239,14 @@
   </div>
 </nav>
 <div class="wrap">
+
+  <aside class="mistle-cta" aria-label="Mistle">
+    <a class="mistle-cta-brand" href="https://mistle.apps.grok.bot/sign-up">
+      <img src="/assets/mistle-wordmark.svg" width="1598" height="509" alt="Mistle">
+    </a>
+    <p>A shared memory book for groups of people who know each other.</p>
+    <a class="mistle-cta-btn" href="https://mistle.apps.grok.bot/sign-up">Join Mistle</a>
+  </aside>
 
   <header class="hero">
     <div class="hero-grid">
