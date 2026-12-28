@@ -94,9 +94,16 @@ th { background: var(--bg); color: var(--navy); font-size: 0.78rem; letter-spaci
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .na { color: var(--muted); }
 .pay-cards { display: grid; gap: 0.45rem; margin: 0.6rem 0; }
-.pay-card { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem; }
-.pay-card b { color: var(--navy); }
-.pay-card span { font-variant-numeric: tabular-nums; font-weight: 700; }
+.pay-card { display: flex; justify-content: space-between; gap: 0.8rem; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem; }
+.pay-card b { color: var(--navy); min-width: 0; flex: 1 1 auto; }
+.pay-card .pay-amounts { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
+.pay-card span { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; display: block; white-space: nowrap; }
+.pay-card span + span { margin-top: 0.15rem; font-weight: 600; }
+.controls select { text-overflow: ellipsis; }
+.pay-card small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+.pay-notes { margin: 0.4rem 0 0.8rem; }
+.controls label[hidden], .controls [hidden] { display: none !important; }
+.pay-link { margin-top: 0.4rem; }
 .sources { padding-left: 1.2rem; }
 .sources li { margin: 0.4rem 0; }
 .related { display: inline-flex; align-items: center; margin: 0.35rem 0.9rem 0 0; font-weight: 700; color: var(--crimson); text-decoration: none; min-height: 40px; }

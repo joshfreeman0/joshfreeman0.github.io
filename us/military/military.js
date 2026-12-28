@@ -105,6 +105,42 @@
     return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  var GROUPS = {
+    military: [
+      { id: 'enlisted', label: 'Enlisted, E-1 to E-9' },
+      { id: 'warrant', label: 'Warrant officer, W-1 to W-5' },
+      { id: 'officer', label: 'Commissioned officer, O-1 to O-10' },
+      { id: 'prior', label: 'Prior enlisted officers, O-1E to O-3E' }
+    ],
+    training: [
+      { id: 'academy', label: 'Academy cadets' },
+      { id: 'ocs', label: 'OCS, OTS, and similar' },
+      { id: 'rotc', label: 'ROTC and PLC' }
+    ],
+    guard: [
+      { id: 'drill-enlisted', label: 'Drill pay, enlisted' },
+      { id: 'drill-warrant', label: 'Drill pay, warrant officer' },
+      { id: 'drill-officer', label: 'Drill pay, officer' },
+      { id: 'drill-prior', label: 'Drill pay, O-1E to O-3E' },
+      { id: 'guard-active', label: 'Active-duty periods' }
+    ]
+  };
+
+  var NOTES = {
+    enlisted: '<ul><li>These are monthly basic-pay rates for active-duty enlisted members. Allowances and special pays are not included.</li></ul>',
+    warrant: '<ul><li>These are monthly basic-pay rates for warrant officers. The Air Force and Space Force do not use warrant officers. The Coast Guard uses W-2, W-3, and W-4.</li></ul>',
+    officer: '<ul><li>These are monthly basic-pay rates for commissioned officers. O-1, O-2, and O-3 rates here do not apply to officers with more than four years of creditable enlisted or warrant service.</li></ul>',
+    prior: '<ul><li>O-1E, O-2E, and O-3E rates apply only after more than four years of creditable enlisted or warrant service. The first three year columns are blank on the DFAS table.</li></ul>',
+    academy: '<ul><li>Cadets at the U.S. Military Academy, the U.S. Air Force Academy, and the Coast Guard Academy, and midshipmen at the U.S. Naval Academy, receive monthly cadet or midshipman pay of $1,452.90. That rate is 35 percent of O-1 basic pay with less than two years of service, under 37 U.S.C. § 203(c). DFAS lists the same figure effective January 1, 2026.</li><li>The academies often hold part of that pay for uniforms, books, and other required costs, so the amount deposited each month can be smaller than $1,452.90.</li><li>U.S. Merchant Marine Academy midshipmen do not receive a monthly salary or stipend while on campus. During Sea Year they are employees of the shipping company. The Academy’s Class of 2030 reporting instructions say they may be paid wages of $1,452.90 a month as of January 1, 2026, less minor company expenses.</li><li>The Space Force has no separate academy. Space Force officers come through the Air Force Academy, Air Force ROTC, or Officer Training School.</li></ul>',
+    ocs: '<ul><li>Officer candidates are paid at an enlisted grade while in training, then at officer rates after commissioning. Use the years-of-service control to look up the enlisted rate.</li><li>Army: AR 350-51, effective June 15, 2026, says candidates are administratively promoted to E-5 if they hold a lower grade, and keep a higher grade. AR 600-8-19 applies the E-5 candidate grade to Regular Army and Army National Guard OCS.</li><li>Navy: civilians and enlisted members at E-4 or below are advanced to E-5 on reporting to OCS. Members at E-5 and above keep their grade. Source: Navy Program Authorization 100, June 2025, and OPNAVINST 1420.1C.</li><li>Marine Corps: officer candidates are entitled to pay and allowances not less than E-5, or their higher current grade. Source: Marine Corps officer-candidate service agreements and the CY2026 enlisted-to-officer board message.</li><li>Air Force and Space Force: DAFMAN 36-2032 promotes Airmen at E-4 or below to E-5 before Officer Training School. Members at E-5 and above keep their grade.</li><li>Coast Guard: COMDTINST M1000.3A (January 2018) says people with no prior service enter OCS as seaman apprentice, officer candidate, which is pay grade E-2. Coast Guard members at E-4 or below temporarily advance to E-5 for the course. Members at E-5 and above keep their grade. A newer public instruction with a different rule was not found.</li><li>Army Warrant Officer Candidate School: AR 601-210 says warrant officer candidates are administratively promoted to E-5 on entry into WOCS if they are below that grade. Graduates are appointed W-1.</li></ul>',
+    rotc: '<ul><li>These figures are monthly subsistence stipends, not basic pay. 37 U.S.C. § 209 lets each military department set the stipend between $250 and $674 a month.</li><li>Army ROTC: armyrotc.army.mil lists a $420 monthly living allowance for ten months of each school year for scholarship cadets and for contracted non-scholarship cadets.</li><li>Navy ROTC: the official four-year scholarship page lists $250 freshman, $300 sophomore, $350 junior, and $400 senior each academic month. Marine-option midshipmen in NROTC use this Navy program.</li><li>Air Force ROTC, which also commissions Space Force officers: afrotc.com lists $300 freshman, $350 sophomore, $450 junior, and $500 senior.</li><li>Marine Corps Platoon Leaders Class: MCRCO 7220.1A (March 25, 2016) authorizes up to $1,575 per semester, and not more than $3,150 per academic year, after one OCS increment. That order does not state a current monthly rate, so this page does not convert it to a monthly figure.</li><li>Summer field training or a practice cruise of at least four weeks is paid at the academy cadet rate of $1,452.90 a month, prorated for the training days. The school-year stipend is not paid during that training. Source: 37 U.S.C. § 209(d) and DoD FMR Volume 7A, Chapter 59.</li></ul>',
+    'drill-enlisted': '<ul><li>Drill pay is inactive-duty training pay, not a monthly salary. Under 37 U.S.C. § 206, one drill pays 1/30 of monthly basic pay. A typical drill weekend is four drills.</li><li>DFAS publishes one Reserve Component drill-pay table. The Army National Guard, Air National Guard, and the other reserve components use that same table. Effective January 1, 2026.</li></ul>',
+    'drill-warrant': '<ul><li>Warrant-officer drill pay uses the same DFAS Reserve Component table for the National Guard and the other reserve components. One drill is 1/30 of monthly basic pay. Effective January 1, 2026.</li></ul>',
+    'drill-officer': '<ul><li>Officer drill pay uses the same DFAS Reserve Component table for the National Guard and the other reserve components. One drill is 1/30 of monthly basic pay. Effective January 1, 2026.</li></ul>',
+    'drill-prior': '<ul><li>Prior-enlisted officer drill pay uses the DFAS O-1E to O-3E Reserve Component table. Effective January 1, 2026.</li></ul>',
+    'guard-active': '<ul><li>When a National Guard or Reserve member is on active duty, or on annual training that is paid as active duty, basic pay is the same monthly DFAS rate as the active force for that grade and years of service. Drill pay applies to inactive-duty training, not to those active-duty days.</li><li>Choose Enlisted, Warrant officer, Commissioned officer, or Prior enlisted officers under the Military category to see the full active-duty table. The figures below repeat the enlisted table so a Guard or Reserve visitor can look up an active-duty month without leaving this category.</li></ul>'
+  };
+
   function fillYears(sel) {
     YEARS.forEach(function (y, i) {
       var o = document.createElement('option');
@@ -115,25 +151,132 @@
     });
   }
 
-  function renderPay() {
-    var cat = document.getElementById('payCat').value;
-    var yi = parseInt(document.getElementById('payYears').value, 10);
+  function fillGroups(family, selected) {
+    var sel = document.getElementById('payCat');
+    var list = GROUPS[family] || GROUPS.military;
+    sel.innerHTML = '';
+    list.forEach(function (g) {
+      var o = document.createElement('option');
+      o.value = g.id;
+      o.textContent = g.label;
+      if (g.id === selected) o.selected = true;
+      sel.appendChild(o);
+    });
+    if (!sel.value) sel.selectedIndex = 0;
+  }
+
+  function drillAmount(monthly) {
+    if (monthly == null) return null;
+    return Math.round((monthly / 30) * 100) / 100;
+  }
+
+  function setHead(cols) {
+    document.getElementById('payHead').innerHTML = '<tr>' + cols.map(function (c, i) {
+      return '<th' + (i ? ' class="num"' : '') + '>' + c + '</th>';
+    }).join('') + '</tr>';
+  }
+
+  function addRow(cards, body, label, values, note) {
+    var card = document.createElement('div');
+    card.className = 'pay-card';
+    var right = values.map(function (v) { return '<span>' + v + '</span>'; }).join('');
+    card.innerHTML = '<b>' + label + (note ? '<small>' + note + '</small>' : '') + '</b><div class="pay-amounts">' + right + '</div>';
+    cards.appendChild(card);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + label + (note ? '<br><span class="note">' + note + '</span>' : '') + '</td>' + values.map(function (v) {
+      return '<td class="num">' + v + '</td>';
+    }).join('');
+    body.appendChild(tr);
+  }
+
+  function renderMilitaryTable(cat, yi, drill) {
     var data = PAY[cat];
     var cards = document.getElementById('payCards');
     var body = document.getElementById('payBody');
     cards.innerHTML = '';
     body.innerHTML = '';
+    if (drill) setHead(['Pay grade', 'One drill', 'Four drills']);
+    else setHead(['Pay grade', 'Monthly basic pay']);
     data.grades.forEach(function (g) {
       var val = data.rows[g][yi];
-      var card = document.createElement('div');
-      card.className = 'pay-card';
-      card.innerHTML = '<b>' + g + '</b><span>' + money(val) + '</span>';
-      cards.appendChild(card);
-      var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + g + '</td><td class="num">' + money(val) + '</td>';
-      body.appendChild(tr);
+      if (drill) {
+        var one = drillAmount(val);
+        addRow(cards, body, g, [
+          one == null ? '—' : money(one),
+          one == null ? '—' : money(Math.round(one * 4 * 100) / 100)
+        ], one == null ? '' : 'One drill, then four drills');
+      } else {
+        addRow(cards, body, g, [money(val)]);
+      }
     });
-    document.getElementById('payCaption').textContent = data.label + ' monthly basic pay, ' + YEARS[yi] + ' years of service. Figures from the DFAS table effective January 1, 2026.';
+  }
+
+  function renderStaticRows(rows, heads) {
+    var cards = document.getElementById('payCards');
+    var body = document.getElementById('payBody');
+    cards.innerHTML = '';
+    body.innerHTML = '';
+    setHead(heads);
+    rows.forEach(function (r) {
+      addRow(cards, body, r[0], r.slice(1, heads.length), r[heads.length] || '');
+    });
+  }
+
+  function renderPay() {
+    var family = document.getElementById('payFamily').value;
+    var cat = document.getElementById('payCat').value;
+    var yi = parseInt(document.getElementById('payYears').value, 10);
+    var yearsWrap = document.getElementById('payYearsWrap');
+    var caption = document.getElementById('payCaption');
+    var notes = document.getElementById('payNotes');
+    var needsYears = cat !== 'academy' && cat !== 'rotc';
+    yearsWrap.hidden = !needsYears;
+    notes.innerHTML = NOTES[cat] || '';
+
+    if (cat === 'academy') {
+      renderStaticRows([
+        ['Academy cadet or midshipman', '$1,452.90', 'Military, Naval, Air Force, and Coast Guard academies'],
+        ['Merchant Marine Academy, on campus', 'None', 'No monthly salary or stipend'],
+        ['Merchant Marine Academy, Sea Year', '$1,452.90', 'Shipping-company wages as of January 1, 2026, if paid']
+      ], ['Status', 'Monthly amount']);
+      caption.textContent = 'Academy cadet and midshipman pay. The $1,452.90 academy rate is the DFAS figure effective January 1, 2026.';
+      return;
+    }
+    if (cat === 'rotc') {
+      renderStaticRows([
+        ['Army ROTC stipend', '$420.00', 'Ten months of the school year'],
+        ['Navy ROTC, freshman', '$250.00', 'Each academic month'],
+        ['Navy ROTC, sophomore', '$300.00', 'Each academic month'],
+        ['Navy ROTC, junior', '$350.00', 'Each academic month'],
+        ['Navy ROTC, senior', '$400.00', 'Each academic month'],
+        ['Air Force ROTC, freshman', '$300.00', 'Also used for Space Force commissioning'],
+        ['Air Force ROTC, sophomore', '$350.00', ''],
+        ['Air Force ROTC, junior', '$450.00', ''],
+        ['Air Force ROTC, senior', '$500.00', ''],
+        ['Marine PLC financial assistance', 'Up to $3,150.00', 'Per academic year, after one OCS increment'],
+        ['Summer training, cadet rate', '$1,452.90', 'Monthly rate during training of at least four weeks']
+      ], ['Program', 'Amount']);
+      caption.textContent = 'ROTC and PLC school-year amounts are subsistence stipends. Summer training uses the academy cadet rate effective January 1, 2026.';
+      return;
+    }
+    if (cat === 'ocs') {
+      renderMilitaryTable('enlisted', yi, false);
+      caption.textContent = 'Enlisted monthly basic pay, ' + YEARS[yi] + ' years of service, for looking up officer-candidate grades. Figures from the DFAS table effective January 1, 2026.';
+      return;
+    }
+    if (cat.indexOf('drill-') === 0) {
+      var drillCat = cat.replace('drill-', '');
+      renderMilitaryTable(drillCat, yi, true);
+      caption.textContent = PAY[drillCat].label + ' drill pay, ' + YEARS[yi] + ' years of service. One drill is 1/30 of monthly basic pay. Figures match the DFAS Reserve Component drill-pay table effective January 1, 2026, used by the National Guard and the other reserve components.';
+      return;
+    }
+    if (cat === 'guard-active') {
+      renderMilitaryTable('enlisted', yi, false);
+      caption.textContent = 'Enlisted monthly basic pay during an active-duty period, ' + YEARS[yi] + ' years of service. Guard and Reserve members on active duty use the same DFAS basic-pay tables as the active force, effective January 1, 2026.';
+      return;
+    }
+    renderMilitaryTable(cat, yi, false);
+    caption.textContent = PAY[cat].label + ' monthly basic pay, ' + YEARS[yi] + ' years of service. Figures from the DFAS table effective January 1, 2026.';
   }
 
   function renderRanks() {
@@ -168,6 +311,11 @@
     var years = document.getElementById('payYears');
     if (!years) return;
     fillYears(years);
+    fillGroups(document.getElementById('payFamily').value, 'enlisted');
+    document.getElementById('payFamily').addEventListener('change', function () {
+      fillGroups(this.value);
+      renderPay();
+    });
     document.getElementById('payCat').addEventListener('change', renderPay);
     years.addEventListener('change', renderPay);
     document.getElementById('rankKind').addEventListener('change', renderRanks);

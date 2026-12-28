@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>U.S. Military: Branches, Ranks, and Pay · United States</title>
-<meta name="description" content="A plain-English guide to the six U.S. armed forces, how they are organized, rank titles by branch, and the official 2026 basic pay table. Not affiliated with the United States government.">
+<meta name="description" content="A plain-English guide to the six U.S. armed forces, how they are organized, rank titles by branch, and official 2026 pay for active duty, the Guard and Reserve, and officer training. Not affiliated with the United States government.">
 <link rel="canonical" href="https://joshfreeman.org/us/military/">
 <meta name="theme-color" content="#13294B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="joshfreeman.org">
 <meta property="og:title" content="U.S. Military: Branches, Ranks, and Pay">
-<meta property="og:description" content="The six armed forces, the chain of command, rank titles, and official 2026 basic pay.">
+<meta property="og:description" content="The six armed forces, the chain of command, rank titles, and official 2026 pay.">
 <meta property="og:url" content="https://joshfreeman.org/us/military/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/us/military/military.css">
@@ -40,8 +40,8 @@
   <article>
     <p class="kicker">United States · armed forces</p>
     <h1>U.S. military: branches, ranks, and pay</h1>
-    <p>This page explains the real United States armed forces in plain language: the six branches, how the whole force is organized, the rank titles used in each branch, and the official monthly basic pay table. This site is not affiliated with the United States government.</p>
-    <p class="note">Checked against official sources in late December 2026. Pay figures are the Defense Finance and Accounting Service tables effective January 1, 2026, which remain the tables in effect through December 31, 2026.</p>
+    <p>This page explains the real United States armed forces in plain language: the six branches, how the whole force is organized, the rank titles used in each branch, and official pay for the six armed forces, the National Guard and Reserve, and officer-training programs. This site is not affiliated with the United States government.</p>
+    <p class="note">Checked against official sources in late December 2026. Military basic-pay and drill-pay figures are the Defense Finance and Accounting Service tables effective January 1, 2026, which remain the tables in effect through December 31, 2026. Civilian and other federal pay is on the <a href="/us/federal-pay/">federal pay page</a>.</p>
 
     <nav class="toc" aria-label="On this page">
       <a href="#branches">Six branches</a>
@@ -195,9 +195,16 @@
 
     <section id="pay">
     <h2>Pay structure</h2>
-    <p>Basic pay is the monthly salary tied to pay grade and years of service. It is the same across the six armed forces for a given grade and years of service. Allowances such as housing and food sit on top of basic pay and are usually tax-free. Special pays can also apply. This page shows basic pay only.</p>
-    <p>The tables below are the official Defense Finance and Accounting Service monthly basic pay rates effective January 1, 2026. DFAS still listed those January 2026 tables on December 28, 2026. DFAS had not posted 2027 basic pay tables. A 2027 increase is scheduled to take effect on January 1, 2027; until DFAS publishes that table, this page does not estimate 2027 dollar amounts.</p>
+    <p>This section covers pay for the six armed forces, the National Guard and Reserve, and officer-training programs. Active-duty basic pay is the monthly salary tied to pay grade and years of service. It is the same across the six armed forces for a given grade and years of service. Allowances such as housing and food sit on top of basic pay and are usually tax-free. Special pays can also apply. Drill pay, academy cadet pay, and ROTC stipends are labeled as those kinds of pay. They are not the same as active-duty basic pay.</p>
+    <p>The military figures below are the official Defense Finance and Accounting Service rates effective January 1, 2026. DFAS still listed those January 2026 tables on December 28, 2026. DFAS had not posted 2027 basic pay tables. A 2027 increase is scheduled to take effect on January 1, 2027; until DFAS publishes that table, this page does not estimate 2027 dollar amounts. General Schedule civilian grades, the CIA, the Secret Service, other federal pay systems, and the Public Health Service and NOAA commissioned corps are on the <a href="/us/federal-pay/">federal pay page</a>.</p>
     <div class="controls">
+      <label>Pay category
+        <select id="payFamily">
+          <option value="military">Military</option>
+          <option value="training">Officer training</option>
+          <option value="guard">Guard and Reserve</option>
+        </select>
+      </label>
       <label>Pay group
         <select id="payCat">
           <option value="enlisted">Enlisted, E-1 to E-9</option>
@@ -206,7 +213,7 @@
           <option value="prior">Prior enlisted officers, O-1E to O-3E</option>
         </select>
       </label>
-      <label>Years of service
+      <label id="payYearsWrap">Years of service
         <select id="payYears"></select>
       </label>
     </div>
@@ -214,17 +221,19 @@
     <div class="pay-cards" id="payCards" aria-live="polite"></div>
     <div class="table-wrap desktop-table">
       <table>
-        <thead><tr><th>Pay grade</th><th class="num">Monthly basic pay</th></tr></thead>
+        <thead id="payHead"><tr><th>Pay grade</th><th class="num">Monthly basic pay</th></tr></thead>
         <tbody id="payBody"></tbody>
       </table>
     </div>
+    <div class="pay-notes" id="payNotes"></div>
     <ul>
       <li>An E-1 with less than four months of active duty is paid $2,225.70 a month. The E-1 figure in the table, $2,407.20, applies after four months.</li>
       <li>The senior enlisted member of each service, and a few other senior enlisted posts named on the DFAS table, receive $11,166.90 a month regardless of years of service.</li>
       <li>O-7 through O-10 basic pay is capped at $18,999.90 a month in 2026, the Executive Schedule Level II rate. O-6 and below are capped at $15,408.30, the Level V rate.</li>
       <li>Commissioned officers in grades O-1, O-2, and O-3 who have more than four years of creditable enlisted or warrant service use the separate O-1E, O-2E, and O-3E table.</li>
-      <li>Academy cadets and midshipmen, and ROTC members, are paid $1,452.90 a month while in that status.</li>
+      <li>Academy cadets and midshipmen at the Military Academy, Naval Academy, Air Force Academy, and Coast Guard Academy are paid $1,452.90 a month. That is 35 percent of O-1 basic pay with less than two years of service. DFAS lists the same $1,452.90 rate for ROTC members and applicants; during the school year, contracted ROTC members more often receive a separate monthly subsistence stipend set by each service.</li>
     </ul>
+    <p class="pay-link"><a class="related" href="/us/federal-pay/">Federal civilian and other government pay →</a></p>
 
     <h3>Housing and food allowances</h3>
     <p>Basic Allowance for Housing, or BAH, helps pay for housing in the United States when the government does not provide quarters. The amount depends on pay grade, duty-station ZIP code, and whether the member has dependents. BAH is not taxable. Rates are local, so this page does not reprint a national BAH table. The 2026 rates remain in effect through December 31, 2026. The Defense Department released 2027 BAH rates on December 10, 2026; those rates take effect on January 1, 2027, and rise an average of 2.3 percent. Look up a ZIP code on the Defense Travel Management Office calculator.</p>
@@ -260,6 +269,25 @@
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Basic-Pay/CO/">DFAS basic pay, officers, effective January 1, 2026</a></li>
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Basic-Pay/CO_FE/">DFAS basic pay, O-1E to O-3E, effective January 1, 2026</a></li>
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/bas/">DFAS Basic Allowance for Subsistence</a></li>
+      <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Drill-Pay/Drill-Pay_E/">DFAS Reserve Component drill pay, enlisted, effective January 1, 2026</a></li>
+      <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Drill-Pay/Drill-Pay_WO/">DFAS Reserve Component drill pay, warrant officers, effective January 1, 2026</a></li>
+      <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Drill-Pay/Drill-Pay-CO/">DFAS Reserve Component drill pay, officers, effective January 1, 2026</a></li>
+      <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Drill-Pay/Drill-Pay-CO_FE/">DFAS Reserve Component drill pay, O-1E to O-3E, effective January 1, 2026</a></li>
+      <li><a href="https://uscode.house.gov/us/usc/t37/s203/">37 U.S.C. § 203, cadet and midshipman pay</a></li>
+      <li><a href="https://uscode.house.gov/us/usc/t37/s206/">37 U.S.C. § 206, inactive-duty training pay</a></li>
+      <li><a href="https://uscode.house.gov/us/usc/t37/s209/">37 U.S.C. § 209, precommissioning-program pay</a></li>
+      <li><a href="https://comptroller.war.gov/Portals/45/Documents/fmr/current/07a/07a_38.pdf">DoD FMR Volume 7A, Chapter 38, academy cadet pay</a></li>
+      <li><a href="https://comptroller.war.gov/Portals/45/Documents/fmr/current/07a/07a_59.pdf">DoD FMR Volume 7A, Chapter 59, ROTC pay</a></li>
+      <li><a href="https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42743-AR_350-51-000-WEB-1.pdf">Army Regulation 350-51, Officer Candidate School</a></li>
+      <li><a href="https://www.mynavyhr.navy.mil/Portals/55/Career/OCM/PA-100_SWO_Training_Jun-2025.pdf">Navy Program Authorization 100, officer candidate pay grade</a></li>
+      <li><a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/dafman36-2032/dafman36-2032.pdf">DAFMAN 36-2032, Officer Training School grade</a></li>
+      <li><a href="https://www.dcms.uscg.mil/Portals/10/CG-1/psc/rpm/RPM-1/OES/Manuals/CIM_1000_3A.pdf">Coast Guard COMDTINST M1000.3A, OCS rates</a></li>
+      <li><a href="https://armyrotc.army.mil/scholarships/">Army ROTC scholarships and stipend</a></li>
+      <li><a href="https://www.netc.navy.mil/Commands/Naval-Service-Training-Command/NROTC/Prospective-Midshipmen/Scholarship-and-Non-Scholarship-Options/Four-Year-National-Scholarship/">NROTC subsistence allowance</a></li>
+      <li><a href="https://www.afrotc.com/scholarships/high-school/types/">Air Force ROTC stipend</a></li>
+      <li><a href="https://www.mcrc.marines.mil/LinkClick.aspx?fileticket=I2DOs7H888c%3D&amp;forcedownload=true&amp;mid=85510&amp;portalid=95&amp;tabid=25846">MCRCO 7220.1A, Platoon Leaders Class financial assistance</a></li>
+      <li><a href="https://www.usmma.edu/admissions/financial-aid">U.S. Merchant Marine Academy financial aid</a></li>
+      <li><a href="/us/federal-pay/">Federal pay page on this site</a></li>
       <li><a href="https://militarypay.defense.gov/Pay/Allowances/BAS/">Defense Department, Basic Allowance for Subsistence</a></li>
       <li><a href="https://militarypay.defense.gov/Pay/Allowances/BAH/">Defense Department, Basic Allowance for Housing</a></li>
       <li><a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/BAH-Rate-Lookup/">BAH rate lookup</a></li>
