@@ -74,7 +74,8 @@ const PAGE_INFO = {
   '/governance/': { category: 'Research', keywords: 'five pillar imperial governance 1692 charter ama amashire danubia rome thebes eastwood commonwealth civic research' },
   '/eagle-bank/': { category: 'Page', keywords: 'eagle bank third bank of the united states bank of the united states eagle ledger use united states eagle play money specimen not legal tender serial lookup' },
   '/bank-of-the-world/': { category: 'Page', keywords: 'bank of the world world bank pontus settlement ledger fictional not the real world bank fowling pond reserve bank' },
-  '/money/': { category: 'Page', keywords: 'money currency catalog use eagle united states eagle eagle notes bank of the united states notes fowling pond credit fpc wampum bucks wampum world money kitty cash love kitten pup money ah mm nut money honey money yum money moo money lox x xn silver denarius gold copper quadrans amero' },
+  '/money/': { category: 'Page', keywords: 'money currency catalog use eagle united states eagle eagle notes bank of the united states notes fowling pond credit fpc wampum bucks wampum world money kitty cash love kitten pup money ah mm nut money honey money yum money moo money lox x xn silver denarius gold copper quadrans amero energy certificates technate' },
+  '/technate/': { category: 'Page', keywords: 'technate of america technocracy howard scott 1940 map energy certificates american union amero greenland caribbean fiction imagined continental' },
 };
 
 const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/governance/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
