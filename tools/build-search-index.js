@@ -68,6 +68,7 @@ const PAGE_INFO = {
   '/map/': { title: 'Capital Map — Capital Quartet & Tristate Network (Unified 2D Map)', category: 'Map', keywords: 'capital map unified map 2d route rail map capital quartet roman roads high-speed rail legions' },
   '/world-map/': { title: 'World Map — Zoomable places and 3D / VR links', category: 'Map', keywords: 'world map places zoom satellite search favorites 3d vr' },
   '/us/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office the diamond federal district' },
+  '/us/military/': { category: 'Research', keywords: 'us military army marine corps navy air force space force coast guard ranks pay grade basic pay dfas bah bas joint chiefs combatant commands department of defense department of war' },
   '/vr/': { title: 'VR — Fowling Pond & 3D Worlds (joshfreeman.org/vr)', category: 'VR Build', keywords: 'vr headset quest webxr fowling pond 3d worlds' },
   '/vr/2026/': { category: 'VR Build', keywords: 'fowling pond 2026 world vr' },
   '/south-coast-rail/': { category: 'Research', keywords: 'south coast rail scr phase 2 phase 3 stoughton electric full build fowling pond raynham taunton east taunton cotley junction mbta massdot train railroad' },
