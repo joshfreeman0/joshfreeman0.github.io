@@ -171,6 +171,7 @@
   .place-chip { border: 1px solid var(--border); border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
   .place-chip.on { background: #13294B; color: #fff; border-color: #13294B; }
   .map-note { margin-top: 0.55rem; font-size: 0.84rem; color: var(--muted); }
+  .map-note a { color: var(--navy); font-weight: 600; }
   .us-tip { background: rgba(19,41,75,0.92); color: #f7f4ec; border: 1px solid rgba(240,208,120,0.55); border-radius: 8px; font-weight: 700; box-shadow: none; }
   .us-tip::before { border-top-color: rgba(19,41,75,0.92); }
   .leaflet-container { font: inherit; }
@@ -354,9 +355,10 @@
       <h2 id="placeName">Jones Point</h2>
       <p id="placeSub">South corner of the Diamond, 1791</p>
       <p id="placeSummary">Jones Point is the south corner of the original ten-mile federal district. The south cornerstone was set here on April 15, 1791. The weathered stone at the site today is the 1794 replacement.</p>
-      <a class="source-link" id="placeSource" href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service</a>
+      <a class="source-link" id="placeSource" href="/us/nps-dc-first-building-block/">National Park Service</a>
       <div class="place-actions" id="placeActions">
         <a href="/us/south-cornerstone/">South cornerstone history</a>
+        <a href="/us/boundary-stones/">Boundary stones</a>
         <a href="/us/dc-vr/?spot=jones-point">Jones Point in the D.C. model</a>
         <a href="/us/vr/">United States VR</a>
       </div>
@@ -376,10 +378,11 @@
       <button type="button" class="place-chip" data-id="honolulu">Honolulu</button>
     </div>
   </section>
-  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap.</p>
+  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap. Boundary stones appear when the map is zoomed in on the Diamond. Gold marks a standing stone, amber a damaged stone, orange a replacement, and crimson a missing stone. <a href="/us/boundary-stones/">Read the boundary stones</a>.</p>
 
   <nav class="toc" aria-label="On this page">
     <a href="#jones-point">Jones Point</a>
+    <a href="/us/boundary-stones/">Boundary stones</a>
     <a href="#masonry">Freemasonry</a>
     <a href="#history">History</a>
     <a href="#cities">Cities and government</a>
@@ -423,6 +426,7 @@
     <p>
       <a class="related" href="/us/south-cornerstone/">Full south cornerstone history →</a>
       <a class="related" href="/us/south-cornerstone/#jones-point-today">Jones Point photographs and walkthrough →</a>
+      <a class="related" href="/us/boundary-stones/">All 40 boundary stones →</a>
       <a class="related" href="/us/dc-vr/?spot=jones-point">Jones Point in the D.C. model →</a>
     </p>
     <p class="note">Sources: <a href="https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm">National Park Service, DC’s First Building Block</a>; <a href="https://www.boundarystones.org/view.php?stone=SOUTH">boundarystones.org, South cornerstone</a>; <a href="https://www.boundarystones.org/articles/rchs_1915.pdf">Records of the Columbia Historical Society, Vol. 18</a>; <a href="/us/south-cornerstone/">south cornerstone history on this site</a>.</p>
@@ -704,6 +708,7 @@
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/us/places.js"></script>
+<script src="/us/boundary-stones/stones.js"></script>
 <script src="/us/map.js"></script>
 <script>
 (function(){
