@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistle · Josh Freeman</title>
+<meta name="description" content="A shared memory book for a group that already knows each other. Each person adds photos and short stories to a timeline of shared days.">
+<link rel="canonical" href="https://joshfreeman.org/mistle/">
+<meta name="theme-color" content="#13294B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joshfreeman.org">
+<meta property="og:title" content="Mistle · Josh Freeman">
+<meta property="og:description" content="A shared memory book for a group that already knows each other. Each person adds photos and short stories to a timeline of shared days.">
+<meta property="og:url" content="https://joshfreeman.org/mistle/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mistle · Josh Freeman">
+<meta name="twitter:description" content="A shared memory book for a group that already knows each other. Each person adds photos and short stories to a timeline of shared days.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#f5f2eb; --card:#ffffff; --ink:#1f2630; --muted:#525d6b; --navy:#13294b; --gold:#c59b27; --crimson:#9e1b32; --border:#dfd9cc; --pill:#ebe6da; --stripe:#faf8f3; --link:#13294b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.6; }
+  a { color:var(--link); }
+  .topnav { position:sticky; top:0; z-index:50; background:rgba(19,41,75,0.97); color:#fff; border-bottom:2px solid var(--gold); }
+  .topnav-inner { max-width:1040px; margin:0 auto; padding:0.55rem clamp(1rem,3.5vw,2rem); display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+  .brand { display:inline-flex; align-items:center; gap:0.5rem; color:#fff; text-decoration:none; font-weight:700; letter-spacing:0.02em; white-space:nowrap; }
+  .brand .diamond { width:11px; height:11px; background:var(--gold); transform:rotate(45deg); display:inline-block; }
+  .navlinks { display:flex; gap:0.35rem; flex-wrap:wrap; margin-left:auto; }
+  .navlinks a { color:#f7f4ec; text-decoration:none; font-size:0.86rem; font-weight:600; padding:0.45rem 0.7rem; border-radius:8px; border:1px solid rgba(255,255,255,0.22); min-height:40px; display:inline-flex; align-items:center; }
+  .navlinks a:hover { background:rgba(255,255,255,0.14); }
+  .navlinks a.gold { background:#d4aa37; color:#13294b; border-color:#d4aa37; }
+  .wrap { max-width:1040px; margin:0 auto; padding:clamp(1rem,3.5vw,2rem); }
+  header.hero { background:linear-gradient(135deg,#13294b 0%,#1d3c68 62%,#2b4c77 100%); color:#f7f4ec; border-radius:18px; padding:clamp(1.4rem,4vw,2.4rem); border:1px solid rgba(197,155,39,0.35); box-shadow:0 12px 30px rgba(19,41,75,0.14); }
+  .eyebrow { font-size:0.75rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#f0d078; margin-bottom:0.5rem; }
+  h1 { font-family:Georgia,"Iowan Old Style",Palatino,serif; font-size:clamp(1.7rem,4.6vw,2.55rem); font-weight:400; line-height:1.15; color:#ffffff; }
+  .lead { margin-top:0.75rem; font-size:clamp(0.98rem,2.2vw,1.1rem); color:#e4ebf3; max-width:74ch; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.2rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; padding:0.7rem 1.1rem; border-radius:10px; font-weight:700; font-size:0.95rem; text-decoration:none; min-height:48px; }
+  .btn-primary { background:#d4aa37; color:#13294b; }
+  .btn-primary:hover { background:#e6bf52; }
+  .hero-note { margin-top:1rem; padding-top:0.85rem; border-top:1px solid rgba(255,255,255,0.16); font-size:0.84rem; color:#cbd7e6; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0.9rem; margin-top:1.4rem; }
+  .shot { margin:0; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 4px 14px rgba(19,41,75,0.05); }
+  .shot img { width:100%; height:auto; display:block; }
+  .shot figcaption { padding:0.7rem 0.9rem 0.85rem; font-size:0.88rem; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0.9rem; margin-top:1.4rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.15rem 1.2rem 1.25rem; box-shadow:0 4px 14px rgba(19,41,75,0.05); display:flex; flex-direction:column; gap:0.55rem; }
+  .card h2 { font-family:Georgia,serif; font-weight:400; font-size:1.35rem; color:var(--navy); }
+  .card p { color:var(--muted); }
+  .card ul { margin:0.15rem 0 0.2rem 1.15rem; color:var(--ink); }
+  .card li { margin:0.25rem 0; }
+  .card .btn-primary { align-self:flex-start; margin-top:0.35rem; }
+  .note { margin-top:1.2rem; font-size:0.9rem; color:var(--muted); }
+  footer { margin-top:2.2rem; padding-top:1.2rem; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem 1.5rem; font-size:0.9rem; color:var(--muted); }
+  footer a { color:var(--navy); font-weight:600; text-decoration:none; }
+  @media (max-width:700px) {
+    .navlinks { width:100%; margin-left:0; }
+    .navlinks a { flex:1 1 auto; justify-content:center; }
+    .btn { width:100%; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151921; --card:#1d232e; --ink:#e9edf2; --muted:#a4b0be; --navy:#dce8f8; --border:#2c3545; --pill:#283244; --stripe:#202734; --link:#bcd4f5; }
+    footer a { color:#dce8f8; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
+    <div class="navlinks">
+      <a href="/">Home</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/shop/">Shop</a>
+      <a href="/world-map/">3D / VR World Map</a>
+      <a class="gold" href="/projects/">Projects</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Shared memory book</div>
+    <h1>Mistle</h1>
+    <p class="lead">A shared memory book for a group that already knows each other, such as a college class, a club, a street, or a circle of friends. Each person adds their own photos and short stories to a timeline of shared days.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://mistle.apps.grok.bot">Open Mistle →</a>
+    </div>
+    <p class="hero-note">Not a public feed or a contest. No ratings, rankings, or votes.</p>
+  </header>
+
+  <div class="shots">
+    <figure class="shot">
+      <picture>
+        <source srcset="img/landing-desktop.webp" type="image/webp">
+        <img src="img/landing-desktop.jpg" width="1200" height="750" alt="Mistle opening page, with a short welcome and buttons to start a scene or open scenes">
+      </picture>
+      <figcaption>The live app opens on a short welcome for the group.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <source srcset="img/how-it-works.webp" type="image/webp">
+        <img src="img/how-it-works.jpg" width="1200" height="1162" alt="Mistle page showing how to join a scene, add memories, and keep people in charge of their pictures">
+      </picture>
+      <figcaption>The same page explains joining, adding memories, and picture requests.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid">
+    <section class="card" id="scene">
+      <h2>Start a scene</h2>
+      <p>A group in Mistle is called a scene. Someone starts a scene and shares an invite link. The person who started it approves who joins.</p>
+    </section>
+    <section class="card" id="memories">
+      <h2>Add your own memories</h2>
+      <p>Each person adds their own photos and short stories to a timeline of shared days. You can edit or delete your own posts.</p>
+    </section>
+    <section class="card" id="pictures">
+      <h2>Ask to take a photo down</h2>
+      <p>If someone is pictured and wants a photo taken down, they can ask, and it is hidden. Mistle is not a public feed or a contest. There are no ratings, rankings, or votes.</p>
+      <a class="btn btn-primary" href="https://mistle.apps.grok.bot">Open Mistle →</a>
+    </section>
+  </div>
+  <p class="note">Sign in or create an account in the live app to start a scene or join friends.</p>
+  <footer>
+    <div><a href="/">joshfreeman.org</a> · <a href="/projects/">All Projects</a></div>
+    <div><a href="https://mistle.apps.grok.bot">Live Mistle</a></div>
+  </footer>
+</div>
+<script src="/search.js" defer></script>
+</body>
+</html>
