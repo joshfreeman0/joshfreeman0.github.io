@@ -39,6 +39,56 @@
   var markers = {};
   var labels = {};
   var selected = null;
+  var stones = window.JF_BOUNDARY_STONES || [];
+  var stoneLayer = L.layerGroup();
+  var stoneMarkers = [];
+  var STONE_ZOOM = 10;
+
+  function stoneColor(status) {
+    if (status === 'missing') return '#c43b4e';
+    if (status === 'replaced') return '#e08a3c';
+    if (status === 'damaged') return '#e0b84a';
+    return '#f4f1ea';
+  }
+
+  function stonesVisible() {
+    return map.getZoom() >= STONE_ZOOM;
+  }
+
+  function refreshStones() {
+    if (stonesVisible()) {
+      if (!map.hasLayer(stoneLayer)) stoneLayer.addTo(map);
+      var jones = markers['jones-point'];
+      if (jones && jones.bringToFront) jones.bringToFront();
+    } else if (map.hasLayer(stoneLayer)) {
+      map.removeLayer(stoneLayer);
+    }
+  }
+
+  function fillStone(stone) {
+    var card = document.getElementById('placeCard');
+    card.classList.add('open');
+    document.getElementById('placeName').textContent = stone.short;
+    document.getElementById('placeSub').textContent = stone.name + (stone.approx ? ' · approximate coordinates' : '');
+    document.getElementById('placeSummary').textContent = stone.note;
+    var source = document.getElementById('placeSource');
+    source.href = stone.href;
+    source.textContent = 'Stone details';
+    var actions = document.getElementById('placeActions');
+    actions.innerHTML = '';
+    [
+      { href: '/us/boundary-stones/', label: 'All boundary stones' },
+      { href: '/us/', label: 'Jones Point' }
+    ].forEach(function (link) {
+      var a = document.createElement('a');
+      a.href = link.href;
+      a.textContent = link.label;
+      actions.appendChild(a);
+    });
+    document.querySelectorAll('.place-chip').forEach(function (chip) {
+      chip.classList.remove('on');
+    });
+  }
 
   function colorFor(place) {
     if (place.kind === 'start') return '#d4aa37';
@@ -164,6 +214,25 @@
     }).addTo(map);
     marker.on('click', function () { openPlace(place); });
     markers[place.id] = marker;
+    if (place.id === 'jones-point' && marker.setZIndexOffset) marker.setZIndexOffset(600);
+  });
+
+  stones.forEach(function (stone) {
+    var isSouth = stone.id === 'SOUTH';
+    var marker = L.circleMarker([stone.lat, stone.lon], {
+      radius: isSouth ? 14 : 6,
+      color: isSouth ? '#f0d078' : '#13294b',
+      weight: isSouth ? 3 : 1.5,
+      fillColor: stoneColor(stone.status),
+      fillOpacity: isSouth ? 0.15 : 0.95
+    });
+    marker.bindTooltip(stone.short, { direction: 'top', className: 'us-tip', opacity: 1 });
+    marker.on('click', function (ev) {
+      if (ev && ev.originalEvent) L.DomEvent.stopPropagation(ev.originalEvent);
+      fillStone(stone);
+    });
+    stoneLayer.addLayer(marker);
+    stoneMarkers.push(marker);
   });
 
   diamondLayer.on('click', function () {
@@ -193,7 +262,7 @@
     });
   });
 
-  map.on('zoomend', refreshLabels);
+  map.on('zoomend', function () { refreshLabels(); refreshStones(); });
   map.on('moveend', refreshLabels);
 
   map.fitBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12 });
@@ -203,5 +272,7 @@
     map.invalidateSize();
     map.fitBounds(diamondLayer.getBounds(), { padding: [28, 28], maxZoom: 12 });
     refreshLabels();
+    refreshStones();
   }, 120);
+  refreshStones();
 })();

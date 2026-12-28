@@ -8,10 +8,11 @@ window.JF_US_PLACES = [
     zoom: 15,
     kind: 'start',
     summary: 'Jones Point is the south corner of the original ten-mile federal district. The south cornerstone was set here on April 15, 1791. The weathered stone at the site today is the 1794 replacement.',
-    source: 'https://www.nps.gov/places/information-panel-dc-s-first-building-block.htm',
+    source: '/us/nps-dc-first-building-block/',
     sourceLabel: 'National Park Service',
     links: [
       { href: '/us/south-cornerstone/', label: 'South cornerstone history' },
+      { href: '/us/boundary-stones/', label: 'Boundary stones' },
       { href: '/us/dc-vr/?spot=jones-point', label: 'Jones Point in the D.C. model' },
       { href: '/us/vr/', label: 'United States VR' }
     ]
@@ -30,7 +31,8 @@ window.JF_US_PLACES = [
     sourceLabel: 'U.S. House of Representatives',
     links: [
       { href: '/us/dc-vr/', label: 'Washington, D.C. model' },
-      { href: '/us/south-cornerstone/', label: 'South cornerstone history' }
+      { href: '/us/south-cornerstone/', label: 'South cornerstone history' },
+      { href: '/us/boundary-stones/', label: 'Boundary stones' }
     ]
   },
   {
