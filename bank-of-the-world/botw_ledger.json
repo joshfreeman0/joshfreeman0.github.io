@@ -1,0 +1,197 @@
+{
+ "banner": "PLAY / NOT LEGAL TENDER / NOT A REAL BANK - Bank of the World, Fowling Pond story",
+ "header": {
+  "name": "Bank of the World settlement ledger",
+  "status": "PLAY / NOT LEGAL TENDER / NOT A REAL BANK - Bank of the World, Fowling Pond story",
+  "story": "Fowling Pond 2037 money system (fowling-pond-money v1.3). Settlement layer only; issues no money.",
+  "currencies": {
+   "USD": 2,
+   "EUR": 2,
+   "USDC": 6,
+   "BTC": 8,
+   "ETH": 8,
+   "USE": 2
+  },
+  "fixed_rates": {
+   "USE->USD": "10",
+   "USD->USE": "0.1",
+   "USDC->USD": "1",
+   "USD->USDC": "1"
+  },
+  "created": "2026-11-30T07:53:23Z",
+  "public_key": "c334d057d2514021f1ae49aa90d52e5a8c52d5a42c4f5a69041fcf5787e2d5bf"
+ },
+ "public_key": "c334d057d2514021f1ae49aa90d52e5a8c52d5a42c4f5a69041fcf5787e2d5bf",
+ "genesis": "0ecdc6b0cab457747a6c7eecc34c363114637428663e0846d2dd8f66ccea2b58",
+ "entries": [
+  {
+   "seq": 0,
+   "ts": "2026-11-30T07:53:23Z",
+   "type": "open",
+   "data": {
+    "id": "fprb_settlement",
+    "currency": "USD",
+    "holder": "Fowling Pond Reserve Bank settlement account"
+   },
+   "prev": "0ecdc6b0cab457747a6c7eecc34c363114637428663e0846d2dd8f66ccea2b58",
+   "hash": "194eef91dacf03e6b8b37b94c3b1468859507d424234e36d249d5516d6e3deed",
+   "sig": "8oMFvXBbtzUvMkM8TbWhSrJ4YUv9pkgJYEZoLKStWRcasskFCrwNzw+bPFvunNhg9HRG97KMdCbymUFr8QDbDw=="
+  },
+  {
+   "seq": 1,
+   "ts": "2026-11-30T07:53:23Z",
+   "type": "open",
+   "data": {
+    "id": "rail_usd",
+    "currency": "USD",
+    "holder": "USD rail: bank deposits over FedNow (story; no US CBDC)"
+   },
+   "prev": "194eef91dacf03e6b8b37b94c3b1468859507d424234e36d249d5516d6e3deed",
+   "hash": "5d4d4a636c97a2cee4e474d51db5382a71135ea302d7c665d0ffdfa58d604a09",
+   "sig": "SMF0IqORz6jC3P1CXpXzntGl8uB6/IBvEx7kNXA3hvFGbfVhiNsPee+civtdN6Vjm5G7xm4XSmg4CX3wltRSAQ=="
+  },
+  {
+   "seq": 2,
+   "ts": "2026-11-30T07:53:23Z",
+   "type": "open",
+   "data": {
+    "id": "rail_eur",
+    "currency": "EUR",
+    "holder": "EUR rail incl. digital euro (fictional ECB launch by 2037)"
+   },
+   "prev": "5d4d4a636c97a2cee4e474d51db5382a71135ea302d7c665d0ffdfa58d604a09",
+   "hash": "4c8268a362309939d893d04050028385d121ba66bd4116bc83b30e163e6aa976",
+   "sig": "O6AR4nRWIvTxvdCp9aDhwZ5gnVwkAHZGzrMA3SmoWfLK27F2px4KBwzfLrdjpGl4/lnbhzOPYpHV9+u/WN2eDw=="
+  },
+  {
+   "seq": 3,
+   "ts": "2026-11-30T07:53:23Z",
+   "type": "open",
+   "data": {
+    "id": "rail_usdc",
+    "currency": "USDC",
+    "holder": "USDC rail: regulated stablecoin, 1:1 USD (story)"
+   },
+   "prev": "4c8268a362309939d893d04050028385d121ba66bd4116bc83b30e163e6aa976",
+   "hash": "5f8f098fca7ff78c2b4289794b49db6eab946124d9a0a6cd543840d7e657dc16",
+   "sig": "BEBfaRnCGWj1UzLC9XWcdi90/sa87ZIDmQZZrzJrPIDZ6g8imR/V2ceSmqjhJ+25EiWBCXybFDSDq7JBkdahDQ=="
+  },
+  {
+   "seq": 4,
+   "ts": "2026-11-30T07:53:23Z",
+   "type": "open",
+   "data": {
+    "id": "rail_btc",
+    "currency": "BTC",
+    "holder": "BTC rail (story; trust crypto capped at 2% via funds)"
+   },
+   "prev": "5f8f098fca7ff78c2b4289794b49db6eab946124d9a0a6cd543840d7e657dc16",
+   "hash": "7d4ccb0396b60636d2a74421aaa741b6f800bba8d7890253aabbaf23ad03ca32",
+   "sig": "wRQQsfnLHhd+vwQLYIqb1t3z2Digi90jsrW5+roif7sZmYU+LCdhxDfKfw67xLeYM6mfXOsdyzRENxuZ+pgeCA=="
+  },
+  {
+   "seq": 5,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "rail_eth",
+    "currency": "ETH",
+    "holder": "ETH rail (story; same 2% cap)"
+   },
+   "prev": "7d4ccb0396b60636d2a74421aaa741b6f800bba8d7890253aabbaf23ad03ca32",
+   "hash": "8931e6e85b74a1442e964561a85ea2b62cd8308d98245ae6d73c9b0c75fb1222",
+   "sig": "7axHzhrVAmIovNFGrwDxevYBHPfMmmqUBozhJSeCA9qSsmf64rSXUMTb2Gf8tVugYMlX3t1RML8T6hfgF8B9BA=="
+  },
+  {
+   "seq": 6,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "rail_use",
+    "currency": "USE",
+    "holder": "Eagle foreign-note desk, fixed 1 Eagle = $10"
+   },
+   "prev": "8931e6e85b74a1442e964561a85ea2b62cd8308d98245ae6d73c9b0c75fb1222",
+   "hash": "cc3a7addc6045f7d34b27ccf4d87c4be54bf10c697b9364d91aca4395206dfce",
+   "sig": "/M2hJbsKB8I64LcF4WNN/b1y/VpN2xFVoR+r4+Kk8pLO6t6wdLCJMHsVukATwcR1bbOoRU9kr7bo3WV8J8IVCQ=="
+  },
+  {
+   "seq": 7,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "botw_fx_usd",
+    "currency": "USD",
+    "holder": "Bank of the World FX house account"
+   },
+   "prev": "cc3a7addc6045f7d34b27ccf4d87c4be54bf10c697b9364d91aca4395206dfce",
+   "hash": "a076ed05d9b0597f4baea4526ef3749f6397f77278b3acc983588ddd82b3bcbc",
+   "sig": "lnnGgi7YYNo2aLI6mOfspN9ceokf2iefeUTRurtmdrVJpkZ6YzHYM3l4lajx+748FvYUtW6bIQkxzeoudo2YDA=="
+  },
+  {
+   "seq": 8,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "botw_fx_eur",
+    "currency": "EUR",
+    "holder": "Bank of the World FX house account"
+   },
+   "prev": "a076ed05d9b0597f4baea4526ef3749f6397f77278b3acc983588ddd82b3bcbc",
+   "hash": "3977155cf1a3502ca5a3b5eee894aa78a7e33bacd12d7ed435d5c3e6b744fc16",
+   "sig": "7kG8QMTpi1SReEP7Vtr3MhbOTeWP0nxDRacMekp35f9O2Lv3hlG7kKWmJ5aT5M2JnlIxGEpIlG8SQavUtCYtBA=="
+  },
+  {
+   "seq": 9,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "botw_fx_usdc",
+    "currency": "USDC",
+    "holder": "Bank of the World FX house account"
+   },
+   "prev": "3977155cf1a3502ca5a3b5eee894aa78a7e33bacd12d7ed435d5c3e6b744fc16",
+   "hash": "3d8349a83523bccd9fe2d8b126ecf4d5adc6319ce0c274f65d44aa2b4637c7ec",
+   "sig": "C6Oqm38R/mw/ZAKhADT3oefw1vJxsDyOqIrLMXVN6Lsqf5Q7+4uvJgrYEwaMoUcbxnRmDGySwaxQyh2L2WdGDQ=="
+  },
+  {
+   "seq": 10,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "botw_fx_btc",
+    "currency": "BTC",
+    "holder": "Bank of the World FX house account"
+   },
+   "prev": "3d8349a83523bccd9fe2d8b126ecf4d5adc6319ce0c274f65d44aa2b4637c7ec",
+   "hash": "6278a0257182269cab16d81cfa007a9955507fa513ec904193cf0552534aebb8",
+   "sig": "RRY3T8AepjQFzbPDV2OOWYfk5kfIwnzY+U2kwXo0YZi+geMlUT0gXFkctT6SCnJnuXya/Worj+X+zEdRcSoNDQ=="
+  },
+  {
+   "seq": 11,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "botw_fx_eth",
+    "currency": "ETH",
+    "holder": "Bank of the World FX house account"
+   },
+   "prev": "6278a0257182269cab16d81cfa007a9955507fa513ec904193cf0552534aebb8",
+   "hash": "c92b728213ffdf8c2d9640736af783d301e8413dbdd37416854a94f8a9c9dc75",
+   "sig": "FeKxpjbZ+ppU/ebeQakzjTWmhdBUuRL9LWB8zFn87RihfhpJSMFki001uYdEi7FHKp6eR+AdAroSaCDKgzK1CQ=="
+  },
+  {
+   "seq": 12,
+   "ts": "2026-11-30T07:53:24Z",
+   "type": "open",
+   "data": {
+    "id": "botw_fx_use",
+    "currency": "USE",
+    "holder": "Bank of the World FX house account"
+   },
+   "prev": "c92b728213ffdf8c2d9640736af783d301e8413dbdd37416854a94f8a9c9dc75",
+   "hash": "fbb2478c076c6b86706a166760e7b0a32d457fb00fa7a7a642fd296762010dca",
+   "sig": "AQCjVCAyv0sRv/EacFzEBiAjfCR4SHWZoN8gx31TytirI3y9ZnwFNvvjHLk+VVGtvTml/HYC8vpUsQJ2tM+pDg=="
+  }
+ ]
+}
