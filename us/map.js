@@ -46,8 +46,8 @@
 
   function stoneColor(status) {
     if (status === 'missing') return '#c43b4e';
-    if (status === 'replaced') return '#e08a3c';
-    if (status === 'damaged') return '#e0b84a';
+    if (status === 'replaced') return '#e06a1c';
+    if (status === 'damaged') return '#f0c14a';
     return '#f4f1ea';
   }
 
@@ -227,10 +227,20 @@
       fillOpacity: isSouth ? 0.15 : 0.95
     });
     marker.bindTooltip(stone.short, { direction: 'top', className: 'us-tip', opacity: 1 });
-    marker.on('click', function (ev) {
+    var hit = L.circleMarker([stone.lat, stone.lon], {
+      radius: isSouth ? 18 : 16,
+      stroke: false,
+      fillColor: '#000000',
+      fillOpacity: 0,
+      interactive: true
+    });
+    function openStone(ev) {
       if (ev && ev.originalEvent) L.DomEvent.stopPropagation(ev.originalEvent);
       fillStone(stone);
-    });
+    }
+    marker.on('click', openStone);
+    hit.on('click', openStone);
+    stoneLayer.addLayer(hit);
     stoneLayer.addLayer(marker);
     stoneMarkers.push(marker);
   });
