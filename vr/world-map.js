@@ -13,7 +13,6 @@ import { buildKsiaz } from './ksiaz.js?v=ksiaz1';
 //   - Albion (12 km Federal Octagon, Venonis Core, UK)
 //   - Palaces & Conservatory (14 Walkable Classical Palaces)
 //   - Fowling Pond (~1600 Historic Landscape, Raynham, MA)
-//   - Washington, D.C. (Restored 10 x 10-mile Federal Diamond & White House)
 // ============================================================================
 
 const WORLD_KM = 40075.016686;
@@ -143,19 +142,6 @@ export const WORLD_BUILDS = [
     accent: 0xC59B27,
     enterView: 'overview',
     localScaleKm: 7,
-  },
-  {
-    id: 'dc',
-    unitsPerKm: 1000,
-    spot: 'dc',
-    name: 'Washington, D.C.',
-    subtitle: '10 × 10-mi Diamond · White House',
-    lat: 38.8977,
-    lon: -77.0365,
-    color: 0x9E1B32,
-    accent: 0xC59B27,
-    externalUrl: '/us/dc-vr/',
-    localScaleKm: 16,
   },
   {
     id: 'roma',
@@ -990,23 +976,6 @@ export function buildWorldMap() {
     planPoly(g, planEllipse(0, 0, 2.9, 3.3), 0x2F5A2B, 0.85, 4.3);
     planPoly(g, planEllipse(0.2, -0.2, 0.9, 0.6, 48), WATER, 1, 4.4);
     planRing(g, planEllipse(0, 0, 2.9, 3.3), 0.04, GOLD, 4.5);
-  }
-
-  // ---- Washington, D.C.: 10 x 10-mile Federal Diamond, Mall, White House ----
-  {
-    const g = planGroupFor(byId('dc'));
-    const hd = 8.05 * Math.SQRT2;
-    const dia = [[0, -hd], [hd, 0], [0, hd], [-hd, 0], [0, -hd]];
-    planPoly(g, dia, 0x5C7F4E, 0.7, 4.3);
-    planLine(g, [-3.6, 0.9], [1.2, 0.9], 0.12, 0xD8E2C8, 4.42); // National Mall
-    for (let i = -6; i <= 6; i++) {
-      const o = i * 1.2;
-      planLine(g, [o, -Math.max(0, hd - Math.abs(o))], [o, Math.max(0, hd - Math.abs(o))], 0.02, 0xEDE6D3, 4.4, 0.7);
-      planLine(g, [-Math.max(0, hd - Math.abs(o)), o], [Math.max(0, hd - Math.abs(o)), o], 0.02, 0xEDE6D3, 4.4, 0.7);
-    }
-    planRing(g, dia, 0.06, GOLD, 4.5);
-    planBox3D(g, 0, 0, 0.16, 0.04, 0.09, 0xFFFFFF);
-    planBox3D(g, 1.3, 0.9, 0.1, 0.17, 0.1, CREAM);
   }
 
   // ---- Rome (Imperial Roma): 10 x 10 km satellite terrain, Tiber, Aurelian circuit, Forum, Palatine, Circus, Colosseum ----

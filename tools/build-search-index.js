@@ -8,7 +8,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'lib', 'models']);
-const SKIP_PAGES = new Set(['404.html', 'venonis/index.html', 'dc-vr/index.html', 'shop.html']); // error page + noindex redirects
+const SKIP_PAGES = new Set(['404.html', 'venonis/index.html', 'shop.html']); // error page + noindex redirects
 
 const PRIVATE_RE = new RegExp(['purple\\s*shore','ast'+'rid','nic'+'ole','car'+'la','han'+'nah','vero'+'nika?','mike\\s+mar'+'tin'].join('|'), 'i');
 
@@ -58,7 +58,7 @@ const PAGE_INFO = {
   '/': { title: 'Home — Josh Freeman · 3D Architecture, Palaces & Worldbuilding', category: 'Page', keywords: 'home homepage josh freeman portfolio projects' },
   '/gallery/': { category: 'Page', keywords: 'art gallery paintings artwork' },
   '/shop/': { title: 'Shop — Art Prints & Merch · Josh Freeman', category: 'Page', keywords: 'shop art prints canvas paintings photographs merch tees hoodies mugs buy' },
-  '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation eastern administrative city diamond europe 16 x 16 km danube social compact european social security disability retirement survivors' },
+  '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation european administrative city danube 16 x 16 km danube social compact european social security disability retirement survivors' },
   '/danubia/parliament/': { category: 'Slides/PDF', keywords: 'danubia parliament all europe nuts 1 map senate house constituencies' },
   '/albion/': { category: 'Slides/PDF', keywords: 'albion slides venonis uk united kingdom federal capital octagon white stone' },
   '/nordia/': { category: 'Slides/PDF', keywords: 'nordia slides nordic capital oresund øresund helsingor helsingborg ven denmark sweden' },
@@ -67,20 +67,15 @@ const PAGE_INFO = {
   '/tristate/': { category: 'Map', keywords: 'tristate city network rhenania map netherlands flanders' },
   '/map/': { title: 'Capital Map — Capital Quartet & Tristate Network (Unified 2D Map)', category: 'Map', keywords: 'capital map unified map 2d route rail map capital quartet roman roads high-speed rail legions' },
   '/world-map/': { title: 'World Map — Zoomable places and 3D / VR links', category: 'Map', keywords: 'world map places zoom satellite search favorites 3d vr' },
-  '/us/dc-vr/': { category: 'VR Build', keywords: 'washington dc white house oval office the diamond federal district' },
-  '/us/military/': { category: 'Research', keywords: 'us military army marine corps navy air force space force coast guard ranks pay grade basic pay dfas bah bas joint chiefs combatant commands department of defense department of war' },
-  '/us/moon-base-alpha/': { category: 'Research', keywords: 'moon base alpha project horizon army lunar outpost nasa south pole outer space treaty si perplexity meta ai claude gemini chatgpt copilot gemini notebook notebooklm muse deepseek anthropic microsoft openai google moon art canvas print wampum world round pendant earrings cabochon donut 2018 volume ii technical report' },
   '/vr/': { title: 'VR — Fowling Pond & 3D Worlds (joshfreeman.org/vr)', category: 'VR Build', keywords: 'vr headset quest webxr fowling pond 3d worlds' },
   '/vr/2026/': { category: 'VR Build', keywords: 'fowling pond 2026 world vr' },
   '/south-coast-rail/': { category: 'Research', keywords: 'south coast rail scr phase 2 phase 3 stoughton electric full build fowling pond raynham taunton east taunton cotley junction mbta massdot train railroad' },
-  '/governance/': { category: 'Research', keywords: 'five pillar imperial governance 1692 charter ama amashire danubia rome thebes eastwood commonwealth civic research' },
   '/eagle-bank/': { category: 'Page', keywords: 'eagle bank third bank of the united states bank of the united states eagle ledger use united states eagle play money specimen not legal tender serial lookup' },
   '/bank-of-the-world/': { category: 'Page', keywords: 'bank of the world world bank pontus settlement ledger fictional not the real world bank fowling pond reserve bank' },
-  '/money/': { category: 'Page', keywords: 'money currency catalog use eagle united states eagle eagle notes bank of the united states notes fowling pond credit fpc wampum bucks wampum world money kitty cash love kitten pup money ah mm nut money honey money yum money moo money lox x xn silver denarius gold copper quadrans amero energy certificates technate' },
-  '/technate/': { category: 'Page', keywords: 'technate of america technocracy howard scott 1940 map energy certificates american union amero greenland caribbean fiction imagined continental' },
+  '/money/': { category: 'Page', keywords: 'money currency catalog use eagle united states eagle eagle notes bank of the united states notes fowling pond credit fpc wampum bucks wampum world money x xn silver denarius gold copper quadrans amero' },
 };
 
-const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/governance/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
+const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
 
 const entries = [];
 function add(e) {
@@ -112,7 +107,7 @@ for (const rel of htmlFiles) {
       const p = (m[2].match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1];
       if (!h3) continue;
       const href = m[1];
-      const cat = href.startsWith('/vr/') || href.startsWith('/us/dc-vr') || href.startsWith('/dc-vr') ? 'VR Build' : href.startsWith('/map') || href.startsWith('/tristate') ? 'Map' : href.startsWith('/south-coast-rail') || href.startsWith('/governance') ? 'Research' : /danubia|albion|nordia/.test(href) ? 'Slides/PDF' : 'Page';
+      const cat = href.startsWith('/vr/') ? 'VR Build' : href.startsWith('/map') || href.startsWith('/tristate') ? 'Map' : href.startsWith('/south-coast-rail') ? 'Research' : /danubia|albion|nordia/.test(href) ? 'Slides/PDF' : 'Page';
       add({ title: textOf(h3), url: href, category: cat, excerpt: textOf(p || ''), keywords: 'homepage project ' + textOf(h3) });
     }
   }
@@ -182,7 +177,7 @@ for (const [rel, t, cat, ex, kw] of [
 
 // VR spots / builds
 const VR = [
-  ['world', 'Unified World Map (3D/VR)', 'All public 3D and VR builds on one continuously zoomable satellite map: Rhenania, Albion, Nordia, Danubia, Palaces, Fowling Pond, Washington D.C., Rome, Carthage, Lyon, Mainz and more, with Roman Roads, high-speed rail and New Roman Empire provinces.', 'world map unified map europe satellite provinces roman empire'],
+  ['world', 'Unified World Map (3D/VR)', 'All public 3D and VR builds on one continuously zoomable satellite map: Rhenania, Albion, Nordia, Danubia, Palaces, Fowling Pond, Rome, Carthage, Lyon, Mainz and more, with Roman Roads, high-speed rail and New Roman Empire provinces.', 'world map unified map europe satellite provinces roman empire'],
   ['danubia', 'Danubia — 3D/VR', '16 × 16 km Classical Baroque European federal capital at the Austria–Slovakia–Hungary Danube tri-border, with the Administrative Palace, Parliament, Triumphal Arches and Grand Mall.', 'danubia federal capital danube bratislava'],
   ['roma', 'Rome (Roma) — 3D/VR', 'Imperial Rome: Temple of Vesta, House of the Vestals, Palatine, Circus Maximus, Baths of Caracalla, Colosseum, Roman Forum, Pantheon, St. Peter’s and Roma Termini Imperiale.', 'rome roma roman forum colosseum vatican imperial'],
   ['vesta', 'Temple of Vesta & House of the Vestals (Rome) — 3D/VR', 'Close-up of the rebuilt Temple of Vesta with its eternal flame and the House of the Vestals in the Roman Forum.', 'vesta vestals temple roman forum rome'],
@@ -202,7 +197,6 @@ const VR = [
   ['scandia', 'Scandia — 3D/VR', 'Norway–Sweden Peninsula Administrative Capital: 10 km circular Classical Nordic Baroque district at Svinesund / Iddefjord on the Norway–Sweden border, paired with Nordia at the Øresund.', 'scandia svinesund iddefjord norway sweden peninsula administrative capital halden'],
   ['fowling', 'Fowling Pond (~1600) — 3D/VR', 'Historic reconstruction of Fowling Pond (Pine Swamp), Raynham / Taunton MA, as it may have looked about 1600.', 'fowling pond pine swamp raynham taunton massachusetts 1600 restoration'],
   ['palaces', 'Palaces Showcase — 3D/VR', 'Walkable classical palaces and estates plus a glass-vaulted botanical conservatory.', 'palaces showcase estates conservatory'],
-  ['dc', 'Washington, D.C. & White House — 3D/VR', 'White House, State Ballroom, walkable Oval Office and the Diamond, the original 10-by-10-mile federal district.', 'washington dc white house oval office the diamond federal district'],
   ['hofburg-palace', 'The Hofburg Palace (Vienna) — 3D/VR', 'Walkable 3D Habsburg imperial residence in Vienna.', 'hofburg vienna palace habsburg'],
   ['laxenburg-palaces', 'Laxenburg & Franzensburg — 3D/VR', 'Habsburg imperial summer estate with Franzensburg Castle on its island.', 'laxenburg franzensburg palace'],
   ['papal-residence', 'Papal Residence in Rome — 3D/VR', 'St. Peter’s Square, Bernini’s colonnade, Apostolic Palace and Quirinal Palace.', 'papal vatican st peter rome palace'],

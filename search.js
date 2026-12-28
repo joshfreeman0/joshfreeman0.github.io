@@ -75,7 +75,6 @@
       indexPromise = fetch(INDEX_URL, { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
         .then(function (arr) {
-          arr = withUnitedStates(arr);
           return arr.map(function (e) {
             var t = norm(e.title), k = norm(e.keywords || ''), x = norm(e.excerpt || '');
             return { title: e.title, url: e.url, category: e.category || 'Page', excerpt: e.excerpt || '', _t: t, _k: k, _x: x, _tw: words(t), _kw: words(k), _depth: e.url.indexOf('#') >= 0 ? 1 : 0, _art: /^art gallery painting/.test(k) ? 1 : 0 };
@@ -84,28 +83,6 @@
         .catch(function (err) { indexPromise = null; throw err; });
     }
     return indexPromise;
-  }
-
-  var US_PAGE = {
-    title: 'United States',
-    url: '/us/',
-    category: 'Research',
-    excerpt: 'Independent research and outreach on the expansion and future growth of the United States. Not affiliated with the United States government.',
-    keywords: 'us usa united states america american infrastructure cities government space energy propulsion ai digital government history growth'
-  };
-  var US_QUERY = { us: 1, usa: 1, 'united states': 1, 'united states of america': 1 };
-
-  function withUnitedStates(arr) {
-    var found = false;
-    for (var i = 0; i < arr.length; i++) {
-      if (arr[i] && (arr[i].url === '/us/' || arr[i].url === '/us')) {
-        found = true;
-        arr[i].keywords = ((arr[i].keywords || '') + ' ' + US_PAGE.keywords).replace(/\s+/g, ' ').trim();
-        if (!arr[i].excerpt) arr[i].excerpt = US_PAGE.excerpt;
-      }
-    }
-    if (!found) arr = [US_PAGE].concat(arr);
-    return arr;
   }
 
   function collapseAbbrev(s) {
@@ -179,7 +156,6 @@
       if (e._k.indexOf(q) >= 0) score += 10;
       if (e._depth) score -= 3;
       if (e._art) score -= 6;
-      if (US_QUERY[q] && (e.url === '/us/' || e.url === '/us')) score += 400;
       res.push({ e: e, score: score });
     }
     res.sort(function (a, b) { return b.score - a.score || a.e.title.length - b.e.title.length; });

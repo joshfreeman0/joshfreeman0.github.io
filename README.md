@@ -8,8 +8,8 @@ The live site is served from this repository with GitHub Pages.
 
 The work is organized around a few durable ideas:
 
-- **Walkable 3D places.** Rome, the Hofburg in Vienna, Washington, D.C., and other cities and palaces are rebuilt as models you can enter, not only view from outside.
-- **Classical axial planning.** Grand malls, palace axes, and civic cores follow the lineage that runs from Renaissance Rome through Versailles and Washington, D.C.
+- **Walkable 3D places.** Rome, the Hofburg in Vienna, and other cities and palaces are rebuilt as models you can enter, not only view from outside.
+- **Classical axial planning.** Grand malls, palace axes, and civic cores follow the lineage that runs from Renaissance Rome through Versailles.
 - **Real geography under imagined plans.** Coordinates, river channels, rail, and flood lines stay tied to the actual landscape.
 - **A continental civic layer.** Capitals, maps, and a parliament model sit on the same public site as the 3D worlds.
 
@@ -17,7 +17,7 @@ Start at the [home page](https://joshfreeman.org/), the [3D / VR world map](http
 
 ## Danubia
 
-**[Danubia](https://joshfreeman.org/danubia/)** is a concept proposal for the Diamond’s eastern administrative city, responsible for administering Europe from the Austria–Slovakia–Hungary Danube tri-border (`48.0067° N, 17.1605° E`). The Diamond is the ten-mile federal district described on the [United States page](https://joshfreeman.org/us/), with its south corner at Jones Point. The proposal is shared administration, not conquest or annexation.
+**[Danubia](https://joshfreeman.org/danubia/)** is a concept proposal for a European administrative city at the Austria–Slovakia–Hungary Danube tri-border (`48.0067° N, 17.1605° E`). The proposal is shared administration, not conquest or annexation.
 
 The city plan is a **16 × 16 km diamond** (256 km²) registered as its own district, **DN0**. It is designed as a *sui generis* territory, in the spirit of Washington, D.C. and Canberra, so no single host state owns the seat.
 

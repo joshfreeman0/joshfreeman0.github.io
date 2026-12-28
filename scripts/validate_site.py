@@ -17,6 +17,15 @@ CORE_FILES = (
     ROOT / "danubia" / "parliament" / "assets" / "all-europe-parliament-map.png",
 )
 
+REMOVED_PATHS = (
+    ROOT / "us",
+    ROOT / "dc-vr",
+    ROOT / "governance",
+    ROOT / "love-government",
+    ROOT / "art" / "links" / "love-government",
+    ROOT / "technate",
+)
+
 EXPECTED_COUNTRIES = 50
 EXPECTED_CONSTITUENCIES = 146
 EXPECTED_SENATE = 417
@@ -35,6 +44,13 @@ def senate_for_population(population: int) -> int:
 def fail(message: str) -> None:
     print(f"FAIL: {message}", file=sys.stderr)
     raise SystemExit(1)
+
+
+def check_removed_paths() -> None:
+    for path in REMOVED_PATHS:
+        if path.exists():
+            fail(f"removed government path is still present: {path.relative_to(ROOT)}")
+        print(f"ok  removed {path.relative_to(ROOT)}")
 
 
 def check_core_files() -> None:
@@ -156,6 +172,7 @@ def check_dataset() -> None:
 
 
 def main() -> None:
+    check_removed_paths()
     check_core_files()
     check_dataset()
     print("PASS")

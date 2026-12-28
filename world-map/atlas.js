@@ -25,7 +25,7 @@
     { lat: -18.0, lon: -68.5, r: 10.0, h: 2.8 },
     { lat: 36.5, lon: 138.2, r: 2.6, h: 1.5 }
   ];
-  var LABEL_IDS = ['danubia', 'albion', 'roma', 'dc', 'fowling', 'nordia', 'tristate', 'constantinople'];
+  var LABEL_IDS = ['danubia', 'albion', 'roma', 'fowling', 'nordia', 'tristate', 'constantinople'];
 
   function webglOk() {
     try {
