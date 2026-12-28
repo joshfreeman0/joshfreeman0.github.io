@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>U.S. Military: Branches, Ranks, and Pay · United States</title>
-<meta name="description" content="A plain-English guide to the six U.S. armed forces, how they are organized, rank titles by branch, and the official 2026 basic pay table. Not affiliated with the United States government.">
+<meta name="description" content="A plain-English guide to the six U.S. armed forces, how they are organized, rank titles by branch, official 2026 basic pay, and pay for cadets, officer candidates, and ROTC. Not affiliated with the United States government.">
 <link rel="canonical" href="https://joshfreeman.org/us/military/">
 <meta name="theme-color" content="#13294B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="joshfreeman.org">
 <meta property="og:title" content="U.S. Military: Branches, Ranks, and Pay">
-<meta property="og:description" content="The six armed forces, the chain of command, rank titles, and official 2026 basic pay.">
+<meta property="og:description" content="The six armed forces, the chain of command, rank titles, official 2026 basic pay, and pay while training to become an officer.">
 <meta property="og:url" content="https://joshfreeman.org/us/military/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/us/military/military.css">
@@ -40,8 +40,8 @@
   <article>
     <p class="kicker">United States · armed forces</p>
     <h1>U.S. military: branches, ranks, and pay</h1>
-    <p>This page explains the real United States armed forces in plain language: the six branches, how the whole force is organized, the rank titles used in each branch, and the official monthly basic pay table. This site is not affiliated with the United States government.</p>
-    <p class="note">Checked against official sources in late December 2026. Pay figures are the Defense Finance and Accounting Service tables effective January 1, 2026, which remain the tables in effect through December 31, 2026.</p>
+    <p>This page explains the real United States armed forces in plain language: the six branches, how the whole force is organized, the rank titles used in each branch, the official monthly basic pay table, and what people are paid while training to become officers. This site is not affiliated with the United States government.</p>
+    <p class="note">Checked against official sources in late December 2026. Basic pay figures are the Defense Finance and Accounting Service tables effective January 1, 2026, which remain the tables in effect through December 31, 2026. Cadet and midshipman pay uses the same January 1, 2026 effective date. ROTC stipends are the amounts posted by each service.</p>
 
     <nav class="toc" aria-label="On this page">
       <a href="#branches">Six branches</a>
@@ -195,8 +195,8 @@
 
     <section id="pay">
     <h2>Pay structure</h2>
-    <p>Basic pay is the monthly salary tied to pay grade and years of service. It is the same across the six armed forces for a given grade and years of service. Allowances such as housing and food sit on top of basic pay and are usually tax-free. Special pays can also apply. This page shows basic pay only.</p>
-    <p>The tables below are the official Defense Finance and Accounting Service monthly basic pay rates effective January 1, 2026. DFAS still listed those January 2026 tables on December 28, 2026. DFAS had not posted 2027 basic pay tables. A 2027 increase is scheduled to take effect on January 1, 2027; until DFAS publishes that table, this page does not estimate 2027 dollar amounts.</p>
+    <p>Basic pay is the monthly salary tied to pay grade and years of service. It is the same across the six armed forces for a given grade and years of service. Allowances such as housing and food sit on top of basic pay and are usually tax-free. Special pays can also apply. The enlisted, warrant officer, commissioned officer, and prior-enlisted officer tables show basic pay. People still training to become officers are often paid a different way: academy cadets and midshipmen receive cadet or midshipman pay, officer candidates usually receive enlisted basic pay, and ROTC members usually receive a monthly subsistence stipend. Each figure below is labeled as basic pay, cadet pay, a stipend, or another allowance.</p>
+    <p>The basic-pay tables are the official Defense Finance and Accounting Service monthly rates effective January 1, 2026. DFAS still listed those January 2026 tables on December 28, 2026. DFAS had not posted 2027 basic pay tables. A 2027 increase is scheduled to take effect on January 1, 2027; until DFAS publishes that table, this page does not estimate 2027 dollar amounts. Academy cadet and midshipman pay of $1,452.90 a month is also effective January 1, 2026.</p>
     <div class="controls">
       <label>Pay group
         <select id="payCat">
@@ -204,9 +204,12 @@
           <option value="warrant">Warrant officer, W-1 to W-5</option>
           <option value="officer">Commissioned officer, O-1 to O-10</option>
           <option value="prior">Prior enlisted officers, O-1E to O-3E</option>
+          <option value="academy">Academy cadets and midshipmen</option>
+          <option value="ocs">Officer candidate and training schools</option>
+          <option value="rotc">ROTC and Marine PLC in college</option>
         </select>
       </label>
-      <label>Years of service
+      <label id="payYearsWrap">Years of service
         <select id="payYears"></select>
       </label>
     </div>
@@ -214,17 +217,45 @@
     <div class="pay-cards" id="payCards" aria-live="polite"></div>
     <div class="table-wrap desktop-table">
       <table>
-        <thead><tr><th>Pay grade</th><th class="num">Monthly basic pay</th></tr></thead>
+        <thead><tr><th id="payCol1">Pay grade</th><th class="num" id="payCol2">Monthly basic pay</th></tr></thead>
         <tbody id="payBody"></tbody>
       </table>
     </div>
+    <div id="payNotes">
     <ul>
       <li>An E-1 with less than four months of active duty is paid $2,225.70 a month. The E-1 figure in the table, $2,407.20, applies after four months.</li>
       <li>The senior enlisted member of each service, and a few other senior enlisted posts named on the DFAS table, receive $11,166.90 a month regardless of years of service.</li>
       <li>O-7 through O-10 basic pay is capped at $18,999.90 a month in 2026, the Executive Schedule Level II rate. O-6 and below are capped at $15,408.30, the Level V rate.</li>
       <li>Commissioned officers in grades O-1, O-2, and O-3 who have more than four years of creditable enlisted or warrant service use the separate O-1E, O-2E, and O-3E table.</li>
-      <li>Academy cadets and midshipmen, and ROTC members, are paid $1,452.90 a month while in that status.</li>
     </ul>
+    </div>
+    <div id="academyNotes" hidden>
+      <p>Cadets at the U.S. Military Academy, the U.S. Air Force Academy, and the Coast Guard Academy, and midshipmen at the U.S. Naval Academy, receive monthly cadet or midshipman pay equal to 35 percent of the basic pay of an O-1 with less than two years of service. Executive Order 14368 set that monthly rate at $1,452.90, effective January 1, 2026. DFAS lists the same $1,452.90 figure. The rate does not change with class year. Academies deduct uniforms, meals, and other charges from this pay, so the amount a cadet can spend is smaller. This page shows the gross monthly rate.</p>
+      <p>A student at the Military Academy Preparatory School, the Naval Academy Preparatory School, or the Air Force Academy Preparatory School who entered from civilian life receives the same $1,452.90 monthly student pay. A preparatory-school student who was already enlisted receives enlisted basic pay for that grade and years of service, or the cadet rate, whichever is greater.</p>
+      <p>The U.S. Merchant Marine Academy is a federal service academy, but it is not covered by the cadet-pay statute that names the other four academies. The Merchant Marine Academy says its midshipmen do not receive a monthly salary or stipend while on campus. During sea term, midshipmen are employees of the shipping company. The academy’s Class of 2030 reporting instructions say those wages may be $1,452.90 a month as of January 1, 2026, less minor expenses that vary by company. Federal regulation requires steamship employers to pay midshipmen at the same rate received by cadets and midshipmen at the other federal academies.</p>
+    </div>
+    <div id="ocsNotes" hidden>
+      <p>Officer candidates are not yet commissioned, so they are not paid on the officer table. In the Army, Navy, Marine Corps, Air Force, Space Force, and Coast Guard, a candidate who enters the officer course below E-5 is paid at least E-5 basic pay during that course. A candidate who already holds a higher enlisted grade keeps that grade. Years of service still change the enlisted rate, so the Years of service control stays on for this group. After commissioning, pay moves to the officer table, usually O-1.</p>
+      <ul>
+        <li>Army Officer Candidate School: on enrollment, candidates below E-5 are administratively promoted to E-5. Candidates already above E-5 keep that grade. Source: Army Regulation 350-51, effective June 15, 2026, and Army Regulation 600-8-19.</li>
+        <li>Navy Officer Candidate School: civilians and enlisted applicants at E-4 or below are advanced to E-5 on reporting to OCS. Applicants at E-5 or above stay in their present grade. Source: Navy officer program authorizations, including the Surface Warfare Officer authorization of June 2025.</li>
+        <li>Marine Corps Officer Candidates Course and Platoon Leaders Class: while attending Officer Candidates School, candidates are paid at least E-5, or their higher current grade. Source: Marine Corps officer service agreements and Marine Corps Order 1040.43B. During the college year, PLC is not paid E-5; see the ROTC and Marine PLC option.</li>
+        <li>Air Force and Space Force Officer Training School: trainees at E-4 or below are promoted to officer trainee at E-5. Trainees already at E-5 or above keep their grade. Source: Department of the Air Force Manual 36-2032, certified current December 9, 2025.</li>
+        <li>Coast Guard Officer Candidate School: candidates who report at E-4 or below temporarily advance to E-5 for the course. Coast Guard members at E-5 or above keep their grade. Chief warrant officers remain warrant officers while attending. Source: COMDTINST M1000.3A. The Coast Guard recruiting command still cited that officer-accessions manual in 2025.</li>
+        <li>Army Warrant Officer Candidate School: soldiers at specialist and below are administratively promoted to E-5 for the course. Source: Army Regulation 600-8-19. The Air Force and Space Force do not use warrant officers. The Coast Guard does not use W-1.</li>
+        <li>Marine Corps warrant officers are appointed to W-1. Beginning with the Warrant Officer Basic Course class that started in 2026, the appointment date is the first day of the month of graduation. Until that appointment, the Marine remains in the enlisted grade held before the course, so this page does not list a separate candidate rate.</li>
+        <li>Coast Guard College Student Pre-Commissioning Initiative scholars are active-duty Officer Trainees paid at E-3 while finishing college. After graduation they attend Coast Guard OCS. Source: official Coast Guard CSPI page, checked December 28, 2026.</li>
+      </ul>
+    </div>
+    <div id="rotcNotes" hidden>
+      <p>ROTC pay during the school year is a monthly subsistence stipend, not basic pay. Federal law lets each military department set that stipend between $250 and $674 a month. The stipend does not depend on years of service, so the Years of service control is turned off for this group. Summer field training or a practice cruise of at least four weeks, completed before commissioning, is paid at the academy cadet rate of $1,452.90 a month, effective January 1, 2026, unless the student is already a regular-component member, in which case that member’s own basic pay applies. The school-year stipend stops during that training.</p>
+      <ul>
+        <li>Army ROTC: $420 a month for ten months of the school year, for scholarship cadets and for contracted cadets in the second, third, and fourth years. Scholarship cadets also receive $1,200 a year for books. Sources: Army ROTC scholarships page and Army recruiting scholarships page, checked December 28, 2026.</li>
+        <li>Navy ROTC, including the Marine option: scholarship subsistence of $250, $300, $350, and $400 a month in the freshman through senior years, plus a $750 textbook stipend each academic year. College Program students receive uniforms and naval-science textbooks, and no monthly stipend, until they win a scholarship or advanced standing. Advanced-standing midshipmen receive $350 a month in the junior year and $400 a month in the senior year. Sources: Naval Service Training Command scholarship and College Program pages, and NSTC Manual 1533.2F of February 5, 2025.</li>
+        <li>Air Force ROTC, which also commissions Space Force officers: scholarship stipend of $300, $350, $450, and $500 a month in the freshman through senior years, plus a $900 textbook allowance each academic year. Source: official Air Force ROTC scholarship pages, checked December 28, 2026. Contracted cadets who are not on scholarship receive a subsistence allowance once they qualify; this page lists the published scholarship amounts and does not assume a separate unpublished rate.</li>
+        <li>Marine Corps Platoon Leaders Class: during the college year, after one completed OCS increment, sophomores, juniors, and seniors may receive a subsistence allowance set by the Marine Corps. Freshmen are not entitled to that allowance. A current official 2026 dollar amount for that college-year allowance was not found, so no monthly PLC stipend is listed. Separately, federal law allows PLC tuition assistance of up to $13,800 an academic year for qualifying members. That tuition aid is not monthly pay. Source: DoD FMR Volume 7A, Chapter 59, September 2026, and 10 U.S.C. § 16401.</li>
+      </ul>
+    </div>
 
     <h3>Housing and food allowances</h3>
     <p>Basic Allowance for Housing, or BAH, helps pay for housing in the United States when the government does not provide quarters. The amount depends on pay grade, duty-station ZIP code, and whether the member has dependents. BAH is not taxable. Rates are local, so this page does not reprint a national BAH table. The 2026 rates remain in effect through December 31, 2026. The Defense Department released 2027 BAH rates on December 10, 2026; those rates take effect on January 1, 2027, and rise an average of 2.3 percent. Look up a ZIP code on the Defense Travel Management Office calculator.</p>
@@ -259,6 +290,28 @@
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Basic-Pay/WO/">DFAS basic pay, warrant officers, effective January 1, 2026</a></li>
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Basic-Pay/CO/">DFAS basic pay, officers, effective January 1, 2026</a></li>
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/Basic-Pay/CO_FE/">DFAS basic pay, O-1E to O-3E, effective January 1, 2026</a></li>
+      <li><a href="https://www.federalregister.gov/documents/2025/12/23/2025-23844/adjustments-of-certain-rates-of-pay">Executive Order 14368, cadet and midshipman pay $1,452.90, effective January 1, 2026</a></li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/37/203">37 U.S.C. § 203, cadet, midshipman, and preparatory-school pay</a></li>
+      <li><a href="https://comptroller.war.gov/Portals/45/documents/fmr/current/07a/07a_38.pdf">DoD Financial Management Regulation, Volume 7A, Chapter 38, academy cadets and preparatory schools</a></li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/37/209">37 U.S.C. § 209, ROTC subsistence and summer training pay</a></li>
+      <li><a href="https://comptroller.war.gov/Portals/45/documents/fmr/current/07a/07a_59.pdf">DoD Financial Management Regulation, Volume 7A, Chapter 59, Senior ROTC pay, September 2026</a></li>
+      <li><a href="https://www.usmma.edu/admissions/financial-aid">U.S. Merchant Marine Academy, financial aid and campus pay</a></li>
+      <li><a href="https://www.usmma.edu/sites/usmma.dot.gov/files/2026-04/2030_Logging_In.pdf">U.S. Merchant Marine Academy, Class of 2030 reporting instructions, sea-term wages as of January 1, 2026</a></li>
+      <li><a href="https://uscode.house.gov/us/usc/119-149/t10/s16401/">10 U.S.C. § 16401, Marine Corps Platoon Leaders Class tuition assistance</a></li>
+      <li><a href="https://www.ecfr.gov/current/title-46/chapter-II/subchapter-H/part-310/subpart-C">46 CFR Part 310, Merchant Marine Academy midshipman sea-term pay</a></li>
+      <li><a href="https://armyrotc.army.mil/scholarships/">Army ROTC scholarships and $420 monthly allowance</a></li>
+      <li><a href="https://www.goarmy.com/careers-and-jobs/find-your-path/army-officers/rotc/scholarships">Army ROTC scholarships, $420 monthly and $1,200 book allowance</a></li>
+      <li><a href="https://www.netc.navy.mil/Commands/Naval-Service-Training-Command/NROTC/Prospective-Midshipmen/Scholarship-and-Non-Scholarship-Options/Four-Year-National-Scholarship/">Navy ROTC four-year scholarship subsistence</a></li>
+      <li><a href="https://www.netc.navy.mil/Commands/Naval-Service-Training-Command/NROTC/Prospective-Midshipmen/Scholarship-and-Non-Scholarship-Options/College-Program/">Navy ROTC College Program and advanced-standing stipend</a></li>
+      <li><a href="https://www.afrotc.com/scholarships/high-school/types/">Air Force ROTC scholarship stipend and book allowance</a></li>
+      <li><a href="https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42743-AR_350-51-000-WEB-1.pdf">Army Regulation 350-51, Officer Candidate School grade, effective June 15, 2026</a></li>
+      <li><a href="https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43646-AR_600-8-19-000-WEB-1.pdf">Army Regulation 600-8-19, promotion to E-5 for OCS and warrant officer candidates</a></li>
+      <li><a href="https://www.mynavyhr.navy.mil/Portals/55/Career/OCM/PA-100_SWO_Training_Jun-2025.pdf">Navy Program Authorization 100, OCS pay grade E-5, June 2025</a></li>
+      <li><a href="https://www.marines.mil/portals/1/mco%201040.43b.pdf">Marine Corps Order 1040.43B, enlisted-to-officer pay at least sergeant</a></li>
+      <li><a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/dafman36-2032/dafman36-2032.pdf">DAFMAN 36-2032, Officer Training School pay grade E-5</a></li>
+      <li><a href="https://www.dcms.uscg.mil/Portals/10/CG-1/psc/rpm/RPM-1/OES/Manuals/CIM_1000_3A.pdf">COMDTINST M1000.3A, Coast Guard OCS pay grades</a></li>
+      <li><a href="https://www.gocoastguard.com/get-started/officer-applications/college-student-pre-commissioning-initiative-cspi-scholarship">Coast Guard CSPI, Officer Trainee at E-3</a></li>
+      <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/4336904/warrant-officer-wo-accession-program-updates/">Marine Corps warrant officer accession update, November 19, 2025</a></li>
       <li><a href="https://www.dfas.mil/MilitaryMembers/payentitlements/Pay-Tables/bas/">DFAS Basic Allowance for Subsistence</a></li>
       <li><a href="https://militarypay.defense.gov/Pay/Allowances/BAS/">Defense Department, Basic Allowance for Subsistence</a></li>
       <li><a href="https://militarypay.defense.gov/Pay/Allowances/BAH/">Defense Department, Basic Allowance for Housing</a></li>

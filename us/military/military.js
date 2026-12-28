@@ -115,25 +115,131 @@
     });
   }
 
+  var CADET_PAY = 1452.90;
+
+  function enlistedPay(grade, yi) {
+    return PAY.enlisted.rows[grade][yi];
+  }
+
+  function trainingRows(cat, yi) {
+    var e5 = enlistedPay('E-5', yi);
+    var e3 = enlistedPay('E-3', yi);
+    if (cat === 'academy') {
+      return {
+        col1: 'Status',
+        col2: 'Monthly amount',
+        caption: 'Academy cadet and midshipman pay. The $1,452.90 rate is effective January 1, 2026, and does not change with years of service. Merchant Marine Academy figures are labeled separately.',
+        rows: [
+          ['West Point, cadet pay', money(CADET_PAY)],
+          ['Naval Academy, midshipman pay', money(CADET_PAY)],
+          ['Air Force Academy, cadet pay', money(CADET_PAY)],
+          ['Coast Guard Academy, cadet pay', money(CADET_PAY)],
+          ['Prep school, civilian entry, student pay', money(CADET_PAY)],
+          ['Merchant Marine Academy, on campus', 'No monthly pay'],
+          ['Merchant Marine Academy, sea-term wages', money(CADET_PAY)]
+        ]
+      };
+    }
+    if (cat === 'ocs') {
+      return {
+        col1: 'Program',
+        col2: 'Monthly basic pay',
+        caption: 'Officer candidate and training-school basic pay, ' + YEARS[yi] + ' years of service. Amounts are the DFAS enlisted rates effective January 1, 2026. A candidate already above the listed grade keeps the higher enlisted rate.',
+        rows: [
+          ['Army OCS, at least E-5', money(e5)],
+          ['Navy OCS, at least E-5', money(e5)],
+          ['Marine OCC or PLC at OCS, at least E-5', money(e5)],
+          ['Air Force and Space Force OTS, at least E-5', money(e5)],
+          ['Coast Guard OCS, E-5 if reporting at E-4 or below', money(e5)],
+          ['Army Warrant Officer Candidate School, at least E-5', money(e5)],
+          ['Coast Guard CSPI in college, E-3', money(e3)]
+        ]
+      };
+    }
+    return {
+      col1: 'Program',
+      col2: 'Amount',
+      caption: 'ROTC school-year amounts are monthly subsistence stipends, not basic pay. Summer training of at least four weeks uses the cadet rate effective January 1, 2026. Stipends do not change with years of service.',
+      rows: [
+        ['Army ROTC, monthly stipend', '$420.00'],
+        ['Army ROTC, yearly book allowance', '$1,200.00'],
+        ['Navy or Marine ROTC scholarship, freshman stipend', '$250.00'],
+        ['Navy or Marine ROTC scholarship, sophomore stipend', '$300.00'],
+        ['Navy or Marine ROTC scholarship, junior stipend', '$350.00'],
+        ['Navy or Marine ROTC scholarship, senior stipend', '$400.00'],
+        ['Navy ROTC, yearly textbook stipend', '$750.00'],
+        ['Navy ROTC advanced standing, junior stipend', '$350.00'],
+        ['Navy ROTC advanced standing, senior stipend', '$400.00'],
+        ['Air Force or Space Force ROTC scholarship, freshman stipend', '$300.00'],
+        ['Air Force or Space Force ROTC scholarship, sophomore stipend', '$350.00'],
+        ['Air Force or Space Force ROTC scholarship, junior stipend', '$450.00'],
+        ['Air Force or Space Force ROTC scholarship, senior stipend', '$500.00'],
+        ['Air Force ROTC, yearly textbook allowance', '$900.00'],
+        ['Marine PLC in college, after first OCS session', 'Not confirmed'],
+        ['ROTC summer training, cadet pay', money(CADET_PAY)]
+      ]
+    };
+  }
+
+  function setNotes(cat) {
+    ['payNotes', 'academyNotes', 'ocsNotes', 'rotcNotes'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var show = (id === 'payNotes' && PAY[cat]) || id === cat + 'Notes';
+      el.hidden = !show;
+    });
+  }
+
+  function setYearsControl(usesYears) {
+    var wrap = document.getElementById('payYearsWrap');
+    var sel = document.getElementById('payYears');
+    wrap.hidden = !usesYears;
+    sel.disabled = !usesYears;
+  }
+
   function renderPay() {
     var cat = document.getElementById('payCat').value;
     var yi = parseInt(document.getElementById('payYears').value, 10);
-    var data = PAY[cat];
     var cards = document.getElementById('payCards');
     var body = document.getElementById('payBody');
+    var col1 = document.getElementById('payCol1');
+    var col2 = document.getElementById('payCol2');
     cards.innerHTML = '';
     body.innerHTML = '';
-    data.grades.forEach(function (g) {
-      var val = data.rows[g][yi];
+    setNotes(cat);
+    if (PAY[cat]) {
+      setYearsControl(true);
+      col1.textContent = 'Pay grade';
+      col2.textContent = 'Monthly basic pay';
+      var data = PAY[cat];
+      data.grades.forEach(function (g) {
+        var val = data.rows[g][yi];
+        var card = document.createElement('div');
+        card.className = 'pay-card';
+        card.innerHTML = '<b>' + g + '</b><span>' + money(val) + '</span>';
+        cards.appendChild(card);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + g + '</td><td class="num">' + money(val) + '</td>';
+        body.appendChild(tr);
+      });
+      document.getElementById('payCaption').textContent = data.label + ' monthly basic pay, ' + YEARS[yi] + ' years of service. Figures from the DFAS table effective January 1, 2026.';
+      return;
+    }
+    var usesYears = cat === 'ocs';
+    setYearsControl(usesYears);
+    var view = trainingRows(cat, yi);
+    col1.textContent = view.col1;
+    col2.textContent = view.col2;
+    view.rows.forEach(function (r) {
       var card = document.createElement('div');
       card.className = 'pay-card';
-      card.innerHTML = '<b>' + g + '</b><span>' + money(val) + '</span>';
+      card.innerHTML = '<b>' + r[0] + '</b><span>' + r[1] + '</span>';
       cards.appendChild(card);
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + g + '</td><td class="num">' + money(val) + '</td>';
+      tr.innerHTML = '<td>' + r[0] + '</td><td class="num">' + r[1] + '</td>';
       body.appendChild(tr);
     });
-    document.getElementById('payCaption').textContent = data.label + ' monthly basic pay, ' + YEARS[yi] + ' years of service. Figures from the DFAS table effective January 1, 2026.';
+    document.getElementById('payCaption').textContent = view.caption;
   }
 
   function renderRanks() {

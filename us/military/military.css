@@ -87,6 +87,8 @@ li { margin: 0.35rem 0; }
   border: 1px solid var(--border); border-radius: 10px;
   background: var(--card); color: var(--ink); font: inherit; padding: 0.4rem 0.7rem;
 }
+.controls select:disabled { opacity: 0.7; cursor: not-allowed; }
+.controls label[hidden] { display: none; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.6rem 0 0.4rem; border: 1px solid var(--border); border-radius: 12px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 th, td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -95,8 +97,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .na { color: var(--muted); }
 .pay-cards { display: grid; gap: 0.45rem; margin: 0.6rem 0; }
 .pay-card { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem; }
-.pay-card b { color: var(--navy); }
-.pay-card span { font-variant-numeric: tabular-nums; font-weight: 700; }
+.pay-card b { color: var(--navy); min-width: 0; overflow-wrap: anywhere; }
+.pay-card span { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; white-space: nowrap; }
 .sources { padding-left: 1.2rem; }
 .sources li { margin: 0.4rem 0; }
 .related { display: inline-flex; align-items: center; margin: 0.35rem 0.9rem 0 0; font-weight: 700; color: var(--crimson); text-decoration: none; min-height: 40px; }
