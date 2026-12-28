@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'lib', 'models']);
 const SKIP_PAGES = new Set(['404.html', 'venonis/index.html', 'dc-vr/index.html', 'shop.html']); // error page + noindex redirects
 
-const PRIVATE_RE = new RegExp(['purple\\s*shore','ast'+'rid','nic'+'ole','pon'+'tus','car'+'la','han'+'nah','vero'+'nika?','mike\\s+mar'+'tin'].join('|'), 'i');
+const PRIVATE_RE = new RegExp(['purple\\s*shore','ast'+'rid','nic'+'ole','car'+'la','han'+'nah','vero'+'nika?','mike\\s+mar'+'tin'].join('|'), 'i');
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -72,6 +72,9 @@ const PAGE_INFO = {
   '/vr/2026/': { category: 'VR Build', keywords: 'fowling pond 2026 world vr' },
   '/south-coast-rail/': { category: 'Research', keywords: 'south coast rail scr phase 2 phase 3 stoughton electric full build fowling pond raynham taunton east taunton cotley junction mbta massdot train railroad' },
   '/governance/': { category: 'Research', keywords: 'five pillar imperial governance 1692 charter ama amashire danubia rome thebes eastwood commonwealth civic research' },
+  '/eagle-bank/': { category: 'Page', keywords: 'eagle bank third bank of the united states bank of the united states eagle ledger use united states eagle play money specimen not legal tender serial lookup' },
+  '/bank-of-the-world/': { category: 'Page', keywords: 'bank of the world world bank pontus settlement ledger fictional not the real world bank fowling pond reserve bank' },
+  '/money/': { category: 'Page', keywords: 'money currency catalog use eagle united states eagle eagle notes bank of the united states notes fowling pond credit fpc wampum bucks wampum world money kitty cash love kitten pup money ah mm nut money honey money yum money moo money lox x xn silver denarius gold copper quadrans amero' },
 };
 
 const SECTION_CATEGORY = { '/south-coast-rail/': 'Research', '/governance/': 'Research', '/danubia/': 'Slides/PDF', '/albion/': 'Slides/PDF', '/nordia/': 'Slides/PDF', '/scandia/': 'Slides/PDF', '/danubia/parliament/': 'Slides/PDF' };
