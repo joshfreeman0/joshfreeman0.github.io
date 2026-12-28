@@ -172,6 +172,13 @@
   .place-chip.on { background: #13294B; color: #fff; border-color: #13294B; }
   .map-note { margin-top: 0.55rem; font-size: 0.84rem; color: var(--muted); }
   .map-note a { color: var(--navy); font-weight: 600; }
+  .stone-legend { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; list-style: none; margin: 0; padding: 0.55rem 0.7rem 0.15rem; color: var(--muted); font-size: 0.84rem; }
+  .stone-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .stone-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #13294b; display: inline-block; }
+  .stone-dot.standing { background: #f4f1ea; }
+  .stone-dot.damaged { background: #f0c14a; }
+  .stone-dot.replaced { background: #e06a1c; }
+  .stone-dot.missing { background: #c43b4e; }
   .us-tip { background: rgba(19,41,75,0.92); color: #f7f4ec; border: 1px solid rgba(240,208,120,0.55); border-radius: 8px; font-weight: 700; box-shadow: none; }
   .us-tip::before { border-top-color: rgba(19,41,75,0.92); }
   .leaflet-container { font: inherit; }
@@ -286,6 +293,7 @@
     .fact, .pillar, .tier, .deadline, .compare-card, .danubia-card { background: #242c38; }
     .concept-banner { background: #3a3114; color: #f0d078; border-color: #6a5720; }
     .svg-figure svg { background: #f4efe4; }
+    .stone-dot { border-color: #dce8f8; }
   }
 </style>
 </head>
@@ -351,6 +359,12 @@
       </div>
     </div>
     <div id="us-map" role="application" aria-label="Zoomable map of the United States, opening on Jones Point and the Diamond"></div>
+    <ul class="stone-legend" aria-label="Boundary stone markers">
+      <li><span class="stone-dot standing" aria-hidden="true"></span>Standing</li>
+      <li><span class="stone-dot damaged" aria-hidden="true"></span>Damaged</li>
+      <li><span class="stone-dot replaced" aria-hidden="true"></span>Replacement</li>
+      <li><span class="stone-dot missing" aria-hidden="true"></span>Missing</li>
+    </ul>
     <div class="place-card open" id="placeCard" aria-live="polite">
       <h2 id="placeName">Jones Point</h2>
       <p id="placeSub">South corner of the Diamond, 1791</p>
@@ -378,7 +392,7 @@
       <button type="button" class="place-chip" data-id="honolulu">Honolulu</button>
     </div>
   </section>
-  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap. Boundary stones appear when the map is zoomed in on the Diamond. Gold marks a standing stone, amber a damaged stone, orange a replacement, and crimson a missing stone. <a href="/us/boundary-stones/">Read the boundary stones</a>.</p>
+  <p class="map-note">Pinch or use the zoom buttons. Satellite imagery © Esri, Maxar, Earthstar Geographics. Street map © OpenStreetMap. Boundary stones appear when the map is zoomed in on the Diamond. <a href="/us/boundary-stones/">Read the boundary stones</a>.</p>
 
   <nav class="toc" aria-label="On this page">
     <a href="#jones-point">Jones Point</a>
