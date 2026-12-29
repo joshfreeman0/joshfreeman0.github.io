@@ -942,9 +942,7 @@ if ($('zoom-out')) $('zoom-out').addEventListener('click', () => zoomBy(1.85));
       const tPos = new THREE.Vector3(hitBuild.x, 0, hitBuild.z);
       const cPos = new THREE.Vector3(hitBuild.x, 26, hitBuild.z + 18);
       fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: cPos, q1: tPos };
-      const dcBtn = $('dc-jump-btn');
-      if (dcBtn) dcBtn.style.display = 'inline-flex';
-      status('Washington, D.C. · Tap "Open Washington, D.C. 3D/VR" to enter full White House & Federal Diamond');
+      status((hitBuild.name || 'Place') + ' · this pin is not a walkable 3D world');
     } else {
       handoffCooldownUntil = performance.now() + 800;
       switchWorld(hitBuild.id);

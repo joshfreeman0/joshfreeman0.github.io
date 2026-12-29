@@ -1,4 +1,4 @@
-// Always-visible VR button for public 3D pages (/vr/, /vr/2026/, /dc-vr/).
+// Always-visible VR button for public 3D pages (/vr/, /vr/2026/).
 // - Headset / WebXR immersive-vr supported: acts as ENTER VR / EXIT VR (requests an immersive-vr session).
 // - No WebXR (iPhone, most phones, plain desktops): still shows "VR"; a tap opens a short note
 //   explaining this browser can't enter VR and to open the same page in the Quest browser, with Copy link.

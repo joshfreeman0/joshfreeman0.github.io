@@ -84,11 +84,6 @@ nav.topnav {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.5);
 }
-.topnav .navlinks a[href="/us/"] {
-  background: rgba(217, 176, 60, 0.18);
-  border-color: rgba(240, 208, 120, 0.7);
-  color: #f6df98;
-}
 .topnav .nav-long { display: none; }
 .topnav .nav-short { display: inline; }
 .shop-cart-bar {
