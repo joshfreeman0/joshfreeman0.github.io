@@ -55,7 +55,8 @@ function meta(html, name) {
 function title(html) { const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i); return m ? textOf(m[1]) : ''; }
 
 const PAGE_INFO = {
-  '/': { title: 'Home — Josh Freeman · 3D Architecture, Palaces & Worldbuilding', category: 'Page', keywords: 'home homepage josh freeman portfolio projects' },
+  '/': { title: 'Home — Josh Freeman · joshfreeman.org', category: 'Page', keywords: 'home homepage josh freeman index projects shop music' },
+  '/classic/': { title: 'Classic site — Josh Freeman · 3D Architecture, Palaces & Worldbuilding', category: 'Page', keywords: 'classic homepage archive old site 3d architecture palaces worldbuilding' },
   '/gallery/': { category: 'Page', keywords: 'art gallery paintings artwork' },
   '/shop/': { title: 'Shop — Art Prints & Merch · Josh Freeman', category: 'Page', keywords: 'shop art prints canvas paintings photographs merch tees hoodies mugs buy' },
   '/danubia/': { category: 'Slides/PDF', keywords: 'danubia slides presentation european administrative city danube 16 x 16 km danube social compact european social security disability retirement survivors' },

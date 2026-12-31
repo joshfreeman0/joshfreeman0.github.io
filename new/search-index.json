@@ -2,8 +2,8 @@
 {
 "title": "Home — joshfreeman.org",
 "url": "/",
-"excerpt": "Current joshfreeman.org homepage.",
-"keywords": "home homepage josh freeman"
+"excerpt": "Simple index of projects, worlds, shop, music, and contact.",
+"keywords": "home homepage josh freeman index"
 },
 {
 "title": "The Amero of 1998 · Fictional Alternate History · Josh Freeman",
@@ -82,6 +82,12 @@
 "url": "/bank-of-the-world/",
 "excerpt": "Pontus’s idea for the first Bank of the World: a fictional settlement ledger. Not the real World Bank, IMF, or BIS, and not legal tender.",
 "keywords": "joshfreeman.org home fiction. the bank of the world is a fictional settlement ledger. it is not a real bank, and it is not the world bank, the imf, or the bis. play money, not legal tender. fictional settlement bank bank of the world…"
+},
+{
+"title": "Classic site",
+"url": "/classic/",
+"excerpt": "The previous joshfreeman.org homepage, kept as an archive.",
+"keywords": "classic homepage archive old site"
 },
 {
 "title": "Constantinople | joshfreeman.org",
@@ -208,12 +214,6 @@
 "url": "/money/",
 "excerpt": "A catalog of Josh Freeman’s currencies: USE Eagle, Bank of the United States notes, Fowling Pond Credit, Wampum Bucks, and the Amero. Most are play or specimen money, not legal…",
 "keywords": "joshfreeman.org home mostly play money. except wampum bucks, which are real wampum world store credit, the currencies on this page are play or specimen money. they are not legal tender. currency catalog money every type of money in this…"
-},
-{
-"title": "Simple index preview",
-"url": "/new/",
-"excerpt": "Preview of the simpler joshfreeman.org index.",
-"keywords": "new simple index preview"
 },
 {
 "title": "NORDIA — Northern Capital for Danubia · Øresund Chokepoint (Helsingør–Helsingborg)",

@@ -3,487 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Josh Freeman · 3D Architecture, Palaces &amp; Worldbuilding</title>
-<meta name="description" content="Walkable 3D palaces, imagined capitals, and worldbuilding by Josh Freeman.">
+<title>Josh Freeman · joshfreeman.org</title>
+<meta name="description" content="Simple index of joshfreeman.org: projects, worlds, shop, music, and contact.">
 <link rel="canonical" href="https://joshfreeman.org/">
 <meta name="theme-color" content="#13294B">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="joshfreeman.org">
-<meta property="og:title" content="Josh Freeman · 3D Architecture, Palaces &amp; Worldbuilding">
-<meta property="og:description" content="Walkable 3D palaces, imagined capitals, and worldbuilding by Josh Freeman.">
-<meta property="og:url" content="https://joshfreeman.org/">
-<meta property="og:image" content="https://joshfreeman.org/assets/rome-3d-aerial.webp">
-<meta property="og:image:secure_url" content="https://joshfreeman.org/assets/rome-3d-aerial.webp">
-<meta property="og:image:type" content="image/webp">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="717">
-<meta property="og:image:alt" content="Aerial view of the 3D model of Rome">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Josh Freeman · 3D Architecture, Palaces &amp; Worldbuilding">
-<meta name="twitter:description" content="Walkable 3D palaces, imagined capitals, and worldbuilding by Josh Freeman.">
-<meta name="twitter:url" content="https://joshfreeman.org/">
-<meta name="twitter:image" content="https://joshfreeman.org/assets/rome-3d-aerial.webp">
-<meta name="twitter:image:alt" content="Aerial view of the 3D model of Rome">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f4f1ea'%3EJF%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #f5f2eb; --card: #ffffff; --ink: #1f2630; --muted: #525d6b;
-    --navy: #13294B; --gold: #C59B27; --crimson: #9E1B32;
-    --border: #dfd9cc; --pill: #ebe6da;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.55; overflow-x: hidden; }
-  .wrap { width: min(1040px, calc(100% - 2 * clamp(0.85rem, 3.5vw, 2.5rem))); margin: 0 auto; padding: clamp(0.75rem, 2.5vw, 1.75rem) 0 2rem; }
-
-  /* Header */
-  nav.topnav { position: sticky; top: 0; z-index: 50; background: rgba(19,41,75,0.98); color: #fff; border-bottom: 2px solid var(--gold); }
-  .topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0.4rem clamp(0.75rem, 3.5vw, 2rem); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem 0.6rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
-  .brand .diamond { width: 11px; height: 11px; background: #d4aa37; transform: rotate(45deg); display: inline-block; flex: none; }
-  .search-toggle { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-  .search-toggle svg { width: 19px; height: 19px; }
-  .search-toggle:hover, .search-toggle[aria-expanded="true"] { background: rgba(255,255,255,0.14); }
-  .navlinks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.32rem; width: 100%; }
-  .navlinks a { color: #f7f4ec; text-decoration: none; font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.28rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.28); min-height: 36px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; }
-  .navlinks a:hover { background: rgba(255,255,255,0.14); }
-  .navlinks a[aria-current="page"] { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.5); }
-  .nav-long { display: none; }
-  .nav-short { display: inline; }
-  .nav-search { display: none; max-width: 1040px; margin: 0 auto; padding: 0 clamp(0.75rem, 3.5vw, 2rem) 0.6rem; }
-  .nav-search.open { display: block; }
-  .nav-search .jfs-nav { max-width: none; width: 100%; }
-  @media (min-width: 760px) {
-    .topnav-inner { display: flex; padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .navlinks { display: flex; flex-wrap: wrap; width: auto; margin-left: auto; grid-column: auto; justify-content: flex-end; }
-    .navlinks a { padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.86rem; min-height: 40px; }
-    .nav-long { display: inline; }
-    .nav-short { display: none; }
-    .nav-search.open { display: flex; justify-content: flex-end; }
-    .nav-search .jfs-nav { max-width: 460px; }
-  }
-
-  /* Hero */
-  header.hero { background: linear-gradient(135deg, #13294B 0%, #1d3c68 62%, #2b4c77 100%); color: #f7f4ec; border-radius: 18px; padding: clamp(0.95rem, 3vw, 2rem); border: 1px solid rgba(197,155,39,0.35); box-shadow: 0 12px 30px rgba(19,41,75,0.14); }
-  .hero-grid { display: grid; gap: 0.85rem; }
-  .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.35rem; }
-  h1 { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-size: clamp(1.7rem, 5vw, 2.7rem); font-weight: 400; line-height: 1.12; color: #ffffff; }
-  .lead { margin-top: 0.55rem; font-size: clamp(0.95rem, 2.2vw, 1.1rem); color: #e4ebf3; max-width: 60ch; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.75rem 1.15rem; border-radius: 10px; font-weight: 700; font-size: 0.98rem; text-decoration: none; transition: transform 0.12s, background 0.15s; min-height: 48px; }
-  .btn:active { transform: scale(0.98); }
-  .btn-primary { background: #d9b03c; color: #13294B; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
-  .btn-primary:hover { background: #e6bf52; }
-  .btn-ghost { background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.4); font-weight: 600; font-size: 0.9rem; min-height: 42px; padding: 0.5rem 0.95rem; }
-  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
-  .hero-media { margin: 0; }
-  .mbr { display: none; }
-  @media (max-width: 480px) { .mbr { display: inline; } }
-  .btn-primary { text-align: center; }
-  .hero-pic { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(197,155,39,0.45); line-height: 0; }
-  .hero-pic img { width: 100%; height: auto; display: block; }
-  .hero-cap { font-size: 0.78rem; color: #cbd7e6; margin-top: 0.35rem; line-height: 1.4; }
-  .hero-note { margin-top: 0.55rem; font-size: 0.88rem; color: #d5deea; max-width: 60ch; }
-  .hero-topics { margin-top: 0.7rem; font-size: 0.8rem; color: #f0d078; line-height: 1.45; }
-  .secondary-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
-  .how-to { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
-  .how-to strong { color: var(--navy); font-weight: 600; }
-  .listen-band .how-to { border-top-color: rgba(255,255,255,0.16); color: #cbd7e6; }
-  .listen-band .how-to strong { color: #f6df98; }
-  .worlds-launch { display: grid; gap: 0.85rem; margin-bottom: 0.9rem; }
-  .worlds-launch .hero-pic { border-color: var(--border); }
-  .worlds-launch .hero-cap { color: var(--muted); }
-  .worlds-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-  .worlds-actions .btn-primary { width: auto; }
-  .btn-navy { background: #13294B; color: #ffffff; }
-  .btn-navy:hover { background: #1d3c68; }
-  .card-pic { display: block; margin: -1rem -1.05rem 0.35rem; border-radius: 12px 12px 0 0; overflow: hidden; line-height: 0; }
-  .card-pic img { width: 100%; height: 140px; object-fit: cover; object-position: center 62%; display: block; }
-  @media (max-width: 759px) {
-    .btn-primary { width: 100%; }
-    .worlds-actions .btn-primary { width: 100%; }
-    header.hero { padding: 0.72rem 0.78rem 0.78rem; border-radius: 14px; }
-    .hero-grid { gap: 0.55rem; }
-    .eyebrow { margin-bottom: 0.18rem; }
-    h1 { font-size: 1.55rem; }
-    .lead { margin-top: 0.32rem; font-size: 0.9rem; }
-    .hero-note { margin-top: 0.32rem; font-size: 0.8rem; }
-    .hero-topics { margin-top: 0.38rem; font-size: 0.78rem; }
-    .cta-row { margin-top: 0.55rem; }
-    .btn { min-height: 44px; padding: 0.62rem 1rem; }
-  }
-  @media (min-width: 760px) {
-    .hero-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1.4rem; align-items: center; }
-    .worlds-launch { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
-  }
-
-  /* Listen band sits under the hero so the first screen stays focused */
-  .listen-band { margin-top: 1.15rem; background: #13294B; color: #f7f4ec; border-radius: 16px; padding: 1rem 1.1rem 1.05rem; border: 1px solid rgba(197,155,39,0.35); }
-  .listen-band h2 { color: #ffffff; font-size: 1.15rem; margin-bottom: 0.2rem; }
-  .listen-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f0d078; margin-bottom: 0.25rem; }
-  .listen-lead { font-size: 0.9rem; color: #d5deea; margin-bottom: 0.75rem; }
-  .listen-band .jf-listen { --jf-btn-bg: transparent; --jf-btn-ink: #f7f4ec; --jf-bg: rgba(255,255,255,0.06); margin-top: 0; width: min(100%, 32rem); }
-  .listen-band .jf-listen .jf-listen-btn { border: 1px solid rgba(255,255,255,0.45); }
-  .listen-band .jf-listen .jf-listen-icon { background: rgba(255,255,255,0.14); }
-  .listen-band .how-to { margin-top: 0.85rem; padding-top: 0.75rem; }
-
-  /* Sections & cards */
-  section.group { margin-top: 1.9rem; }
-  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-  h2 { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 400; color: var(--navy); }
-  .group-sub { font-size: 0.86rem; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.85rem; }
-  #featured .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  @media (min-width: 700px) { #featured .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .grid.one { grid-template-columns: minmax(0, 640px); }
-  @media (max-width: 380px) { .btn-primary { font-size: 0.9rem; padding-left: 0.7rem; padding-right: 0.7rem; } }
-  @media (min-width: 381px) and (max-width: 480px) { .btn-primary { font-size: 0.93rem; } }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.4rem; text-decoration: none; color: inherit; transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s; }
-  .card:hover { border-color: var(--gold); box-shadow: 0 6px 18px rgba(19,41,75,0.08); }
-  .card-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
-  .card h3 { flex: 1 1 9rem; }
-  .card-top .tag { margin-top: 0.1rem; }
-  .card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); }
-  .tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--pill); color: #13294B; white-space: nowrap; }
-  .tag.imagined { background: #f8ecc9; color: #6d4b05; }
-  .tag.real { background: #e3ecf6; color: #13294B; }
-  .tag.civic { background: #f4e2e5; color: #7d1725; }
-  .tag.adult { background: #f4e2e5; color: #7d1725; }
-  .card p { font-size: 0.89rem; color: var(--muted); flex: 1; }
-  .card .go { margin-top: 0.25rem; font-size: 0.83rem; font-weight: 600; color: var(--crimson); }
-  .more-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; padding: 0.6rem 1rem; border-radius: 10px; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 700; text-decoration: none; background: var(--card); }
-  .more-link:hover { border-color: var(--gold); }
-
-  nav.tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.4rem 0 0.4rem; }
-  nav.tabs button { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 0.48rem 0.9rem; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
-  nav.tabs button.active, nav.tabs button:hover { background: #13294B; color: #ffffff; border-color: #13294B; }
-  section.group.hidden { display: none; }
-  .page-head h1 { color: var(--navy); font-size: clamp(1.7rem, 4.5vw, 2.4rem); }
-  .page-head .lead { color: var(--muted); }
-  .backlink { display: inline-block; margin-bottom: 0.5rem; color: var(--navy); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
-
-  footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--muted); }
-  footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-
-  /* Compact Mistle invitation, directly under the site header */
-  .mistle-cta {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.55rem 1rem;
-    margin: 0 0 0.85rem;
-    padding: 0.62rem 0.85rem;
-    background: #14261f;
-    color: #eef0e6;
-    border: 1px solid rgba(211,174,98,0.38);
-    border-radius: 14px;
-  }
-  .mistle-cta-brand { display: inline-flex; align-items: center; justify-self: start; line-height: 0; text-decoration: none; }
-  .mistle-cta-brand img { display: block; height: 28px; width: auto; }
-  .mistle-cta p { margin: 0; font-size: 0.9rem; line-height: 1.35; color: #d5ddd4; }
-  .mistle-cta-btn {
-    display: inline-flex; align-items: center; justify-content: center; justify-self: end;
-    min-height: 40px; padding: 0.42rem 0.95rem; border-radius: 10px;
-    background: #d3ae62; color: #14261f; font-weight: 700; font-size: 0.9rem;
-    text-decoration: none; white-space: nowrap;
-  }
-  .mistle-cta-btn:hover { background: #e0bf78; }
-  .mistle-cta-brand:focus-visible, .mistle-cta-btn:focus-visible { outline: 2px solid #d3ae62; outline-offset: 3px; }
-  @media (max-width: 759px) {
-    .mistle-cta {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.28rem 0.65rem;
-      margin-bottom: 0.65rem;
-      padding: 0.5rem 0.65rem;
-      border-radius: 12px;
-    }
-    .mistle-cta-brand { grid-column: 1; grid-row: 1; }
-    .mistle-cta-btn { grid-column: 2; grid-row: 1; min-height: 36px; padding: 0.32rem 0.75rem; font-size: 0.84rem; }
-    .mistle-cta-brand img { height: 22px; }
-    .mistle-cta p { grid-column: 1 / -1; grid-row: 2; font-size: 0.8rem; }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151921; --card: #1d232e; --ink: #e9edf2; --muted: #a4b0be; --navy: #dce8f8; --border: #2c3545; --pill: #283244; }
-    .tag { color: #dce8f8; }
-    .tag.imagined { background: #3f3314; color: #f4d275; }
-    .tag.real { background: #1f324d; color: #b7d3f7; }
-    .tag.civic { background: #451c24; color: #f2a7b3; }
-    .tag.adult { background: #451c24; color: #f2a7b3; }
-    .card .go { color: #f0c869; }
-    footer a, .backlink { color: #dce8f8; }
-  }
-</style>
-<link rel="stylesheet" href="/audio/listen-to-josh.css">
+<link rel="stylesheet" href="/simple.css">
 </head>
 <body>
-<nav class="topnav" aria-label="Site navigation">
-  <div class="topnav-inner">
-    <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span>joshfreeman.org</a>
-    <button type="button" class="search-toggle" id="searchToggle" aria-label="Search joshfreeman.org" aria-expanded="false" aria-controls="navSearch">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    </button>
-    <div class="navlinks">
-      <a href="/" aria-current="page">Home</a>
-      <a href="/gallery/">Gallery</a>
-      <a href="/shop/">Shop</a>
-      <a href="/world-map/"><span class="nav-long">3D / VR World Map</span><span class="nav-short">3D / VR</span></a>
-      <a href="/projects/">Projects</a>
-    </div>
+<header class="bar">
+  <div class="bar-inner">
+    <span class="site-title"><a href="/">joshfreeman.org</a></span>
+    <nav aria-label="Site sections">
+      <a href="/">Index</a><span class="sep"> · </span>
+      <a href="#projects">Projects</a><span class="sep"> · </span>
+      <a href="#worlds">Worlds</a><span class="sep"> · </span>
+      <a href="#shop">Shop</a><span class="sep"> · </span>
+      <a href="#music">Music</a><span class="sep"> · </span>
+      <a href="#about">About</a><span class="sep"> · </span>
+      <a href="/classic/">Classic site</a>
+    </nav>
   </div>
-  <div class="nav-search" id="navSearch">
-    <div data-site-search="nav"></div>
-  </div>
-</nav>
-<div class="wrap">
+</header>
 
-  <aside class="mistle-cta" aria-label="Mistle">
-    <a class="mistle-cta-brand" href="https://mistle.apps.grok.bot/sign-up">
-      <img src="/assets/mistle-wordmark.svg" width="1598" height="509" alt="Mistle">
-    </a>
-    <p>A shared memory book for groups of people who know each other.</p>
-    <a class="mistle-cta-btn" href="https://mistle.apps.grok.bot/sign-up">Join Mistle</a>
-  </aside>
+<div class="search-wrap">
+  <form role="search" action="/" method="get" onsubmit="return false;">
+    <label for="site-search">Search this site</label>
+    <input id="site-search" type="search" name="q" placeholder="Search projects, places, shop, and pages" autocomplete="off">
+  </form>
+</div>
 
-  <header class="hero">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <div class="eyebrow">Josh Freeman · Massachusetts</div>
-        <h1>3D Architecture &amp; Worldbuilding</h1>
-        <p class="lead">Walkable 3D palaces, imagined capitals, and worldbuilding. Explore Rome, the Hofburg, Danubia, and the other places on this site in the browser or a VR headset.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="/vr/?spot=world"><span>Launch 3D / VR World Map&nbsp;→</span></a>
+<main>
+  <h1>Josh Freeman</h1>
+  <p class="lead">3D architecture, palaces, imagined capitals, art, and a few working projects. Massachusetts.</p>
+
+  <div id="search-status" aria-live="polite"></div>
+  <div id="search-results" hidden></div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="/projects/">All projects</a> <span class="desc">(every 3D world, palace, map, and research page)</span></li>
+      <li><a href="/danubia/">Danubia</a> <span class="desc">(imagined 16 × 16 km capital on the Danube)</span> · <a href="/vr/?spot=danubia">3D / VR</a></li>
+      <li><a href="/danubia/parliament/">Danubia Parliament</a> <span class="desc">(All-Europe NUTS-1 map and seat model)</span></li>
+      <li><a href="/franconia/">Franconia</a> <span class="desc">(imagined German-EU federal capital)</span></li>
+      <li><a href="/magdeburg/">Magdeburg</a> <span class="desc">(imagined capital on the Elbe)</span> · <a href="/vr/?spot=magdeburg">3D / VR</a></li>
+      <li><a href="/albion/">Albion</a> <span class="desc">(imagined UK capital at Venonis)</span> · <a href="/vr/?spot=albion">3D / VR</a></li>
+      <li><a href="/nordia/">Nordia</a> <span class="desc">(imagined Nordic capital at Øresund)</span> · <a href="/vr/?spot=nordia">3D / VR</a></li>
+      <li><a href="/scandia/">Scandia</a> <span class="desc">(imagined capital at Svinesund)</span> · <a href="/vr/?spot=scandia">3D / VR</a></li>
+      <li><a href="/tristate/">Rhenania and the Tristate Network</a> <span class="desc">(imagined oval capital and city network)</span> · <a href="/vr/?spot=rhenania">3D / VR</a></li>
+      <li><a href="/house-studio/">House Studio</a> <span class="desc">(design a house and read simple floor plans)</span></li>
+      <li><a href="/mistle/">Mistle</a> <span class="desc">(shared memory book for a group that already knows each other)</span></li>
+      <li><a href="/tesseract/">Tesseract Program</a> <span class="desc">(podcast and walkable research campus)</span></li>
+      <li><a href="/red-planet-lounge/">Red Planet Lounge</a> <span class="desc">(21+ 3D / VR nightclub and colony on Mars)</span></li>
+      <li><a href="/wampum-world/">Wampum World VR Gallery</a> <span class="desc">(quahog wampum jewelry gallery)</span></li>
+      <li><a href="/eagle-bank/">Eagle Bank</a> <span class="desc">(play-money Third Bank of the United States; not a real bank)</span></li>
+      <li><a href="/bank-of-the-world/">Bank of the World</a> <span class="desc">(fictional settlement ledger; not the real World Bank)</span></li>
+      <li><a href="/money/">Money</a> <span class="desc">(catalog of specimen and play currencies)</span></li>
+      <li><a href="/1998/">The Amero of 1998</a> <span class="desc">(fictional alternate-history currency; not real money)</span></li>
+      <li><a href="/south-coast-rail/">South Coast Rail</a> <span class="desc">(Phase 2 plan and Fowling Pond restoration research)</span></li>
+      <li><a href="/widett-stadium/">Widett Circle Stadium</a> <span class="desc">(Boston stadium and park concept)</span></li>
+      <li><a href="/one-world/">One World, One Map</a> <span class="desc">(cities, Red Planet Lounge, and Tesseract on one map)</span></li>
+    </ul>
+  </section>
+
+  <section id="worlds">
+    <h2>Worlds and places</h2>
+    <ul>
+      <li><a href="/world-map/">World map</a> <span class="desc">(zoomable places; 3D / VR is optional from each place)</span></li>
+      <li><a href="/map/">2D route and rail map</a> <span class="desc">(capitals, Roman roads, high-speed rail, and legions)</span></li>
+      <li><a href="/palaces/">Classical palaces</a> <span class="desc">(walkable palace showcase)</span> · <a href="/vr/?spot=palaces">3D / VR</a></li>
+      <li><a href="/world-map/">Rome</a> <span class="desc">(3D Rome built around real landmarks)</span> · <a href="/vr/?spot=roma">3D / VR</a></li>
+      <li><a href="/hofburg/">The Hofburg Palace, Vienna</a> <span class="desc">(real Habsburg palace)</span> · <a href="/vr/?spot=hofburg-palace">3D / VR</a></li>
+      <li><a href="/laxenburg/">Laxenburg and Franzensburg</a> <span class="desc">(real Habsburg summer estate)</span> · <a href="/vr/?spot=laxenburg-palaces">3D / VR</a></li>
+      <li><a href="/papal-residence/">Papal Residence in Rome</a> <span class="desc">(St. Peter’s Square and nearby palaces)</span> · <a href="/vr/?spot=papal-residence">3D / VR</a></li>
+      <li><a href="/constantinople/">Constantinople</a> <span class="desc">(based on real Istanbul)</span> · <a href="/vr/?spot=constantinople">3D / VR</a></li>
+      <li><a href="/florentia/">Florence (Florentia)</a> <span class="desc">(Duomo, Palazzo Vecchio, Ponte Vecchio)</span> · <a href="/vr/?spot=florentia">3D / VR</a></li>
+      <li><a href="/prague/">Prague</a> <span class="desc">(castle, Charles Bridge, Old Town)</span> · <a href="/vr/?spot=prague">3D / VR</a></li>
+      <li><a href="/mogontiacum/">Mainz / Frankfurt (Mogontiacum)</a> <span class="desc">(Rhine–Main junction)</span> · <a href="/vr/?spot=mogontiacum">3D / VR</a></li>
+      <li><a href="/warsaw/">Warsaw</a> <span class="desc">(Vistula crossing)</span> · <a href="/vr/?spot=warsaw">3D / VR</a></li>
+      <li><a href="/lugdunum/">Lyon (Lugdunum)</a> <span class="desc">(Rhône–Saône confluence)</span> · <a href="/vr/?spot=lugdunum">3D / VR</a></li>
+      <li><a href="/olomouc/">Olomouc</a> <span class="desc">(Moravian Gate fortress)</span> · <a href="/vr/?spot=olomouc">3D / VR</a></li>
+      <li><a href="/wroclaw/">Wrocław</a> <span class="desc">(Oder crossing)</span> · <a href="/vr/?spot=wroclaw">3D / VR</a></li>
+      <li><a href="/regensburg/">Regensburg (Castra Regina)</a> <span class="desc">(upper Danube fortress)</span> · <a href="/vr/?spot=regensburg">3D / VR</a></li>
+      <li><a href="/ksiaz/">Książ Castle</a> <span class="desc">(real castle and Lower Silesia underground network)</span> · <a href="/vr/?spot=ksiaz">3D / VR</a></li>
+      <li><a href="/fowling-pond/">Fowling Pond in 1600</a> <span class="desc">(historic reconstruction in Massachusetts)</span> · <a href="/vr/?spot=fowling">3D / VR</a></li>
+      <li><a href="/art/vr/">Fowling Pond 3D world</a> <span class="desc">(walk or fly the pond on real terrain)</span></li>
+      <li><a href="/art/vr/plan/">Fowling Pond master plan</a> <span class="desc">(budget and timeline)</span></li>
+      <li><a href="/art/vr/plan/overlay/">Fowling Pond design overlay</a> <span class="desc">(satellite and Street View overlay)</span></li>
+      <li><a href="/art/vr/structure/">Fowling Pond structure and budget</a> <span class="desc">(structure notes)</span></li>
+      <li><a href="/vr/">VR hub</a> <span class="desc">(optional 3D / VR entry; regular pages come first)</span></li>
+      <li><a href="/vr/?spot=world">3D / VR world map</a> <span class="desc">(optional headset or browser world map)</span></li>
+      <li><a href="/vr/2026/">Fowling Pond VR (2026 world)</a> <span class="desc">(optional later Fowling Pond build)</span></li>
+    </ul>
+  </section>
+
+  <section id="shop">
+    <h2>Shop</h2>
+    <ul>
+      <li><a href="/shop/">Art prints and merch</a> <span class="desc">(canvas prints, tees, hoodies, and mugs; checkout on the shop pages)</span></li>
+      <li><a href="/gallery/">Art gallery</a> <span class="desc">(original paintings and photographs)</span></li>
+      <li><a href="/shop/m/">Mountain T-shirt</a> <span class="desc">(printed to order)</span></li>
+      <li><a href="/shop/unisex-hoodie/">Unisex hoodie</a> <span class="desc">(printed to order)</span></li>
+      <li><a href="/shop/white-glossy-mug/">White glossy mug</a> <span class="desc">(printed to order)</span></li>
+      <li><a href="/shop/mountain-canvas-print-artist-josh-freeman/">Mountain canvas print</a> <span class="desc">(example print page)</span></li>
+      <li><a href="https://wampumworld.com">Wampum World</a> <span class="desc">(quahog wampum jewelry and craft)</span></li>
+    </ul>
+  </section>
+
+  <section id="music">
+    <h2>Music and media</h2>
+    <ul>
+      <li>
+        Listen to Josh
+        <span class="desc">(18-second spoken introduction)</span>
+        <div class="audio-row">
+          <audio controls preload="metadata" src="/audio/home-intro.mp3?v=18408">Listen to Josh</audio>
         </div>
-      </div>
-      <figure class="hero-media">
-        <a class="hero-pic" href="/vr/?spot=roma" aria-label="Explore Rome in 3D">
-          <img src="/assets/rome-3d-aerial.webp" width="1200" height="717" alt="Aerial view of the 3D model of Rome, with the Colosseum, Circus Maximus and the Tiber" fetchpriority="high" decoding="async">
-        </a>
-        <figcaption class="hero-cap">Rome in my 3D world, seen from above.</figcaption>
-      </figure>
-    </div>
-  </header>
-
-  <section class="listen-band" id="listen" aria-labelledby="listen-heading">
-    <div class="listen-kicker">Spoken introduction</div>
-    <h2 id="listen-heading">Listen to Josh</h2>
-    <p class="listen-lead">An 18-second welcome to joshfreeman.org and the things I'm working on.</p>
-    <div class="jf-listen" data-theme="home" data-duration="18.408">
-      <audio preload="metadata" src="/audio/home-intro.mp3?v=18408" playsinline></audio>
-      <button type="button" class="jf-listen-btn" aria-pressed="false" aria-label="Listen to Josh · 0:18">
-        <span class="jf-listen-icon" aria-hidden="true">
-          <svg class="jf-listen-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.8-3.05v6.1A3.5 3.5 0 0 0 16.5 12zM14.7 4.1v2.06A6 6 0 0 1 18.5 12a6 6 0 0 1-3.8 5.84v2.06A8 8 0 0 0 20.5 12a8 8 0 0 0-5.8-7.9z"/></svg>
-          <svg class="jf-listen-icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
-        </span>
-        <span class="jf-listen-label">Listen to Josh · 0:18</span>
-      </button>
-      <div class="jf-listen-meta">
-        <div class="jf-listen-progress" role="progressbar" aria-label="Narration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="jf-listen-bar"></span>
-        </div>
-        <span class="jf-listen-time">0:00 / 0:18</span>
-      </div>
-      <p class="jf-listen-fallback" hidden>This introduction could not be loaded. Please try again later.</p>
-    </div>
-    <noscript>
-      <div class="jf-listen-noscript">
-        <audio controls preload="metadata" src="/audio/home-intro.mp3?v=18408">Listen to Josh</audio>
-      </div>
-    </noscript>
+      </li>
+      <li><a href="/tesseract/">Tesseract Program</a> <span class="desc">(podcast page)</span></li>
+      <li><a href="https://tesseractprogram.pages.dev/">Tesseract podcast</a> <span class="desc">(listen to the interviews)</span></li>
+      <li><a href="/gallery/">Gallery introduction</a> <span class="desc">(spoken intro is on the gallery page)</span></li>
+      <li><a href="/shop/">Shop introduction</a> <span class="desc">(spoken intro is on the shop page)</span></li>
+    </ul>
   </section>
 
-  <section class="group" id="featured">
-    <div class="group-head">
-      <h2>3D and VR Worlds</h2>
-      <span class="group-sub">Walk real places and launch the world map</span>
-    </div>
-    <div class="worlds-launch">
-      <figure class="hero-media">
-        <a class="hero-pic" href="/vr/?spot=roma" aria-label="Explore Rome in 3D">
-          <img src="/assets/rome-3d-aerial.webp" width="1200" height="717" alt="Aerial view of the 3D model of Rome, with the Colosseum, Circus Maximus and the Tiber" decoding="async">
-        </a>
-        <figcaption class="hero-cap">Rome in my 3D world, seen from above. Tap the picture to walk through it.</figcaption>
-      </figure>
-      <div>
-        <div class="worlds-actions">
-          <a class="btn btn-primary btn-navy" href="/vr/?spot=world"><span>Launch 3D / VR World Map&nbsp;→</span></a>
-          <a class="more-link" href="/map/">2D Route &amp; Rail Map</a>
-          <a class="more-link" href="/palaces/">Classical Palaces</a>
-          <a class="more-link" href="/projects/">All Projects</a>
-        </div>
-        <div class="how-to">
-          <span><strong>Start Here:</strong> Click or drag to look around</span>
-          <span><strong>Step Inside:</strong> Tap any city pin on the 3D map</span>
-          <span><strong>Layers:</strong> Toggle Roman Roads, High-Speed Rail &amp; Legions</span>
-        </div>
-      </div>
-    </div>
-    <div class="grid">
-      <a class="card" href="/vr/?spot=roma">
-        <div class="card-top"><h3>Rome</h3><span class="tag real">Based on real Rome</span></div>
-        <p>A 3D Rome built around real landmarks: St. Peter’s Basilica, Bernini’s Colonnade, the Forum, the Colosseum and Castel Sant’Angelo, set as the western capital of the reunited empire.</p>
-        <span class="go">Explore Rome in 3D/VR →</span>
-      </a>
-      <a class="card" href="/hofburg/">
-        <div class="card-top"><h3>The Hofburg Palace, Vienna</h3><span class="tag real">Real palace</span></div>
-        <p>A walkable 3D model of the real Habsburg imperial palace in Vienna, with the Michaelertrakt facade, its copper dome, the In der Burg courtyard and Heldenplatz.</p>
-        <span class="go">Explore the Hofburg →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group" id="europe">
-    <div class="group-head"><h2>Imagined Capitals</h2><span class="group-sub">Danubia, Franconia, Magdeburg, and Albion</span></div>
-    <div class="grid">
-      <a class="card" href="/danubia/">
-        <div class="card-top"><h3>Danubia</h3><span class="tag imagined">Imagined capital</span></div>
-        <p>An imagined 16 × 16 km Classical Baroque federal capital where Austria, Slovakia and Hungary meet, with an Administrative Palace, Parliament and Grand Mall.</p>
-        <span class="go">Open the Danubia Master Plan →</span>
-      </a>
-      <a class="card" href="/franconia/">
-        <div class="card-top"><h3>Franconia</h3><span class="tag imagined">Imagined capital</span></div>
-        <p>An imagined 16-pointed radial star German-EU federal administrative capital, about 14 km across, on the Gerolzhofen plain in Unterfranken, northern Bavaria, with a 1 km Federal Forum and 16 state boulevards.</p>
-        <span class="go">Explore Franconia →</span>
-      </a>
-      <a class="card" href="/magdeburg/">
-        <div class="card-top"><h3>Magdeburg</h3><span class="tag imagined">Imagined capital</span></div>
-        <p>The 12 km North-Central European Imperial Capital on the Elbe and the Mittelland Canal.</p>
-        <span class="go">Explore Magdeburg →</span>
-      </a>
-      <a class="card" href="/albion/">
-        <div class="card-top"><h3>Albion (Venonis Historic Core)</h3><span class="tag imagined">Imagined capital</span></div>
-        <p>Beaux-Arts octagonal capital at the Roman crossroads of Venonis in the UK, built of white Portland stone.</p>
-        <span class="go">Explore Albion →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group" id="fowling-pond">
-    <div class="group-head"><h2>Historic Places</h2><span class="group-sub">A real castle in Silesia and Fowling Pond in Massachusetts</span></div>
-    <div class="grid">
-      <a class="card" href="/ksiaz/">
-        <div class="card-top"><h3>Książ Castle &amp; Lower Silesia Underground Network</h3><span class="tag real">Real castle</span></div>
-        <p>The largest castle in Silesia near Wałbrzych, Poland, and the restoration, stabilization and continuation of the historic underground tunnels linking it with six Owl Mountains sites.</p>
-        <span class="go">Explore Książ Castle →</span>
-      </a>
-      <a class="card" href="/fowling-pond/">
-        <div class="card-top"><h3>Fowling Pond in 1600</h3><span class="tag">History</span></div>
-        <p>Walk through a historic reconstruction of Fowling Pond in Massachusetts as it may have looked around 1600.</p>
-        <span class="go">Read about Fowling Pond →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group" id="civic-research">
-    <div class="group-head"><h2>Civic Research</h2><span class="group-sub">Rail and regional plans</span></div>
-    <div class="grid">
-      <a class="card" href="/south-coast-rail/">
-        <div class="card-top"><h3>South Coast Rail — Phase 2 Plan &amp; Fowling Pond Restoration</h3><span class="tag civic">Civic Research</span></div>
-        <p>Research on South Coast Rail Phases 1–3 with a focus on the Stoughton Electric Full Build: cost estimates, a rail tunnel under a fully restored Fowling Pond, East Taunton Station vs. Cotley Junction, station-area housing, historic 1850–1950 Old Colony stations, and an 8-layer interactive Google Map with the historic Old Colony rail network.</p>
-        <span class="go">Read the Research →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group" id="art">
-    <div class="group-head"><h2>Art</h2><span class="group-sub">Original paintings</span></div>
-    <div class="grid one">
-      <a class="card" href="/gallery/">
-        <div class="card-top"><h3>Art Gallery</h3><span class="tag">Art</span></div>
-        <p>Browse my original paintings and visual artwork.</p>
-        <span class="go">Open Art Gallery →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group" id="public-projects">
-    <div class="group-head"><h2>More Projects</h2><span class="group-sub">Podcasts, VR worlds, and galleries</span></div>
-    <div class="grid">
-      <a class="card" href="/tesseract/">
-        <div class="card-top"><h3>Tesseract Program</h3><span class="tag">Podcast · VR</span></div>
-        <p>Long-form UFO/UAP interviews co-hosted by Augustus Pallante and Josh Freeman, plus Tesseract HQ VR, a walkable research campus.</p>
-        <span class="go">Open Tesseract Program →</span>
-      </a>
-      <a class="card" href="/red-planet-lounge/">
-        <div class="card-top"><h3>Red Planet Lounge</h3><span class="tag adult">21+</span></div>
-        <p>A 3D/VR nightclub and colony on Mars.</p>
-        <span class="go">Open Red Planet Lounge →</span>
-      </a>
-      <a class="card" href="/wampum-world/">
-        <div class="card-top"><h3>Wampum World VR Gallery</h3><span class="tag">All ages</span></div>
-        <p>Walk through the Wampum World gallery of quahog wampum jewelry, beads and cabochons in VR or in your browser.</p>
-        <span class="go">Open Wampum World VR Gallery →</span>
-      </a>
-      <a class="card" href="/house-studio/">
-        <div class="card-top"><h3>House Studio</h3><span class="tag">3D</span></div>
-        <p>Design a single-family home, see it in 3D, and read simple floor plans. Concept designs, not construction documents.</p>
-        <span class="go">Open House Studio →</span>
-      </a>
-      <a class="card" href="/mistle/">
-        <div class="card-top"><h3>Mistle</h3><span class="tag">Shared memories</span></div>
-        <p>A shared memory book for a group that already knows each other. Each person adds photos and short stories to a timeline of shared days.</p>
-        <span class="go">Open Mistle →</span>
-      </a>
-      <a class="card" href="/1998/">
-        <div class="card-top"><h3>The Amero of 1998</h3><span class="tag imagined">Alternate history</span></div>
-        <p>A fictional 1998 in which the American Union of the United States, Canada, and Mexico launched the Amero. Coins, bills, the switchover, and the year that followed. Not real currency.</p>
-        <span class="go">Open the 1998 Amero page →</span>
-      </a>
-      <a class="card" href="/eagle-bank/">
-        <div class="card-top"><h3>Eagle Bank</h3><span class="tag imagined">Play money</span></div>
-        <p>The Third Bank of the United States: the Egyptian temple bank concept, USE Eagle notes at 1 Eagle = US$10, and the public play-money ledger. Not a real bank.</p>
-        <span class="go">Open Eagle Bank →</span>
-      </a>
-      <a class="card" href="/bank-of-the-world/">
-        <div class="card-top"><h3>Bank of the World</h3><span class="tag imagined">Fiction</span></div>
-        <p>Pontus’s idea for the first Bank of the World, a fictional settlement ledger. Not the real World Bank, and not legal tender.</p>
-        <span class="go">Open Bank of the World →</span>
-      </a>
-      <a class="card" href="/money/">
-        <div class="card-top"><h3>Money</h3><span class="tag">Catalog</span></div>
-        <p>A catalog of the currencies: USE Eagle, Bank of the United States notes, Wampum Bucks, and the Amero. Most are play or specimen money.</p>
-        <span class="go">Open the money catalog →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group" id="shop">
-    <div class="group-head"><h2>Shop</h2><span class="group-sub">Prints and merchandise</span></div>
-    <div class="grid one">
-      <a class="card" href="/shop/">
-        <div class="card-top"><h3>Art Prints &amp; Merch</h3><span class="tag">Shop</span></div>
-        <p>Canvas prints of original paintings and photographs, plus tees, hoodies, and mugs. Printed to order and shipped in the United States.</p>
-        <span class="go">Open the Shop →</span>
-      </a>
-    </div>
+  <section id="about">
+    <h2>About</h2>
+    <p>Josh Freeman makes walkable 3D palaces, imagined capitals, paintings, and small public projects from Massachusetts. This site is the index of that work.</p>
+    <ul>
+      <li><a href="/classic/">Classic site</a> <span class="desc">(the previous homepage, kept as an archive)</span></li>
+      <li><a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a> <span class="desc">(contact)</span></li>
+      <li><a href="https://wampumworld.com">Wampum World</a> <span class="desc">(work: jewelry and craft)</span></li>
+      <li><a href="https://mistle.apps.grok.bot/sign-up">Join Mistle</a> <span class="desc">(shared memory book sign-up)</span></li>
+      <li><a href="/projects/">All projects</a> <span class="desc">(full project list)</span></li>
+    </ul>
   </section>
 
   <footer>
-    <div><a href="/projects/">All projects →</a></div>
-    <div><strong>Work:</strong> <a href="https://wampumworld.com">Wampum World</a> — quahog wampum jewelry and craft in Massachusetts.</div>
-    <div><strong>Contact:</strong> <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a></div>
+    <a href="/classic/">Classic site</a>
+    · Contact: <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a>
   </footer>
-
-</div>
-<script>
-(function(){
-  var t = document.getElementById('searchToggle'), p = document.getElementById('navSearch');
-  if (!t || !p) return;
-  function setOpen(o){
-    p.classList.toggle('open', o);
-    t.setAttribute('aria-expanded', o ? 'true' : 'false');
-    var i = p.querySelector('input');
-    if (o && i) { i.focus(); }
-  }
-  t.addEventListener('click', function(){ setOpen(!p.classList.contains('open')); });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && p.classList.contains('open')) { setOpen(false); t.focus(); }
-    if (e.key === '/' && !p.classList.contains('open')) { var a = document.activeElement, n = a && a.tagName; if (n !== 'INPUT' && n !== 'TEXTAREA') setOpen(true); }
-  });
-})();
-</script>
-<script src="/search.js" defer></script>
-<script src="/audio/listen-to-josh.js" defer></script>
+</main>
+<script src="/simple-search.js" defer></script>
 </body>
 </html>

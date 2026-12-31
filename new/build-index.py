@@ -9,20 +9,19 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent / "search-index.json"
+OUT = Path(__file__).resolve().parents[1] / "simple-search-index.json"
 
 SKIP_DIRS = {
     ".git",
     "node_modules",
     "tools",
     "scripts",
-    "new",
     "lib",
     "models",
     "w3d",
     "vr-staging",
 }
-SKIP_PAGES = {"404.html", "shop.html", "venonis/index.html"}
+SKIP_PAGES = {"404.html", "shop.html", "venonis/index.html", "new/index.html"}
 SKIP_PREFIXES = ("art/vr/w3d/", "vr/lib/", "vr/models/")
 
 GOV_RE = re.compile(
@@ -126,14 +125,14 @@ def main() -> None:
         {
             "title": "Home — joshfreeman.org",
             "url": "/",
-            "excerpt": "Current joshfreeman.org homepage.",
-            "keywords": "home homepage josh freeman",
+            "excerpt": "Simple index of projects, worlds, shop, music, and contact.",
+            "keywords": "home homepage josh freeman index",
         },
         {
-            "title": "Simple index preview",
-            "url": "/new/",
-            "excerpt": "Preview of the simpler joshfreeman.org index.",
-            "keywords": "new simple index preview",
+            "title": "Classic site",
+            "url": "/classic/",
+            "excerpt": "The previous joshfreeman.org homepage, kept as an archive.",
+            "keywords": "classic homepage archive old site",
         },
         {
             "title": "Wampum World",
