@@ -25,7 +25,7 @@ SKIP_PAGES = {"404.html", "shop.html", "venonis/index.html", "new/index.html"}
 SKIP_PREFIXES = ("art/vr/w3d/", "vr/lib/", "vr/models/")
 
 GOV_RE = re.compile(
-    r"moon[\s-]*base[\s-]*alpha|/us/|love[\s-]*government|technate|dc-vr|governance",
+    r"/us/|love[\s-]*government|technate|dc-vr|governance",
     re.I,
 )
 
