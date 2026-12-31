@@ -110,7 +110,7 @@
   input.addEventListener("input", onInput);
   input.addEventListener("search", onInput);
 
-  fetch("/new/search-index.json", { credentials: "same-origin" })
+  fetch("/simple-search-index.json", { credentials: "same-origin" })
     .then(function (r) {
       if (!r.ok) throw new Error("index " + r.status);
       return r.json();
