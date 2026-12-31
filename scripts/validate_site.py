@@ -18,13 +18,16 @@ CORE_FILES = (
 )
 
 REMOVED_PATHS = (
-    ROOT / "us",
     ROOT / "dc-vr",
     ROOT / "governance",
     ROOT / "love-government",
     ROOT / "art" / "links" / "love-government",
     ROOT / "technate",
 )
+
+ALLOWED_US_FILES = {
+    Path("us") / "moon-base-alpha" / "index.html",
+}
 
 EXPECTED_COUNTRIES = 50
 EXPECTED_CONSTITUENCIES = 146
@@ -51,6 +54,21 @@ def check_removed_paths() -> None:
         if path.exists():
             fail(f"removed government path is still present: {path.relative_to(ROOT)}")
         print(f"ok  removed {path.relative_to(ROOT)}")
+
+    us_root = ROOT / "us"
+    if us_root.exists():
+        unexpected = []
+        for path in us_root.rglob("*"):
+            if path.is_file() and path.relative_to(ROOT) not in ALLOWED_US_FILES:
+                unexpected.append(path.relative_to(ROOT).as_posix())
+        if unexpected:
+            fail("removed government path is still present: us/ (" + ", ".join(sorted(unexpected)) + ")")
+        stub = ROOT / "us" / "moon-base-alpha" / "index.html"
+        if not stub.is_file():
+            fail("missing Moon Base Alpha redirect stub: us/moon-base-alpha/index.html")
+        print("ok  us/ contains only the Moon Base Alpha redirect stub")
+    else:
+        print("ok  removed us")
 
 
 def check_core_files() -> None:
