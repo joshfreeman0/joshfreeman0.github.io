@@ -3,6 +3,7 @@
   var status = document.getElementById("search-status");
   var results = document.getElementById("search-results");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var featured = document.getElementById("featured");
   var index = [];
 
   function norm(s) {
@@ -15,6 +16,7 @@
 
   function filterLists(q) {
     var shown = 0;
+    if (featured) featured.hidden = !!q;
     sections.forEach(function (section) {
       var items = section.querySelectorAll("li");
       var any = false;
@@ -32,6 +34,9 @@
         Array.prototype.forEach.call(items, function (li) { li.hidden = false; });
         section.hidden = false;
       }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("main .group"), function (group) {
+      group.hidden = !!q && !group.querySelector("li:not([hidden])");
     });
     return shown;
   }
@@ -56,6 +61,7 @@
   function renderResults(q) {
     results.innerHTML = "";
     if (!q) {
+      filterLists("");
       results.hidden = true;
       status.textContent = "";
       return;
