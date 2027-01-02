@@ -131,10 +131,8 @@ footer.links a{color:#f5d77a;margin-right:10px}
       <label><input type="checkbox" data-layer="labels" checked><span class="sw" style="background:#94a3b8"></span>Capital labels</label>
     </div>
 
-    <h2>Google Maps &amp; Downloads</h2>
+    <h2>Downloads</h2>
     <div class="btns">
-      <!-- UNIFIED_GOOGLE_MY_MAP: replace the placeholder below with the unified Google My Maps link once imported -->
-      <a class="btn pending" id="unifiedMyMap" href="#" data-mymap-url="https://www.google.com/maps/d/viewer?mid=1Rmb4o0gPjE9grxJgs4CXAM2MNvzoWnc" aria-disabled="true">Unified Google My Map (coming soon)</a>
       <a class="btn primary" id="kml" href="/map/capital-quartet.kml" download="capital-quartet.kml">Download unified KML (all capitals &amp; corridors)</a>
       <a class="btn" href="/map/capital-quartet.geojson" download="capital-quartet.geojson">Download GeoJSON</a>
     </div>
@@ -349,12 +347,12 @@ footer.links a{color:#f5d77a;margin-right:10px}
           .addTo(groups.legions);
       });
     })();
-    fitEurope();
+    fitEurope(false); // no animation: a running zoom would swallow the ?view= jump below
   var wantView = new URLSearchParams(location.search).get('view');
   if (wantView) { var vb = document.querySelector('#zooms button[data-zoom="' + wantView.replace(/[^a-z]/g, '') + '"]'); if (vb) setTimeout(function(){ vb.click(); }, 300); }
   }).catch(function(e){ window.__unifiedError = String(e); console.error(e); });
 
-  function fitEurope(){ if (allBounds.isValid()) map.fitBounds(allBounds, { padding: [30, 30] }); }
+  function fitEurope(animate){ if (allBounds.isValid()) map.fitBounds(allBounds, { padding: [30, 30], animate: animate !== false }); }
   var mobile = function(){ return window.innerWidth <= 700; };
   function pad(){ return mobile() ? { paddingTopLeft: [20, 120], paddingBottomRight: [20, 20] } : { paddingTopLeft: [400, 40], paddingBottomRight: [40, 40] }; }
 
@@ -384,11 +382,6 @@ footer.links a{color:#f5d77a;margin-right:10px}
   function sync(){ var c = hud.classList.contains('collapsed'); tb.textContent = c ? 'Info ▾' : 'Hide ▴'; tb.setAttribute('aria-expanded', String(!c)); }
   document.getElementById('hudHead').addEventListener('click', function(ev){ if (ev.target.closest('a')) return; hud.classList.toggle('collapsed'); sync(); });
   sync();
-
-  var mm = document.getElementById('unifiedMyMap');
-  var url = mm.getAttribute('data-mymap-url');
-  if (url) { mm.href = url; mm.target = '_blank'; mm.rel = 'noopener'; mm.classList.remove('pending'); mm.removeAttribute('aria-disabled'); mm.textContent = 'Open the Unified Google My Map ↗'; }
-  else { mm.addEventListener('click', function(e){ e.preventDefault(); }); }
 })();
 </script>
 <script src="/search.js" defer></script>

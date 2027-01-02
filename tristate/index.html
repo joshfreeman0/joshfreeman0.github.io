@@ -317,7 +317,7 @@ const REGION = {"type":"Feature","properties":{"name":"Tristate City Network reg
     capitalsLayer.addLayer(L.circleMarker([s[1], s[2]], { radius: 2.6, color: "#9E1B32", weight: 1.2, fillColor: "#C59B27", fillOpacity: 1 }).bindPopup("<b>" + s[0] + "</b><div class=\"pop-meta\">Rhenania (NL3 Western Day Capital) civic boundary stone</div>"));
   });
   var nl3Marker = L.marker(NL3_CENTER, { icon: L.divIcon({ className: "", html: '<div class="badge cap" title="Rhenania (NL3 Groene Hart Oval · Tristate Capital)">★</div>', iconSize: [28,28], iconAnchor: [14,14] }), zIndexOffset: 900 });
-  nl3Marker.bindPopup("<b>Rhenania (NL3 Groene Hart Oval · Tristate Capital)</b><div class=\"pop-role\">8 × 5 km Western Day Capital · capital of Tristate City</div><div class=\"pop-meta\">52.0850° N, 4.8000° E · Oude Rijn / Groene Hart, halfway between Zoetermeer and Utrecht<br>Albion ↔ Rhenania Express HSR terminus via Rotterdam<br><a href=\"https://www.google.com/maps/d/viewer?mid=1zk9iD4mSpFhsYoqQdKLA_swAkIoIKYI\" target=\"_blank\" rel=\"noopener\">Google My Maps: Rhenania (NL3 Oval) ↗</a> · <a href=\"https://joshfreeman.org/vr/?spot=rhenania\">Enter Rhenania in VR ↗</a></div>");
+  nl3Marker.bindPopup("<b>Rhenania (NL3 Groene Hart Oval · Tristate Capital)</b><div class=\"pop-role\">8 × 5 km Western Day Capital · capital of Tristate City</div><div class=\"pop-meta\">52.0850° N, 4.8000° E · Oude Rijn / Groene Hart, halfway between Zoetermeer and Utrecht<br>Albion ↔ Rhenania Express HSR terminus via Rotterdam<br><a href=\"/map/?view=rhenania\">Rhenania on the Interactive Map ↗</a> · <a href=\"https://joshfreeman.org/vr/?spot=rhenania\">Enter Rhenania in VR ↗</a></div>");
   nl3Marker._capital = true;
   markers["nl3"] = nl3Marker;
   capitalsLayer.addLayer(nl3Marker);

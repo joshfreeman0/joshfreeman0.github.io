@@ -145,7 +145,7 @@
   .btn-crimson { background: #9e1b32; color: #fff; }
   .btn-outline { background: #fff; color: #13294b; border: 1px solid #13294b; }
 
-  /* Interactive rail network (Leaflet + Google My Maps) */
+  /* Interactive rail network (Leaflet) */
   .rn-views { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; background: var(--pill); border: 1px solid var(--border); border-radius: 12px; margin: 0.4rem 0 0.8rem; }
   .rn-views button { font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 42px; padding: 0.45rem 1rem; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--navy); cursor: pointer; }
   .rn-views button[aria-selected="true"] { background: #13294b; color: #fff; border-color: #c59b27; box-shadow: 0 2px 6px rgba(19,41,75,0.2); }
@@ -158,9 +158,8 @@
   .rn-sw.goldline { background: linear-gradient(90deg, #9e1b32 0 55%, #c59b27 55%); }
   .rn-sw.split { background: linear-gradient(90deg, #0d6e6e 0 45%, #b45309 45%); }
   .rn-mapwrap { position: relative; width: 100%; border: 2px solid #13294b; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 26px rgba(19,41,75,0.16); background: #dfe6ee; }
-  .rn-map, .rn-google { display: block; width: 100%; height: 580px; border: 0; }
+  .rn-map { display: block; width: 100%; height: 580px; border: 0; }
   .rn-map { z-index: 0; }
-  .rn-google { background: #fff; }
   [hidden] { display: none !important; }
   .rn-map .leaflet-popup-content { font-size: 0.85rem; line-height: 1.45; margin: 10px 14px; }
   .rn-map .leaflet-popup-content strong { color: #13294b; }
@@ -190,7 +189,7 @@
   .rn-mapwrap.rn-fs-fallback { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh; border-radius: 0; }
   .rn-mapwrap.rn-fs-fallback .rn-map { height: 100vh; }
   .rn-map .leaflet-interactive { transition: none; }
-  @media (max-width: 700px) { .rn-map, .rn-google { height: 440px; } .rn-views { display: flex; } .rn-views button { flex: 1 1 auto; padding: 0.45rem 0.6rem; } }
+  @media (max-width: 700px) { .rn-map { height: 440px; } .rn-views { display: flex; } .rn-views button { flex: 1 1 auto; padding: 0.45rem 0.6rem; } }
 </style>
 </head>
 <body>
@@ -222,7 +221,7 @@
       <a class="btn btn-ghost" href="#corridor-map">Phases 1–3 Corridor Map ↓</a>
       <a class="btn btn-ghost" href="#ama-walker-spine">Ama → Widett → Walker Spine ↓</a>
       <a class="btn btn-ghost" href="South-Coast-Rail-Phase-2-Presentation.pdf" download>Download PDF Presentation</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/d/viewer?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" target="_blank" rel="noopener">Open Interactive Google Map</a>
+      <a class="btn btn-ghost" href="#interactive-rail-network">Open Interactive Map ↓</a>
             <a class="btn btn-ghost" href="south-coast-rail-phases-1-3.kml" download>Download KML for Google Earth / Maps</a>
     </div>
     <p class="hero-note">Prepared December 2026. All figures are published costs or clearly labeled planning estimates. Nothing here is an official MassDOT/MBTA estimate unless it is cited as one.</p>
@@ -258,7 +257,7 @@
     </figure>
     <div class="cta-row map-actions">
       <a class="btn btn-navy" href="South-Coast-Rail-Phase-2-Presentation.pdf" download>Download PDF Presentation</a>
-      <a class="btn btn-crimson" href="https://www.google.com/maps/d/viewer?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" target="_blank" rel="noopener">Open Interactive Google Map</a>
+      <a class="btn btn-crimson" href="#interactive-rail-network">Open Interactive Map ↓</a>
             <a class="btn btn-crimson" href="south-coast-rail-phases-1-3.kml" download>Download KML for Google Earth / Maps</a>
       <a class="btn btn-outline" href="south-coast-rail-corridor-map.png" download>Download Corridor Map (PNG)</a>
     </div>
@@ -269,11 +268,10 @@
   <!-- INTERACTIVE RAIL NETWORK -->
   <section class="block" id="interactive-rail-network">
     <h2>Interactive Rail Network Map — 8 Layers</h2>
-    <p>The full South Coast rail network on one interactive map: <strong>South Coast Rail Phases 1, 2 &amp; 3</strong>, the <strong>26 historic 1850–1950 corridor stations</strong>, and the four <strong>historic Old Colony regional lines</strong> (1846–1958). Switch between <strong>Satellite</strong>, <strong>Street</strong> and the <strong>Google My Maps</strong> view, and turn any of the 8 layers on or off. Click a line or station pin for details. Use the scroll wheel, pinch, double-click or the <strong>+</strong> / <strong>−</strong> buttons to zoom all the way in to street and track level, or jump to an area with the <strong>Quick zoom</strong> buttons.</p>
+    <p>The full South Coast rail network on one interactive map: <strong>South Coast Rail Phases 1, 2 &amp; 3</strong>, the <strong>26 historic 1850–1950 corridor stations</strong>, and the four <strong>historic Old Colony regional lines</strong> (1846–1958). Switch between <strong>Satellite</strong> and <strong>Street</strong> views, and turn any of the 8 layers on or off. Click a line or station pin for details. Use the scroll wheel, pinch, double-click or the <strong>+</strong> / <strong>−</strong> buttons to zoom all the way in to street and track level, or jump to an area with the <strong>Quick zoom</strong> buttons.</p>
     <div class="rn-views" role="tablist" aria-label="Map view">
       <button type="button" role="tab" id="rn-tab-satellite" aria-controls="rn-panel-leaflet" aria-selected="true" data-view="satellite">🛰 Satellite View</button>
       <button type="button" role="tab" id="rn-tab-street" aria-controls="rn-panel-leaflet" aria-selected="false" data-view="street">Street Map</button>
-      <button type="button" role="tab" id="rn-tab-google" aria-controls="rn-panel-google" aria-selected="false" data-view="google">Google My Maps</button>
     </div>
     <div class="rn-layers" id="rn-layers" role="group" aria-label="Toggle map layers">
       <label><input type="checkbox" data-layer="phase1" checked><span class="rn-sw" style="background:#7b2cbf"></span>Phase 1 — Middleborough Secondary</label>
@@ -299,13 +297,9 @@
     </div>
     <div class="rn-mapwrap" id="rn-panel-leaflet" role="tabpanel" aria-labelledby="rn-tab-satellite">
       <div class="rn-map" id="rn-map" aria-label="Interactive satellite and street map of the South Coast rail network"></div>
-      <noscript><p style="padding:1rem">The interactive satellite map needs JavaScript. Use the <a href="https://www.google.com/maps/d/viewer?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" target="_blank" rel="noopener">Google My Map</a> instead.</p></noscript>
-    </div>
-    <div class="rn-mapwrap" id="rn-panel-google" role="tabpanel" aria-labelledby="rn-tab-google" hidden>
-      <iframe class="rn-google" id="rn-google" data-src="https://www.google.com/maps/d/embed?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" title="South Coast Rail &amp; Historic Old Colony rail network — Google My Map" loading="lazy" allowfullscreen></iframe>
+      <noscript><p style="padding:1rem">The interactive satellite map needs JavaScript. Use the <a href="south-coast-rail-corridor-map.png">corridor map image</a> instead.</p></noscript>
     </div>
     <div class="cta-row rn-actions">
-      <a class="btn btn-crimson" href="https://www.google.com/maps/d/viewer?mid=1SZa8wAe7zT2XyIpRUTEDLxKK7zxoXII" target="_blank" rel="noopener">Open Fullscreen in Google Maps</a>
       <a class="btn btn-navy" href="south-coast-rail-phases-1-3.kml" download>Download Phases 1–3 KML</a>
       <a class="btn btn-outline" href="south-coast-rail-historic-network.kml" download>Download Historic Network KML</a>
     </div>
@@ -319,7 +313,7 @@
       <li><span class="rn-sw" style="background:#15803d"></span><span>Historic Fall River–New Bedford (green), 1875</span></li>
       <li><span class="rn-sw" style="background:#0e7490"></span><span>Historic New Bedford–Fairhaven–Wareham–Cape Cod (cyan), 1854</span></li>
     </ul>
-    <p class="small muted">Satellite imagery and labels: Esri World Imagery. Street map: OpenStreetMap. In the Google My Maps view, use the layer list on the left of the map to toggle layers. Rail lines follow OpenStreetMap rail, abandoned-rail and rail-trail alignments.</p>
+    <p class="small muted">Satellite imagery and labels: Esri World Imagery. Street map: OpenStreetMap. Rail lines follow OpenStreetMap rail, abandoned-rail and rail-trail alignments.</p>
   </section>
 
   <!-- HISTORIC OLD COLONY REGIONAL NETWORK -->
@@ -941,8 +935,6 @@
   }
   document.querySelectorAll('#rn-presets button[data-preset]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var gtab = document.getElementById('rn-tab-google');
-      if (gtab.getAttribute('aria-selected') === 'true') setView('satellite');
       goPreset(b.getAttribute('data-preset'));
     });
   });
@@ -952,7 +944,6 @@
   function fsActive() { return document.fullscreenElement === wrap || wrap.classList.contains('rn-fs-fallback'); }
   var syncFs = function () { fsBtn.setAttribute('aria-pressed', fsActive() ? 'true' : 'false'); fsBtn.innerHTML = fsActive() ? '&#x2715; Exit fullscreen' : '&#x26F6; Fullscreen'; setTimeout(function () { map.invalidateSize(); }, 120); }
   fsBtn.addEventListener('click', function () {
-    if (document.getElementById('rn-tab-google').getAttribute('aria-selected') === 'true') setView('satellite');
     if (fsActive()) {
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
       wrap.classList.remove('rn-fs-fallback'); syncFs(); return;
@@ -971,22 +962,17 @@
   var _syncFs0 = syncFs; syncFs = function () { _syncFs0(); syncFsCtl(); };
 
   var tabs = document.querySelectorAll('.rn-views button[data-view]');
-  var lp = document.getElementById('rn-panel-leaflet'), gp = document.getElementById('rn-panel-google'), gf = document.getElementById('rn-google'), lc = document.getElementById('rn-layers'), pc = document.getElementById('rn-presets');
+  var lp = document.getElementById('rn-panel-leaflet');
   function setView(v) {
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-view') === v ? 'true' : 'false'); });
-    if (v === 'google') {
-      lp.hidden = true; gp.hidden = false; lc.hidden = true; pc.hidden = true;
-      if (!gf.getAttribute('src')) gf.setAttribute('src', gf.getAttribute('data-src'));
-    } else {
-      lp.hidden = false; gp.hidden = true; lc.hidden = false; pc.hidden = false; lp.setAttribute('aria-labelledby', 'rn-tab-' + v);
-      if (v !== base) {
-        if (v === 'satellite') { map.removeLayer(street); sat.addTo(map); } else { map.removeLayer(sat); street.addTo(map); }
-        base = v;
-      }
-      if (base === 'satellite') { halo.addTo(map); LAYERS.forEach(function (k) { if (map.hasLayer(groups[k])) groups[k].eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }); }
-      else { map.removeLayer(halo); }
-      setTimeout(function () { map.invalidateSize(); restyle(); }, 60);
+    lp.setAttribute('aria-labelledby', 'rn-tab-' + v);
+    if (v !== base) {
+      if (v === 'satellite') { map.removeLayer(street); sat.addTo(map); } else { map.removeLayer(sat); street.addTo(map); }
+      base = v;
     }
+    if (base === 'satellite') { halo.addTo(map); LAYERS.forEach(function (k) { if (map.hasLayer(groups[k])) groups[k].eachLayer(function (l) { if (l._rnHalo) l._rnHalo.addTo(halo); }); }); }
+    else { map.removeLayer(halo); }
+    setTimeout(function () { map.invalidateSize(); restyle(); }, 60);
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { setView(t.getAttribute('data-view')); }); });
   halo.addTo(map);
