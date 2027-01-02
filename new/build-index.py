@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parents[1] / "simple-search-index.json"
+OUT_NEW = Path(__file__).resolve().parent / "search-index.json"
 
 SKIP_DIRS = {
     ".git",
@@ -187,8 +188,11 @@ def main() -> None:
 
     add_pdfs(entries)
     entries.sort(key=lambda e: (e["url"].startswith("http") or e["url"].startswith("mailto"), e["url"]))
-    OUT.write_text(json.dumps(entries, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    payload = json.dumps(entries, ensure_ascii=False, indent=0) + "\n"
+    OUT.write_text(payload, encoding="utf-8")
+    OUT_NEW.write_text(payload, encoding="utf-8")
     print(f"Wrote {len(entries)} entries to {OUT.relative_to(ROOT)}")
+    print(f"Wrote {len(entries)} entries to {OUT_NEW.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

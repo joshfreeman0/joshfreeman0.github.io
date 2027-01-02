@@ -80,7 +80,7 @@ select{width:100%;background:#0a2230;color:var(--text);border:1px solid var(--li
 .btn{display:block;text-align:center;text-decoration:none;background:#0b3a4a;color:#eafffb;border:1px solid rgba(34,211,238,.45);border-radius:9px;padding:9px 10px;font-size:13px;font-weight:600}
 .btn.primary{background:linear-gradient(90deg,#0e7490,#0891b2)}
 .note{font-size:11.5px;color:var(--muted);line-height:1.45;margin:6px 0 0}
-.note a{color:#9fe8f5}
+.note a,.stat a{color:#9fe8f5}
 footer.links{margin-top:10px;font-size:12px;color:var(--muted)}
 footer.links a{color:#a9d8d0;margin-right:10px}
 #legend{position:absolute;z-index:900;right:10px;bottom:max(22px,env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11px;line-height:1.6;pointer-events:none}
@@ -103,7 +103,7 @@ footer.links a{color:#a9d8d0;margin-right:10px}
       <div class="stat"><b>30M+</b><span>Population</span></div>
       <div class="stat"><b>&gt;€1.5T</b><span>GDP (est.)</span></div>
       <div class="stat wide"><b>Mega-Ports: Rotterdam, Antwerp</b><span>Key Industries: High-Tech, Logistics, Energy, Agri-Food</span></div>
-      <div class="stat wide"><b>Capital: Rhenania (NL3 Groene Hart Oval)</b><span>8 × 5 km Western Day Capital · Oude Rijn, halfway between Zoetermeer and Utrecht</span></div>
+      <div class="stat wide"><b>Capital: Rhenania (NL3 Groene Hart Oval)</b><span>8 × 5 km Western Day Capital · Oude Rijn, halfway between Zoetermeer and Utrecht · <a href="/rhenania/">Rhenania page</a></span></div>
       <div class="stat wide"><b>Direct Rhenania ↔ Albion North Sea HSR</b><span>~420 km straight-line undersea corridor · under 1h 30m at 320 km/h · Rhenania → The Hague / Scheveningen Portal → North Sea Direct Tunnel → Suffolk / Lowestoft → Cambridge / Peterborough → Albion</span></div>
       <div class="stat wide"><b>Rhenania ↔ Nordia HSR</b><span>~719 km · ~2h 15m at 320 km/h · Rhenania → Bremen → Hamburg → Fehmarn Belt → Copenhagen → Nordia, Øresund (<a href="/map/?view=rn">unified map</a>)</span></div>
       <div class="stat wide"><b>Albion ↔ Stavanger ↔ Nordia HSR</b><span>~1,595 km · ~4h 59m at 320 km/h · Albion → Holderness / East Yorkshire coast → North Sea → Stavanger → Oslo → Gothenburg → Nordia, Øresund (<a href="/map/?view=asn">unified map</a>)</span></div>
@@ -140,6 +140,7 @@ footer.links a{color:#a9d8d0;margin-right:10px}
     <div class="btns" style="margin-top:6px">
       <button class="btn gold" type="button" id="viewExpress">🚄 View full Albion → NL3 Express HSR</button>
       <button class="btn" type="button" id="jumpNl3">★ Rhenania (NL3 Groene Hart Oval · Tristate Capital)</button>
+      <a class="btn gold" href="/rhenania/">Rhenania capital page</a>
       <button class="btn" type="button" id="jumpAlbion">Albion · UK Federal Capital</button>
     </div>
 
@@ -152,7 +153,7 @@ footer.links a{color:#a9d8d0;margin-right:10px}
     </div>
     <p class="note">Google Maps can't draw custom regions or rail lines from a link, so the corridor link shows the Amsterdam → Rotterdam → Antwerp → Brussels → Lille route. To highlight <b>everything</b> (green region, all 24 cities, ports, airports, high-speed rail and waterways), download the KML and import it into <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Google My Maps</a> (Create a new map → Import), or open it in Google Earth Web (Projects → Open → Import KML file).</p>
 
-    <footer class="links"><a href="/map/">Unified Capital Quartet Map</a><a href="https://joshfreeman.org/albion/">Albion</a><a href="https://joshfreeman.org/nordia/">Nordia</a><a href="https://joshfreeman.org/danubia/">Danubia</a><a href="https://joshfreeman.org/vr/?spot=rhenania">VR: NL3 Capital</a><a href="https://joshfreeman.org/vr/">VR</a><a href="https://joshfreeman.org/">joshfreeman.org</a></footer>
+    <footer class="links"><a href="/rhenania/">Rhenania</a><a href="/map/">Unified Capital Quartet Map</a><a href="https://joshfreeman.org/albion/">Albion</a><a href="https://joshfreeman.org/nordia/">Nordia</a><a href="https://joshfreeman.org/danubia/">Danubia</a><a href="https://joshfreeman.org/vr/?spot=rhenania">VR: NL3 Capital</a><a href="https://joshfreeman.org/vr/">VR</a><a href="https://joshfreeman.org/">joshfreeman.org</a></footer>
   </div>
 </section>
 
@@ -317,7 +318,7 @@ const REGION = {"type":"Feature","properties":{"name":"Tristate City Network reg
     capitalsLayer.addLayer(L.circleMarker([s[1], s[2]], { radius: 2.6, color: "#9E1B32", weight: 1.2, fillColor: "#C59B27", fillOpacity: 1 }).bindPopup("<b>" + s[0] + "</b><div class=\"pop-meta\">Rhenania (NL3 Western Day Capital) civic boundary stone</div>"));
   });
   var nl3Marker = L.marker(NL3_CENTER, { icon: L.divIcon({ className: "", html: '<div class="badge cap" title="Rhenania (NL3 Groene Hart Oval · Tristate Capital)">★</div>', iconSize: [28,28], iconAnchor: [14,14] }), zIndexOffset: 900 });
-  nl3Marker.bindPopup("<b>Rhenania (NL3 Groene Hart Oval · Tristate Capital)</b><div class=\"pop-role\">8 × 5 km Western Day Capital · capital of Tristate City</div><div class=\"pop-meta\">52.0850° N, 4.8000° E · Oude Rijn / Groene Hart, halfway between Zoetermeer and Utrecht<br>Albion ↔ Rhenania Express HSR terminus via Rotterdam<br><a href=\"/map/?view=rhenania\">Rhenania on the Interactive Map ↗</a> · <a href=\"https://joshfreeman.org/vr/?spot=rhenania\">Enter Rhenania in VR ↗</a></div>");
+  nl3Marker.bindPopup("<b>Rhenania (NL3 Groene Hart Oval · Tristate Capital)</b><div class=\"pop-role\">8 × 5 km Western Day Capital · capital of Tristate City</div><div class=\"pop-meta\">52.0850° N, 4.8000° E · Oude Rijn / Groene Hart, halfway between Zoetermeer and Utrecht<br>Albion ↔ Rhenania Express HSR terminus via Rotterdam<br><a href=\"/rhenania/\">Rhenania page</a> · <a href=\"/map/?view=rhenania\">Rhenania on the Interactive Map ↗</a> · <a href=\"https://joshfreeman.org/vr/?spot=rhenania\">Enter Rhenania in VR ↗</a></div>");
   nl3Marker._capital = true;
   markers["nl3"] = nl3Marker;
   capitalsLayer.addLayer(nl3Marker);
