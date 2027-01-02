@@ -109,7 +109,93 @@ footer {
   font-size: 0.92rem;
 }
 
+.home-btn,
+.btn-gold,
+.btn-vr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.home-btn,
+.btn-gold {
+  background: #C59B27;
+  color: #13294B;
+  border: 1px solid #C59B27;
+}
+.home-btn:visited,
+.btn-gold:visited { color: #13294B; }
+.home-btn:hover,
+.btn-gold:hover { background: #E5C97B; color: #13294B; }
+.btn-vr {
+  background: #9E1B32;
+  color: #fff;
+  border: 1px solid #9E1B32;
+}
+.btn-vr:visited { color: #fff; }
+.btn-vr:hover { background: #b8223d; color: #fff; }
+.bar .home-btn { margin-right: 0.45rem; text-decoration: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.7rem 0 0.9rem; }
+.kicker {
+  margin: 0 0 0.25rem;
+  color: #9E1B32;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.note, .concept {
+  margin: 0.7rem 0;
+  padding: 0.55rem 0.7rem;
+  border-left: 3px solid #C59B27;
+  background: #fff;
+}
+.concept { border-left-color: #9E1B32; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0.7rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  background: #fff;
+  border: 1px solid #ddd6c7;
+}
+.facts b { display: block; color: #13294B; }
+.capitals {
+  margin: 0.8rem 0 1rem;
+  padding: 0.55rem 0.7rem;
+  background: #13294B;
+  color: #fff;
+  border-bottom: 2px solid #C59B27;
+}
+.capitals strong { display: block; margin-bottom: 0.25rem; color: #E5C97B; }
+.capitals a { color: #fff; }
+.capitals a:visited { color: #f0d078; }
+.table-wrap { overflow-x: auto; margin: 0.5rem 0 0.8rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #ccc; padding: 0.35rem 0.45rem; text-align: left; vertical-align: top; }
+th { background: #13294B; color: #fff; }
+.plan {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  margin: 0.6rem 0;
+  background: #fff;
+  border: 1px solid #ddd6c7;
+}
+
 @media (max-width: 640px) {
   .bar nav { display: block; margin-top: 0.25rem; }
   h1 { font-size: 1.45rem; }
+  .facts { grid-template-columns: 1fr; }
 }
