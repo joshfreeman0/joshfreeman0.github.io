@@ -1,0 +1,138 @@
+/* Suno playlist page for joshfreeman.org/suno/ */
+.suno-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+}
+.home-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  background: #C59B27;
+  color: #13294B;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid #C59B27;
+}
+.home-btn:visited { color: #13294B; }
+.home-btn:hover,
+.home-btn:focus-visible {
+  background: #fff;
+  border-color: #B22234;
+  color: #13294B;
+  outline: none;
+}
+.home-btn-footer {
+  margin-left: 0;
+  min-height: 36px;
+}
+
+.player {
+  margin: 0.4rem 0 1rem;
+  padding: 0.75rem 0.8rem 0.9rem;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: 3px solid #B22234;
+}
+.now-playing {
+  margin: 0.2rem 0 0.55rem;
+  font-weight: 700;
+}
+.player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.7rem;
+}
+.player-controls button,
+.song-play {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  font: 700 0.95rem/1.2 Arial, Helvetica, sans-serif;
+  color: #fff;
+  background: #13294B;
+  border: 1px solid #13294B;
+  cursor: pointer;
+}
+.player-controls button:hover,
+.player-controls button:focus-visible,
+.song-play:hover,
+.song-play:focus-visible {
+  background: #B22234;
+  border-color: #B22234;
+  outline: none;
+}
+#play-btn {
+  background: #C59B27;
+  border-color: #C59B27;
+  color: #13294B;
+}
+#play-btn:hover,
+#play-btn:focus-visible {
+  background: #fff;
+  color: #13294B;
+  border-color: #B22234;
+}
+.embed-wrap {
+  width: 100%;
+  background: #13294B;
+}
+.embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+}
+.player-note {
+  margin: 0.55rem 0 0;
+  color: #444;
+  font-size: 0.92rem;
+}
+
+.song-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+.song-list li {
+  display: grid;
+  grid-template-columns: auto 56px 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #e2e0d8;
+}
+.song-list li.is-current {
+  background: #fff8e8;
+  outline: 1px solid #C59B27;
+}
+.song-list img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: #13294B;
+}
+.song-meta { min-width: 0; }
+.song-play {
+  min-width: 4.2rem;
+  padding-left: 0.55rem;
+  padding-right: 0.55rem;
+}
+
+@media (max-width: 640px) {
+  .suno-bar { align-items: flex-start; }
+  .home-btn { margin-left: 0; }
+  .embed-wrap iframe { height: 220px; }
+  .song-list li {
+    grid-template-columns: auto 48px 1fr;
+  }
+  .song-list img {
+    width: 48px;
+    height: 48px;
+  }
+}
