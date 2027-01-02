@@ -1,6 +1,6 @@
 /* Fowling Pond structure + master plan exhibit, "Show my design" overlay and Street View (Josh, Nov 27 2026).
    - Exhibit: six big readable panels in a half-ring near the bank compound (placed on clear dry ground, picked at run time):
-     org chart, budget + money flow (PLAY MONEY), Church vs Fowling Pond, parishes & town governments, timeline wall (Gantt), progress bars. Data comes from
+     org chart, budget + money flow (PLAY MONEY), Church vs Fowling Pond, lighthouse lot & town governments, timeline wall (Gantt), progress bars. Data comes from
      /art/vr/structure/data.json, /art/vr/structure/progress.json and /art/vr/plan/plan.json - the same files the web pages and PDFs use.
      ?spot=structure faces the chart, ?spot=plan the timeline. One canvas texture per panel, built on first visit (~0 tris to speak of).
    - Show my design: semi-transparent ghosts of the plan over the real Google 3D tiles - restored lake outline, ring road, beaches,
@@ -54,16 +54,14 @@ function pCompare() { const [c, g] = cv(W, H); title(g, 'Catholic Church vs Fowl
     if (i % 2) { g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(40, y - 4, W - 80, rh); }
     text(g, r[0], 52, y + 18, 230, 21, '#ffe9a8', true); text(g, r[1], 300, y + 18, 630, 20, '#e3d6c8', false, 24); text(g, r[2], 960, y + 18, 590, 20, '#c8f0d0', false, 24); y = h0 + rh; });
   return c; }
-function pLocal() { const [c, g] = cv(W, H), L = DATA.local || {}; title(g, 'Parishes & town governments', 'Lighthouse lot on the Raynham–Taunton line, Bristol County, Massachusetts. Draft only — nobody has been contacted.', W);
+function pLocal() { const [c, g] = cv(W, H), L = DATA.local || {}; title(g, 'The lighthouse lot & town governments', 'Lighthouse lot on the Raynham–Taunton line, Bristol County, Massachusetts. Draft only — nobody has been contacted.', W);
   text(g, 'The town line runs NW–SE through St. Joseph Cemetery. Northeast of the line is Raynham; southwest is Taunton. The lot (Raynham parcel 10A-16-0, 0 East Britannia St) sits about 60 m on the Raynham side (Census TIGER 2024). The cemetery office at 475 East Britannia St is in Taunton. The cemetery straddles the line.', 40, 150, W - 80, 24, '#eef4f6', false, 30);
-  text(g, 'Owner: Roman Catholic Bishop of Fall River, a corporation sole — not a parish. Bishop Edgar M. da Cunha decides, with the finance council and college of consultors. Cemetery: Diocese of Fall River Catholic Cemeteries (director David Raposa). Parishes can offer pastoral support; they cannot sell or lease the lot.', 40, 250, W - 80, 24, '#ffe9a8', false, 30);
-  text(g, "Raynham side — St. Ann's Parish, 675 North Main St. Pastor: Fr. Matthew Laird (installed July 26, 2025). The only Catholic parish in Raynham. Its 1960 founding bounds (Route 24–Broadway, Route 44 to the north town line) would include the lot if they still hold. No current official parish-boundary map was found.", 40, 360, W - 80, 24, '#cfe3ea', false, 30);
-  text(g, 'Taunton side — nearest parish, territory not published: Taunton Catholic North (St. Jude the Apostle, 249 Whittenton St, and St. Anthony, 126 School St). Pastor: Fr. Bill Rodrigues. St. Mary Parish was suppressed Sept 15, 2025; its territory went to St. Anthony. St. Andrew the Apostle and Annunciation of the Lord are farther away and are not claimed here.', 40, 490, W - 80, 24, '#cfe3ea', false, 30);
-  text(g, 'Raynham (primary if the tower stays on the parcel): Select Board (Matthew Andrade, Joseph R. Pacheco, Patricia Riley), Planning Board, Zoning Board of Appeals, Conservation Commission, Building Commissioner.', 40, 630, W - 80, 24, '#ffe08a', false, 30);
-  text(g, "Taunton (if access or work crosses the line): Mayor Shaunna O'Connell, City Council (president Barry C. Sanders and eight councilors), Planning Board, ZBA, Conservation Commission.", 40, 730, W - 80, 24, '#ffe08a', false, 30);
-  text(g, 'If the structure, its access, or associated work crosses the town line, both towns would need to act. Full names, phones and sources: joshfreeman.org/art/vr/structure/', 40, 830, W - 80, 23, '#a8e0b0', true, 28);
+  text(g, 'Owner: the Roman Catholic Bishop of Fall River, a corporation sole. This is a concept only: the Diocese has not agreed to it or endorsed it. St. Joseph Cemetery is run by Diocese of Fall River Catholic Cemeteries, a diocesan office.', 40, 290, W - 80, 24, '#ffe9a8', false, 30);
+  text(g, 'Raynham (primary if the tower stays on the parcel): Select Board (Matthew Andrade, Joseph R. Pacheco, Patricia Riley), Planning Board, Zoning Board of Appeals, Conservation Commission, Building Commissioner.', 40, 410, W - 80, 24, '#ffe08a', false, 30);
+  text(g, "Taunton (if access or work crosses the line): Mayor Shaunna O'Connell, City Council (president Barry C. Sanders and eight councilors), Planning Board, ZBA, Conservation Commission.", 40, 530, W - 80, 24, '#ffe08a', false, 30);
+  text(g, 'If the structure, its access, or associated work crosses the town line, both towns would need to act. Details and sources: joshfreeman.org/art/vr/structure/', 40, 650, W - 80, 23, '#a8e0b0', true, 28);
   return c; }
-function pTimeline() { const [c, g] = cv(W, H); title(g, 'Master plan timeline: Nov 2026 > ' + PLAN.end, 'Estimated - range ' + PLAN.end_range + '. Phase 1 is the lighthouse deal with the Diocese of Fall River.', W);
+function pTimeline() { const [c, g] = cv(W, H); title(g, 'Master plan timeline: Nov 2026 > ' + PLAN.end, 'Estimated - range ' + PLAN.end_range + '. Phase 1 is the lighthouse site.', W);
   const y0 = 2026, y1 = 2038, X0 = 560, X1 = W - 50, xo = s => { const [yy, mm] = s.split('-').map(Number); return X0 + (yy + (mm - 1) / 12 - y0) / (y1 - y0) * (X1 - X0); };
   g.font = '20px system-ui'; for (let yr = y0; yr <= y1; yr++) { const x = xo(yr + '-01'); g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(x, 150, 2, 680); g.fillStyle = '#9fb4bd'; g.fillText(String(yr), x + 4, 172); }
   const now = xo('2026-11'); g.fillStyle = '#ff6b6b'; g.fillRect(now, 150, 4, 680); g.fillText('now', now + 6, 845);

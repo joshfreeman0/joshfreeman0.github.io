@@ -99,8 +99,8 @@ const SP = {
     go(); setTimeout(() => { if (site) W3D.teleportTo(-3422, Y0 + 0.1, 3642, 0); }, 1500); },
   'raynham-lighthouse': () => { if (W3D.spots.pharos) W3D.spots.pharos(); setTimeout(() => showBoard('The lighthouse, Raynham', [
       'In the real world the Fowling Pond lighthouse stands on Raynham parcel 10A-16-0 (0 East Britannia St), about 60 m on the Raynham side of the town line (U.S. Census TIGER 2024). St. Joseph Cemetery across the street straddles the line: its East Britannia frontage is in Raynham; the office at 475 East Britannia St and most of the grounds are in Taunton.',
-      "Raynham side: St. Ann's Parish, 675 North Main St, pastor Fr. Matthew Laird. Taunton side (nearest parish; territory not published): Taunton Catholic North — St. Jude the Apostle (249 Whittenton St) and St. Anthony (126 School St), pastor Fr. Bill Rodrigues.",
-      'The lot is owned by the Roman Catholic Bishop of Fall River, a corporation sole, not by a parish. St. Joseph Cemetery is run by Diocese of Fall River Catholic Cemeteries (director David Raposa). Parishes can offer pastoral support; they cannot sell or lease the lot.'
+      'The lot is owned by the Roman Catholic Bishop of Fall River, a corporation sole. This is a concept only: the Diocese has not agreed to it or endorsed it.',
+      'St. Joseph Cemetery is run by Diocese of Fall River Catholic Cemeteries, a diocesan office.'
     ], 'On the Raynham–Taunton line, Bristol County, Massachusetts', 4.6, -0.15, 1.15), 1800); }
 };
 SP.davol = SP['davol-park']; SP['davol-pickleball'] = SP['davol-park']; SP.lighthouse = SP['raynham-lighthouse'];
