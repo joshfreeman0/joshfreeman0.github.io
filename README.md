@@ -29,6 +29,7 @@ The master plan covers:
 - **Five-layer flood defense** aligned to the real Danube, Old Danube, and Mosoni-Duna
 - A **10-year European Residence Act** for building the capital in stages
 - A **Danube Social Compact** concept: the European administration of social security, run from Danubia, with one account for retirement, disability, and survivors
+- A **Unified Defense** concept: Kaja Kallas, High Representative of the Union for Foreign Affairs and Security Policy and Vice-President of the European Commission, proposed as civilian political counterpart at the Danube Defense HQ
 - Downloadable PDFs and a 3D / WebXR view of the diamond
 
 Open the presentation at [joshfreeman.org/danubia](https://joshfreeman.org/danubia/). From that page you can drag a 2D **Today vs. Proposed Danubia** slider, copy a share link, and opt in to [Walk in 3D](https://vr.joshfreeman.org/?spot=danubia).
