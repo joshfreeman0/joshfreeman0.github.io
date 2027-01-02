@@ -27,7 +27,7 @@
 "note": "Proposal estimate; a one-third-scale tower (~106 ft) would be ~$4-15M. Operating ~$0.5-2M/yr not included"
 },
 {
-"item": "Lighthouse lot: lease/easement (preferred) or purchase at assessed value",
+"item": "Lighthouse lot: allowance, at assessed value",
 "qty": [
 0,
 1,
@@ -47,7 +47,7 @@
 "src": [
 "assessor"
 ],
-"note": "Lease cost not known until negotiated; purchase shown at assessed value as a ceiling placeholder"
+"note": "Site cost not yet known; assessed value shown as a placeholder"
 },
 {
 "item": "Lake: dredge open-water core (incl. dewatering/disposal)",
@@ -348,7 +348,7 @@
 ],
 [
 "P1",
-"Lighthouse: Diocese deal (lease/easement)",
+"Lighthouse: site agreement",
 "2026-12",
 "2027-12",
 "planned"
