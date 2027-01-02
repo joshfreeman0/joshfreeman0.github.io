@@ -7,7 +7,22 @@
 <meta name="description" content="Simple index of joshfreeman.org: projects, worlds, shop, music, and contact.">
 <link rel="canonical" href="https://joshfreeman.org/">
 <meta name="theme-color" content="#13294B">
-<link rel="stylesheet" href="/simple.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joshfreeman.org">
+<meta property="og:title" content="Josh Freeman · joshfreeman.org">
+<meta property="og:description" content="3D architecture, palaces, imagined capitals, art, and a few working projects by Josh Freeman.">
+<meta property="og:url" content="https://joshfreeman.org/">
+<meta property="og:image" content="https://joshfreeman.org/assets/home/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four works by Josh Freeman: 3D Rome, the imagined capital Danubia, Eagle Bank, and the painting Orange Cat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Josh Freeman · joshfreeman.org">
+<meta name="twitter:description" content="3D architecture, palaces, imagined capitals, art, and a few working projects by Josh Freeman.">
+<meta name="twitter:image" content="https://joshfreeman.org/assets/home/og-home.jpg">
+<meta name="twitter:image:alt" content="Four works by Josh Freeman: 3D Rome, the imagined capital Danubia, Eagle Bank, and the painting Orange Cat">
+<link rel="stylesheet" href="/simple.css?v=20270102">
 </head>
 <body>
 <header class="bar">
@@ -36,13 +51,27 @@
   <h1>Josh Freeman</h1>
   <p class="lead">3D architecture, palaces, imagined capitals, art, and a few working projects. Massachusetts.</p>
 
+  <ul class="featured" id="featured" aria-label="Featured work">
+    <li><a href="/vr/?spot=roma"><img src="/assets/home/rome.webp" width="600" height="400" alt="Aerial view of the 3D model of Rome" decoding="async"><span>Rome in 3D</span></a></li>
+    <li><a href="/danubia/"><img src="/assets/home/danubia.webp" width="600" height="400" alt="Danubia in 3D, with its mall, obelisk and domed palace" decoding="async"><span>Danubia</span></a></li>
+    <li><a href="/eagle-bank/"><img src="/assets/home/eagle-bank.webp" width="600" height="400" alt="Concept rendering of the Eagle Bank exterior" decoding="async"><span>Eagle Bank</span></a></li>
+    <li><a href="/gallery/"><img src="/assets/home/orange-cat.webp" width="600" height="400" alt="Orange Cat, a painting by Josh Freeman" decoding="async"><span>Orange Cat, from the art gallery</span></a></li>
+  </ul>
+
   <div id="search-status" aria-live="polite"></div>
   <div id="search-results" hidden></div>
 
   <section id="projects">
     <h2>Projects</h2>
+    <div class="group">
     <ul>
       <li><a href="/projects/">All projects</a> <span class="desc">(every 3D world, palace, map, and research page)</span></li>
+      <li><a href="/one-world/">One World, One Map</a> <span class="desc">(cities, Red Planet Lounge, and Tesseract on one map)</span></li>
+    </ul>
+    </div>
+    <div class="group">
+    <h3>Imagined capitals</h3>
+    <ul>
       <li><a href="/danubia/">Danubia</a> <span class="desc">(imagined 16 × 16 km capital on the Danube)</span> · <a href="/vr/?spot=danubia">3D / VR</a></li>
       <li><a href="/danubia/parliament/">Danubia Parliament</a> <span class="desc">(All-Europe NUTS-1 map and seat model)</span></li>
       <li><a href="/franconia/">Franconia</a> <span class="desc">(imagined German-EU federal capital)</span></li>
@@ -51,20 +80,40 @@
       <li><a href="/nordia/">Nordia</a> <span class="desc">(imagined Nordic capital at Øresund)</span> · <a href="/vr/?spot=nordia">3D / VR</a></li>
       <li><a href="/scandia/">Scandia</a> <span class="desc">(imagined capital at Svinesund)</span> · <a href="/vr/?spot=scandia">3D / VR</a></li>
       <li><a href="/tristate/">Rhenania and the Tristate Network</a> <span class="desc">(imagined oval capital and city network)</span> · <a href="/vr/?spot=rhenania">3D / VR</a></li>
-      <li><a href="/house-studio/">House Studio</a> <span class="desc">(design a house and read simple floor plans)</span></li>
-      <li><a href="/mistle/">Mistle</a> <span class="desc">(shared memory book for a group that already knows each other)</span></li>
-      <li><a href="/tesseract/">Tesseract Program</a> <span class="desc">(podcast and walkable research campus)</span></li>
+    </ul>
+    </div>
+    <div class="group">
+    <h3>Space</h3>
+    <ul>
       <li><a href="/red-planet-lounge/">Red Planet Lounge</a> <span class="desc">(21+ 3D / VR nightclub and colony on Mars)</span></li>
       <li><a href="/moon-base-alpha/">Moon Base Alpha</a> <span class="desc">(concept lunar outpost with a 3D view, after the 1959 Project Horizon study)</span></li>
-      <li><a href="/wampum-world/">Wampum World VR Gallery</a> <span class="desc">(quahog wampum jewelry gallery)</span></li>
+    </ul>
+    </div>
+    <div class="group">
+    <h3>Money and banks</h3>
+    <ul>
       <li><a href="/eagle-bank/">Eagle Bank</a> <span class="desc">(play-money Third Bank of the United States; not a real bank)</span></li>
       <li><a href="/bank-of-the-world/">Bank of the World</a> <span class="desc">(fictional settlement ledger; not the real World Bank)</span></li>
       <li><a href="/money/">Money</a> <span class="desc">(catalog of specimen and play currencies)</span></li>
       <li><a href="/1998/">The Amero of 1998</a> <span class="desc">(fictional alternate-history currency; not real money)</span></li>
+    </ul>
+    </div>
+    <div class="group">
+    <h3>Massachusetts</h3>
+    <ul>
       <li><a href="/south-coast-rail/">South Coast Rail</a> <span class="desc">(Phase 2 plan and Fowling Pond restoration research)</span></li>
       <li><a href="/widett-stadium/">Widett Circle Stadium</a> <span class="desc">(Boston stadium and park concept)</span></li>
-      <li><a href="/one-world/">One World, One Map</a> <span class="desc">(cities, Red Planet Lounge, and Tesseract on one map)</span></li>
     </ul>
+    </div>
+    <div class="group">
+    <h3>Apps, podcast and VR gallery</h3>
+    <ul>
+      <li><a href="/house-studio/">House Studio</a> <span class="desc">(design a house and read simple floor plans)</span></li>
+      <li><a href="/mistle/">Mistle</a> <span class="desc">(shared memory book for a group that already knows each other)</span></li>
+      <li><a href="/tesseract/">Tesseract Program</a> <span class="desc">(podcast and walkable research campus)</span></li>
+      <li><a href="/wampum-world/">Wampum World VR Gallery</a> <span class="desc">(quahog wampum jewelry gallery)</span></li>
+    </ul>
+    </div>
   </section>
 
   <section id="worlds">
@@ -73,7 +122,7 @@
       <li><a href="/world-map/">World map</a> <span class="desc">(zoomable places; 3D / VR is optional from each place)</span></li>
       <li><a href="/map/">2D route and rail map</a> <span class="desc">(capitals, Roman roads, high-speed rail, and legions)</span></li>
       <li><a href="/palaces/">Classical palaces</a> <span class="desc">(walkable palace showcase)</span> · <a href="/vr/?spot=palaces">3D / VR</a></li>
-      <li><a href="/world-map/">Rome</a> <span class="desc">(3D Rome built around real landmarks)</span> · <a href="/vr/?spot=roma">3D / VR</a></li>
+      <li><a href="/vr/?spot=roma">Rome</a> <span class="desc">(3D Rome built around real landmarks; opens in 3D / VR)</span></li>
       <li><a href="/hofburg/">The Hofburg Palace, Vienna</a> <span class="desc">(real Habsburg palace)</span> · <a href="/vr/?spot=hofburg-palace">3D / VR</a></li>
       <li><a href="/laxenburg/">Laxenburg and Franzensburg</a> <span class="desc">(real Habsburg summer estate)</span> · <a href="/vr/?spot=laxenburg-palaces">3D / VR</a></li>
       <li><a href="/papal-residence/">Papal Residence in Rome</a> <span class="desc">(St. Peter’s Square and nearby palaces)</span> · <a href="/vr/?spot=papal-residence">3D / VR</a></li>
@@ -145,6 +194,6 @@
     · Contact: <a href="mailto:josh@joshfreeman.org">josh@joshfreeman.org</a>
   </footer>
 </main>
-<script src="/simple-search.js" defer></script>
+<script src="/simple-search.js?v=20270102" defer></script>
 </body>
 </html>
