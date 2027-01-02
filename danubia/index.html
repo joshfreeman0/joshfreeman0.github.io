@@ -181,6 +181,7 @@ h2{font-family:var(--serif);color:var(--navy);font-size:clamp(1.5rem,2.9vw,2.25r
 .card p,.card li{font-size:.89rem;line-height:1.45;color:var(--ink)}
 .card ul{padding-left:17px;margin-top:4px}
 .card li+li{margin-top:3px}
+.card a{color:var(--navy);font-weight:700}
 
 /* Stat Row */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
@@ -475,7 +476,8 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
 .rule-list{margin:8px 0 0;padding-left:18px}
 .rule-list li{font-size:.89rem;line-height:1.45;color:var(--ink)}
 .rule-list li+li{margin-top:4px}
-.slide.compact-slide{justify-content:flex-start}
+.slide.compact-slide,
+.slide.active.compact-slide:not(.hero){justify-content:flex-start}
 .hero-concept{
   margin-top:12px;max-width:42rem;color:#E4E9F1;
   font-size:clamp(.92rem,1.5vw,1.02rem);line-height:1.45;
@@ -582,6 +584,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
       <a class="pill" href="#slide-5" title="Open the 5-Layer Flood Defense slide">5-Layer HQ1000+ Flood Defense</a>
       <a class="pill" href="#slide-6" title="Open the Architecture slide covering The Danube Bastion">The Danube Bastion · Refined Riverfront Stonework</a>
       <a class="pill" href="#slide-13" title="Open the 10-Year European Residence Act slide">10-Year European Residence Act</a>
+      <a class="pill" href="#slide-14" title="Open the Unified Defense slide: Kaja Kallas concept role">Unified Defense · Kallas concept</a>
       <a class="pill" href="#slide-15" title="Open the Danube Social Compact concept slide">Danube Social Compact · Concept</a>
     </div>
     <div class="hero-ctas">
@@ -721,7 +724,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         <ul>
           <li><b>Tri-Border Obelisk</b> anchoring the 4.4 km Grand European Mall.</li>
           <li><b>European Parliament</b> on +9 m Capitol Island (Rotunda + Senate &amp; House hemicycles).</li>
-          <li><b>Executive Palace</b> (north), <b>Supreme Court</b> (south), and 5-sided <b>Defense HQ</b> overlooking Naval Basin.</li>
+          <li><b>Executive Palace</b> (north), <b>Supreme Court</b> (south), and 5-sided <b>Defense HQ</b> overlooking Naval Basin. In this concept, the Defense HQ is the proposed seat of civilian defense liaison with Kaja Kallas in her real office as EU High Representative.</li>
         </ul>
       </div>
       <div class="card crimson">
@@ -947,9 +950,11 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
   </section>
 
   <!-- SLIDE 10: CONSTITUTION, DEFENSE & DEMOGRAPHICS -->
-  <section class="slide" data-title="Constitution" id="slide-14">
+  <section class="slide compact-slide" data-title="Constitution" id="slide-14">
     <div class="kicker">09 · Governance, Security &amp; Renewal</div>
+    <p class="concept-banner">Concept proposal · not a current appointment</p>
     <h2>Federal Constitution, Unified Defense &amp; Demographic Renewal</h2>
+    <p class="lead">Danubia’s defense and military system stays under civilian democratic control at the 5-sided Danube Defense HQ. In this concept, <b>Kaja Kallas</b> is proposed as the civilian political counterpart for that system. Her real office, verified January 2027, is <b>High Representative of the Union for Foreign Affairs and Security Policy and Vice-President of the European Commission</b>. She is the former Prime Minister of Estonia (2021–2024).</p>
     <div class="grid-3">
       <div class="card">
         <h3>Limited Federal Constitution</h3>
@@ -965,6 +970,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
           <li>Civilian democratic control (72-hr bicameral self-defense ratification) at the 5-sided Danube Defense HQ &amp; The Danube Bastion.</li>
           <li>5 joint commands including <b>60,000 Rapid-Reaction Corps</b>; full <b>NATO STANAG</b> interoperability.</li>
           <li><b>Permanent Neutrality Opt-Out</b> (Austria, Ireland) via non-combat civil-defense, medical &amp; cyber track.</li>
+          <li><b>Concept liaison:</b> Kaja Kallas, in her real EU High Representative / Commission Vice-President office, is proposed as the civilian political counterpart at the Danube Defense HQ. That office conducts the Common Security and Defence Policy, chairs the Foreign Affairs Council, and heads the European Defence Agency. This is a proposed Danubia role, not a current appointment.</li>
         </ul>
       </div>
       <div class="card gold">
@@ -975,6 +981,7 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         </ul>
       </div>
     </div>
+    <p class="source-note">Kaja Kallas’s current title is taken from the <a href="https://commission.europa.eu/about/organisation/college-commissioners/kaja-kallas_en" target="_blank" rel="noopener">European Commission</a> and the <a href="https://www.eeas.europa.eu/eeas/high-representative-vice-president_en" target="_blank" rel="noopener">European External Action Service</a>. The Danubia defense liaison is a concept proposal only.</p>
   </section>
 
   <!-- SLIDE 15: DANUBE SOCIAL COMPACT — CONCEPT -->
@@ -1256,6 +1263,10 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         <div><div class="r-title">Danubia Parliament — All-Europe NUTS-1 Map (Interactive Web App)</div><div class="r-sub">50 European countries, 146 constituencies, Senate of Regions, House of Citizens, and DN0 Danubia</div></div>
         <span class="arrow">→</span>
       </a>
+      <a class="res-link" href="#slide-14">
+        <div><div class="r-title">Unified Defense — Kaja Kallas Concept</div><div class="r-sub">Concept proposal: Kallas, EU High Representative and Commission Vice-President, as civilian political counterpart at the Danube Defense HQ</div></div>
+        <span class="arrow">→</span>
+      </a>
       <a class="res-link" href="#slide-15">
         <div><div class="r-title">Danube Social Compact — Concept Proposal</div><div class="r-sub">European administration of social security, run from Danubia, with one portable account and work-friendly disability support</div></div>
         <span class="arrow">→</span>
@@ -1265,11 +1276,11 @@ body.compare-open .jfs-fab,body.map-open .jfs-fab{display:none!important}
         <span class="arrow">↓</span>
       </a>
       <a class="res-link" href="Danubia-Master-Plan.pdf" target="_blank" rel="noopener">
-        <div><div class="r-title">Danubia Master Plan — Complete Edition (PDF)</div><div class="r-sub">Master plan, The Danube Bastion, 64-stone survey, NUTS 1 governance, charter, Residence Act &amp; Constitution</div></div>
+        <div><div class="r-title">Danubia Master Plan — Complete Edition (PDF)</div><div class="r-sub">Master plan, The Danube Bastion, 64-stone survey, NUTS 1 governance, charter, Residence Act, Constitution &amp; Kallas defense concept</div></div>
         <span class="arrow">↓</span>
       </a>
       <a class="res-link" href="Danubia-One-Page-Summary.pdf" target="_blank" rel="noopener">
-        <div><div class="r-title">Danubia One-Page Summary (PDF)</div><div class="r-sub">One-page executive brief: geometry, governance, NUTS 1, Non-EU Europe, global territories &amp; monarchy note</div></div>
+        <div><div class="r-title">Danubia One-Page Summary (PDF)</div><div class="r-sub">One-page executive brief: geometry, governance, NUTS 1, defense concept with Kaja Kallas, Non-EU Europe, global territories &amp; monarchy note</div></div>
         <span class="arrow">↓</span>
       </a>
       <a class="res-link" href="Danubia-Master-Plan.pdf#page=6" target="_blank" rel="noopener">
